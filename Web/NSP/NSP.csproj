@@ -35,7 +35,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>NSP</RootNamespace>
     <AssemblyName>NSP</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
   </PropertyGroup>
@@ -321,6 +321,10 @@
     <Content Include="Content\Bootstrap4\images\Login\Gedung HO.jpg" />
     <Content Include="Content\Bootstrap4\images\Login\Gedung Krw.jpg" />
     <None Include="Content\Bootstrap4\plugins\jquery\jquery-vsdoc.js" />
+    <Content Include="Content\Bootstrap4\plugins\bootstrap4-duallistbox\bootstrap-duallistbox.css" />
+    <Content Include="Content\Bootstrap4\plugins\bootstrap4-duallistbox\bootstrap-duallistbox.min.css" />
+    <Content Include="Content\Bootstrap4\plugins\bootstrap4-duallistbox\jquery.bootstrap-duallistbox.js" />
+    <Content Include="Content\Bootstrap4\plugins\bootstrap4-duallistbox\jquery.bootstrap-duallistbox.min.js" />
     <Content Include="Content\Bootstrap4\plugins\datatables\jquery.dataTables.js" />
     <Content Include="Content\Bootstrap4\plugins\datatables\jquery.dataTables.min.js" />
     <Content Include="Content\Bootstrap4\plugins\jquery.fileDownload.js" />
