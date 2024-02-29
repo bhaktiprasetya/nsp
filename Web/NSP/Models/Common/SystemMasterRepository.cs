@@ -1,7 +1,7 @@
-﻿using System;
+﻿using NSP.Common;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using NSP.Common;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
@@ -99,7 +99,7 @@ namespace NSP.Models.Common
                     }
                 }
             }
-            
+
             return Result;
         }
     }

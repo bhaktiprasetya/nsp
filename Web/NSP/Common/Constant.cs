@@ -1,6 +1,4 @@
-﻿using Org.BouncyCastle.Crypto.Tls;
-
-namespace NSP.Common
+﻿namespace NSP.Common
 {
     public class Constant
     {

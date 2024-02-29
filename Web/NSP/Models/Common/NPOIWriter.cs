@@ -1,14 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using NPOI.HSSF.UserModel;
-using System.Reflection;
+﻿using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using NPOI.SS.Util;
-using System.IO;
+using System;
+using System.Collections.Generic;
 using System.Data;
-using NPOI.XSSF.UserModel;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 
 namespace NSP.Models.Common
 {
@@ -439,7 +437,7 @@ namespace NSP.Models.Common
             headerStyle.BorderTop = BorderStyle.Thin;
 
             headerStyle.FillForegroundColor = NPOI.HSSF.Util.HSSFColor.LightOrange.Index;
-           //headerStyle.FillPattern = FillPatternType.THIN_HORZ_BANDS;
+            //headerStyle.FillPattern = FillPatternType.THIN_HORZ_BANDS;
             headerStyle.FillBackgroundColor = NPOI.HSSF.Util.HSSFColor.LightOrange.Index;
 
             headerStyle.WrapText = true;

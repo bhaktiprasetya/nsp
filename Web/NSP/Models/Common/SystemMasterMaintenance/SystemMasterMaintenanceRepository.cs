@@ -1,8 +1,5 @@
-﻿using System;
+﻿using NSP.Common;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using NSP.Common;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
@@ -41,10 +38,10 @@ namespace NSP.Models.Common.SystemMasterMaintenance
                 dynamic args = new
                 {
                     param.SYSTEM_CD,
-                    param.SYSTEM_TYPE,                  
+                    param.SYSTEM_TYPE,
                     RowStart = rowStart,
                     PageSize = pageSize
-                    
+
                 };
 
                 Result = db.Fetch<SystemMasterMaintenance>("Common/SystemMasterMaintenance/Search", args);
@@ -58,17 +55,17 @@ namespace NSP.Models.Common.SystemMasterMaintenance
 
         }
 
-        
+
         public int Count(SystemMasterMaintenance param)
         {
 
             IDBContext db = DatabaseManager.Instance.GetContext(Constant.DBContextSurrounding);
 
 
-            
+
             int result;
 
-            
+
 
             try
             {
@@ -77,7 +74,7 @@ namespace NSP.Models.Common.SystemMasterMaintenance
                    {
                        param.SYSTEM_CD,
                        param.SYSTEM_TYPE,
-                       
+
                    });
             }
             finally

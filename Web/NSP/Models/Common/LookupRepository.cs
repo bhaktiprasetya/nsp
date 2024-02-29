@@ -5,7 +5,7 @@ using Toyota.Common.Web.Platform;
 
 
 namespace NSP.Models.Common
-{ 
+{
     public class LookupRepository
     {
         #region Singleton
@@ -30,7 +30,7 @@ namespace NSP.Models.Common
 
         public IList<ComboboxModel> GetDropdown(string id, string param)
         {
-            
+
             IDBContext db = DatabaseManager.Instance.GetContext();
             dynamic args = new
             {
@@ -112,7 +112,7 @@ namespace NSP.Models.Common
             return result;
         }
 
-        
+
         public string GetTaxDate(string TaxNo)
         {
             IDBContext db = DatabaseManager.Instance.GetContext("EFAKTUR");
@@ -156,7 +156,7 @@ namespace NSP.Models.Common
             return result;
         }
 
-    
+
         public IList<Supplier> GetListSupplierBySap(string SuppCdSap)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();

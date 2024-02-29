@@ -121,7 +121,7 @@ namespace NSP.Models.Common.LogMonitoring
                 result = db.SingleOrDefault<string>("Common/LogMonitoring/GetStatusLog",
                    new
                    {
-                       PROCESS_ID= param.processId
+                       PROCESS_ID = param.processId
                    });
             }
             finally

@@ -1,8 +1,7 @@
-﻿using System;
-using System.Web.Http;
-using System.Web.Mvc;
-using NSP.Common.ExceptionHandler;
+﻿using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
+using System;
+using System.Web.Mvc;
 
 namespace NSP.Controllers.Common
 {
@@ -28,13 +27,13 @@ namespace NSP.Controllers.Common
                     throw new RefererException();
                 }
             }
-            catch (Exception ex )
+            catch (Exception ex)
             {
                 string Message = ex.Message;
 
                 throw new RefererException();
             }
-            
+
         }
     }
 }

@@ -1,17 +1,15 @@
-﻿using NSP.Models.Common;
+﻿using NSP.Common;
+using NSP.Common.ExceptionHandler;
+using NSP.Common.Validation;
+using NSP.Models.Common;
 using NSP.Models.Common.LogMonitoring;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web.Mvc;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
-using NPOI.SS.Formula.Functions;
-using System.Collections.Generic;
-using NPOI.POIFS.Crypt.Dsig;
-using NSP.Common.ExceptionHandler;
-using NSP.Common.Validation;
-using NSP.Common;
 
 namespace NSP.Controllers.Common
 {
@@ -30,7 +28,7 @@ namespace NSP.Controllers.Common
         public const String _DownloadReport = _LogMonitoring + "DownloadReport";
         public const String _GetMessage = _LogMonitoring + "GetMessage";
         public const String _GetStatusLog = _LogMonitoring + "GetStatusLog";
-        
+
         protected override void Startup()
         {
             Settings.Title = "Log Monitoring";
@@ -142,7 +140,7 @@ namespace NSP.Controllers.Common
                 }
                 throw new RefererException();
             }
-            
+
         }
 
         public ActionResult Clear()
@@ -189,7 +187,7 @@ namespace NSP.Controllers.Common
                 }
                 else
                 {
-                    
+
                     string type = param.type;
                     LogHeader header = LogMonitoringRepository.Instance.SearchLogHeaderSingle(param, 1, 1, type).FirstOrDefault();
                     ViewData["DetailHeader"] = header;
@@ -202,7 +200,7 @@ namespace NSP.Controllers.Common
                     int count = (data != null && data.Count > 0) ? data[0].CNT : 0;
                     ViewData["Detail"] = data;
                     ViewData["PagingDetail"] = new PagingModel(count, page, pageSize, "LogDetail");
-                    
+
                     ViewData["CommonDateTime"] = Constant.FormatDateTime;
                     return PartialView("_LogMonitoringDetailSearch");
                 }
@@ -219,7 +217,7 @@ namespace NSP.Controllers.Common
                 }
                 throw new RefererException();
             }
-            
+
         }
 
         [HttpPost]
@@ -286,7 +284,7 @@ namespace NSP.Controllers.Common
                 throw new RefererException();
 
             }
-           
+
         }
 
         public ActionResult DownloadDetail(LogDetail param)
@@ -320,7 +318,7 @@ namespace NSP.Controllers.Common
             return Download(downloadConfig, "LogHeader" + param.processId, "Common/LogMonitoring/DownloadHeader", true, args);
         }
 
-        public ActionResult DownloadReport(string ModulNm, string FileName) 
+        public ActionResult DownloadReport(string ModulNm, string FileName)
         {
             string FolderPath = "";
             if (ModulNm.ToLower() == "reportpainter")
@@ -333,7 +331,7 @@ namespace NSP.Controllers.Common
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MMM010301002E", new object[] { FileName }));
 
             }
-            
+
             byte[] fileBytes = GetFile(fullName);
             return File(
                 fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, FileName);

@@ -1,13 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+﻿using NSP.Common;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
-using NSP.Models.Common.SystemMasterMaintenance;
 using NSP.Models.Common;
-using NSP.Common;
+using NSP.Models.Common.SystemMasterMaintenance;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
 
 namespace NSP.Controllers.Common
 {
@@ -33,7 +32,7 @@ namespace NSP.Controllers.Common
             }
         }
 
-        
+
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
@@ -45,22 +44,22 @@ namespace NSP.Controllers.Common
             {
                 List<string> ErrorMessages = new List<string>();
                 string Message = "";
-                
-                    
-                    List<SystemMasterMaintenance> data = SystemMasterMaintenanceRepository.Instance.Search(param, ((page - 1) * pageSize),  pageSize).ToList();
-                    ViewData["Header"] = data;
-                    int count = SystemMasterMaintenanceRepository.Instance.Count(param);
-                    ViewData["Paging"] = new PagingModel(count, page, pageSize);
-                    
-                    ViewData["CommonDate"] = Constant.FormatDate;
-                    ViewData["CommonDateTime"] = Constant.FormatDateTime;
-                    
 
-                    Session["Header"] = ViewData["Header"];
-                    Session["Paging"] = ViewData["Paging"];
 
-                    return PartialView("_SystemMasterMaintenanceGrid");
-                
+                List<SystemMasterMaintenance> data = SystemMasterMaintenanceRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
+                ViewData["Header"] = data;
+                int count = SystemMasterMaintenanceRepository.Instance.Count(param);
+                ViewData["Paging"] = new PagingModel(count, page, pageSize);
+
+                ViewData["CommonDate"] = Constant.FormatDate;
+                ViewData["CommonDateTime"] = Constant.FormatDateTime;
+
+
+                Session["Header"] = ViewData["Header"];
+                Session["Paging"] = ViewData["Paging"];
+
+                return PartialView("_SystemMasterMaintenanceGrid");
+
 
             }
             else

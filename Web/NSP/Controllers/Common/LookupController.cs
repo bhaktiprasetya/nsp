@@ -1,17 +1,16 @@
-﻿using NSP.Models.Common;
+﻿using NSP.Common;
+using NSP.Common.ExceptionHandler;
+using NSP.Common.Validation;
+using NSP.Models.Common;
+using NWebsec.Mvc.HttpHeaders;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Toyota.Common.Web.Platform;
-using NSP.Controllers;
-using Toyota.Common.Credential;
 using Toyota.Common;
-using System.Collections.Generic;
-using NSP.Common.Validation;
-using NWebsec.Mvc.HttpHeaders;
+using Toyota.Common.Credential;
+using Toyota.Common.Web.Platform;
 using static NSP.Controllers.Common.BaseController;
-using NSP.Common.ExceptionHandler;
-using NSP.Common;
 
 namespace NSP.Controllers.Common
 {
@@ -69,7 +68,7 @@ namespace NSP.Controllers.Common
                         }
                     }
 
-                    
+
                 }
                 if (param.SelectionType != null)
                 {
@@ -160,7 +159,7 @@ namespace NSP.Controllers.Common
                 }
                 throw new RefererException();
             }
-           
+
         }
 
         [HttpPost]
@@ -199,7 +198,7 @@ namespace NSP.Controllers.Common
                     }
                 }
                 */
-               
+
                 if (param.page != null)
                 {
                     Message = SystemMasterRepository.Instance.CheckSpecialCharacter("page", param.page.ToString());
@@ -250,7 +249,7 @@ namespace NSP.Controllers.Common
                     return PartialView("/Views/Common/Lookup/_SupplierLookupGrid.cshtml");
                 }
 
-                
+
             }
             else
             {
@@ -271,10 +270,10 @@ namespace NSP.Controllers.Common
             SystemMasterRepository.Instance.Search("SC_COMPANY_CD", "TMMIN");
             User currentUser = Lookup.Get<User>();
             string UserName = currentUser.Username.ToLower();
-            string Company =currentUser.Company.Id;
+            string Company = currentUser.Company.Id;
             string SuppCdFilter = "";
 
-            if (!UserName.Contains("vision.admin")  && Company != "1000")
+            if (!UserName.Contains("vision.admin") && Company != "1000")
             {
                 SuppCdFilter = LookupRepository.Instance.GetSupplierSap(Company.ToString());
             }
@@ -284,7 +283,7 @@ namespace NSP.Controllers.Common
             ViewData["LookupModelSupplier"] = param;
         }
 
-       
+
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
@@ -329,7 +328,7 @@ namespace NSP.Controllers.Common
         public string GetFormatAmount(string Data)
         {
             string result = "";
-            string [] DataParam = Data.Split(';');  
+            string[] DataParam = Data.Split(';');
             string DataLoop = "";
             string SysMasterNumeric = Constant.FormatAmount;
             for (int i = 0; i < DataParam.Count(); i++)
@@ -339,7 +338,7 @@ namespace NSP.Controllers.Common
                 {
                     DataLoop = Convert.ToDecimal(DataParam[i]).ToString(SysMasterNumeric);
                 }
-                result += DataLoop+";";
+                result += DataLoop + ";";
             }
             result = result.TrimEnd(';');
             return result;

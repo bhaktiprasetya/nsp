@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Toyota.Common.Database;
+﻿using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
 namespace NSP.Models.Common
@@ -42,7 +39,7 @@ namespace NSP.Models.Common
                    {
                        PROCESS_ID = ProcessId,
                        USER_ID = Username,
-                       LOCK_TIME_LOGIN = LockTimeLogin, 
+                       LOCK_TIME_LOGIN = LockTimeLogin,
                        MAX_TIME_LOGIN = MaxTimeLogin
                    });
             }

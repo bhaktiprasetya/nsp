@@ -1,7 +1,7 @@
 ﻿
-using System.ComponentModel;
 using NSP.Common.Validation;
 using NSP.Commons.Models;
+using System.ComponentModel;
 
 namespace NSP.Models.Common.SystemMasterMaintenance
 {

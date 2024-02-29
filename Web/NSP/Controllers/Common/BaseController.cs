@@ -6,11 +6,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web;
+using System.Web.Helpers;
 using System.Web.Mvc;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
 using Toyota.Common.Web.Platform;
-using System.Web.Helpers;
 
 namespace NSP.Controllers.Common
 {
@@ -103,7 +103,7 @@ namespace NSP.Controllers.Common
             var messages = MessageRepository.Instance.GetMessage("MVISSTD008I");
             var message = messages.ToArray()[0];
             messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" onclick=\"javascript:$.RSC.doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
-           
+
             messageText = String.Format(messageText, new object[] { FunctionName, processId });
             return ShowInfoMessages(messageText);
         }

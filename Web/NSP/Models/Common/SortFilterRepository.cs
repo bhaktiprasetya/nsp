@@ -57,31 +57,31 @@ namespace NSP.Models.Common
             return result;
         }
 
-        public string ReverseDate(string str,bool isMultiple)
+        public string ReverseDate(string str, bool isMultiple)
         {
 
-            string Date ="", Day, Month, Year;
+            string Date = "", Day, Month, Year;
             if (isMultiple == true)
             {
                 string Date1 = "";
-                string Date2 ="";
-                string [] ListDate = str.Split('-');
+                string Date2 = "";
+                string[] ListDate = str.Split('-');
                 for (int i = 0; i < 2; i++)
                 {
                     Date = ListDate[i].Replace(".", "").Trim();
                     Day = Date.Substring(0, 2);
                     Month = Date.Substring(2, 2);
                     Year = Date.Substring(4, 4);
-                    if (i==0)
+                    if (i == 0)
                     {
                         Date1 = Year + "-" + Month + "-" + Day;
                     }
                     else
                     {
                         Date2 = Year + "-" + Month + "-" + Day;
-                        Date = Date1 + ";"+ Date2;
+                        Date = Date1 + ";" + Date2;
                     }
-                    
+
                 }
             }
             else
@@ -92,19 +92,19 @@ namespace NSP.Models.Common
                 Year = Date.Substring(4, 4);
                 Date = Year + "-" + Month + "-" + Day;
             }
-            
+
 
             return Date;
         }
 
 
-        public string ConvertDateMultiple (string Date)
+        public string ConvertDateMultiple(string Date)
         {
             string result = "";
             string format = "dd.MM.yyyy";
-            if (Date != null  && Date.Contains("to"))
+            if (Date != null && Date.Contains("to"))
             {
-                Date  = Date.Replace("to", "|");
+                Date = Date.Replace("to", "|");
                 string[] DateSplit = Date.Split('|');
                 DateTime DateFrom = Convert.ToDateTime(DateSplit[0].Trim());
                 string DateFromString = DateFrom.ToString(format);

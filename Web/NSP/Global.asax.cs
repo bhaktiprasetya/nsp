@@ -1,14 +1,11 @@
 ﻿using NSP.Common.App_Start;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
+using System.Threading;
 using System.Web.Mvc;
 using System.Web.Routing;
 using Toyota.Common.Credential;
 using Toyota.Common.Web.Platform;
-using NSP.Common.App_Start;
-using NSP.Common.ExceptionHandler;
-using System.Threading;
-using System.Web;
 
 namespace NSP
 {

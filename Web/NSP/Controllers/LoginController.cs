@@ -1,11 +1,10 @@
 ﻿using hrportal.Controllers;
-using System;
-using System.Web;
-using Toyota.Common.Web.Platform;
+using NSP.Common;
 using NSP.Common.Models;
 using NSP.Models.Common;
 using NSP.Models.Common.LogMonitoring;
-using NSP.Common;
+using System;
+using System.Web;
 
 namespace NSP.Controllers
 {
@@ -76,8 +75,8 @@ namespace NSP.Controllers
             string LockTimeLogin = Constant.LockLogin;
             string MaxLogin = Constant.MaxLoginFalse;
             long ProcessId = LogMonitoringRepository.Instance.GetProcessId();
-            int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(),username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
-            if (CheckLockLogin==1)
+            int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
+            if (CheckLockLogin == 1)
             {
                 //Response.Cookies["LockTime"].Value = DateTime.Now.AddMinutes(Int32.Parse(LockTimeLogin)).Ticks.ToString();
                 return "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";

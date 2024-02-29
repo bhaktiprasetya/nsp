@@ -1,14 +1,11 @@
-﻿using System.Web.Mvc;
-using System.Web.Routing;
-using System;
-using System.Web;
-using System.Web.Security;
-using Toyota.Common.Credential;
-using Toyota.Common;
+﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
-using System.IO;
-using System.Net;
+using System.Web;
+using System.Web.Routing;
+using System.Web.Security;
+using Toyota.Common;
+using Toyota.Common.Credential;
 
 namespace NSP.Common.App_Start
 {
@@ -27,7 +24,7 @@ namespace NSP.Common.App_Start
 
         public void Dispose()
         {
-            if(_context != null)
+            if (_context != null)
             {
                 try
                 {
@@ -55,7 +52,7 @@ namespace NSP.Common.App_Start
 
             var currentController = currentRouteData.Values["controller"].ToString();
 
-            if(!(currentController == "Login" || currentController == "LoginValidate"))
+            if (!(currentController == "Login" || currentController == "LoginValidate"))
             {
 
                 try

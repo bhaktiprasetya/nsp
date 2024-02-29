@@ -73,7 +73,7 @@ namespace NSP.Models.Common
             {
                 dynamic args = new
                 {
-                 
+
                 };
 
                 Result = db.Fetch<FunctionID>("Common/FunctionId/GetListFunction", args);
@@ -92,7 +92,7 @@ namespace NSP.Models.Common
             {
                 IList<FunctionID> ListFunction = FunctionIDRepository.Instance.GetListFunction();
                 bool IsValidReferer = false;
- 
+
                 for (int i = 0; i < ListFunction.Count; i++)
                 {
                     if (Referer.Contains(ListFunction[i].URL))
@@ -103,7 +103,7 @@ namespace NSP.Models.Common
                 }
 
 
-                if (IsValidReferer == false ) // handle reffere after add OTP Login
+                if (IsValidReferer == false) // handle reffere after add OTP Login
                 {
                     int length = Referer.Length;
                     int count = 0;

@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.IO;
-using Newtonsoft.Json;
-using System.Reflection;
-using System.Text;
+﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
 using System.Web.Mvc;
-using NJsonSchema;
 
 namespace NSP.Common.Validation
 {
@@ -46,7 +42,7 @@ namespace NSP.Common.Validation
 
                     foreach (var parameter in param)
                     {
- 
+
                         if (filterContext.Controller.ValueProvider.GetValue(parameter.ParameterName) != null)
                         {
                             parameters.AppendFormat("\r\n\t{0}\t\t:{1}", parameter.ParameterName,

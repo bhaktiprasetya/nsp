@@ -27,7 +27,7 @@ namespace NSP.Common.ExceptionHandler
 
             if (!_exceptionType.IsInstanceOfType(exception)) return;
 
-            
+
 
             var controller = filterContext.Controller as Controller;
             var controllerName = (string)filterContext.RouteData.Values["controller"];

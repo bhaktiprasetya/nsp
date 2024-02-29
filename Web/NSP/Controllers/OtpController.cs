@@ -1,21 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿//using hrportal.Models;
+using NSP.Commons.Models;
+using System;
+using System.Configuration;
+using System.Security.Cryptography;
+using System.Text;
 using System.Web.Mvc;
 //using hrportal.Models;
 //using hrportal.ApiModels;
 //using hrportal.ApiRepository;
 using Toyota.Common.Credential;
-using System.Web.Security;
 using Toyota.Common.Web.Platform;
-using System.Security.Cryptography;
-using System.Security;
-using System.Text;
-using System.Configuration;
-//using hrportal.Models;
-using NSP.Models.Common;
-using NSP.Commons.Models;
 
 namespace hrportal.Controllers
 {
@@ -55,11 +49,11 @@ namespace hrportal.Controllers
 
                 var url = new Uri(Request.Url, Url.Content("~"));
 
-                if(OtpConfig == "1")
+                if (OtpConfig == "1")
                 {
                     User currentUser = Lookup.Get<User>();
                     output.status = true;
-                    output.data = new { url = mfaPath + "/mfa/authorize?appId="+ appId + "&Uid=" + username + "&url=" + url + "login/mfacallback" };
+                    output.data = new { url = mfaPath + "/mfa/authorize?appId=" + appId + "&Uid=" + username + "&url=" + url + "login/mfacallback" };
                     output.message = "";
 
                     Session["Encrypt_OtpAuth1"] = EncryptString(username);
