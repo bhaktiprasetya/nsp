@@ -1,0 +1,229 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers.Common;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_LogMonitoringSearch")
+
+@*<div class="text-center" style="margin-bottom: 3px">
+        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+    </div>*@
+
+<div id="datagrid">
+    @Html.Partial("_LogMonitoringGrid")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/common/tdk.dropdown.js")"></script>
+    <script type="text/javascript">
+
+        function doGetToken() {
+            var token = '@Html.AntiForgeryToken()';
+            token = $(token).val();
+            return token;
+        }
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+
+        })
+
+        function doSearch(page) {
+            //$.crud.doSearch("@Url.Content(LogMonitoringController._Search)", page, '');
+            doSearchLogMonitoring("@Url.Content(LogMonitoringController._Search)", page, '')
+        }
+
+        function doSearchLogMonitoring(url, page, dataName, dataSort, dataFilter) {
+            $.messagepanel.close();
+            if (typeof dataName == 'undefined') {
+                dataName = '';
+            }
+            var searchParameter = {};
+            $('._search' + dataName).each(function (i, obj) {
+                searchParameter[$(obj).data('name')] = $(obj).val();
+            });
+            searchParameter['page'] = page;
+            searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
+            searchParameter['dataSort'] = dataSort;
+            searchParameter['dataFilter'] = dataFilter;
+
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+
+            $.disable_enable_button.disable();
+            $.ajax({
+                type: "POST",
+                url: url,
+                headers: headers,
+                data: JSON.stringify(searchParameter),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    var maxperpage = $('.page-size' + dataName).val() || 10;
+                    $('#datagrid' + dataName).html(resultMessage);
+                    $('.page-size' + dataName).val(maxperpage);
+                    $.disable_enable_button.enable();
+                    $.crud.doInit();
+                },
+                error: function (resultMessage) {
+                    if (resultMessage.responseText.includes("messageCollapse")) {
+                        $.disable_enable_button.enable();
+                        $.messagepanel.showContent(resultMessage.responseText);
+                        $.crud.doInit();
+                    }
+                    else {
+                        $.disable_enable_button.enable();
+                        $.crud.ParseErrorPage();
+                        $.crud.doInit();
+
+                    }
+
+                }
+            });
+
+        }
+
+        function doClear() {
+            location.reload();
+            //$.crud.doClear("@Url.Content(LogMonitoringController._Clear)");
+        }
+
+        function doCancel() {
+            $.crud.doCancel("@Url.Content(LogMonitoringController._Search)");
+        }
+
+        function doOpenLogDetail(processId) {
+            //$.crud.doOpenLogDetail(processId, '#logdetail-container');
+            var idContainer = '#logdetail-container';
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            var param = {};
+            param = {
+                processId: processId,
+                page: 1,
+                pageSize: 10,
+            };
+
+            $.ajax({
+                type: "POST",
+                url: "/Common/LogMonitoring/OpenDetail",
+                headers: headers,
+                data: JSON.stringify(param),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    var maxperpage = $('.page-sizeLogDetail').val() || 10;
+                    $(idContainer).html(resultMessage);
+                    $('.page-sizeLogDetail').val(maxperpage);
+                    $.disable_enable_button.enable();
+                    $(idContainer).on('shown.bs.modal', function () {
+                        $("#cmbMessageType").focus();
+                    });
+                    $(idContainer).modal();
+
+                },
+                error: function (resultMessage) {
+                    if (resultMessage.responseText.includes("messageCollapse")) {
+                        $.disable_enable_button.enable();
+                        $.messagepanel.showContent(resultMessage.responseText);
+                        $.crud.doInit();
+                    }
+                    else {
+                        $.disable_enable_button.enable();
+                        $.crud.ParseErrorPage();
+                        $.crud.doInit();
+
+                    }
+
+                }
+            })
+
+        }
+
+        function doSearchLogDetail(page) {
+
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            var param = {};
+            param = {
+                processId: $('#processId').val(),
+                msgType: $('#cmbMessageType').val(),
+                page: page,
+                pageSize: $('.page-sizeLogDetail').val() || 10
+            };
+
+            $.disable_enable_button.disable();
+            $.ajax({
+                type: "POST",
+                url: "/Common/LogMonitoring/SearchDetail",
+                headers: headers,
+                data: JSON.stringify(param),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    var maxperpage = $('.page-sizeLogDetail').val() || 10;
+                    $('#datagridLogDetail').html(resultMessage);
+                    $('.page-sizeLogDetail').val(maxperpage);
+                    $.disable_enable_button.enable();
+                    $.crud.doGetStatusLog($('#processId').val(), 'StatusLog');
+                },
+                error: function (resultMessage) {
+                    if (resultMessage.responseText.includes("messageCollapse")) {
+                        $.disable_enable_button.enable();
+                        $.messagepanel.showContent(resultMessage.responseText);
+                        $.crud.doInit();
+                       
+                    }
+                    else {
+                        $.disable_enable_button.enable();
+                        $.crud.ParseErrorPage();
+                        $.crud.doInit();
+
+                    }
+
+                }
+            })
+        }
+
+        @*/*function doDownloadDetail() {
+            var options = {};
+            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(LogMonitoringController._DownloadDetail, "", null)'
+            options.searchFormId = 'searchDetailForm';
+            options.gridId = 'dynamic-tableLogDetail';
+            options.dataName = 'LogDetail';
+            $.download.doDownload(
+                options);
+
+        }*/*@
+
+        function doDownloadHeader() {
+            var options = {};
+            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(LogMonitoringController._DownloadHeader, "", null)'
+            options.searchFormId = 'searchForm';
+            options.gridId = 'dynamic-table';
+            options.dataName = '';
+            $.download.doDownload(
+                options);
+
+        }
+        function doDownloadReport(ModulNm, FileName) {
+            $('#modalMessagePanel').empty();
+            $.fileDownload('@Url.Content(LogMonitoringController._DownloadReport)', {
+                    data: {
+                        ModulNm: ModulNm,
+                        FileName: FileName
+                    },
+                    failCallback: function (status) {
+                    //$('.custom-overlay').hide();
+                        $("#modalMessagePanel").html(status);
+
+                    }
+                 });
+        }
+    </script>
+}

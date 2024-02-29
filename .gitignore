@@ -1,0 +1,8 @@
+/Web/Backup
+/Web/.vs
+/Web/NSP/obj
+/Web/NSP/bin/NSP.dll
+/Web/NSP/bin/NSP.dll.config
+/Web/NSP/bin/NSP.pdb
+/Web/NSP/ErrorLog/*.txt
+

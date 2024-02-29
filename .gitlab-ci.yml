@@ -1,0 +1,129 @@
+variables:
+  NUGET_PATH: 'C:\Tools\nuget.exe'
+  MSBUILD_PATH: 'C:\Program Files (x86)\Microsoft Visual Studio\2017\BuildTools\MSBuild\15.0\Bin\msbuild.exe'
+  GIT_CLONE_PATH: 'C:\Gitlab-Runner/builds/APP_SOURCES/NSP'
+  BFW_PATH: 'C:\APP_BFW\NSP'
+  SONAR_MSBUILD_PATH: 'C:\Tools\sonar-scanner-msbuild\SonarScanner.MSBuild.exe'
+  INSTALL_UTIL: 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\InstallUtil.exe'
+  
+before_script:
+  - echo 'Start deployment'
+  
+stages:
+  - build
+  - deploy
+  - build-batch
+  - deploy-batch
+  - build-bfw
+  - deploy-bfw
+#  - sonarqube
+  
+build_job:
+  stage: build
+  only:
+    refs:
+      - master
+    changes:
+      - Web/NSP/**/*
+  script:
+    - echo Building ....
+    - cd "Web"
+    - '& "$env:NUGET_PATH" restore'
+    - '& "$env:MSBUILD_PATH" NSP/NSP.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
+
+
+build_bfw_job:
+  stage: build-bfw
+  only:
+    refs:
+      - master
+    changes:
+      - Batch/BatchService/**/*
+      - Batch/BatchHandler/**/*
+  script:
+    - echo Building ....
+    - cd "Batch"
+    - '& "$env:MSBUILD_PATH" BatchService/BatchService.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
+
+deploy_bfw_job:
+  stage: deploy-bfw
+  only:
+    refs:
+      - master
+    changes:
+      - Batch/BatchService/**/*
+      - Batch/BatchHandler/**/*
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - net stop "NSP Batch Service"
+    - '& "$env:INSTALL_UTIL" /u C:\APP_BFW\NSP\NSPBatchService.exe'
+    - echo sleep
+    - sleep 30
+    - echo end sleep
+    - echo Building ....
+    - cd "Batch"
+    - '& "$env:MSBUILD_PATH" BatchService/copy-build.xml'
+  after_script:
+    - '& "$env:INSTALL_UTIL" C:\APP_BFW\NSP\NSPBatchService.exe'
+    - net start  "NSP Batch Service"
+build_batch_job:
+  stage: build-batch
+  only:
+    refs:
+      - master
+    changes:
+      - Batch/NSPBatch/**/*
+      - Batch/Common/**/*
+  script:
+    - echo Building ....
+    - cd "Batch"
+    - '& "$env:MSBUILD_PATH" NSPBatch/NSPBatch.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
+deploy_batch_job:
+  stage: deploy-batch
+  only:
+    refs:
+      - master
+    changes:
+      - Batch/NSPBatch/**/*
+      - Batch/Common/**/*
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo Building ....
+    - cd "Batch"
+    - '& "$env:MSBUILD_PATH" NSPBatch/copy-build.xml'
+    
+deploy-job:
+  stage: deploy
+  only:
+    refs:
+      - master
+    changes:
+      - Web/NSP/**/*
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - cd "Web"
+    - echo Deploying ...
+    - '& "$env:MSBUILD_PATH" build.xml'
+    - C:\windows\System32\inetsrv\appcmd.exe  stop site /site.name:nsp
+    - C:\windows\System32\inetsrv\appcmd.exe  start site /site.name:nsp
+
+#sonar-job:
+#  stage: sonarqube
+#  only:
+#    refs:
+#      - master
+#    changes:
+#      - Web/**/*
+#      - Batch/NSPBatch/**/*
+#      - Batch/Common/**/* 
+#  variables:
+#    GIT_STRATEGY: none
+#  script:
+#    - echo "Analyzing with sonarqube ..."
+#    - cd "Web"
+#    - '& "$env:SONAR_MSBUILD_PATH" begin /k:"ics" /d:sonar.analysis.mode=publish /d:sonar.gitlab.commit_sha=$CI_COMMIT_SHA /d:sonar.gitlab.project_id=$CI_PROJECT_ID /d:sonar.gitlab.ref_name=$CI_COMMIT_REF_NAME'
+#    - '& "$env:MSBUILD_PATH" /t:Rebuild'
+#    - '& "$env:SONAR_MSBUILD_PATH" end'

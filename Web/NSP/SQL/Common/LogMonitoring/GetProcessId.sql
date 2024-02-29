@@ -1,0 +1,1 @@
+﻿SELECT (NEXT VALUE FOR [SEQUENCE_ProcessID]) AS ProcessId

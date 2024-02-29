@@ -1,0 +1,57 @@
+﻿@using NSP.Models.Common;
+@using NSP.Controllers.Common;
+
+
+@{
+    MaterialLookupModel lg = ViewData["LookupModel"] != null ? (MaterialLookupModel)ViewData["LookupModel"] : new MaterialLookupModel("", 1, "");
+}
+
+<input type="hidden" id="selectionType" value="@lg.SelectionType" />
+<input type="hidden" id="idTextReturn" value="@lg.IdTextReturn" />
+<input type="hidden" id="IdUOMReturn" value="@lg.idPartNameReturn" />
+
+<div class="modal-dialog modal-xl">
+    <div class="modal-content">
+        <div class="modal-header bg-info">
+            <h4 class="modal-title" id="popup-title">Material Lookup</h4>
+            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        </div>
+
+        <div class="modal-body">
+             <div class="col-12 ">
+                 <div class="form-horizontal _criteria">
+                     <div class="card-body">
+                         <div class="row ">
+                             <div class="col-12 col-md-12">
+                                 <div class="form-group">
+                                     <div>
+                                         <div class="input-group">
+                                             <input id="txtMaterialLookup" class="form-control" type="text" placeholder="Material No/Desc...." value="">
+                                             <span class="input-group-btn">
+                                                 <button type="button" id="btnsearchlookupuser" onclick="javascript:doSearchMaterial(1)"
+                                                         data-loading-text="<i class='glyphicon-refresh-animate glyphicon glyphicon-refresh'></i>"
+                                                         class="btn btn-default">
+                                                     &nbsp<i class="fa fa-search"></i>
+                                                 </button>
+                                                 <button onclick="javascript:doClearMaterial()" id="btnclearlookup" class=" btn btn-default" title="Clear" type="button">&nbsp<i class="fa fa-eraser"></i>&nbsp</button>
+                                             </span>
+                                         </div>
+                                     </div>
+                                 </div>
+                  
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                 <div id="datagridMaterial">
+                     @Html.Partial("~/Views/Common/Lookup/_MaterialLookupGrid.cshtml", lg)
+                 </div>
+              </div>
+        </div>
+        <div class="modal-footer content-header">
+            <button type="button" class="btn btn-primary" onclick="javascript:popupLookupSelected('OK')" data-dismiss="modal">Ok</button>
+            <button type="button" class="btn btn-danger" onclick="javascript:popupLookupSelected('CS')" data-dismiss="modal">Cancel</button>
+        </div>
+    </div>
+</div>
+

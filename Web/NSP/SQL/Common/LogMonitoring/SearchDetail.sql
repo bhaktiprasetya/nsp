@@ -1,0 +1,20 @@
+﻿DECLARE @@CNT BIGINT
+
+IF OBJECT_ID('tempdb..#Result') IS NOT NULL DROP TABLE #Result
+IF OBJECT_ID('tempdb..#RETURNRESULT') IS NOT NULL DROP TABLE #RETURNRESULT
+
+SELECT * INTO #Result FROM (
+	SELECT * FROM TB_R_LOG_D WITH (NOLOCK)
+	WHERE 
+	PROCESS_ID = @processId
+	AND (@msgType is NULL or MSG_TYPE = @msgType)
+) tbl
+
+SELECT ROW_NUMBER() OVER(ORDER BY process_id, seq_no) AS seq,* 
+INTO #RETURNRESULT
+FROM #Result
+
+SELECT @@CNT = COUNT(1) FROM #Result
+
+SELECT *, @@CNT as CNT FROM #RETURNRESULT
+WHERE seq between @RowStart and @RowEnd

@@ -1,0 +1,112 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_SystemMasterMaintenanceSearch")
+
+@*<div class="text-center" style="margin-bottom: 3px">
+        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+    </div>*@
+
+<div id="datagrid">
+    @Html.Partial("_SystemMasterMaintenanceGrid")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+
+        function doGetToken() {
+            var token = '@Html.AntiForgeryToken()';
+            token = $(token).val();
+            return token;
+        }
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+            $("#btnDownload").hide();
+            $("#btnDelete").hide();
+        })
+        function doCheck(data) {
+            $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
+            checkedChange();
+        }
+
+
+        
+        function doSearch(page) {
+            var systemcd = $('#SYSTEM_CD').val();
+            var systemtype = $('#SYSTEM_TYPE').val();
+            doSearchSysMaster("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._Search)", page, '', systemcd, systemtype);
+        }
+
+        function doSearchSysMaster(url, page, dataName, systemcd, systemtype) {
+            $.messagepanel.close();
+            if (typeof dataName == 'undefined') {
+                dataName = '';
+            }
+            var searchParameter = {};
+            $('._search' + dataName).each(function (i, obj) {
+                searchParameter[$(obj).data('name')] = $(obj).val();
+            });
+            searchParameter['page'] = page;
+            searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
+            searchParameter['SYSTEM_CD'] = systemcd;
+            searchParameter['SYSTEM_TYPE'] = systemtype;
+
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+
+            $.disable_enable_button.disable();
+            $.ajax({
+                type: "POST",
+                url: url,
+                headers: headers,
+                data: JSON.stringify(searchParameter),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    var maxperpage = $('.page-size' + dataName).val() || 10;
+                    $('#datagrid' + dataName).html(resultMessage);
+                    $('.page-size' + dataName).val(maxperpage);
+                    $('#btnDelete').removeAttr('disabled');
+                    $.disable_enable_button.enable();
+                    $.crud.doInit();
+                },
+                error: function (resultMessage) {
+                    if (resultMessage.responseText.includes("messageCollapse")) {
+                        $.disable_enable_button.enable();
+                        $.messagepanel.showContent(resultMessage.responseText);
+                        $.crud.doInit();
+                    }
+                    else {
+                        $.disable_enable_button.enable();
+                        $.crud.ParseErrorPage();
+                        $.crud.doInit();
+
+                    }
+
+                }
+            });
+
+        }
+
+
+
+        function doClear() {
+            location.reload();
+            //$.crud.doClear("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._Clear)");
+        }
+
+
+    </script>
+}

@@ -1,0 +1,5 @@
+packages/
+NSP/bin/
+NSP/obj/
+NSP/ErrorLog/
+.vs/

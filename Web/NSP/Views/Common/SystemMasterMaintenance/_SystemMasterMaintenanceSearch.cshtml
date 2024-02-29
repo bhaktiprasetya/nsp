@@ -1,0 +1,53 @@
+﻿@using NSP.Models.Common;
+@using NSP.Controllers;
+
+<form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">System Type</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control _search" id="SYSTEM_TYPE" data-name="SYSTEM_TYPE" tabindex="2" maxlength="50" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">System Code</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control _search" id="SYSTEM_CD" data-name="SYSTEM_CD" tabindex="2" maxlength="50" />
+
+                    </div>
+                </div>
+            </div>  
+            <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+
+                
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;">
+
+            </div>
+            <div class="col-6 col-sm-6 col-md-6 text-right">
+                <div class="form-group-sm">
+                    
+                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="6">Search</button>
+                    
+                        <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<script type="text/javascript">
+    
+
+</script>
+
+

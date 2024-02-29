@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<menu>
+
+
+  
+
+  <menu-item Id="Common" Enabled="True" Visible="True" Url="#" Text="Common" Description="Common" Glyph="cubes">
+    <menu-item Id="LogMonitoring" Enabled="True" Visible="True" Url="Common/LogMonitoring" Text="Log Monitoring" Description="Log Monitoring" Glyph="file">
+		<!--<authorization>
+			<role Id="VISION-ADMIN"/>
+			<role Id="VISION-AP-STAFF"/>
+			<role Id="VISION-AP-SH"/>
+			<role Id="VISION-PC"/>
+			<role Id="VISION-VENDOR"/>
+      <role Id="VISION-VENDOR-QR"/>
+		</authorization>-->
+		</menu-item>
+    <menu-item Id="SystemMasterMaintenance" Enabled="True" Visible="True" Url="Common/SystemMasterMaintenance" Text="System Master Maintenance" Description="System Master Maintenance" Glyph="file">
+     
+		</menu-item>
+    <!--<menu-item Id="ReportPainterRetrieval" Enabled="True" Visible="True" Url="Common/ReportPainterRetrieval" Text="Report Painter Retrieval" Description="Report Painter Retrieval" Glyph="file">
+		
+		</menu-item>-->
+   
+  </menu-item>
+  
+</menu>

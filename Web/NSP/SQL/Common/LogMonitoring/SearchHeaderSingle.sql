@@ -1,0 +1,14 @@
+﻿select row_number() over(order by [START_DT] desc) as seq_no, 
+[PROCESS_ID]
+        ,[MODULE_ID]
+        ,[FUNCTION_ID]
+	    ,(SELECT T.FUNCTION_ID +': ' + FUNCTION_NM FROM TB_M_FUNCTION T with (nolock) WHERE T.FUNCTION_ID = H.FUNCTION_ID) as FUNCTION_NM
+	    ,(SELECT T.MODULE_ID +': ' + MODULE_NM FROM TB_M_MODULE T with (nolock) WHERE T.MODULE_ID = H.MODULE_ID) as MODULE_NM
+        ,[START_DT]
+	    --,[END_DT]
+        ,isnull((SELECT TOP 1 ERR_DT FROM TB_R_LOG_D T with (nolock) WHERE T.PROCESS_ID = H.PROCESS_ID ORDER BY SEQ_NO DESC), END_DT) as END_DT 
+        ,(SELECT SYSTEM_VAL_TXT FROM TB_M_SYSTEM T with (nolock) WHERE T.SYSTEM_TYPE = 'PROCESS_STS' AND T.SYSTEM_CD = H.PROCESS_STS) [PROCESS_STS]
+        ,[USER_ID]
+        ,[READ_FLAG]
+        ,[REMARK] from [TB_R_LOG_H] H WITH (NOLOCK)
+WHERE PROCESS_ID = @processId

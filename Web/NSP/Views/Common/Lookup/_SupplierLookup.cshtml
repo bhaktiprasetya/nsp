@@ -1,0 +1,75 @@
+﻿@using NSP.Models.Common;
+@using NSP.Controllers.Common;
+
+@Html.AntiForgeryToken()
+
+@{
+    SupplierLookupModel lg = ViewData["LookupModelSupplier"] != null ? (SupplierLookupModel)ViewData["LookupModelSupplier"] : new SupplierLookupModel("", 1, "");
+}
+
+<input type="hidden" id="selectionType" value="@lg.SelectionType" />
+<input type="hidden" id="idTextReturn" value="@lg.IdTextReturn" />
+<input type="hidden" id="IdUOMReturn" value="@lg.idPartNameReturn" />
+
+<div class="modal-dialog modal-lg" id="SuppModal">
+    <div class="modal-content">
+        <div class="modal-header bg-info">
+            <h4 class="modal-title" id="popup-title">Supplier Lookup</h4>
+            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        </div>
+
+        <div class="modal-body">
+            <div id="modalMessagePanelSupplier"></div>
+            <div id="messageContainerSuppLookup" style="visibility:hidden">
+                <div class="message">
+                    <div class="collapse" id="messageCollapse" aria-expanded="false" style="">
+                        <div class="alert alert-danger alert-dismissible" style="margin: 0px;">
+                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true" onclick="javascript: $.messagepanel.closeMessage()">×</button>
+                            <i class="far fa-times-circle">&nbsp;</i>
+                            MVIS0304005E: Please tick at least one record / tick all to execute verify
+                        </div>
+                    </div>
+                </div>
+                @*<div id="collapseButton" class="col-12 text-right">
+                        <a role="button" class="text-right collapsed" data-toggle="collapse" href="#messageCollapse" aria-expanded="false" aria-controls="messageCollapse"></a>
+                    </div>*@
+            </div>
+            <div class="col-12 ">
+                <div class="form-horizontal _criteria">
+                    <div class="card-body">
+                        <div class="row ">
+                            <div class="col-12 col-md-12">
+                                <div class="form-group">
+                                    <div>
+                                        <div class="input-group">
+                                            <input id="txtSupplierLookup" class="form-control" type="text" placeholder="Supplier No/Desc...." value="" onkeyup="DoFirstEnter()">
+
+                                            <span class="input-group-btn">
+
+                                                <button type="button" id="btnsearchlookupuser" tabindex="0" onclick="javascript:doSearchSupplier(1)"
+                                                        data-loading-text="<i class='glyphicon-refresh-animate glyphicon glyphicon-refresh'></i>"
+                                                        class="btn btn-default">
+                                                    &nbsp<i class="fa fa-search"></i>
+                                                </button>
+                                                <button onclick="javascript:doClearSupplier()" id="btnclearlookup" class=" btn btn-default" title="Clear" type="button">&nbsp<i class="fa fa-eraser"></i>&nbsp</button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="datagridMaterial">
+                    @Html.Partial("~/Views/Common/Lookup/_SupplierLookupGrid.cshtml", lg)
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer content-header">
+            <button type="button" class="btn btn-primary" onclick="javascript:popupLookupSupplierSelected('OK')">Select</button>
+            @*<button type="button" class="btn btn-danger" onclick="javascript:popupLookupSelected('CS')" data-dismiss="modal">Cancel</button>*@
+        </div>
+    </div>
+</div>
+

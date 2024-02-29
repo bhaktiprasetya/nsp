@@ -1,0 +1,104 @@
+﻿@using NSP.Models.Common;
+
+<form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 ">Date From</label>
+
+                    <div class="input-group col-4 col-sm-4 col-md-4" style="cursor: pointer;">
+                        <input class="form-control date-picker _search" id="txtLogDateFrom" type="text" data-date-format="dd.mm.yyyy" data-name="logDateFrom" />
+                        <div class="input-group-append" style="max-height: 24.8px;">
+                            <span class="input-group-text">
+                                <i class="far fa-calendar-alt"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <label class="col-1 col-sm-1 col-md-1">To</label>
+
+                    <div class="input-group col-4 col-sm-4 col-md-4" style="cursor: pointer;">
+                        <input class="form-control date-picker _search" id="txtLogDateTo" type="text" data-date-format="dd.mm.yyyy" data-name="logDateTo" />
+                        <div class="input-group-append" style="max-height: 24.8px;">
+                            <span class="input-group-text">
+                                <i class="far fa-calendar-alt"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Module ID</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbModule" data-name="moduleId" data-dropdown-id="MODULE_ID" data-dropdown-child="#cmbFunction" tabindex="3">
+                            <option />
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                <div class="form-group row">
+
+
+                    <label class="col-3 col-sm-3 col-md-3  ">User ID</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control _search" id="txtUserId" data-name="userId" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Function ID</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbFunction" data-name="functionId" data-dropdown-id="FUNCTION_ID" data-dropdown-parent="#cmbModule" tabindex="5">
+                            <option />
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Process ID</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control _search" id="txtProcessId" data-name="processId" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Process Status</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9" style="max-height: 26px;">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" data-name="processSts" data-dropdown-id="PROCESS_STS" tabindex="5">
+                            <option />
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;">
+
+            </div>
+            <div class="col-6 col-sm-6 col-md-6 text-right">
+                <div class="form-group-sm">
+                    @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("LogMonitoring", "Search"))
+                    {
+                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="9">Search</button>
+                    }
+                    @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("LogMonitoring", "Clear"))
+                    {
+                        <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="10">Clear</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
