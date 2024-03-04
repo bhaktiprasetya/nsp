@@ -1,0 +1,35 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33213.308
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "EA021_DB", "EA021_DB\EA021_DB.sqlproj", "{F5D6026E-3151-460E-956D-207CCF26AA20}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "EA021_ODB", "EA021_ODB\EA021_ODB.sqlproj", "{33820A36-3CED-4169-B577-B4E0B689BEF7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F5D6026E-3151-460E-956D-207CCF26AA20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5D6026E-3151-460E-956D-207CCF26AA20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5D6026E-3151-460E-956D-207CCF26AA20}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{F5D6026E-3151-460E-956D-207CCF26AA20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5D6026E-3151-460E-956D-207CCF26AA20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5D6026E-3151-460E-956D-207CCF26AA20}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{33820A36-3CED-4169-B577-B4E0B689BEF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33820A36-3CED-4169-B577-B4E0B689BEF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33820A36-3CED-4169-B577-B4E0B689BEF7}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{33820A36-3CED-4169-B577-B4E0B689BEF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33820A36-3CED-4169-B577-B4E0B689BEF7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33820A36-3CED-4169-B577-B4E0B689BEF7}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {97F650A8-1DAD-400F-849A-2FD9C7DF0DBF}
+	EndGlobalSection
+EndGlobal

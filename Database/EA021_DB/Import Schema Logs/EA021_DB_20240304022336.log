@@ -1,0 +1,81 @@
+2024-03-04 09:23:36	This log contains information about the import schema operation into project 'EA021_DB' on computer 'G07IDXNFID01981' by user 'teguhp'.
+2024-03-04 09:23:37	Import of database schema has started.
+2024-03-04 09:23:48	Gathering database credentials
+2024-03-04 09:23:48	Gathering database options
+2024-03-04 09:23:48	Gathering users
+2024-03-04 09:23:48	Gathering roles
+2024-03-04 09:23:48	Gathering application roles
+2024-03-04 09:23:48	Gathering role memberships
+2024-03-04 09:23:48	Gathering filegroups
+2024-03-04 09:23:48	Gathering full-text catalogs
+2024-03-04 09:23:48	Gathering assemblies
+2024-03-04 09:23:48	Gathering certificates
+2024-03-04 09:23:48	Gathering asymmetric keys
+2024-03-04 09:23:48	Gathering symmetric keys
+2024-03-04 09:23:48	Gathering encrypted symmetric keys
+2024-03-04 09:23:48	Gathering schemas
+2024-03-04 09:23:48	Gathering XML schema collections
+2024-03-04 09:23:48	Gathering user-defined data types
+2024-03-04 09:23:48	Gathering user-defined types
+2024-03-04 09:23:48	Gathering table types
+2024-03-04 09:23:48	Gathering unique keys for table types
+2024-03-04 09:23:48	Gathering primary keys for table types
+2024-03-04 09:23:48	Gathering indexes for table types
+2024-03-04 09:23:48	Gathering check constraints for table types
+2024-03-04 09:23:48	Gathering default constraints for table types
+2024-03-04 09:23:48	Gathering partition functions
+2024-03-04 09:23:48	Gathering partition schemes
+2024-03-04 09:23:48	Gathering functions
+2024-03-04 09:23:48	Gathering encrypted functions
+2024-03-04 09:23:48	Gathering aggregates
+2024-03-04 09:23:48	Gathering procedures
+2024-03-04 09:23:48	Gathering encrypted procedures
+2024-03-04 09:23:48	Gathering tables
+2024-03-04 09:23:48	Gathering primary keys
+2024-03-04 09:23:48	Gathering unique constraints
+2024-03-04 09:23:48	Gathering foreign keys
+2024-03-04 09:23:48	Gathering default constraints
+2024-03-04 09:23:48	Gathering check constraints
+2024-03-04 09:23:48	Gathering views
+2024-03-04 09:23:48	Gathering encrypted views
+2024-03-04 09:23:48	Gathering indexes
+2024-03-04 09:23:48	Gathering statistics
+2024-03-04 09:23:48	Gathering full-text index stoplists
+2024-03-04 09:23:48	Gathering search property lists
+2024-03-04 09:23:48	Gathering search properties
+2024-03-04 09:23:48	Gathering full-text indexes
+2024-03-04 09:23:48	Gathering column store indexes
+2024-03-04 09:23:48	Gathering spatial indexes
+2024-03-04 09:23:48	Gathering XML indexes
+2024-03-04 09:23:48	Gathering Selective XML indexes
+2024-03-04 09:23:48	Gathering encrypted triggers
+2024-03-04 09:23:48	Gathering triggers
+2024-03-04 09:23:48	Gathering encrypted and clr ddl triggers
+2024-03-04 09:23:48	Gathering ddl triggers
+2024-03-04 09:23:48	Gathering synonyms
+2024-03-04 09:23:48	Gathering defaults
+2024-03-04 09:23:48	Gathering data constraint uddt bindings
+2024-03-04 09:23:48	Gathering rules
+2024-03-04 09:23:48	Gathering data constraint uddt bindings
+2024-03-04 09:23:48	Gathering message types
+2024-03-04 09:23:48	Gathering queues
+2024-03-04 09:23:48	Gathering contracts
+2024-03-04 09:23:48	Gathering services
+2024-03-04 09:23:48	Gathering event notifications
+2024-03-04 09:23:48	Gathering remote service bindings
+2024-03-04 09:23:48	Gathering broker priorities
+2024-03-04 09:23:48	Gathering signatures
+2024-03-04 09:23:48	Gathering data compression options
+2024-03-04 09:23:48	Gathering sequence types
+2024-03-04 09:23:48	Gathering security policies
+2024-03-04 09:23:48	Gather column encryption keys
+2024-03-04 09:23:48	Gathering column master keys
+2024-03-04 09:23:48	Gathering external data sources
+2024-03-04 09:23:48	Gathering external file formats
+2024-03-04 09:23:48	Gathering external tables
+2024-03-04 09:23:48	Gathering extended properties
+2024-03-04 09:23:49	Scanning project for duplicate elements
+2024-03-04 09:23:49	Finished duplicate element processing
+2024-03-04 09:23:49	Finished importing database.
+2024-03-04 09:23:49	A summary of the import was saved to the following location: D:\01_Work\TMMIN\GTopas\SourceCode\New-SPS\Database\EA021_DB\Import Schema Logs\EA021_DB_20240304022336.log
+2024-03-04 09:23:49	Click Finish to continue...
