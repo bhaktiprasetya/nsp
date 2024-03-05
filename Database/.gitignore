@@ -6,4 +6,5 @@ EA021_ODB/bin/
 EA021_ODB/obj/
 EA021_ODB/ErrorLog/
 EA021_ODB/.vs/
+/**/*.dbmdl
 .vs/
