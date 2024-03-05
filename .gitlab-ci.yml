@@ -5,6 +5,7 @@ variables:
   BFW_PATH: 'C:\APP_BFW\NSP'
   SONAR_MSBUILD_PATH: 'C:\Tools\sonar-scanner-msbuild\SonarScanner.MSBuild.exe'
   INSTALL_UTIL: 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\InstallUtil.exe'
+  SQLPACKAGE_PATH: 'C:\Program Files\Microsoft SQL Server\160\DAC\bin\SqlPackage.exe'
   
 before_script:
   - echo 'Start deployment'
@@ -16,9 +17,11 @@ stages:
   - deploy-batch
   - build-bfw
   - deploy-bfw
+  - build-db
+  - deploy-db
 #  - sonarqube
   
-build_job:
+build-job:
   stage: build
   only:
     refs:
@@ -30,6 +33,18 @@ build_job:
     - cd "Web"
     - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" NSP/NSP.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
+    
+build-db-job:
+  stage: build
+  only:
+    refs:
+      - master
+    changes:
+      - Database/EA021_DB/**/*
+  script:
+    - echo Building ....
+    - cd "Database"
+    - '& "$env:MSBUILD_PATH" EA021_DB/EA021_DB.sqlproj /t:Rebuild /p:Configuration=Release /clp:ErrorsOnly'
 
 
 build_bfw_job:
@@ -109,6 +124,20 @@ deploy-job:
     - '& "$env:MSBUILD_PATH" build.xml'
     - C:\windows\System32\inetsrv\appcmd.exe  stop site /site.name:nsp
     - C:\windows\System32\inetsrv\appcmd.exe  start site /site.name:nsp
+    
+deploy-db-job:
+  stage: deploy
+  only:
+    refs:
+      - master
+    changes:
+      - Database/EA021_DB/**/*
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - cd "Database"
+    - echo Deploying ...
+    - '& "$env:SQLPACKAGE_PATH"  /Action:Publish /SourceFile:".\EA021_DB\bin\Release\EA021_DB.dacpac" /TargetConnectionString:"server=203.0.113.184;database=EA021_DB;Uid=nsp_user;Password=fid123!!;Timeout=100000;TrustServerCertificate=true"'
 
 #sonar-job:
 #  stage: sonarqube
