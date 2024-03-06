@@ -1,16 +1,9 @@
 [
-  /*{
-    "job-name": "PLane Stock Calculation PICS Job",
-    "job-type": "NSPJob.Job.PLaneStockCalcPICSJob, NSPJob",
-    "cron-expression": "0 * * * * *",
-    "timezone": "SE Asia Standard Time",
-    "queue": "default"
-  },
   {
-    "job-name": "SPS Stock Calculation Job",
-    "job-type": "NSPJob.Job.SPSStockCalculationJob, NSPJob",
+    "job-name": "Sample Job",
+    "job-type": "NSPJob.Job.SampleJob, NSPJob",
     "cron-expression": "0 * * * * *",
     "timezone": "SE Asia Standard Time",
     "queue": "default"
- } */
+  }
 ]

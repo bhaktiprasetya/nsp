@@ -10,7 +10,7 @@
   </appender>
 
   <appender name="BatchValidation" type="log4net.Appender.FileAppender">
-    <file value="C:\APP_LOG\RSC\BatchValidation.log" />
+    <file value="C:\APP_LOG\NSP\BatchValidation.log" />
     <appendToFile value="false" />
     <layout type="log4net.Layout.PatternLayout">
       <conversionPattern value="%date %-5level - %message%newline" />
@@ -18,7 +18,7 @@
   </appender>
 
   <appender name="RollingFile" type="log4net.Appender.RollingFileAppender">
-    <file value="C:\APP_LOG\RSC\BatchDaemon.log" />
+    <file value="C:\APP_LOG\NSP\BatchDaemon.log" />
     <appendToFile value="true" />
     <rollingStyle value="Size" />
     <maximumFileSize value="1024KB" />

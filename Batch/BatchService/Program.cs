@@ -26,16 +26,16 @@ namespace BatchService
                 After Service was installed, set Log On property to Administrator User
                 */
 
-                /*ServiceBase[] ServicesToRun;
+                ServiceBase[] ServicesToRun;
                 ServicesToRun = new ServiceBase[]
                 {
                 new BatchService()
                 };
-                ServiceBase.Run(ServicesToRun);*/
+                ServiceBase.Run(ServicesToRun);
 
 
-                CSTDBatchDaemon daemon = new CSTDBatchDaemon(null);
-                daemon.run();
+                /*CSTDBatchDaemon daemon = new CSTDBatchDaemon(null);
+                daemon.run();*/
             }
             catch (Exception e)
             {

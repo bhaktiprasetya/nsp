@@ -4,7 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Globalization;
 
-namespace RSCBatch.Common
+namespace NSPBatch.Common
 {
     public static class Helper
     {

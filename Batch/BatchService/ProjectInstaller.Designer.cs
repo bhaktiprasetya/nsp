@@ -40,8 +40,8 @@
             // 
             // serviceInstaller1
             // 
-            this.serviceInstaller1.Description = "RSC System Batch Daemon";
-            this.serviceInstaller1.ServiceName = "RSC Batch Service";
+            this.serviceInstaller1.Description = "NSP System Batch Daemon";
+            this.serviceInstaller1.ServiceName = "NSP Batch Service";
             this.serviceInstaller1.StartType = System.ServiceProcess.ServiceStartMode.Automatic;
             this.serviceInstaller1.AfterInstall += new System.Configuration.Install.InstallEventHandler(this.serviceInstaller1_AfterInstall);
             // 

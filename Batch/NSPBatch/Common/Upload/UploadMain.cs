@@ -1,7 +1,7 @@
 ﻿using System;
 using System.IO;
 
-namespace RSCBatch.Common.Upload
+namespace NSPBatch.Common.Upload
 {
     public class UploadMain
     {

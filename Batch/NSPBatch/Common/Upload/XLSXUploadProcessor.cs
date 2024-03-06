@@ -12,15 +12,15 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace RSCBatch.Common.Upload
+namespace NSPBatch.Common.Upload
 {
     public class XlsxUploadProcessor : IUploadProcessor
     {
         private static readonly ILog Log = LogManager.GetLogger(typeof(XlsxUploadProcessor));
-        private const string DefMessageIdMandatory = "MRSCSTD057E";
-        private const string DefMessageIdLength = "MRSCSTD055E";
-        private const string DefMessageIdDateFormat = "MRSC0504005E";
-        private const string DefMessageIdNumFormat = "MRSCSTD056E";
+        private const string DefMessageIdMandatory = "MNSPSTD057E";
+        private const string DefMessageIdLength = "MNSPSTD055E";
+        private const string DefMessageIdDateFormat = "MNSP0504005E";
+        private const string DefMessageIdNumFormat = "MNSPSTD056E";
         private const string DefDateFormat = "dd.MM.yyyy";
         private const string RegexPrecisionScale = @"^\d{1,Precision}(\.\d{1,Scale})?$";
         private const string RegexPrecision = @"^\d{1,Precision}$";

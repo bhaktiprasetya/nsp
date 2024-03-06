@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace RSCBatch
+namespace NSPBatch
 {
     public class Program
     {
@@ -22,7 +22,7 @@ namespace RSCBatch
                     string param = "NCS$NCS_FILE$data$8r99$";
                     Console.WriteLine(param.Split('$').Length);
                 }
-                //if (args.Length == 0) args = new String[] { "SafetyStockUpload", "rsc.admin", "2", @"C:\APP_DATA\RSC\Upload\SafetyStock_UploadTemplate (1)_20230307065630.xlsx" };
+                //if (args.Length == 0) args = new String[] { "SafetyStockUpload", "rsc.admin", "2", @"C:\APP_DATA\NSP\Upload\SafetyStock_UploadTemplate (1)_20230307065630.xlsx" };
                 
 
                 string batchId = args[0] ?? "";
@@ -53,7 +53,7 @@ namespace RSCBatch
                             string sNowDate = CSTDDateUtil.GetCurrentDBDate().ToLongDateString();
                             // Programmatically set this to the desired location here
                             string FileLocationinWebConfig = fa.File;
-                            string logFileLocation = FileLocationinWebConfig.Substring(0, FileLocationinWebConfig.LastIndexOf('\\')) + "\\Logs\\ICSBatch_" + batchId + "_" + processId + "_" + CSTDDateUtil.GetCurrentDBDate().ToString("yyyyMMddHHmmssfff") + ".log";// +_Project + "\\" + _CustomerName + "\\" + sNowDate + ".log";
+                            string logFileLocation = FileLocationinWebConfig.Substring(0, FileLocationinWebConfig.LastIndexOf('\\')) + "\\Logs\\NSPBatch_" + batchId + "_" + processId + "_" + CSTDDateUtil.GetCurrentDBDate().ToString("yyyyMMddHHmmssfff") + ".log";// +_Project + "\\" + _CustomerName + "\\" + sNowDate + ".log";
 
                             fa.File = logFileLocation;
                             fa.ActivateOptions();

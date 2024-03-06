@@ -22,24 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Sql\GetIppcsDataPlanningJob\GetDailyOrderManifest.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Sql\GetIppcsDataPlanningJob\GetDailyOrderPart.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Sql\GetIppcsDataPlanningJob\GetDelivery.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Sql\GetIppcsDataPlanningJob\InsertDailyOrderManifest.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Sql\GetIppcsDataPlanningJob\InsertDailyOrderPart.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Sql\GetIppcsDataPlanningJob\InsertDcl.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
+    <Folder Include="Sql\" />
   </ItemGroup>
 
 </Project>

@@ -3,7 +3,7 @@ using log4net;
 using System;
 using System.Collections.Generic;
 
-namespace RSCBatch.Common
+namespace NSPBatch.Common
 {
     class BatchTemplateMain : CSTDBaseReport
     {
