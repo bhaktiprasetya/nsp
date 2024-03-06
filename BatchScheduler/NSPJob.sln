@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33213.308
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSPJob", "NSPJob\NSPJob.csproj", "{971B8F49-137D-4061-BF4A-F39A6E3455A2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NSPJobDashboard", "NSPJobDashboard\NSPJobDashboard.csproj", "{E20C1E51-6D0C-4754-AAA6-FE8E0304BBDD}"
+	ProjectSection(ProjectDependencies) = postProject
+		{971B8F49-137D-4061-BF4A-F39A6E3455A2} = {971B8F49-137D-4061-BF4A-F39A6E3455A2}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{971B8F49-137D-4061-BF4A-F39A6E3455A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{971B8F49-137D-4061-BF4A-F39A6E3455A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{971B8F49-137D-4061-BF4A-F39A6E3455A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{971B8F49-137D-4061-BF4A-F39A6E3455A2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E20C1E51-6D0C-4754-AAA6-FE8E0304BBDD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E20C1E51-6D0C-4754-AAA6-FE8E0304BBDD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E20C1E51-6D0C-4754-AAA6-FE8E0304BBDD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E20C1E51-6D0C-4754-AAA6-FE8E0304BBDD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4826CCDB-9FB5-43D8-A55D-984EF7E72062}
+	EndGlobalSection
+EndGlobal

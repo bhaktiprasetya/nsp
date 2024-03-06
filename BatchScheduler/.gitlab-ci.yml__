@@ -1,0 +1,42 @@
+variables:
+  NUGET_PATH: 'C:\Tools\nuget.exe'
+  MSBUILD_PATH: 'C:\Program Files (x86)\Microsoft Visual Studio\2017\BuildTools\MSBuild\15.0\Bin\msbuild.exe'
+  GIT_CLONE_PATH: 'C:\Gitlab-Runner/builds/APP_SOURCES/RSCJob'
+  BFW_PATH: 'C:\APP_BFW\ICS'
+  SONAR_MSBUILD_PATH: 'C:\Tools\sonar-scanner-msbuild\SonarScanner.MSBuild.exe'
+  INSTALL_UTIL: 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\InstallUtil.exe'
+  
+before_script:
+  - echo 'Start deployment'
+  
+stages:
+  - build
+  - deploy
+#  - sonarqube
+  
+build-job:
+  stage: build
+  only:
+    refs:
+      - master
+    changes:
+      - RSCJob/**/*
+  script:
+    - echo Building ....
+    - 'dotnet restore'
+    - 'dotnet msbuild RSCJob/RSCJob.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
+
+deploy-job:
+  stage: deploy
+  only:
+    refs:
+      - master
+    changes:
+      - RSCJob/**/*
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo Deploying ...
+    - C:\windows\System32\inetsrv\appcmd.exe  stop site /site.name:rsc_job
+    - 'dotnet msbuild build.xml'
+    - C:\windows\System32\inetsrv\appcmd.exe  start site /site.name:rsc_job
