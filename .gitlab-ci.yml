@@ -58,6 +58,7 @@ build-bfw-job:
   script:
     - echo Building ....
     - cd "Batch"
+    - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" BatchService/BatchService.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
 
 deploy-bfw-job:
@@ -78,6 +79,7 @@ deploy-bfw-job:
     - echo end sleep
     - echo Building ....
     - cd "Batch"
+    - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" BatchService/copy-build.xml'
   after_script:
     #- '& "$env:INSTALL_UTIL" C:\APP_BFW\NSP\NSPBatchService.exe'
@@ -94,6 +96,7 @@ build-batch-job:
   script:
     - echo Building ....
     - cd "Batch"
+    - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" NSPBatch/NSPBatch.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
     
 deploy-batch-job:
@@ -109,6 +112,7 @@ deploy-batch-job:
   script:
     - echo Building ....
     - cd "Batch"
+    - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" NSPBatch/copy-build.xml'
     
 deploy-job:
