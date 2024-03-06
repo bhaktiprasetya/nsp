@@ -47,7 +47,7 @@ build-db-job:
     - '& "$env:MSBUILD_PATH" EA021_DB/EA021_DB.sqlproj /t:Rebuild /p:Configuration=Release /clp:ErrorsOnly'
 
 
-build_bfw_job:
+build-bfw-job:
   stage: build-bfw
   only:
     refs:
@@ -60,7 +60,7 @@ build_bfw_job:
     - cd "Batch"
     - '& "$env:MSBUILD_PATH" BatchService/BatchService.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
 
-deploy_bfw_job:
+deploy-bfw-job:
   stage: deploy-bfw
   only:
     refs:
@@ -72,7 +72,7 @@ deploy_bfw_job:
     GIT_STRATEGY: none
   script:
     - net stop "NSP Batch Service"
-    - '& "$env:INSTALL_UTIL" /u C:\APP_BFW\NSP\NSPBatchService.exe'
+    #- '& "$env:INSTALL_UTIL" /u C:\APP_BFW\NSP\NSPBatchService.exe'
     - echo sleep
     - sleep 30
     - echo end sleep
@@ -80,9 +80,10 @@ deploy_bfw_job:
     - cd "Batch"
     - '& "$env:MSBUILD_PATH" BatchService/copy-build.xml'
   after_script:
-    - '& "$env:INSTALL_UTIL" C:\APP_BFW\NSP\NSPBatchService.exe'
+    #- '& "$env:INSTALL_UTIL" C:\APP_BFW\NSP\NSPBatchService.exe'
     - net start  "NSP Batch Service"
-build_batch_job:
+    
+build-batch-job:
   stage: build-batch
   only:
     refs:
@@ -94,7 +95,8 @@ build_batch_job:
     - echo Building ....
     - cd "Batch"
     - '& "$env:MSBUILD_PATH" NSPBatch/NSPBatch.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
-deploy_batch_job:
+    
+deploy-batch-job:
   stage: deploy-batch
   only:
     refs:

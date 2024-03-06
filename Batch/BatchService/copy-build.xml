@@ -2,12 +2,12 @@
 <Project DefaultTargets="CopyOutput" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
-        <SolutionName>ICSBatch</SolutionName>
+        <SolutionName>NSPBatch</SolutionName>
         <SolutionFile>$(SolutionName).sln</SolutionFile>
         <ProjectName>BatchService</ProjectName>
         <ProjectFile>$(ProjectName)\$(ProjectName).csproj</ProjectFile>
-		<DeployDir>C:\APP_BFW\ICS</DeployDir>
-		<ReleaseDir>C:\APP_SOURCE\ICS\Batch\BatchService\bin\Release</ReleaseDir>
+		<DeployDir>C:\APP_BFW\NSP</DeployDir>
+		<ReleaseDir>C:\APP_SOURCE\NSP\Batch\BatchService\bin\Release</ReleaseDir>
     </PropertyGroup>  
 
 
