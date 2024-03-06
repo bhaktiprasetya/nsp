@@ -1,0 +1,12 @@
+.vs/NSPBatch/config/applicationhost.config
+.vs/
+BatchHandler/bin/
+BatchHandler/obj/
+BatchService/bin/Debug/BatchHandler.dll
+BatchService/bin/
+BatchService/obj/
+Common/bin/
+Common/obj/
+packages/
+NSPBatch/bin/
+NSPBatch/obj/

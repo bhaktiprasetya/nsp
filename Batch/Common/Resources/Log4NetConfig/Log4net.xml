@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<log4net>
+  <!-- Console is set to be a ConsoleAppender -->
+  <appender name="Console" type="log4net.Appender.ConsoleAppender">
+
+    <!-- Console uses PatternLayout -->
+    <layout type="log4net.Layout.PatternLayout">
+      <conversionPattern value="%-4timestamp [%thread] %-5level %logger %ndc - %message%newline" />
+    </layout>
+  </appender>
+
+  <appender name="BatchValidation" type="log4net.Appender.FileAppender">
+    <file value="C:\APP_LOG\RSC\BatchValidation.log" />
+    <appendToFile value="false" />
+    <layout type="log4net.Layout.PatternLayout">
+      <conversionPattern value="%date %-5level - %message%newline" />
+    </layout>
+  </appender>
+
+  <appender name="RollingFile" type="log4net.Appender.RollingFileAppender">
+    <file value="C:\APP_LOG\RSC\BatchDaemon.log" />
+    <appendToFile value="true" />
+    <rollingStyle value="Size" />
+    <maximumFileSize value="1024KB" />
+    <maxSizeRollBackups value="1000" />
+
+    <layout type="log4net.Layout.PatternLayout">
+      <conversionPattern value="%date %level %thread %logger - %message%newline" />
+    </layout>
+  </appender>
+
+  <!-- Set root logger level to DEBUG and its only appender to A1 -->
+  <root>
+    <level value="INFO" />
+    <appender-ref ref="RollingFile" />
+  </root>
+
+  <logger name="BatchHandler.IAMI.Daemon.CSTDBatchDaemon" additivity="false">
+    <level value="INFO"/>
+    <appender-ref ref="BatchValidation"/>
+  </logger>
+
+  <!-- IBatis Log -->
+
+  <!--<configSections>
+    <sectionGroup name="iBATIS">
+      <section name="logging"
+        type="IBatisNet.Common.Logging.ConfigurationSectionHandler,
+        IBatisNet.Common" />
+    </sectionGroup>
+  </configSections>
+
+  <iBATIS>
+    <logging>
+      <logFactoryAdapter
+        type="IBatisNet.Common.Logging.Impl.Log4NetLoggerFA,
+        IBatisNet.Common.Logging.Log4Net">
+        <arg key="configType" value="external" />
+      </logFactoryAdapter>
+    </logging>
+  </iBATIS>-->
+  
+  <logger name="IBatisNet.DataMapper.Commands.DefaultPreparedCommand">
+    <level value="ALL" />
+  </logger>
+
+  <logger name="IBatisNet.DataMapper.Configuration.Cache.CacheModel">
+    <level value="ALL" />
+  </logger>
+  <logger name="IBatisNet.DataMapper.LazyLoadList">
+    <level value="ALL" />
+  </logger>
+  <logger name="IBatisNet.DataMapper.SqlMapSession">
+    <level value="ALL" />
+  </logger>
+  <logger name="IBatisNet.Common.Transaction.TransactionScope">
+    <level value="ALL" />
+  </logger>
+  <logger name="IBatisNet.DataAccess.DaoSession">
+    <level value="ALL" />
+  </logger>
+  <logger name="IBatisNet.DataAccess.Configuration.DaoProxy">
+    <level value="ALL" />
+  </logger>
+  <logger name="IBatisNet.DataMapper.Configuration.Statements.PreparedStatementFactory">
+    <level value="ALL" />
+  </logger>
+  <logger name="IBatisNet.DataMapper.Commands.IPreparedCommand">
+    <level value="ALL" />
+  </logger>
+</log4net>

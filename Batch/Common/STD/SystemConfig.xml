@@ -1,0 +1,20 @@
+﻿<root>
+  <add key="db_server" value="10.85.40.22" />
+  <add key="db_catalog" value="DB_SP_SUP" />
+  <add key="db_user" value="fujitsu" />
+  <add key="db_password" value="gt-2016" />
+  <add key="bfw_db_server" value="10.85.40.22" />
+  <add key="bfw_db_catalog" value="ODB" />
+  <add key="bfw_db_user" value="fujitsu" />
+  <add key="bfw_db_password" value="gt-2016" />
+  <add key="ftp_server" value="10.85.40.22" />
+  <add key="ftp_user" value="fujitsu" />
+  <add key="ftp_password" value="gt-2016" />
+  <add key="smtp_server" value="fidmx001.fid.sea.css.fujitsu.com" />
+  <add key="smtp_port" value="25" />
+  <add key="smtp_mail_from" value="TPS-project@id.fujitsu.com" />
+  <add key="ldap_use" value="0"/>
+  <add key="project_cd" value="TPS"/>
+  <add key="function_id_prefix" value="TPS"/>
+  <add key="TPS_app_server" value="http://10.63.119.236:8001/" />
+</root>

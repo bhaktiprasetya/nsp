@@ -1,0 +1,8 @@
+schedule OBTEMPLATE on request 
+ in order 
+: 
+STD0082
+scriptname "Y:\CED\COM\ODB\bin\TWSBatchHandler.exe ^odb_pcd^ ^odb_qid^ ^odb_rid^ ^odb_bid^ ^odb_rby^ ^odb_rbd^ ^odb_shl^ ^odb_pr^ "
+streamlogon "^odb_run^"
+description "^odb_nam^"
+end

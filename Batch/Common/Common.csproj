@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B06DEB82-5B1A-4814-8037-4CE54505B03E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Common</RootNamespace>
+    <AssemblyName>Common</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.6.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\packages\Portable.BouncyCastle.1.8.6\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Core, Version=3.3.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <HintPath>..\packages\Castle.Core.3.3.3\lib\net45\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="IBatisNet.Common, Version=1.6.2.0, Culture=neutral, PublicKeyToken=ed781d9fc396c6ca, processorArchitecture=MSIL">
+      <HintPath>..\packages\IBatisNet45.1.6.2\lib\net45\IBatisNet.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="IBatisNet.Common.Logging.Log4Net, Version=1.6.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\IBatisNet45.1.6.2\lib\net45\IBatisNet.Common.Logging.Log4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="IBatisNet.DataMapper, Version=1.6.2.0, Culture=neutral, PublicKeyToken=ed781d9fc396c6ca, processorArchitecture=MSIL">
+      <HintPath>..\packages\IBatisNet45.1.6.2\lib\net45\IBatisNet.DataMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.2.0.246, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.2.0\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ionic.Zip-1.9.1.8.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.14.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.4\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Client, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Client.2.4.3\lib\net45\Microsoft.AspNet.SignalR.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI, Version=2.5.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.1\lib\net45\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.5.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.1\lib\net45\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.5.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.1\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.5.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.1\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="GlobalSuppressions.cs" />
+    <Compile Include="STD\Base\CSTDBaseBaseDTO.cs" />
+    <Compile Include="STD\Base\CSTDBaseBatch.cs" />
+    <Compile Include="STD\Base\CSTDBaseDAO.cs" />
+    <Compile Include="STD\Base\CSTDFieldConfigDTO.cs" />
+    <Compile Include="STD\Base\CSTDFileDTO.cs" />
+    <Compile Include="STD\Base\CSTDResultProcessDTO.cs" />
+    <Compile Include="STD\Base\CSTDPageInfoDTO.cs" />
+    <Compile Include="STD\Base\CSTDBaseBO.cs" />
+    <Compile Include="STD\Base\CSTDBaseDTO.cs" />
+    <Compile Include="STD\Base\CSTDBaseForm.cs" />
+    <Compile Include="STD\Base\CSTDBaseReport.cs" />
+    <Compile Include="STD\Base\CSTDBaseSearchDTO.cs" />
+    <Compile Include="STD\DAO\CSTDBatchDAO.cs" />
+    <Compile Include="STD\DTO\CSTDBatchDTO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="STD\DTO\CSTDEmailDTO.cs" />
+    <Compile Include="STD\DTO\CSTDMenuDTO.cs" />
+    <Compile Include="STD\DTO\CSTDPLSQLDTO.cs" />
+    <Compile Include="STD\DTO\CSTDSystemConfig.cs" />
+    <Compile Include="STD\IBase\ICSTDBaseBO.cs" />
+    <Compile Include="STD\UserException\SendingEmailOKBAndPartTagException.cs" />
+    <Compile Include="STD\Util\ConverterUtil.cs" />
+    <Compile Include="STD\Util\CSTDHubUtil.cs" />
+    <Compile Include="STD\Util\CSTDBatchUtil.cs" />
+    <Compile Include="STD\Util\CSTDCSVParser.cs" />
+    <Compile Include="STD\Util\CSTDExcelParser.cs" />
+    <Compile Include="STD\Util\CSTDFilesUtil.cs" />
+    <Compile Include="STD\Util\CSTDFTPUtil.cs" />
+    <Compile Include="STD\Util\CSTDMessageUtil.cs" />
+    <Compile Include="STD\Util\CSTDNFSUtil.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="STD\Util\CSTDNPOIUtil.cs" />
+    <Compile Include="STD\Util\CryptorEngine.cs" />
+    <Compile Include="STD\Util\CSTDDateUtil.cs" />
+    <Compile Include="STD\Util\CSTDDBLogUtil.cs" />
+    <Compile Include="STD\Util\CSTDEmailUtil.cs" />
+    <Compile Include="STD\Util\CSTDJobUtil.cs" />
+    <Compile Include="STD\Util\CSTDMapper.cs" />
+    <Compile Include="STD\Util\CSTDReportUtil.cs" />
+    <Compile Include="STD\Util\CSTDSrcPopulator.cs" />
+    <Compile Include="STD\Util\CSTDErrorUtil.cs" />
+    <Compile Include="STD\Util\CSTDNumberUtil.cs" />
+    <Compile Include="STD\Util\CSTDProperties.cs" />
+    <Compile Include="STD\Util\CSTDStringUtil.cs" />
+    <Compile Include="STD\Util\CSTDDBUtil.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="STD\Util\CSTDSystemMasterHelper.cs" />
+    <Compile Include="STD\Util\CSTDValidatorUtil.cs" />
+    <Compile Include="STD\Util\CSTDWebAPIUtil.cs" />
+    <Compile Include="STD\Util\CSTDXMLConfig.cs" />
+    <Compile Include="STD\Util\C_DbProvider.cs" />
+    <Compile Include="STD\Validators\CSTDFormat.cs" />
+    <Compile Include="STD\Validators\CSTDMandatory.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\Log4NetConfig\AccessLog4net.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Log4NetConfig\Log4net.xml">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\SystemConfig.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\IBatisNetConfig\SqlBatchMapOnline.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\IBatisNetConfig\SqlMapOnline.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\IBatisNetConfig\SqlBatchMap.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\IBatisNetConfig\SqlMap.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<root>
+  <!--FID-->
+  <!--<add key="db_server" value="10.165.8.70\DBSQLSERVER2016" />
+  <add key="bfw_db_server" value="10.165.8.70\DBSQLSERVER2016" />-->
+  <!--<add key="db_server" value="10.165.8.80\MSSQLSERVER17" />
+  <add key="bfw_db_server" value="10.165.8.80\MSSQLSERVER17" />
+  <add key="db_catalog" value="AG100_DB" />
+  <add key="db_user" value="sa" />
+  <add key="db_password" value="fid123!!" />
+  <add key="bfw_db_catalog" value="AG100_ODB" />
+  <add key="bfw_db_user" value="sa" />
+  <add key="bfw_db_password" value="fid123!!" />-->
+
+  <!--<add key="db_server" value="FID-ASEXT005\MSSQLSERVER2016" />
+  <add key="db_catalog" value="CED_DB" />
+  <add key="db_user" value="sa" />
+  <add key="db_password" value="fid123!!" />
+  <add key="bfw_db_server" value="FID-ASEXT005\MSSQLSERVER2016" />
+  <add key="bfw_db_catalog" value="ODB" />
+  <add key="bfw_db_user" value="sa" />
+  <add key="bfw_db_password" value="fid123!!" />-->
+  
+  <!--TMMIN-->
+  <add key="db_server" value="203.0.113.183" />
+  <add key="db_catalog" value="ICS_DB" />
+  <add key="db_user" value="ics_user" />
+  <add key="db_password" value="ics123!!" />
+  <add key="bfw_db_server" value="203.0.113.183" />
+  <add key="bfw_db_catalog" value="ICS_ODB" />
+  <add key="bfw_db_user" value="odb_user" />
+  <add key="bfw_db_password" value="odb123!!" />
+
+  <!--TMMIN QAS-->
+  <!--<add key="db_server" value="DB1-QAS-SQL2016.toyota.co.id\DB1QASSQL2016" />
+  <add key="db_catalog" value="AG100_DB" />
+  <add key="db_user" value="AG100_DB_QAS" />
+  <add key="db_password" value="4g100_d8_q45!!" />
+  <add key="bfw_db_server" value="DB1-QAS-SQL2016.toyota.co.id\DB1QASSQL2016" />
+  <add key="bfw_db_catalog" value="AG100_ODB" />
+  <add key="bfw_db_user" value="AG100_ODB_QAS" />
+  <add key="bfw_db_password" value="4g100_0d8_q45!!" />-->
+
+  <add key="ftp_server" value="10.165.8.68" />
+  <add key="ftp_user" value="iami" />
+  <add key="ftp_password" value="P@ssw0rd!@#" />
+  <add key="smtp_server" value="10.165.10.13" />
+  <add key="smtp_port" value="25" />
+  <add key="smtp_mail_from" value="iami-project@id.fujitsu.com" />
+  <add key="ldap_use" value="0"/>
+  <add key="project_cd" value="IAMI"/>
+  <add key="function_id_prefix" value="NFS"/>
+  <add key="iami_app_server" value="http://10.63.119.227:8001/" />
+  <!--<add key="ippcs_uri_token_ws" value="http://tvest-ippcsws.stg.toyota.co.id/api/v1/Access/Token?" />
+  <add key="ippcs_uri_ws" value="http://tvest-ippcsws.stg.toyota.co.id/" />-->
+  <add key="ippcs_uri_token_ws" value="http://ippcsws.dev.toyota.co.id/api/v1/Access/Token?" />
+  <add key="ippcs_uri_ws" value="http://ippcsws.dev.toyota.co.id/" />
+  <!--<add key="ippcs_uri_token_ws" value="http://10.165.8.80:789/api/v1/Access/Token?" />
+  <add key="ippcs_uri_ws" value="http://10.165.8.80:789/" />
+  <add key="ippcs_uname_ws" value="Admin" />
+  <add key="ippcs_pwd_ws" value="@dmin123" />-->
+  <!--<add key="ippcs_uri_token_ws" value="http://localhost:789/api/v1/Access/Token?" />
+  <add key="ippcs_uri_ws" value="http://localhost:789/" />-->
+  <add key="ippcs_uname_ws" value="Admin" />
+  <add key="ippcs_pwd_ws" value="@dmin123" />
+</root>

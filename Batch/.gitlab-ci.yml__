@@ -1,0 +1,97 @@
+variables:
+  NUGET_PATH: 'C:\Tools\nuget.exe'
+  MSBUILD_PATH: 'C:\Program Files (x86)\Microsoft Visual Studio\2017\BuildTools\MSBuild\15.0\Bin\msbuild.exe'
+  GIT_CLONE_PATH: 'C:\Gitlab-Runner/builds/APP_SOURCES/RSC'
+  BFW_PATH: 'C:\APP_BFW\RSC'
+  SONAR_MSBUILD_PATH: 'C:\Tools\sonar-scanner-msbuild\SonarScanner.MSBuild.exe'
+  INSTALL_UTIL: 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\InstallUtil.exe'
+  
+before_script:
+  - echo 'Start deployment'
+  
+stages:
+  - build-batch
+  - deploy-batch
+#  - build-bfw
+#  - deploy-bfw
+#  - sonarqube
+  
+#build_bfw_job:
+#  stage: build-bfw
+#  only:
+#    refs:
+#      - master
+#    changes:
+#      - BatchService/**/*
+#      - BatchHandler/**/*
+#  script:
+#    - echo Building ....
+#    - '& "$env:MSBUILD_PATH" BatchService/BatchService.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
+#
+#deploy_bfw_job:
+#  stage: deploy-bfw
+#  only:
+#    refs:
+#      - master
+#    changes:
+#      - BatchService/**/*
+#      - BatchHandler/**/*
+#  variables:
+#    GIT_STRATEGY: none
+#  script:
+#    - net stop "RSC Batch Service"
+#    - '& "$env:INSTALL_UTIL" /u C:\APP_BFW\RSC\RSCBatchService.exe'
+#    - echo sleep
+#    - sleep 30
+#    - echo end sleep
+#    - echo Building ....
+#    - '& "$env:MSBUILD_PATH" BatchService/copy-build.xml'
+#  after_script:
+#    - '& "$env:INSTALL_UTIL" C:\APP_BFW\RSC\RSCBatchService.exe'
+#    - net start  "RSC Batch Service"
+    
+build_batch_job:
+  stage: build-batch
+  only:
+    refs:
+      - master
+    changes:
+      - RSCBatch/**/*
+      - Common/**/*
+  script:
+    - echo Building ....
+    - '& "$env:NUGET_PATH" restore'
+    - '& "$env:MSBUILD_PATH" RSCBatch/RSCBatch.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
+
+deploy_batch_job:
+  stage: deploy-batch
+  only:
+    refs:
+      - master
+    changes:
+      - RSCBatch/**/*
+      - Common/**/*
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo Building ....
+    - '& "$env:MSBUILD_PATH" RSCBatch/copy-build.xml'
+    
+
+#sonar-job:
+#  stage: sonarqube
+#  only:
+#    refs:
+#      - master
+#    changes:
+#      - Web/**/*
+#      - Batch/RSCBatch/**/*
+#      - Batch/Common/**/* 
+#  variables:
+#    GIT_STRATEGY: none
+#  script:
+#    - echo "Analyzing with sonarqube ..."
+#    - cd "Web"
+#    - '& "$env:SONAR_MSBUILD_PATH" begin /k:"RSC" /d:sonar.analysis.mode=publish /d:sonar.gitlab.commit_sha=$CI_COMMIT_SHA /d:sonar.gitlab.project_id=$CI_PROJECT_ID /d:sonar.gitlab.ref_name=$CI_COMMIT_REF_NAME'
+#    - '& "$env:MSBUILD_PATH" /t:Rebuild'
+#    - '& "$env:SONAR_MSBUILD_PATH" end'

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Project DefaultTargets="CopyOutput" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+        <SolutionName>NSPBatch</SolutionName>
+        <SolutionFile>$(SolutionName).sln</SolutionFile>
+        <ProjectName>NSPBatch</ProjectName>
+        <ProjectFile>$(ProjectName)\$(ProjectName).csproj</ProjectFile>
+		<DeployDir>C:\APP_BATCH\NSP</DeployDir>
+		<ReleaseDir>C:\APP_SOURCE\NSP\NSPBatch\bin\Release</ReleaseDir>
+    </PropertyGroup>  
+
+
+    <Target Name="CopyOutput">
+        <ItemGroup>
+            <PackagedFiles Include="bin\$(Configuration)\**\*.*"/>
+        </ItemGroup>
+        <Copy SourceFiles="@(PackagedFiles)" DestinationFiles="@(PackagedFiles->'$(DeployDir)\%(RecursiveDir)%(Filename)%(Extension)')"/>
+    </Target>
+</Project>

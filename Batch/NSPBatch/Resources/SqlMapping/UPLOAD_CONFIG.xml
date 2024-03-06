@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="UPLOAD_CONFIG"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <alias>
+    <typeAlias alias="UploadConfigH" type="RSCBatch.Common.Upload.UploadConfigH"/>
+    <typeAlias alias="UploadConfigD" type="RSCBatch.Common.Upload.UploadConfigD"/>
+  </alias>
+  <resultMaps>
+    <resultMap id="UploadConfigDMap" class="UploadConfigD">
+      <result property="UploadId" column="UPLOAD_ID" />
+      <result property="ColumnNm" column="COLUMN_NM" />
+      <result property="ColumnDesc" column="COLUMN_DESC" />
+      <result property="ColumnNo" column="COLUMN_NO" />
+      <result property="DataType" column="DATA_TYPE" />
+      <result property="DataMandatory" column="DATA_MANDATORY" />
+      <result property="DataLength" column="DATA_LENGTH" />
+      <result property="DataFormat" column="DATA_FORMAT" />
+    </resultMap>
+    <resultMap id="UploadConfigHMap" class="UploadConfigH">
+      <result property="UploadId" column="UPLOAD_ID" />
+      <result property="TableNm" column="TABLE_NM" />
+      <result property="SheetNm" column="SHEET_NM" />
+      <result property="StartRow" column="START_ROW" />
+      <result property="UploadType" column="UPLOAD_TYPE" />
+      <result property="MsgIdMandatory" column="MSG_ID_MANDATORY" />
+      <result property="MsgIdLength" column="MSG_ID_LENGTH" />
+      <result property="MsgIdDateFormat" column="MSG_ID_DATE_FORMAT" />
+      <result property="MsgIdNumFormat" column="MSG_ID_NUM_FORMAT" />
+    </resultMap>
+  </resultMaps>
+  <statements>
+    <select id="UPLOAD_CONFIG.GetUploadConfigH" resultMap="UploadConfigHMap">
+      SELECT * FROM TB_M_UPLOAD_CONFIG_H WHERE UPLOAD_ID = #id#
+    </select>
+    <select id="UPLOAD_CONFIG.GetUploadConfigD" resultMap="UploadConfigDMap">
+      SELECT D.*
+      FROM TB_M_UPLOAD_CONFIG_D D WHERE UPLOAD_ID = #id#
+    </select>
+  </statements>
+</sqlMap>

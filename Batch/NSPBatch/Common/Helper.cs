@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Globalization;
+
+namespace RSCBatch.Common
+{
+    public static class Helper
+    {
+        public static DataTable ToDataTable<T>(this IList<T> data)
+        {
+            PropertyDescriptorCollection props =
+                TypeDescriptor.GetProperties(typeof(T));
+            DataTable table = new DataTable();
+            for (int i = 0; i < props.Count; i++)
+            {
+                PropertyDescriptor prop = props[i];
+                table.Columns.Add(prop.Name, Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType);
+            }
+            object[] values = new object[props.Count];
+            foreach (T item in data)
+            {
+                for (int i = 0; i < values.Length; i++)
+                {
+                    values[i] = props[i].GetValue(item);
+                }
+                table.Rows.Add(values);
+            }
+            return table;
+        }
+
+        public static int? getIntValue(string s)
+        {
+            int t1;
+            if (Int32.TryParse(s, out t1))
+            {
+                return t1;
+            }
+            return null;
+        }
+
+        public static string getStringValue(string s, int maxLength)
+        {
+            if (s.Length > maxLength)
+            {
+                return s.Substring(0, maxLength);
+            }
+            return s;
+        }
+
+        public static DateTime? getDateTimeValue(string s)
+        {
+            DateTime o;
+            if (DateTime.TryParseExact(s, "yyyyMMdd", CultureInfo.CurrentCulture, DateTimeStyles.None, out o)) return o;
+            if (DateTime.TryParse(s, out o))
+            {
+                return o;
+            }
+            return null;
+        }
+    }
+}
