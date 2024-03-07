@@ -6,7 +6,7 @@
         <SolutionFile>$(SolutionName).sln</SolutionFile>
         <ProjectName>NSPJob</ProjectName>
         <ProjectFile>$(ProjectName)\$(ProjectName).csproj</ProjectFile>
-		<DeployDir>C:\APP_DEPLOY\NSPJob</DeployDir>
+		<DeployDir>C:\APP_SCHEDULER\NSPJob</DeployDir>
     </PropertyGroup>
 
     <Target Name="Build" DependsOnTargets="BuildPackage;CopyOutput" />

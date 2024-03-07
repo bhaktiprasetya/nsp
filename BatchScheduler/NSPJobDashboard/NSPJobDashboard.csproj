@@ -20,8 +20,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="RSCJob">
-      <HintPath>..\RSCJob\bin\Debug\net6.0\RSCJob.dll</HintPath>
+    <Reference Include="NSPJob">
+      <HintPath>..\NSPJob\bin\Debug\net6.0\NSPJob.dll</HintPath>
       <Private>True</Private>
     </Reference>
   </ItemGroup>
