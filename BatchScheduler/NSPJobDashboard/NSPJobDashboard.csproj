@@ -20,9 +20,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="NSPJob">
-      <HintPath>..\NSPJob\bin\Debug\net6.0\NSPJob.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
+    <ProjectReference Include="..\NSPJob\NSPJob.csproj" />
   </ItemGroup>
 </Project>
