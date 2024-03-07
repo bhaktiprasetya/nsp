@@ -27,8 +27,8 @@ namespace NSP.Controllers
 
 
 
-            var myCookie = new HttpCookie("VisionCookies", "VISIONBA190-gZjaHJvbWUyDAgAEEUYORixAxiABDIGCAEQRRhAMgkIAhAjGCcYigUyCggDEAAYsQMYgAQyDQgEEAAYgw");
-            SameSiteCookie.SetSameSite(myCookie, SameSiteMode.Strict);
+            var myCookie = new HttpCookie("NSPCookies", "NSPEA190-gZjaHJvbWUyDAgAEEUYORixAxiABDIGCAEQRRhAMgkIAhAjGCcYigUyCggDEAAYsQMYgAQyDQgEEAAYgw");
+            //SameSiteCookie.SetSameSite(myCookie, SameSiteMode.Strict);
 
             // Add the cookie to the response
             Response.Cookies.Add(myCookie);
