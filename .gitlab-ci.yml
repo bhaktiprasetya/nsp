@@ -101,7 +101,7 @@ build-scheduler-job:
     - 'dotnet msbuild NSPJob/NSPJob.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
 
 deploy-scheduler-job:
-  stage: deploy
+  stage: deploy-scheduler
   only:
     refs:
       - master
