@@ -17,7 +17,7 @@
 
     <Target Name="CopyOutput">
         <ItemGroup>
-            <PackagedFiles Include="$(ProjectName)\bin\$(Configuration)\net6.0\**\*.*"/>
+            <PackagedFiles Include="bin\$(Configuration)\net6.0\**\*.*"/>
         </ItemGroup>
         <Copy SourceFiles="@(PackagedFiles)" DestinationFiles="@(PackagedFiles->'$(DeployDir)\%(RecursiveDir)%(Filename)%(Extension)')"/>
     </Target>

@@ -4,9 +4,9 @@
         <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
         <SolutionName>NSPJob</SolutionName>
         <SolutionFile>$(SolutionName).sln</SolutionFile>
-        <ProjectName>NSPJob</ProjectName>
+        <ProjectName>NSPJobDashboard</ProjectName>
         <ProjectFile>$(ProjectName)\$(ProjectName).csproj</ProjectFile>
-		<DeployDir>C:\APP_SCHEDULER\NSPJob</DeployDir>
+		<DeployDir>C:\APP_DEPLOY\NSPJobDashboard</DeployDir>
     </PropertyGroup>
 
     <Target Name="Build" DependsOnTargets="BuildPackage;CopyOutput" />
@@ -17,7 +17,7 @@
 
     <Target Name="CopyOutput">
         <ItemGroup>
-            <PackagedFiles Include="$(ProjectName)\bin\$(Configuration)\net6.0\**\*.*"/>
+            <PackagedFiles Include="bin\$(Configuration)\net6.0\**\*.*"/>
         </ItemGroup>
         <Copy SourceFiles="@(PackagedFiles)" DestinationFiles="@(PackagedFiles->'$(DeployDir)\%(RecursiveDir)%(Filename)%(Extension)')"/>
     </Target>
