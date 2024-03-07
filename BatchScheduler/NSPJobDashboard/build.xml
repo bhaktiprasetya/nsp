@@ -5,7 +5,7 @@
         <SolutionName>NSPJob</SolutionName>
         <SolutionFile>$(SolutionName).sln</SolutionFile>
         <ProjectName>NSPJobDashboard</ProjectName>
-        <ProjectFile>$(ProjectName)\$(ProjectName).csproj</ProjectFile>
+        <ProjectFile>$(ProjectName).csproj</ProjectFile>
 		<DeployDir>C:\APP_DEPLOY\NSPJobDashboard</DeployDir>
     </PropertyGroup>
 
