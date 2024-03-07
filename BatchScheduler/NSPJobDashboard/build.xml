@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+        <SolutionName>NSPJob</SolutionName>
+        <SolutionFile>$(SolutionName).sln</SolutionFile>
+        <ProjectName>NSPJob</ProjectName>
+        <ProjectFile>$(ProjectName)\$(ProjectName).csproj</ProjectFile>
+		<DeployDir>C:\APP_SCHEDULER\NSPJob</DeployDir>
+    </PropertyGroup>
+
+    <Target Name="Build" DependsOnTargets="BuildPackage;CopyOutput" />
+
+    <Target Name="BuildPackage">
+        <MSBuild Projects="$(SolutionFile)" ContinueOnError="false" Targets="Rebuild" Properties="Configuration=$(Configuration)" />
+    </Target>
+
+    <Target Name="CopyOutput">
+        <ItemGroup>
+            <PackagedFiles Include="$(ProjectName)\bin\$(Configuration)\net6.0\**\*.*"/>
+        </ItemGroup>
+        <Copy SourceFiles="@(PackagedFiles)" DestinationFiles="@(PackagedFiles->'$(DeployDir)\%(RecursiveDir)%(Filename)%(Extension)')"/>
+    </Target>
+</Project>
