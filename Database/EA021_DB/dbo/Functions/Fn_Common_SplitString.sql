@@ -1,6 +1,4 @@
-﻿
-
--- =============================================
+﻿-- =============================================
 -- Author		: FID.Ahmad Thabib abc
 -- Create date	: 22-05-2023
 -- Description	: Common Generate Log Process

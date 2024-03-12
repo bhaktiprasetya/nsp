@@ -63,6 +63,7 @@
     <Folder Include="dbo\Tables\" />
     <Folder Include="dbo\Stored Procedures\" />
     <Folder Include="dbo\Sequences\" />
+    <Folder Include="dbo\Functions" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\TB_M_MESSAGE.sql" />
@@ -81,5 +82,6 @@
     <Build Include="dbo\Stored Procedures\Sp_Common_LockingProcess.sql" />
     <Build Include="dbo\Stored Procedures\Sp_Common_UnlockFunction.sql" />
     <Build Include="dbo\Sequences\SEQUENCE_ProcessID.sql" />
+    <Build Include="dbo\Functions\Fn_Common_SplitString.sql" />
   </ItemGroup>
 </Project>
