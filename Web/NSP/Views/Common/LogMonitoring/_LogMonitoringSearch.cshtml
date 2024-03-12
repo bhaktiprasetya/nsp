@@ -87,14 +87,14 @@
             </div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
-                    @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("LogMonitoring", "Search"))
-                    {
-                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="9">Search</button>
-                    }
-                    @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("LogMonitoring", "Clear"))
-                    {
-                        <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="10">Clear</button>
-                    }
+                    @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("LogMonitoring", "Search"))
+        {*@
+                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="9">Search</button>
+                    @* }
+        @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("LogMonitoring", "Clear"))
+        {*@
+                    <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="10">Clear</button>
+                    @*  } *@
                 </div>
             </div>
         </div>
