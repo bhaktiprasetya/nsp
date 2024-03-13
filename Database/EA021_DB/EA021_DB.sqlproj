@@ -89,5 +89,6 @@
     <Build Include="dbo\Tables\TB_M_SUPPLIER.sql" />
     <Build Include="dbo\Tables\TB_M_SUB_SUPPLIER.sql" />
     <Build Include="dbo\Tables\TB_M_PALLET_CODE.sql" />
+    <Build Include="dbo\Tables\TB_M_DOCK_SP.sql" />
   </ItemGroup>
 </Project>
