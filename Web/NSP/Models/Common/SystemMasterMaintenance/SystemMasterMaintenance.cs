@@ -2,6 +2,7 @@
 using NSP.Common.Validation;
 using NSP.Commons.Models;
 using System.ComponentModel;
+using Toyota.Common.Download;
 
 namespace NSP.Models.Common.SystemMasterMaintenance
 {
@@ -25,5 +26,7 @@ namespace NSP.Models.Common.SystemMasterMaintenance
 
         public int page { get; set; }
         public int pageSize { get; set; }
+
+        public DownloadConfig DownloadConfig { get; set; }
     }
 }

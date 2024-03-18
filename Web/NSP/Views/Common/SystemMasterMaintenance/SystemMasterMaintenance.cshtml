@@ -42,11 +42,25 @@
             checkedChange();
         }
 
+        function doCheckAll(data) {
+            $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+            checkedChange();
+        }
 
-        
+        function checkedChange() {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                if ($(row).find(".grid-checkbox-body").prop("checked")) {
+                    $('#btnDelete').removeAttr('disabled');
+                }
+            });
+        }
+
         function doSearch(page) {
             var systemcd = $('#SYSTEM_CD').val();
             var systemtype = $('#SYSTEM_TYPE').val();
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            //$.crud.doSearch("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._Search)", page)
             doSearchSysMaster("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._Search)", page, '', systemcd, systemtype);
         }
 
@@ -105,6 +119,156 @@
         function doClear() {
             location.reload();
             //$.crud.doClear("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._Clear)");
+        }
+
+        function doCancel() {
+            //$.crud.doCancel("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._Search)");
+           doCancelSysMaster("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._Search)");
+        }
+
+        function doCancelSysMaster(url, dataname = '') {
+            var systemcd = $('#SYSTEM_CD').val();
+            var systemtype = $('#SYSTEM_TYPE').val();
+            if ($('#form-mode').val() == 'ADD') {
+                $.messagebox.show(
+                    "Cancel Add",
+                    "MCSTSTD011C: Are you sure you want to cancel the operation?",
+                    "INF",
+                    "CONFIRM",
+                    "doSearchSysMaster('" + url + "',1,'" + dataname + "','" + systemcd + "','" + systemtype + "')",
+                    //"doSearchSysMaster('" + url + "',1,'" + dataname + "','" + systemcd + "','" + systemtype + "')",
+                    ""
+                );
+            } else if ($('#form-mode').val() == 'EDIT') {
+                $.messagebox.show(
+                    "Cancel Edit",
+                    "MCSTSTD011C: Are you sure you want to cancel the operation?",
+                    "INF",
+                    "CONFIRM",
+                    //"doSearchSysMaster('" + url + "',1,'" + dataname + "','" + systemcd + "','" + systemtype + "')",
+                    ""
+                );
+            }
+        }
+
+         function doDeleteGrid(obj) {
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+             $.crud.doDelete("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._Delete)");
+        }
+
+
+
+        function doDelete(obj) {
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+             $.crud.doDelete("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._Delete)");
+        }
+
+        function doSave() {
+            if ($('#form-mode').val() == 'ADD') {
+
+                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._SaveAdd)");
+
+            } else if ($('#form-mode').val() == 'EDIT') {
+                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Common.SystemMasterMaintenanceController._SaveEdit)");
+            }
+        }
+
+
+
+        function doAdd() {
+            //$("#btnAdd").hide();
+            //$("#btnDownload").hide();
+            $("#btnDelete").hide();
+            $(".actBtnEditDelete").hide();
+
+            $.crud.doAdd();
+
+            $("#txtSystemType").focus();
+
+            $("#txtRemark").each(function () {
+                var textarea = $("<textarea id='textarea'></textarea>");
+                textarea.attr("id", this.id);
+                textarea.attr("data-name", "REMARK");
+                textarea.attr("class", "form-control _add _edit ");
+                textarea.attr("maxlength", "5000");
+                textarea.attr("rows", 2);
+                textarea.attr("cols", 40);
+                textarea.val(this.value);
+                $(this).replaceWith(textarea);
+            });
+
+
+            $("#txtSystemValue").each(function () {
+                var textareaSystemFile = $("<textarea id='textareaSystemValue'></textarea>");
+                textareaSystemFile.attr("id", this.id);
+                textareaSystemFile.attr("data-name", "SYSTEM_VALUE");
+                textareaSystemFile.attr("class", "form-control _add _edit mandatory");
+                textareaSystemFile.attr("data-mandatory", "ADD EDIT");
+                textareaSystemFile.attr("maxlength", "5000");
+                textareaSystemFile.attr("rows", 2);
+                textareaSystemFile.attr("cols", 40);
+                textareaSystemFile.val(this.value);
+                $(this).replaceWith(textareaSystemFile);
+            });
+
+
+        }
+
+        function doEditGrid(obj) {
+            //$("#btnAdd").hide();
+            //$("#btnDownload").hide();
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                $(row).find(".grid-checkbox-body").prop("checked", false);
+            });
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+            $("#actBtnSaveCan").show();
+            doEdit();
+
+            $("#txtRemark").each(function () {
+                var textarea = $("<textarea id='textarea'></textarea>");
+                textarea.attr("id", this.id);
+                textarea.attr("data-name", "REMARK");
+                textarea.attr("class", "form-control _add _edit");
+                textarea.attr("maxlength", "5000");
+                textarea.attr("rows", 2);
+                textarea.attr("cols", 40);
+                textarea.val(this.value);
+                $(this).replaceWith(textarea);
+            });
+
+
+            $("#txtSystemValue").each(function () {
+                var textareaSystemFile = $("<textarea id='textareaSystemValue'></textarea>");
+                textareaSystemFile.attr("id", this.id);
+                textareaSystemFile.attr("data-name", "SYSTEM_VALUE");
+                textareaSystemFile.attr("class", "form-control _add _edit mandatory");
+                textareaSystemFile.attr("data-mandatory", "ADD EDIT");
+                textareaSystemFile.attr("maxlength", "5000");
+                textareaSystemFile.attr("rows", 2);
+                textareaSystemFile.attr("cols", 40);
+                textareaSystemFile.val(this.value);
+                $(this).replaceWith(textareaSystemFile);
+            });
+
+        }
+
+        function doEdit() {
+            $.crud.doEdit();
+        }
+
+        function doDownload() {
+            var options = {};
+            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Common.SystemMasterMaintenanceController._Download, "", null)'
+            options.searchFormId = 'searchForm';
+            options.gridId = 'tblDetail';
+            options.dataName = '';
+
+            var systemcd = $('#SYSTEM_CD').val();
+            var systemtype = $('#SYSTEM_TYPE').val();
+
+            $.download.doDownload(
+                options);
+
         }
 
 

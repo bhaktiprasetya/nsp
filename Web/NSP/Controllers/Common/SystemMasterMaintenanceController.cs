@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Toyota.Common.Download;
 
 namespace NSP.Controllers.Common
 {
@@ -79,6 +80,90 @@ namespace NSP.Controllers.Common
         public ActionResult Clear()
         {
             return View();
+        }
+
+        public ActionResult SaveAdd(SystemMasterMaintenance obj)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    obj.SYSTEM_TYPE = obj.SYSTEM_TYPE.Trim();
+                    obj.SYSTEM_CD = obj.SYSTEM_CD.Trim();
+                    
+
+                    string result = SystemMasterMaintenanceRepository.Instance.SaveAdd(obj, GetCurrentUsername());
+                    if (result == "SUCCESS")
+                    {
+                        return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data"}));
+                    }
+                    else
+                    {
+                        return ShowErrorMessages(result);
+                    }
+
+                }
+                catch (Exception ex)
+                {
+
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
+                }
+
+            }
+            else
+            {
+                return ShowErrorMessages();
+            }
+        }
+
+
+        public ActionResult SaveEdit(SystemMasterMaintenance obj)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {                   
+                        SystemMasterMaintenanceRepository.Instance.SaveEdit(obj, GetCurrentUsername());
+                        return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+         
+                }
+                catch (Exception ex)
+                {
+                    return ShowErrorMessages(ex.Message);
+                }
+
+            }
+            else
+            {
+                return ShowErrorMessages();
+            }
+        }
+
+        public ActionResult Delete(SystemMasterMaintenance[] objs)
+        {
+            try
+            {
+                SystemMasterMaintenanceRepository.Instance.Delete(objs);
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Delete data" }));
+            }
+            catch (Exception ex)
+            {
+                return ShowErrorMessages(ex.Message);
+            }
+        }
+
+        public ActionResult Download(SystemMasterMaintenance param)
+        {
+            DownloadConfig downloadConfig = param.DownloadConfig;
+
+
+
+            dynamic args = new
+            {
+                param.SYSTEM_CD,
+                param.SYSTEM_TYPE
+            };
+            return Download(downloadConfig, "SystemMaster", "Common/SystemMasterMaintenance/Download", false, args);
         }
 
     }

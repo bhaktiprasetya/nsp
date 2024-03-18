@@ -359,6 +359,10 @@
     <Content Include="SQL\Common\Login\CheckLockLogin.sql" />
     <Content Include="SQL\Common\FunctionId\GetListFunction.sql" />
     <Content Include="SQL\Common\LogMonitoring\DownloadHeader.sql" />
+    <Content Include="SQL\Common\SystemMasterMaintenance\SaveEdit.sql" />
+    <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
+    <Content Include="SQL\Common\SystemMasterMaintenance\Delete.sql" />
+    <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
     <Content Include="Views\Common\SystemMasterMaintenance\SystemMasterMaintenance.cshtml" />
     <Content Include="Views\Common\SystemMasterMaintenance\_SystemMasterMaintenanceGrid.cshtml" />
     <Content Include="Views\Common\SystemMasterMaintenance\_SystemMasterMaintenanceSearch.cshtml" />
