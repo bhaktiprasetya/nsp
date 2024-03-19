@@ -1,10 +1,12 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Reflection.Emit;
 
 namespace NSP.Commons.Models
 {
     public class BaseModel
     {
+        public string __Token { get; set; }
         public string CREATED_BY { get; set; }
         public DateTime? CREATED_DT { get; set; }
         public string CHANGED_BY { get; set; }

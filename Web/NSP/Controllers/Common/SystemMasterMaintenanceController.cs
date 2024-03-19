@@ -81,7 +81,9 @@ namespace NSP.Controllers.Common
         {
             return View();
         }
-
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
         public ActionResult SaveAdd(SystemMasterMaintenance obj)
         {
             if (ModelState.IsValid)
@@ -116,7 +118,9 @@ namespace NSP.Controllers.Common
             }
         }
 
-
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
         public ActionResult SaveEdit(SystemMasterMaintenance obj)
         {
             if (ModelState.IsValid)
@@ -138,7 +142,8 @@ namespace NSP.Controllers.Common
                 return ShowErrorMessages();
             }
         }
-
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
         public ActionResult Delete(SystemMasterMaintenance[] objs)
         {
             try
@@ -151,7 +156,8 @@ namespace NSP.Controllers.Common
                 return ShowErrorMessages(ex.Message);
             }
         }
-
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
         public ActionResult Download(SystemMasterMaintenance param)
         {
             DownloadConfig downloadConfig = param.DownloadConfig;

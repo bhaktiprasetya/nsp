@@ -77,12 +77,13 @@
       downloadConfig['Detail'] = detail;
       downloadConfig['UseStyling'] = $settings.useStyling;
 
-      searchParameter['DownloadConfig'] = downloadConfig; 
-
+          searchParameter['DownloadConfig'] = downloadConfig;
+          //searchParameter["__Token"] = doGetToken();
+          $.disable_enable_button.disable();
       $.disable_enable_button.disable();
       $.fileDownload($settings.downloadUrl,
         {
-          data: searchParameter,
+            data: searchParameter,
           httpMethod: "POST",
           successCallback: function (status) {
             //$('.custom-overlay').hide();

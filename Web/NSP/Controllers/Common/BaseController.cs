@@ -331,9 +331,14 @@ namespace NSP.Controllers.Common
 
                 var httpContext = filterContext.HttpContext;
                 var cookie = httpContext.Request.Cookies[AntiForgeryConfig.CookieName];
+                var token = httpContext.Request.Headers["__RequestVerificationToken"];
+                /*if (token == null)
+                {
+                    token = httpContext.Request.Params["__RequestVerificationToken"];
+                }*/
                 try
                 {
-                    AntiForgery.Validate(cookie != null ? cookie.Value : null, httpContext.Request.Headers["__RequestVerificationToken"]);
+                    AntiForgery.Validate(cookie != null ? cookie.Value : null, token);
                 }
                 catch (Exception e)
                 {

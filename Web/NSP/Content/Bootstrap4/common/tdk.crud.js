@@ -2,6 +2,9 @@
     "use strict";
     //revised for ICS
     $.crud = {
+        doInitToken: function () {
+            return doGetToken();
+        },
 
         doInitSelect: function () {
             $(".chosen-select").chosen(
@@ -184,11 +187,14 @@
             searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
             searchParameter['dataSort'] = dataSort;
             searchParameter['dataFilter'] = dataFilter;
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
 
             $.disable_enable_button.disable();
             $.ajax({
                 type: "POST",
                 url: url,
+                headers: headers,
                 data: JSON.stringify(searchParameter),
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
@@ -230,10 +236,13 @@
             searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
             searchParameter['dataSort'] = dataSort;
             searchParameter['dataFilter'] = dataFilter;
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
             $.disable_enable_button.disable();
             $.ajax({
                 type: "POST",
                 url: url,
+                headers: headers,
                 data: JSON.stringify(searchParameter),
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
@@ -286,10 +295,13 @@
             searchParameter['pageSize'] = $('.page-size').val() || 10;
             searchParameter['TypeKey'] = TypeKey;
             searchParameter['Sort'] = Sort;
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
             $.disable_enable_button.disable();
             $.ajax({
                 type: "POST",
                 url: url,
+                headers: headers,
                 data: JSON.stringify(searchParameter),
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
@@ -528,11 +540,13 @@
             $('._add').each(function (i, obj) {
                 addParameter[$(obj).data('name')] = $(obj).val();
             });
-
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
             $.progressbox.show("Save Data", "Saving Data onprogress . . .");
             $.ajax({
                 type: "POST",
                 url: url,
+                headers: headers,
                 data: JSON.stringify(addParameter),
                 contentType: "application/json; charset=utf-8",
                 success: function (res) {
@@ -575,10 +589,13 @@
                 editParameter[$(obj).data('name')] = $(obj).val();
             });
             var a = JSON.stringify(editParameter);
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
             $.progressbox.show("Save Data", "Saving Data onprogress . . .");
             $.ajax({
                 type: "POST",
                 url: url,
+                headers: headers,
                 data: JSON.stringify(editParameter),
                 contentType: "application/json; charset=utf-8",
                 success: function (res) {
@@ -621,6 +638,8 @@
 
         doDeleteSelected: function (url) {
             var deletedKeys = [];
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
             $(".grid-checkbox-body").each(function (i, obj) {
                 if (obj.id != null && obj.id.length > 0 && obj.checked) {
                     var deletedKey = {};
@@ -636,6 +655,7 @@
             $.ajax({
                 type: "POST",
                 url: url,
+                headers: headers,
                 data: JSON.stringify(deletedKeys),
                 contentType: "application/json; charset=utf-8",
                 success: function (res) {
