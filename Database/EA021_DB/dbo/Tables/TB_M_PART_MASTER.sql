@@ -1,0 +1,28 @@
+﻿CREATE TABLE [dbo].[TB_M_PART_MASTER] (
+    [PART_NO]               VARCHAR (15) NOT NULL,
+    [PART_NAME]             VARCHAR (40) NOT NULL,
+    [COO]                   VARCHAR (25) NOT NULL,
+    [SUPPLIER_CD]           VARCHAR (4)  NOT NULL,
+    [SUPPLIER_PLANT_CD]     VARCHAR (1)  NOT NULL,
+    [SUB_SUPPLIER_CD]       VARCHAR (4)  NOT NULL,
+    [SUB_SUPPLIER_PLANT_CD] VARCHAR (1)  NULL,
+    [PCK_TYPE]              VARCHAR (19) NULL,
+    [KANBAN_QTY]            NUMERIC (18) NULL,
+    [KANBAN_NO]             VARCHAR (5)  NULL,
+    [DOCK_CD]               VARCHAR (2)  NULL,
+    [DG_FLAG]               VARCHAR (1)  NULL,
+    [SYNC_DATE]             DATETIME     NULL,
+    [VALID_FROM]            DATETIME     NULL,
+    [VALID_TO]              DATETIME     NULL,
+    [LOCATION_GROUP_CD]     VARCHAR (2)  NULL,
+    [PALLETIZE_CD]          VARCHAR (2)  NULL,
+    [CREATED_DT]            DATETIME     NULL,
+    [CREATED_BY]            VARCHAR (20) NULL,
+    [CHANGED_DT]            DATETIME     NULL,
+    [CHANGED_BY]            VARCHAR (20) NULL,
+    [MAINTAIN_STS]          VARCHAR (2)  NULL,
+    [SEND_DT]               DATETIME     NULL,
+    [SEND_BY]               VARCHAR (20) NULL,
+    CONSTRAINT [TB_M_PART_MASTER_PK] PRIMARY KEY CLUSTERED ([PART_NO] ASC)
+);
+
