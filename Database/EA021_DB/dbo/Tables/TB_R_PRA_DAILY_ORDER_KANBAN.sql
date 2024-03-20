@@ -5,7 +5,7 @@
     [PART_NO]                     VARCHAR (15) NOT NULL,
     [PART_NAME]                   VARCHAR (50) NULL,
     [DELIVERY_DT]                 DATETIME     NULL,
-    [KANBAN_SERIAL_NO]            VARCHAR (15) NULL,
+    [KANBAN_SERIAL_NO]            VARCHAR (15) NOT NULL,
     [BACK_NO]                     VARCHAR (15) NOT NULL,
     [DELIVERY_UNIT]               NUMERIC (18) NULL,
     [KANBAN_CYCLE]                VARCHAR (5)  NULL,
@@ -20,6 +20,8 @@
     [CREATED_DT]                  DATETIME     NOT NULL,
     [CHANGED_BY]                  VARCHAR (20) NULL,
     [CHANGED_DT]                  DATETIME     NULL,
-    CONSTRAINT [TB_R_PRA_DAILY_ORDER_KANBAN_PK] PRIMARY KEY CLUSTERED ([PO_NO] ASC, [PO_ITEM] ASC, [BACK_NO] ASC)
+    CONSTRAINT [TB_R_PRA_DAILY_ORDER_KANBAN_PK] PRIMARY KEY CLUSTERED ([PO_NO] ASC, [PO_ITEM] ASC, [KANBAN_SERIAL_NO] ASC)
 );
+
+
 
