@@ -1,0 +1,107 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_ServicePartOrderSearch")
+
+@*<div class="text-center" style="margin-bottom: 3px">
+        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+    </div>*@
+
+<div id="datagrid">
+    @Html.Partial("_ServicePartOrderGrid")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <style type="text/css">
+
+        input[type=radio] {
+            transform: scale(1.5);
+        }
+    </style>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+            $("#btnDownload").hide();
+            $.dropdown.getSupplier($("#cmbSupplierCd"));
+
+            $('input[type=radio][name=SearchType]').click(function () {
+                    if (this.value == 'H') {
+                        $("._header").show();
+                        $("._detail").hide();
+                    }
+                    else if (this.value == 'D') {
+                        $("._header").hide();
+                        $("._detail").show();
+                    }
+                });
+
+            $("#rbSearchTypeH").prop("checked", true).trigger("click");;
+            //$("#rbSearchTypeH").checked();
+        })
+
+        function doCheck(data) {
+            $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
+            checkedChange();
+        }
+
+        function doCheckAll(data) {
+            $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+            checkedChange();
+        }
+
+        function checkedChange() {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                if ($(row).find(".grid-checkbox-body").prop("checked")) {
+                    $('#btnDelete').removeAttr('disabled');
+                }
+            });
+        }
+
+        function doSearch(page) {
+            $.crud.doSearch("@Url.Content(NSP.Controllers.Ordering.ServicePartOrderController._Search)", page,'', completeCallback)
+        }
+
+        function completeCallback() {
+            console.log("callback");
+            if ($("input[type=radio][name=SearchType]:checked").val() == 'H') {
+                        $("._header").show();
+                        $("._detail").hide();
+                    }
+                    else if ($("input[type=radio][name=SearchType]:checked").val() == 'D') {
+                        $("._header").hide();
+                        $("._detail").show();
+                    }
+        }
+        function doClear() {
+            location.reload();
+
+        }
+
+        function doDownload() {
+            var options = {};
+            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Ordering.ServicePartOrderController._Download, "", null)'
+            options.searchFormId = 'searchForm';
+            options.gridId = 'tblDetail';
+            options.dataName = '';
+
+            $.download.doDownload(
+                options);
+
+        }
+
+
+    </script>
+}

@@ -45,7 +45,7 @@ namespace NSP.Controllers.Common
         [ValidateExtraPayload]
         public ActionResult Search(LogHeader param)
         {
-            int page = param.page, pageSize = param.pageSize;
+            int page = param.CurrentPage, pageSize = param.RowsPerPage;
             if (ModelState.IsValid)
             {
                 List<string> ErrorMessages = new List<string>();
@@ -157,7 +157,7 @@ namespace NSP.Controllers.Common
         {
             if (ModelState.IsValid)
             {
-                int page = param.page, pageSize = param.pageSize;
+                int page = param.CurrentPage, pageSize = param.RowsPerPage;
                 List<string> ErrorMessages = new List<string>();
                 #region Validation Special Character
                 string Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Process Id", param.processId);
@@ -368,7 +368,7 @@ namespace NSP.Controllers.Common
         {
             if (ModelState.IsValid)
             {
-                int page = param.page, pageSize = param.pageSize;
+                int page = param.CurrentPage, pageSize = param.RowsPerPage;
                 List<string> ErrorMessages = new List<string>();
                 #region Validation Special Character
                 string Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Process Id", param.processId);

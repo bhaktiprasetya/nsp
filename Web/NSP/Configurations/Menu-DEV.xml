@@ -23,5 +23,9 @@
 		</menu-item>-->
    
   </menu-item>
+  <menu-item Id="Ordering" Enabled="True" Visible="True" Url="#" Text="Ordering" Description="Ordering" Glyph="cubes">
+    <menu-item Id="ServicePartOrder" Enabled="True" Visible="True" Url="Ordering/ServicePartOrder" Text="Service Part Order" Description="Service Part Order" Glyph="file">
+    </menu-item>
+  </menu-item>
   
 </menu>

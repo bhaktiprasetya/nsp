@@ -1,6 +1,8 @@
-﻿namespace NSP.Models.Common
+﻿using NSP.Commons.Models;
+
+namespace NSP.Models.Common
 {
-    public class SupplierLookupModel
+    public class SupplierLookupModel : BaseModel
     {
         public string RowNo { get; set; }
         public string SUPP_CD { get; set; }

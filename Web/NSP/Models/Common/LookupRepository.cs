@@ -42,6 +42,19 @@ namespace NSP.Models.Common
             return result.ToList();
         }
 
+        public IList<ComboboxModel> GetSupplierDropdown(string SupplierCd)
+        {
+
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            dynamic args = new
+            {
+                SUPPLIER_CD = SupplierCd
+            };
+            IList<ComboboxModel> result = db.Fetch<ComboboxModel>("Common/Lookup/GetSupplierDropdown", args);
+            db.Close();
+            return result.ToList();
+        }
+
 
         public IList<ComboboxModel> GetSubSystems()
         {

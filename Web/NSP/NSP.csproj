@@ -270,6 +270,7 @@
     <Compile Include="Controllers\Common\SystemMasterMaintenanceController.cs" />
     <Compile Include="Controllers\DefaultController.cs" />
     <Compile Include="Controllers\LoginValidateController.cs" />
+    <Compile Include="Controllers\Ordering\ServicePartOrderController.cs" />
     <Compile Include="Controllers\OtpController.cs" />
     <Compile Include="Controllers\Common\BaseController.cs" />
     <Compile Include="Controllers\Common\FunctionIDController.cs" />
@@ -308,6 +309,8 @@
     <Compile Include="Models\Common\SystemMasterMaintenance\SystemMasterMaintenance.cs" />
     <Compile Include="Models\Common\SystemMasterMaintenance\SystemMasterMaintenanceRepository.cs" />
     <Compile Include="Models\Common\SystemMasterRepository.cs" />
+    <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrder.cs" />
+    <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrderRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Content Include="Configurations\Menu-DEV.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.dropdown.js" />
@@ -359,13 +362,21 @@
     <Content Include="SQL\Common\Login\CheckLockLogin.sql" />
     <Content Include="SQL\Common\FunctionId\GetListFunction.sql" />
     <Content Include="SQL\Common\LogMonitoring\DownloadHeader.sql" />
+    <Content Include="SQL\Common\Lookup\GetSupplierDropdown.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveEdit.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Delete.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\CountDetail.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\CountHeader.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\SearchDetail.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\SearchHeader.sql" />
     <Content Include="Views\Common\SystemMasterMaintenance\SystemMasterMaintenance.cshtml" />
     <Content Include="Views\Common\SystemMasterMaintenance\_SystemMasterMaintenanceGrid.cshtml" />
     <Content Include="Views\Common\SystemMasterMaintenance\_SystemMasterMaintenanceSearch.cshtml" />
+    <Content Include="Views\Ordering\ServicePartOrder\ServicePartOrder.cshtml" />
+    <Content Include="Views\Ordering\ServicePartOrder\_ServicePartOrderSearch.cshtml" />
+    <Content Include="Views\Ordering\ServicePartOrder\_ServicePartOrderGrid.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />

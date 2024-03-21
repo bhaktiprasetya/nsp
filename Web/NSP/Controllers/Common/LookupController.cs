@@ -6,6 +6,7 @@ using NWebsec.Mvc.HttpHeaders;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Web.Helpers;
 using System.Web.Mvc;
 using Toyota.Common;
 using Toyota.Common.Credential;
@@ -283,8 +284,7 @@ namespace NSP.Controllers.Common
             ViewData["LookupModelSupplier"] = param;
         }
 
-
-
+        
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
@@ -355,6 +355,26 @@ namespace NSP.Controllers.Common
         {
             return Json(LookupRepository.Instance.GetSupplierName(suppCd));
         }
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        [XContentTypeOptions]
+        public JsonResult GetSupplierDropdown()
+        {
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username.ToLower();
+            string Company = currentUser.Company.Id;
+            string SuppCdFilter = "";
+
+            if (!UserName.Contains("nsp.admin") && Company != "1000")
+            {
+                SuppCdFilter = Company;
+            }
+
+            return Json(LookupRepository.Instance.GetSupplierDropdown(SuppCdFilter));
+        }
+
     }
 
 

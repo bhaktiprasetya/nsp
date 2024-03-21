@@ -1,9 +1,10 @@
-﻿using System;
+﻿using NSP.Commons.Models;
+using System;
 using Toyota.Common.Download;
 
 namespace NSP.Models.Common.LogMonitoring
 {
-    public class LogHeader
+    public class LogHeader : BaseModel
     {
         //
         public string processId { get; set; }

@@ -40,7 +40,7 @@ namespace NSP.Controllers.Common
         [ValidateExtraPayload]
         public ActionResult Search(SystemMasterMaintenance param)
         {
-            int page = param.page, pageSize = param.pageSize;
+            int page = param.CurrentPage, pageSize = param.RowsPerPage;
             if (ModelState.IsValid)
             {
                 List<string> ErrorMessages = new List<string>();
@@ -92,12 +92,12 @@ namespace NSP.Controllers.Common
                 {
                     obj.SYSTEM_TYPE = obj.SYSTEM_TYPE.Trim();
                     obj.SYSTEM_CD = obj.SYSTEM_CD.Trim();
-                    
+
 
                     string result = SystemMasterMaintenanceRepository.Instance.SaveAdd(obj, GetCurrentUsername());
                     if (result == "SUCCESS")
                     {
-                        return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data"}));
+                        return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
                     }
                     else
                     {
@@ -126,10 +126,10 @@ namespace NSP.Controllers.Common
             if (ModelState.IsValid)
             {
                 try
-                {                   
-                        SystemMasterMaintenanceRepository.Instance.SaveEdit(obj, GetCurrentUsername());
-                        return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
-         
+                {
+                    SystemMasterMaintenanceRepository.Instance.SaveEdit(obj, GetCurrentUsername());
+                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+
                 }
                 catch (Exception ex)
                 {

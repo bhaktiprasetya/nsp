@@ -48,12 +48,13 @@
                 locale: {
                     applyLabel: 'Apply',
                     cancelLabel: 'Cancel',
-                    format: 'DD-MMM-YYYY'
+                    //format: 'DD-MMM-YYYY'
+                    format: 'YYYY-MM-DD'
                 }
             })
 
             $(obj).on('apply.daterangepicker', function (ev, picker) {
-                $(this).val(picker.startDate.format('DD-MMM-YYYY') + ' to ' + picker.endDate.format('DD-MMM-YYYY'));
+                $(this).val(picker.startDate.format('YYYY-MM-DD') + ' to ' + picker.endDate.format('YYYY-MM-DD'));
             });
 
             $(obj).on('cancel.daterangepicker', function (ev, picker) {
@@ -83,7 +84,8 @@
                 autoApply: true,
                 timePicker: false,
                 locale: {
-                    format: 'DD-MMM-YYYY'
+                    //format: 'DD-MMM-YYYY
+                    format: 'YYYY-MM-DD'
                 }
             },
                 function (start, end, label) {
@@ -174,7 +176,7 @@
             $('.chosen-select[data-enabled*="VIEW"]').prop('disabled', false).trigger('chosen:updated');
         },
 
-        doSearch: function (url, page, dataName, dataSort, dataFilter) {
+        doSearch: function (url, page, dataName, afterComplete) {
             $.messagepanel.close();
             if (typeof dataName == 'undefined') {
                 dataName = '';
@@ -183,10 +185,8 @@
             $('._search' + dataName).each(function (i, obj) {
                 searchParameter[$(obj).data('name')] = $(obj).val();
             });
-            searchParameter['page'] = page;
-            searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
-            searchParameter['dataSort'] = dataSort;
-            searchParameter['dataFilter'] = dataFilter;
+            searchParameter['CurrentPage'] = page;
+            searchParameter['RowsPerPage'] = $('.page-size' + dataName).val() || 10;
             var headers = {};
             headers['__RequestVerificationToken'] = doGetToken();
 
@@ -218,6 +218,9 @@
                        
                     }
                    
+                },
+                complete: function (result) {
+                    afterComplete();
                 }
             });
 
@@ -232,8 +235,8 @@
             $('._search' + dataName).each(function (i, obj) {
                 searchParameter[$(obj).data('name')] = $(obj).val();
             });
-            searchParameter['page'] = page;
-            searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
+            searchParameter['CurrentPage'] = page;
+            searchParameter['RowsPerPage'] = $('.page-size' + dataName).val() || 10;
             searchParameter['dataSort'] = dataSort;
             searchParameter['dataFilter'] = dataFilter;
             var headers = {};

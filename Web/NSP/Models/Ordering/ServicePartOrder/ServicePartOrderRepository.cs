@@ -1,0 +1,137 @@
+﻿using System.Collections.Generic;
+using Toyota.Common.Database;
+using Toyota.Common.Web.Platform;
+
+namespace NSP.Models.Ordering.ServicePartOrder
+{
+    public class ServicePartOrderRepository
+    {
+        #region Singleton
+        private static readonly ServicePartOrderRepository instance = new ServicePartOrderRepository();
+        static ServicePartOrderRepository()
+        {
+
+        }
+        private ServicePartOrderRepository()
+        {
+
+        }
+        public static ServicePartOrderRepository Instance
+        {
+            get
+            {
+                return instance;
+            }
+        }
+        #endregion
+
+        public IList<ServicePartOrder> Search(ServicePartOrderSearch param, long rowStart, long pageSize)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IList<ServicePartOrder> Result;
+            try
+            {
+                if (param.SearchType == "H")
+                {
+                    dynamic args = new
+                    {
+                        param.SUPPLIER_CD,
+                        param.SUB_SUPPLIER_CD,
+                        param.DOCK_CD,
+                        param.ORDER_TYPE,
+                        param.MANIFEST_NO,
+                        param.ORDER_DT_FR,
+                        param.ORDER_DT_TO,
+                        param.PO_NO,
+                        param.STATUS,
+                        RowStart = rowStart,
+                        PageSize = pageSize
+
+                    };
+
+                    Result = db.Fetch<ServicePartOrderHeader>("Ordering/ServicePartOrder/SearchHeader", args);
+                }
+                else if (param.SearchType == "D")
+                {
+                    dynamic args = new
+                    {
+                        param.SUPPLIER_CD,
+                        param.SUB_SUPPLIER_CD,
+                        param.DOCK_CD,
+                        param.ORDER_TYPE,
+                        param.MANIFEST_NO,
+                        param.PART_NO,
+                        param.ORDER_DT_FR,
+                        param.ORDER_DT_TO,
+                        param.PO_NO,
+                        RowStart = rowStart,
+                        PageSize = pageSize
+                    };
+
+                    Result = db.Fetch<ServicePartOrder>("Ordering/ServicePartOrder/SearchDetail", args);
+                }
+                else
+                {
+                    Result = new List<ServicePartOrder>();
+                }
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
+        public int Count(ServicePartOrderSearch param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            int result;
+            try
+            {
+                if (param.SearchType == "H")
+                {
+                    result = db.SingleOrDefault<int>("Ordering/ServicePartOrder/CountHeader",
+                   new
+                   {
+                       param.SUPPLIER_CD,
+                       param.SUB_SUPPLIER_CD,
+                       param.DOCK_CD,
+                       param.ORDER_TYPE,
+                       param.MANIFEST_NO,
+                       param.ORDER_DT_FR,
+                       param.ORDER_DT_TO,
+                       param.PO_NO,
+                       param.STATUS
+                   });
+                }
+                else if (param.SearchType == "D")
+                {
+                    result = db.SingleOrDefault<int>("Ordering/ServicePartOrder/CountDetail",
+                   new
+                   {
+                       param.SUPPLIER_CD,
+                       param.SUB_SUPPLIER_CD,
+                       param.DOCK_CD,
+                       param.ORDER_TYPE,
+                       param.MANIFEST_NO,
+                       param.PART_NO,
+                       param.ORDER_DT_FR,
+                       param.ORDER_DT_TO,
+                       param.PO_NO
+                   });
+                }
+                else
+                {
+                    result = 0;
+                }
+            }
+            finally
+            {
+                db.Close();
+            }
+            return result;
+        }
+
+
+    }
+}

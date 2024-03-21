@@ -56,8 +56,8 @@
         public const string DBContextODB = "ODB";
         public const string DBContextSurrounding = "ORACLE";
 
-        public const string FormatDate = "dd-MMM-yyyy";
-        public const string FormatDateTime = "dd-MMM-yyyy HH:mm:ss";
+        public const string FormatDate = "yyyy-MM-dd";
+        public const string FormatDateTime = "yyyy-MM-dd HH:mm:ss";
         public const string FormatAmount = "###,##0.00";
 
         public const string MaxTimeOut = "1800";
