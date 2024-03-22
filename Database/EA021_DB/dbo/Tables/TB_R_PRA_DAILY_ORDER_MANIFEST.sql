@@ -6,7 +6,7 @@
     [SUB_SUPP_PLANT]          VARCHAR (1)   NULL,
     [SUPPLIER_NAME]           VARCHAR (50)  NULL,
     [PO_NO]                   VARCHAR (20)  NOT NULL,
-    [PO_DATE]                 DATETIME      NULL,
+    [PO_DT]                   DATETIME      NULL,
     [MANIFEST_NO]             VARCHAR (20)  NOT NULL,
     [MAKER_CODE]              VARCHAR (20)  NULL,
     [PO_TRANSPORT_CD]         VARCHAR (20)  NULL,
@@ -42,13 +42,15 @@
     [DOWNLOADED_BY]           VARCHAR (20)  NULL,
     [DOWNLOADED_DT]           DATETIME      NULL,
     [SEND_PO_ADM_FLAG]        VARCHAR (2)   NULL,
-    [SEND_PO_ADM_DATE]        DATETIME      NULL,
+    [SEND_PO_ADM_DT]          DATETIME      NULL,
     [CREATED_BY]              VARCHAR (20)  NOT NULL,
     [CREATED_DT]              DATETIME      NOT NULL,
     [CHANGED_BY]              VARCHAR (20)  NULL,
     [CHANGED_DT]              DATETIME      NULL,
     CONSTRAINT [TB_R_PRA_DAILY_ORDER_MANIFEST_PK] PRIMARY KEY CLUSTERED ([PO_NO] ASC)
 );
+
+
 
 
 

@@ -7,7 +7,7 @@
     [MANIFEST_ITEM]       NUMERIC (18) NOT NULL,
     [CASE_NO]             VARCHAR (9)  NOT NULL,
     [ASN_NO]              VARCHAR (15) NOT NULL,
-    [ASN_DATE]            DATETIME     NOT NULL,
+    [ASN_DT]              DATETIME     NOT NULL,
     [PART_NO]             VARCHAR (20) NOT NULL,
     [PART_NAME]           VARCHAR (50) NOT NULL,
     [PO_QTY]              NUMERIC (18) NOT NULL,
@@ -38,4 +38,6 @@
     [CHANGED_DT]          DATETIME     NULL,
     CONSTRAINT [TB_R_DAILY_ORDER_PART_PK] PRIMARY KEY CLUSTERED ([PO_NO] ASC, [PO_ITEM] ASC, [SUB_MANIFEST_NO] ASC, [CASE_NO] ASC)
 );
+
+
 

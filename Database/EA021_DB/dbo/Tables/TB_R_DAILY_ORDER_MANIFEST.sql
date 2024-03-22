@@ -8,8 +8,8 @@
     [PO_NO]                   VARCHAR (20) NOT NULL,
     [ASN_NO]                  VARCHAR (15) NOT NULL,
     [INVOICE_NO]              VARCHAR (15) NOT NULL,
-    [PO_DATE]                 DATETIME     NOT NULL,
-    [ASN_DATE]                DATETIME     NOT NULL,
+    [PO_DT]                   DATETIME     NOT NULL,
+    [ASN_DT]                  DATETIME     NOT NULL,
     [SUB_MANIFEST_NO]         VARCHAR (20) NOT NULL,
     [MANIFEST_NO]             VARCHAR (16) NOT NULL,
     [MAKER_CODE]              VARCHAR (20) NULL,
@@ -43,9 +43,9 @@
     [STATUS]                  VARCHAR (3)  NOT NULL,
     [REMARK]                  VARCHAR (20) NULL,
     [SEND_ASN_FLAG]           VARCHAR (3)  NULL,
-    [SEND_ASN_DATE]           DATETIME     NULL,
+    [SEND_ASN_DT]             DATETIME     NULL,
     [SEND_GR_ADM_FLAG]        VARCHAR (3)  NULL,
-    [SEND_GR_ADM_DATE]        DATETIME     NULL,
+    [SEND_GR_ADM_DT]          DATETIME     NULL,
     [MANIFEST_LAST_SEQ]       VARCHAR (2)  NULL,
     [CREATED_BY]              VARCHAR (20) NOT NULL,
     [CREATED_DT]              DATETIME     NOT NULL,
@@ -53,4 +53,6 @@
     [CHANGED_DT]              DATETIME     NULL,
     CONSTRAINT [TB_R_DAILY_ORDER_MANIFEST_PK] PRIMARY KEY CLUSTERED ([PO_NO] ASC, [SUB_MANIFEST_NO] ASC)
 );
+
+
 
