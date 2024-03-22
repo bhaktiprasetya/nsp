@@ -1,4 +1,5 @@
 ﻿using NPOI.SS.UserModel;
+using NSP.Common.ExceptionHandler;
 using NSP.Models.Common;
 using NSP.Models.Common.LogMonitoring;
 using System;
@@ -203,12 +204,21 @@ namespace NSP.Controllers.Common
             List<string> ErrorMessages = new List<string>();
             if (!ModelState.IsValid)
             {
+                bool propertyNotExists = false;
                 foreach (ModelState modelState in ViewData.ModelState.Values)
                 {
                     foreach (ModelError error in modelState.Errors)
                     {
                         ErrorMessages.Add(error.ErrorMessage);
+                        if (error.ErrorMessage.Contains("extra properties that are not allowed"))
+                        {
+                            propertyNotExists = true;
+                        }
                     }
+                }
+                if (propertyNotExists)
+                {
+                    throw new RefererException();
                 }
             }
             Response.StatusCode = 400;

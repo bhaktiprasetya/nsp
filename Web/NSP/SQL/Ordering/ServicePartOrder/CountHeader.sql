@@ -13,25 +13,28 @@ WHERE A.PO_DT BETWEEN @ORDER_DT_FR
 		OR (
 			A.SUB_SUPP_CD = LEFT(@SUPPLIER_CD, 4)
 			AND A.SUB_SUPP_PLANT = RIGHT(@SUPPLIER_CD, 1)
-			)
+			)	
+		)
+	AND (ISNULL(@COMPANY_CD,'') = '' OR B.SUPPLIER_CD = @COMPANY_CD)
+	AND (
+		ISNULL(@PO_NO, '') = ''
+		OR EXISTS (SELECT NULL FROM STRING_SPLIT(@PO_NO, ';') s
+				WHERE A.PO_NO LIKE '%' + s.VALUE + '%')
+		--OR A.PO_NO LIKE '%' + TRIM(@PO_NO) + '%'
 		)
 	AND (
-		ISNULL(A.PO_NO, '') = ''
-		OR A.PO_NO LIKE '%' + TRIM(@PO_NO) + '%'
-		)
-	AND (
-		ISNULL(A.MANIFEST_NO, '') = ''
+		ISNULL(@MANIFEST_NO, '') = ''
 		OR A.MANIFEST_NO LIKE '%' + TRIM(@MANIFEST_NO) + '%'
 		)
 	AND (
-		ISNULL(A.ORDER_TYPE, '') = ''
+		ISNULL(@ORDER_TYPE, '') = ''
 		OR A.ORDER_TYPE LIKE '%' + @ORDER_TYPE + '%'
 		)
 	AND (
-		ISNULL(A.DOCK_CD, '') = ''
+		ISNULL(@DOCK_CD, '') = ''
 		OR A.DOCK_CD = @DOCK_CD
 		)
 	AND (
-		ISNULL(A.STATUS, '') = ''
+		ISNULL(@STATUS, '') = ''
 		OR A.STATUS = @STATUS
 		)

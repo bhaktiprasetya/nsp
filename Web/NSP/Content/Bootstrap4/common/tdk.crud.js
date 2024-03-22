@@ -183,7 +183,14 @@
             }
             var searchParameter = {};
             $('._search' + dataName).each(function (i, obj) {
-                searchParameter[$(obj).data('name')] = $(obj).val();
+                if ($(obj).attr('type') != 'radio') {
+                    searchParameter[$(obj).data('name')] = $(obj).val();
+                } else {
+                    if ($(obj).is(":checked")) { // check if the radio is checked
+                        searchParameter[$(obj).data('name')] = $(obj).val(); // retrieve the value
+                    }
+                }
+
             });
             searchParameter['CurrentPage'] = page;
             searchParameter['RowsPerPage'] = $('.page-size' + dataName).val() || 10;
@@ -233,7 +240,14 @@
             }
             var searchParameter = {};
             $('._search' + dataName).each(function (i, obj) {
-                searchParameter[$(obj).data('name')] = $(obj).val();
+                if ($(obj).attr('type') != 'radio') {
+                    searchParameter[$(obj).data('name')] = $(obj).val();
+                } else {
+                    if ($(obj).is(":checked")) { // check if the radio is checked
+                        searchParameter[$(obj).data('name')]  = $(obj).val(); // retrieve the value
+                    }
+                }
+ 
             });
             searchParameter['CurrentPage'] = page;
             searchParameter['RowsPerPage'] = $('.page-size' + dataName).val() || 10;

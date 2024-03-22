@@ -25,7 +25,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
         }
         #endregion
 
-        public IList<ServicePartOrder> Search(ServicePartOrderSearch param, long rowStart, long pageSize)
+        public IList<ServicePartOrder> Search(ServicePartOrderSearch param, long rowStart, long rowEnd)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
             IList<ServicePartOrder> Result;
@@ -44,12 +44,13 @@ namespace NSP.Models.Ordering.ServicePartOrder
                         param.ORDER_DT_TO,
                         param.PO_NO,
                         param.STATUS,
+                        param.COMPANY_CD,
                         RowStart = rowStart,
-                        PageSize = pageSize
+                        RowEnd = rowEnd
 
                     };
 
-                    Result = db.Fetch<ServicePartOrderHeader>("Ordering/ServicePartOrder/SearchHeader", args);
+                    Result = db.Fetch<ServicePartOrder>("Ordering/ServicePartOrder/SearchHeader", args);
                 }
                 else if (param.SearchType == "D")
                 {
@@ -64,8 +65,9 @@ namespace NSP.Models.Ordering.ServicePartOrder
                         param.ORDER_DT_FR,
                         param.ORDER_DT_TO,
                         param.PO_NO,
+                        param.COMPANY_CD,
                         RowStart = rowStart,
-                        PageSize = pageSize
+                        RowEnd = rowEnd
                     };
 
                     Result = db.Fetch<ServicePartOrder>("Ordering/ServicePartOrder/SearchDetail", args);
@@ -101,6 +103,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
                        param.ORDER_DT_FR,
                        param.ORDER_DT_TO,
                        param.PO_NO,
+                       param.COMPANY_CD,
                        param.STATUS
                    });
                 }
@@ -117,6 +120,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
                        param.PART_NO,
                        param.ORDER_DT_FR,
                        param.ORDER_DT_TO,
+                       param.COMPANY_CD,
                        param.PO_NO
                    });
                 }

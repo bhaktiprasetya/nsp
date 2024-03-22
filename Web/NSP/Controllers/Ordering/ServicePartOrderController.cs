@@ -11,6 +11,7 @@ using System.Drawing.Printing;
 using System.IO;
 using System.Linq;
 using System.Web.Mvc;
+using System.Windows.Forms;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
 using Toyota.Common.Web.Platform;
@@ -52,11 +53,11 @@ namespace NSP.Controllers.Ordering
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
-                string SuppCdFilter = "";
+                
 
                 if (!UserName.Contains("admin") && Company != "1000")
                 {
-                    SuppCdFilter = LookupRepository.Instance.GetSupplierSap(Company.ToString());
+                    param.COMPANY_CD = Company;
                 }
 
                 bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
@@ -69,8 +70,14 @@ namespace NSP.Controllers.Ordering
                 }
                 else
                 {
-
-                    List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
+                    string[] OrderDtFtTo = param.ORDER_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                           .Select(value => value.Trim())
+                           .ToArray();
+                    param.ORDER_DT_FR = OrderDtFtTo[0];
+                    param.ORDER_DT_TO = OrderDtFtTo[1];
+                    //List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
+                    List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+                    
                     ViewData["Header"] = data;
                     int count = ServicePartOrderRepository.Instance.Count(param);
                     ViewData["Paging"] = new PagingModel(count, page, pageSize);
@@ -86,15 +93,7 @@ namespace NSP.Controllers.Ordering
             else
             {
                 return ShowErrorMessages();
-                /*List<string> ErrorMessages = new List<string>();
-                foreach (ModelState modelState in ViewData.ModelState.Values)
-                {
-                    foreach (ModelError error in modelState.Errors)
-                    {
-                        ErrorMessages.Add(error.ErrorMessage);
-                    }
-                }
-                throw new RefererException();*/
+                
             }
         }
 
@@ -105,15 +104,32 @@ namespace NSP.Controllers.Ordering
 
         public ActionResult Download(ServicePartOrderSearch param)
         {
+            
             try
             {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+
+
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
+
+                string[] OrderDtFtTo = param.ORDER_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                           .Select(value => value.Trim())
+                           .ToArray();
+                param.ORDER_DT_FR = OrderDtFtTo[0];
+                param.ORDER_DT_TO = OrderDtFtTo[1];
+
                 DownloadConfig downloadConfig = new DownloadConfig();
 
 
                 if (param.SearchType == "H")
                 {
 
-                    downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "" });
+                    downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "No" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 2, ColumnDbField = "SUPPLIER_CD", ColumnHeader = "Supplier Code" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 3, ColumnDbField = "SUB_SUPP_CD", ColumnHeader = "Sub Supplier Code" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 4, ColumnDbField = "SUPPLIER_NAME", ColumnHeader = "Supplier Name" });
@@ -141,6 +157,7 @@ namespace NSP.Controllers.Ordering
                         param.ORDER_DT_FR,
                         param.ORDER_DT_TO,
                         param.PO_NO,
+                        param.COMPANY_CD,
                         param.STATUS
 
                     };
@@ -158,6 +175,7 @@ namespace NSP.Controllers.Ordering
                 }
                 else
                 {
+                    downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "No" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 2, ColumnDbField = "SUPPLIER_CD", ColumnHeader = "Supplier" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 3, ColumnDbField = "SUB_SUPP_CD", ColumnHeader = "Sub Supplier" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 4, ColumnDbField = "PO_NO", ColumnHeader = "Po No" });
@@ -173,7 +191,7 @@ namespace NSP.Controllers.Ordering
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "SUB_MANIFEST_NO", ColumnHeader = "Sub Manifest No" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "ASN_NO", ColumnHeader = "ASN No" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "CASE_NO", ColumnHeader = "Case No" });
-                    downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "PALLATIZED_CD", ColumnHeader = "Palletize Code" });
+                    downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "DELIVERY_DT", ColumnHeader = "Delivery Date" });
                     downloadConfig.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "RECEIVED_DT", ColumnHeader = "Received Date" });
 
@@ -188,6 +206,7 @@ namespace NSP.Controllers.Ordering
                         param.PART_NO,
                         param.ORDER_DT_FR,
                         param.ORDER_DT_TO,
+                        param.COMPANY_CD,
                         param.PO_NO
 
                     };

@@ -46,10 +46,13 @@
                         $("._header").hide();
                         $("._detail").show();
                     }
+
+                $('#dynamic-table tbody').empty();
                 });
 
             $("#rbSearchTypeH").prop("checked", true).trigger("click");;
             //$("#rbSearchTypeH").checked();
+            
         })
 
         function doCheck(data) {

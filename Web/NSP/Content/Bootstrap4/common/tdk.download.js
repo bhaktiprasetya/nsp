@@ -18,9 +18,16 @@
       }
 
       var searchParameter = {};
-      $('._search' + $settings.dataName).each(function (i, obj) {
-        searchParameter[$(obj).data('name')] = $(obj).val();
-      });
+          $('._search' + $settings.dataName).each(function (i, obj) {
+                if ($(obj).attr('type') != 'radio') {
+                    searchParameter[$(obj).data('name')] = $(obj).val();
+                } else {
+                    if ($(obj).is(":checked")) { // check if the radio is checked
+                        searchParameter[$(obj).data('name')] = $(obj).val(); // retrieve the value
+                    }
+                }
+
+            });
 
       var downloadConfig = {};
       var header = {};

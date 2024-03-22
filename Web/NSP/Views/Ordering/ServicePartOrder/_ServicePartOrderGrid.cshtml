@@ -62,14 +62,15 @@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Receive Qty</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Remain Qty</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Sub Manifest No</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ASN No</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Case No</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ASN No</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Case No</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Palletize Code</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Delivery Date</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Order Date</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">ETD Ori</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Receive Complete Date</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Status</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Delivery Date</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">RCV Date</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Order Date</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">ETD Ori</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Receive Complete Date</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Status</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Action</th>
                     </tr>
                     
@@ -96,10 +97,10 @@
                                            onclick="doCheck(this)" />
                                 </td>
 
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.SUPPLIER_CD
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.SUB_SUPP_CD
                                 </td>
 
@@ -107,10 +108,10 @@
                                     @item.SUPPLIER_NAME
                                 </td>
 
-                                <td class="text-left" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.PO_NO
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.MANIFEST_NO
                                 </td>
                                 <td class="text-left _detail" style="word-wrap: break-word; width: 65px">
@@ -141,19 +142,19 @@
                                 <td class="text-right" style="word-wrap: break-word; width: 100px">
                                     @item.REMAIN_QTY
                                 </td>
-                                <td class="text-left _detail" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
                                     @item.SUB_MANIFEST_NO
                                 </td>
-                                <td class="text-left _detail" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left _detail" style="word-wrap: break-word; width: 100px">
                                     @item.ASN_NO
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
                                     @item.CASE_NO
                                 </td>
                                 <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
-                                    @item.PALETIZE_CD
+                                    @item.PALLETIZE_CD
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
                                     @if (item.DELIVERY_DT != null)
                                     {
                                         @Convert.ToDateTime(item.DELIVERY_DT).ToString(CommonDate);
@@ -163,7 +164,17 @@
                                         @item.DELIVERY_DT;
                                     }
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                    @if (item.RECEIVED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.RECEIVED_DT).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.RECEIVED_DT;
+                                    }
+                                </td>
+                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
                                     @if (item.PO_DT != null)
                                     {
                                         @Convert.ToDateTime(item.PO_DT).ToString(CommonDate);
@@ -173,7 +184,7 @@
                                         @item.PO_DT;
                                     }
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
                                     @if (item.DELIVERY_DT != null)
                                     {
                                         @Convert.ToDateTime(item.DELIVERY_DT).ToString(CommonDate);
@@ -183,7 +194,7 @@
                                         @item.DELIVERY_DT;
                                     }
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
                                     @if (item.DELIVERY_DT_ACTUAL != null)
                                     {
                                         @Convert.ToDateTime(item.DELIVERY_DT_ACTUAL).ToString(CommonDate);
@@ -193,19 +204,19 @@
                                         @item.DELIVERY_DT_ACTUAL;
                                     }
                                 </td>
-                                <td class="text-left _header" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left _header" style="word-wrap: break-word; width: 100px">
                                     @item.STATUS
                                 </td>
-                                <td style="width: 65px" class="actBtnGrid">
+                                <td style="width: 65px" class="actBtnGrid _header">
                                     <div class="actBtnDownload text-center">
 
                                         <button type="button" class="btn btn-primary btn-std" id="btnDownloadGrid" cb="cb-@i" onclick="javascript: doDownloadGrid(this)">
                                             <i class="fas fa-download"></i>
                                         </button>
                                     </div>
-                                    
+
                                 </td>
-   
+
 
                             </tr>
                             i++;
