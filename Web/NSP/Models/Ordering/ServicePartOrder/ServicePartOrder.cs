@@ -37,6 +37,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
 
     public class ServicePartOrder : ServicePartOrderHeader
     {
+        public string SearchType { get; set; }
         public string SEQ_NO { get; set; }
         public string PO_NO { get; set; }
         public string MANIFEST_NO { get; set; }

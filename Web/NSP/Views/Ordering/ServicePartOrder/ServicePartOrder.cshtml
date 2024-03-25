@@ -23,7 +23,7 @@
     <style type="text/css">
 
         input[type=radio] {
-            transform: scale(1.5);
+            transform: scale(1.3);
         }
     </style>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
@@ -48,11 +48,13 @@
                     }
 
                 $('#dynamic-table tbody').empty();
+
+                $("#btnDownload").hide();
                 });
 
             $("#rbSearchTypeH").prop("checked", true).trigger("click");;
             //$("#rbSearchTypeH").checked();
-            
+
         })
 
         function doCheck(data) {
@@ -94,14 +96,52 @@
         }
 
         function doDownload() {
-            var options = {};
-            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Ordering.ServicePartOrderController._Download, "", null)'
-            options.searchFormId = 'searchForm';
-            options.gridId = 'tblDetail';
-            options.dataName = '';
+            var download_parameter = {};
+            if ($(".grid-checkbox-body:checked").length == 0) {
+                //$.messagepanel.show("MVISSTD008E:At least one record should be selected for delete operation");
+                var options = {};
+                options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Ordering.ServicePartOrderController._Download, "", null)'
+                options.searchFormId = 'searchForm';
+                options.gridId = 'tblDetail';
+                options.dataName = '';
 
-            $.download.doDownload(
-                options);
+                $.download.doDownload(
+                    options);
+            } else {
+                var downloadKeys = [];
+                var params = '';
+                $(".grid-checkbox-body").each(function (i, obj) {
+                    if (obj.id != null && obj.id.length > 0 && obj.checked) {
+                        var downloadKey = {};
+                        var data = $(obj).data();
+                        for (var key in data) {
+                            downloadKey[key] = data[key];
+                           
+                        }
+                        params += data['po_no'] + ';' + data['manifest_item'] + '|';
+                        downloadKeys.push(downloadKey);
+                    }
+                });
+                download_parameter['Param'] = params;
+                download_parameter['SearchType'] = $('input[type=radio][name=SearchType]:checked').val();
+                $.disable_enable_button.disable();
+                $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Ordering.ServicePartOrderController._DownloadCheck, "", null)',
+                    {
+                        data: download_parameter,
+                        httpMethod: "POST",
+                        successCallback: function (status) {
+                            $.disable_enable_button.enable();
+
+                        },
+                        failCallback: function (status) {
+                            $.disable_enable_button.enable();
+                            $("#messageContainer").empty();
+                            $("#messageContainer").html(status);
+                        }
+                    });
+
+                $.disable_enable_button.enable();
+            }
 
         }
 

@@ -5,8 +5,8 @@
         public const string DATE_FORMAT = "dd.MM.yyyy";
 
         //Change to ICS, currenty sales
-        public const string MSLSSTD060E = "MVISSTD035E: Invalid length for {0}. It should be {1} digits.";
-        public const string MCSTSTD004E = "MVISSTD010E: {0} should not be empty";
+        public const string MSLSSTD060E = "MNSPSTD035E: Invalid length for {0}. It should be {1} digits.";
+        public const string MCSTSTD004E = "MNSPSTD010E: {0} should not be empty";
         public const string MSLSSTD062E = "MSLSSTD062E: Invalid format for {0}. The format must be {1}";
         public const string MSLSSTD040E = "MSLSSTD040E: Date From must be older than Date To";
         //End
