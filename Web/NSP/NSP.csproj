@@ -265,6 +265,7 @@
     <Compile Include="Common\Validation\StringDateLessThan.cs" />
     <Compile Include="Common\Validation\ValidateSpecialCharacter.cs" />
     <Compile Include="Common\Validation\ValidateExtraPayloadAttribute.cs" />
+    <Compile Include="Controllers\ASN\DeliveryNoteASNInquiryController.cs" />
     <Compile Include="Controllers\Common\FileController.cs" />
     <Compile Include="Controllers\Common\ErrorHandlerController.cs" />
     <Compile Include="Controllers\Common\SystemMasterMaintenanceController.cs" />
@@ -277,6 +278,8 @@
     <Compile Include="Controllers\Common\LogMonitoringController.cs" />
     <Compile Include="Controllers\Common\MaterialLookupController.cs" />
     <Compile Include="Controllers\Common\MessageController.cs" />
+    <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cs" />
+    <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiryRepository.cs" />
     <Compile Include="Models\Common\AjaxResult.cs" />
     <Compile Include="Models\Common\BaseResult.cs" />
     <Compile Include="Models\Common\ComboboxModel.cs" />
@@ -358,6 +361,10 @@
     <Content Include="Scripts\jquery-3.7.1.min.js" />
     <Content Include="Scripts\jquery-3.7.1.slim.js" />
     <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountDetail.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountHeader.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchDetail.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchHeader.sql" />
     <Content Include="SQL\Common\Login\ReleaseLockLogin.sql" />
     <Content Include="SQL\Common\Login\CheckLockLogin.sql" />
     <Content Include="SQL\Common\FunctionId\GetListFunction.sql" />
@@ -385,6 +392,9 @@
     <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder_Header.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Views\ASN\DeliveryNoteASNInquiry\_DeliveryNoteASNInquiryGrid.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteASNInquiry\_DeliveryNoteASNInquirySearch.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />

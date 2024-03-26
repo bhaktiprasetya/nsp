@@ -1,0 +1,306 @@
+﻿@using NSP.Models.Common
+@using NSP.Models.ASN.DeliveryNoteASNInquiry
+@using NSP.Controllers;
+
+@{
+
+    PagingModel pg = ViewData["Paging"] != null ? (PagingModel)ViewData["Paging"]
+                                                : new PagingModel(0, 1, 10);
+
+    List<DeliveryNoteASN> DataHeader = (List<DeliveryNoteASN>)ViewData["Header"] != null ? (List<DeliveryNoteASN>)ViewData["Header"] : new List<DeliveryNoteASN>();
+
+    string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "yyyy-MM-dd";
+    string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "yyyy-MM-dd";
+}
+<style>
+    #templaterow {
+        display: none;
+    }
+</style>
+<div class="row">
+    <div class="col-12 col-sm-6 col-md-6">
+
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 text-right">
+        <div class="form-group-sm">
+
+           
+            @if (DataHeader.Count > 0)
+            {
+                <button data-rel="tooltip" title="Download files" id="btnDownload" class="btn btn-std btn-warning" onclick="javascript:doDownload()">
+                    <i class="fas fa-download "></i>
+                </button>
+            }
+
+            </div>
+    </div>
+</div>
+<div class="row" style="margin-top:10px">
+    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
+        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+                   data-mobile-responsive="true">
+                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
+                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
+                        <th style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col">
+                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
+                        </th>
+
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ASN No</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Case No</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">PO No</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Manifest No</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Sub Manifest No</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Type</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Supplier </th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Sub Supplier</th>
+                        <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Supplier Name</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Route-Rit</th>
+
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Item No</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Part No</th>
+
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Case Delivered</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Item Delivered</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Qty Delivered</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Case Received</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Item Received</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Qty Received</th>
+
+
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Delivery Date (ADJ)</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Complete Date</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Status</th>
+
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Delivery Qty</th>
+
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Date</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ETD (ORI)</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ETD (ADJ)</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Receive Date</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Created Date</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="col-3 col-sm-3">
+
+                    
+
+                    @if (DataHeader.Count > 0)
+                    {
+                        int i = 0;
+                        foreach (var item in DataHeader)
+                        {
+                            <tr class="removed isrow" id="row-@item.SEQ_NO">
+
+                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
+                                           data-PO_NO="@item.PO_NO" ,
+                                           data-MANIFEST_ITEM="@item.MANIFEST_ITEM"
+                                           data-SearchType="@item.SearchType"
+                                           onclick="doCheck(this)" />
+                                </td>
+
+                                <td class="text-left _detail" style="word-wrap: break-word; width: 100px">
+                                    @item.ASN_NO
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                    @item.CASE_NO
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                    @item.PO_NO
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                    @item.MANIFEST_NO
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                    @item.SUB_MANIFEST_NO
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
+                                    @item.ORDER_TYPE
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SUPPLIER_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SUB_SUPP_CD
+                                </td>
+
+                                <td class="text-left _header" style="word-wrap: break-word; width: 200px">
+                                    @item.SUPPLIER_NAME
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.DOCK_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.ROUTE_RATE
+                                </td>
+                                <td class="text-left _detail" style="word-wrap: break-word; width: 65px">
+                                    @item.MANIFEST_ITEM
+                                </td>
+                                <td class="text-left _detail" style="word-wrap: break-word; width: 100px">
+                                    @item.PART_NO
+                                </td>
+
+                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                    @item.CASE_DELIVERED
+                                </td>
+                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                    @item.ITEM_DELIVERED
+                                </td>
+                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                    @item.QTY_DELIVERED
+                                </td>
+                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                    @item.CASE_RECEIVED
+                                </td>
+                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                    @item.ITEM_RECEIVED
+                                </td>
+                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                    @item.QTY_DELIVERED
+                                </td>
+
+
+
+                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                    @if (item.DELIVERY_DT_ADJUST != null)
+                                    {
+                                        @Convert.ToDateTime(item.DELIVERY_DT_ADJUST).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.DELIVERY_DT_ADJUST;
+                                    }
+                                </td>
+                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                    @if (item.COMPLETE_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.COMPLETE_DT).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.COMPLETE_DT;
+                                    }
+                                </td>
+                                <td class="text-left _header" style="word-wrap: break-word; width: 100px">
+                                    @item.STATUS
+                                </td>
+
+                                <td class="text-right _detail" style="word-wrap: break-word; width: 100px">
+                                    @item.DELIVERY_QTY
+                                </td>
+
+                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                    @if (item.PO_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.PO_DT).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.PO_DT;
+                                    }
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                    @if (item.DELIVERY_DT_ORI != null)
+                                    {
+                                        @Convert.ToDateTime(item.DELIVERY_DT_ORI).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.DELIVERY_DT_ORI;
+                                    }
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                    @if (item.DELIVERY_DT_ADJUST != null)
+                                    {
+                                        @Convert.ToDateTime(item.DELIVERY_DT_ADJUST).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.DELIVERY_DT_ADJUST;
+                                    }
+                                </td>
+
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                    @if (item.DELIVERY_DT_ACTUAL != null)
+                                    {
+                                        @Convert.ToDateTime(item.DELIVERY_DT_ACTUAL).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.DELIVERY_DT_ACTUAL;
+                                    }
+                                </td>
+
+                                <td class="text-center" style="word-wrap: break-word; width: 80px">
+                                    @if (item.CREATED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.CREATED_DT).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.CREATED_DT;
+                                    }
+                                </td>
+                                <td style="width: 65px" class="actBtnGrid _header">
+                                    <div class="actBtnDownload text-center">
+
+                                        <button type="button" class="btn btn-primary btn-std" id="btnDownloadGrid" cb="cb-@i" onclick="javascript: doDownloadGrid(this)">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+
+                                </td>
+
+
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr class="removed text-center">
+                            <td colspan="20"> MNSPSTD006E : No Data Found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+        <div>
+            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+                <tfoot>
+                    <tr>
+                        <td colspan="8">
+                            @Html.Partial("_UIPaging", pg)
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script type="text/javascript">
+  //$("#tScrollBody").scroll(function() {
+  //    $("#tScrollHead").scrollLeft($("#tScrollBody").scrollLeft());
+  //});
+
+
+
+  //$(document).ready(function() {
+  //    //$.crud.doInitElement();
+  //    //$.crud.doInit();
+
+  //})
+
+  
+
+    
+</script>
