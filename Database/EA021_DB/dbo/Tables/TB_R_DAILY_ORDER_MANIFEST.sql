@@ -51,8 +51,19 @@
     [CREATED_DT]              DATETIME     NOT NULL,
     [CHANGED_BY]              VARCHAR (20) NULL,
     [CHANGED_DT]              DATETIME     NULL,
+    [CASE_DELIVERED]          NUMERIC (18) NULL,
+    [ITEM_DELIVERED]          NUMERIC (18) NULL,
+    [QTY_DELIVERED]           NUMERIC (18) NULL,
+    [CASE_RECEIVED]           NUMERIC (18) NULL,
+    [ITEM_RECEIVED]           NUMERIC (18) NULL,
+    [QTY_RECEIVED]            NUMERIC (18) NULL,
+    [COMPLETE_DT]             DATETIME     NULL,
     CONSTRAINT [TB_R_DAILY_ORDER_MANIFEST_PK] PRIMARY KEY CLUSTERED ([PO_NO] ASC, [SUB_MANIFEST_NO] ASC)
 );
+
+
+
+
 
 
 

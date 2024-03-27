@@ -22,7 +22,7 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
         [DisplayName("Created Date From/To")]
         [ConditionalAttribute(new string[] { "Search" }, typeof(Mandatory))]
         [ConditionalAttribute(new string[] { "Download" }, typeof(Mandatory))]
-        public string CREATED_DT { get; set; }
+        public string _CREATED_DT { get; set; }
         public string CREATED_DT_FR { get; set; }
         public string CREATED_DT_TO { get; set; }
         [DisplayName("ETD From/To")]
@@ -69,6 +69,6 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
         public string PO_DT { get; set; }
         public string PART_NO { get; set; }
         public string RECEIVED_DT { get; set; }
-        public string CREATED_DT { get; set; }
+        public string _CREATED_DT { get; set; }
     }
 }

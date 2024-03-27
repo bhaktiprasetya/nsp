@@ -69,7 +69,7 @@ namespace NSP.Controllers.ASN
                 }
                 else
                 {
-                    string[] CreatedDtFtTo = param.CREATED_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                    string[] CreatedDtFtTo = param._CREATED_DT.Split(new[] { "to" }, StringSplitOptions.None)
                            .Select(value => value.Trim())
                            .ToArray();
                     param.CREATED_DT_FR = CreatedDtFtTo[0];
@@ -92,7 +92,7 @@ namespace NSP.Controllers.ASN
                     //Session["Header"] = ViewData["Header"];
                     //Session["Paging"] = ViewData["Paging"];
 
-                    return PartialView("_ServicePartOrderGrid");
+                    return PartialView("_DeliveryNoteASNInquiryGrid");
                 }
             }
             else

@@ -88,7 +88,6 @@
     <Build Include="dbo\Tables\TB_R_PRA_DAILY_ORDER_MANIFEST.sql" />
     <Build Include="dbo\Tables\TB_M_SUPPLIER.sql" />
     <Build Include="dbo\Tables\TB_M_SUB_SUPPLIER.sql" />
-    <Build Include="dbo\Tables\TB_M_PALLET_CODE.sql" />
     <Build Include="dbo\Tables\TB_R_PRA_DAILY_ORDER_KANBAN.sql" />
     <Build Include="dbo\Tables\TB_R_DAILY_ORDER_PART.sql" />
     <Build Include="dbo\Tables\TB_R_DAILY_ORDER_MANIFEST.sql" />

@@ -80,7 +80,7 @@
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ETD (ORI)</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ETD (ADJ)</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Receive Date</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Created Date</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Created Date</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Action</th>
                     </tr>
                 </thead>
@@ -193,7 +193,7 @@
                                     @item.DELIVERY_QTY
                                 </td>
 
-                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
                                     @if (item.PO_DT != null)
                                     {
                                         @Convert.ToDateTime(item.PO_DT).ToString(CommonDate);
@@ -235,14 +235,14 @@
                                     }
                                 </td>
 
-                                <td class="text-center" style="word-wrap: break-word; width: 80px">
-                                    @if (item.CREATED_DT != null)
+                                <td class="text-center" style="word-wrap: break-word; width: 150px">
+                                    @if (item._CREATED_DT != null)
                                     {
-                                        @Convert.ToDateTime(item.CREATED_DT).ToString(CommonDate);
+                                        @Convert.ToDateTime(item._CREATED_DT).ToString(CommonDateTime);
                                     }
                                     else
                                     {
-                                        @item.CREATED_DT;
+                                        @item._CREATED_DT;
                                     }
                                 </td>
                                 <td style="width: 65px" class="actBtnGrid _header">
