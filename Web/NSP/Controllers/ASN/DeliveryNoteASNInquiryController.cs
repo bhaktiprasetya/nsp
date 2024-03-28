@@ -44,6 +44,24 @@ namespace NSP.Controllers.ASN
 
         public DeliveryNoteASNInquiryController()
         {
+            dcHeader.Header.StartRow = 2;
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "No" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 2, ColumnDbField = "SUPPLIER_CD", ColumnHeader = "Supp Cd" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 3, ColumnDbField = "SUB_SUPP_CD", ColumnHeader = "Sub Supp Cd" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 4, ColumnDbField = "SUPPLIER_NAME", ColumnHeader = "Supplier Name" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock Code" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 6, ColumnDbField = "ASN_NO", ColumnHeader = "ASN No" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 7, ColumnDbField = "ROUTE_RATE", ColumnHeader = "Route-Ritt" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "CASE_DELIVERED", ColumnHeader = "Case Delivered" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "ITEM_DELIVERED", ColumnHeader = "Item Delivered" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "QTY_DELIVERED", ColumnHeader = "Qty Delivered" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "CASE_RECEIVED", ColumnHeader = "Case Received" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "ITEM_RECEIVED", ColumnHeader = "Item Received" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "QTY_RECEIVED", ColumnHeader = "Qty Received" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "DELIVERY_DT_ADJUST", ColumnHeader = "Delivery Date (ADJ)" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "COMPLETE_DT", ColumnHeader = "Complete Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "STATUS", ColumnHeader = "Status" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "_CREATED_DT", ColumnHeader = "Created Date" });
 
         }
 
@@ -153,6 +171,7 @@ namespace NSP.Controllers.ASN
                         param.ROUTE_RATE
                     };
                     IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Header.xlsx", "ASN/DeliveryNoteASNInquiry/SearchHeader", true, args);
+                    //IWorkbook wb = download.Download( "ASN/DeliveryNoteASNInquiry/SearchHeader", true, args);
                     return CreateResponse(wb, string.Format("DeliveryNoteASNInquiry_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
                 }
                 else

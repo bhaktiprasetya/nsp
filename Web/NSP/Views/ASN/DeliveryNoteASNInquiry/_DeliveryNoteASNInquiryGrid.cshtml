@@ -57,6 +57,7 @@
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Sub Supplier</th>
                         <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Supplier Name</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">ASN No</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Route-Rit</th>
 
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Item No</th>
@@ -97,13 +98,13 @@
 
                                 <td style="width: 20px" class="text-center grid-checkbox-col">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
-                                           data-PO_NO="@item.PO_NO" ,
+                                           data-MANIFEST_NO="@item.MANIFEST_NO" ,
                                            data-MANIFEST_ITEM="@item.MANIFEST_ITEM"
                                            data-SearchType="@item.SearchType"
                                            onclick="doCheck(this)" />
                                 </td>
 
-                                <td class="text-left _detail" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
                                     @item.ASN_NO
                                 </td>
                                 <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
@@ -133,6 +134,9 @@
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.DOCK_CD
+                                </td>
+                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                    @item.ASN_NO
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.ROUTE_RATE

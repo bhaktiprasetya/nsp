@@ -395,6 +395,9 @@
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\_DeliveryNoteASNInquiryGrid.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\_DeliveryNoteASNInquirySearch.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cshtml" />
+    <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Header.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />
