@@ -1,12 +1,13 @@
-﻿using NSP.Common;
+﻿using NPOI.SS.UserModel;
+using NSP.Common;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.ASN.DeliveryNoteASNInquiry;
 using NSP.Models.Common;
-using Org.BouncyCastle.Asn1.Ocsp;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -39,6 +40,11 @@ namespace NSP.Controllers.ASN
             {
                 throw new RefererException();
             }
+        }
+
+        public DeliveryNoteASNInquiryController()
+        {
+
         }
 
         [HttpPost]
@@ -105,6 +111,125 @@ namespace NSP.Controllers.ASN
         public ActionResult Clear()
         {
             return View();
+        }
+
+        public ActionResult Download(DeliveryNoteASNSearch param)
+        {
+
+            try
+            {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
+                string[] CreatedDtFtTo = param._CREATED_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                           .Select(value => value.Trim())
+                           .ToArray();
+                param.CREATED_DT_FR = CreatedDtFtTo[0];
+                param.CREATED_DT_TO = CreatedDtFtTo[1];
+
+                string[] EtdFrTo = param.ETD.Split(new[] { "to" }, StringSplitOptions.None)
+                       .Select(value => value.Trim())
+                       .ToArray();
+                param.ETD_FR = EtdFrTo[0];
+                param.ETD_TO = EtdFrTo[1];
+                if (param.SearchType == "H")
+                {
+                    StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcHeader);
+                    dynamic args = new
+                    {
+                        param.SUPPLIER_CD,
+                        param.DOCK_CD,
+                        param.ASN_NO,
+                        param.ETD_FR,
+                        param.ETD_TO,
+                        param.CREATED_DT_FR,
+                        param.CREATED_DT_TO,
+                        param.STATUS,
+                        param.COMPANY_CD,
+                        param.ROUTE_RATE
+                    };
+                    IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Header.xlsx", "ASN/DeliveryNoteASNInquiry/SearchHeader", true, args);
+                    return CreateResponse(wb, string.Format("DeliveryNoteASNInquiry_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+                }
+                else
+                {
+                    StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcDetail);
+                    dynamic args = new
+                    {
+                        param.SUPPLIER_CD,
+                        param.DOCK_CD,
+                        param.ASN_NO,
+                        param.ETD_FR,
+                        param.ETD_TO,
+                        param.CREATED_DT_FR,
+                        param.CREATED_DT_TO,
+                        param.REF_NO,
+                        param.SUB_MANIFEST_NO,
+                        param.COMPANY_CD,
+                        param.ROUTE_RATE
+
+                    };
+                    IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Detail.xlsx", "ASN/DeliveryNoteASNInquiry/SearchDetail", true, args);
+                    return CreateResponse(wb, string.Format("DeliveryNoteASNInquiry_Detail_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return ShowErrorMessages(ex.Message);
+            }
+        }
+
+        public ActionResult DownloadCheck(string Param, string SearchType)
+        {
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username;
+            string Company = currentUser.Company.Id;
+            string COMPANY_CD = "";
+
+            if (!UserName.Contains("admin") && Company != "1000")
+            {
+                COMPANY_CD = Company;
+            }
+
+            if (SearchType == "H")
+            {
+                StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcHeader);
+                dynamic args = new
+                {
+                    DATA = Param
+                };
+                IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Header.xlsx", "ASN/DeliveryNoteASNInquiry/SearchHeader", false, args);
+                return CreateResponse(wb, string.Format("DeliveryNoteASNInquiry_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+            }
+            else
+            {
+                StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcDetail);
+                dynamic args = new
+                {
+                    DATA = Param
+                };
+                IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Detail.xlsx", "ASN/DeliveryNoteASNInquiry/SearchDetailCheck", false, args);
+                return CreateResponse(wb, string.Format("DeliveryNoteASNInquiry_Detail_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+            }
+        }
+
+        private ActionResult CreateResponse(IWorkbook wb, string output)
+        {
+            using (var exportData = new MemoryStream())
+            {
+                wb.Write(exportData);
+                //string saveAsFileName = string.Format("ServicePartOrder_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now);
+                byte[] bytes = exportData.ToArray();
+                wb.Close();
+                Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", output);
+            }
         }
 
 
