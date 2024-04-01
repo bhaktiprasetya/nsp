@@ -21,15 +21,15 @@ namespace NSP.Controllers.ASN
     public class DeliveryNoteASNInquiryController : BaseController
     {
 
-        public const String _ServicePartOrder = "/ASN/DeliveryNoteASNInquiry/";
-        public const String _Search = _ServicePartOrder + "Search";
-        public const String _Download = _ServicePartOrder + "Download";
-        public const String _DownloadCheck = _ServicePartOrder + "DownloadCheck";
-        public const String _Clear = _ServicePartOrder + "Clear";
-        public const String _GetMessage = _ServicePartOrder + "GetMessage";
-        public const string _Delete = _ServicePartOrder + "Delete";
-        public const String _SaveAdd = _ServicePartOrder + "SaveAdd";
-        public const string _SaveEdit = _ServicePartOrder + "SaveEdit";
+        public const String _DeliveryNoteASNInquiry = "/ASN/DeliveryNoteASNInquiry/";
+        public const String _Search = _DeliveryNoteASNInquiry + "Search";
+        public const String _Download = _DeliveryNoteASNInquiry + "Download";
+        public const String _DownloadCheck = _DeliveryNoteASNInquiry + "DownloadCheck";
+        public const String _Clear = _DeliveryNoteASNInquiry + "Clear";
+        public const String _GetMessage = _DeliveryNoteASNInquiry + "GetMessage";
+        public const string _Delete = _DeliveryNoteASNInquiry + "Delete";
+        public const String _SaveAdd = _DeliveryNoteASNInquiry + "SaveAdd";
+        public const string _SaveEdit = _DeliveryNoteASNInquiry + "SaveEdit";
         private DownloadConfig dcHeader = new DownloadConfig();
         private DownloadConfig dcDetail = new DownloadConfig();
         protected override void Startup()
