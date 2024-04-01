@@ -126,7 +126,7 @@
                 download_parameter['Param'] = params;
                 download_parameter['SearchType'] = $('input[type=radio][name=SearchType]:checked').val();
                 $.disable_enable_button.disable();
-                $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Ordering.ServicePartOrderController._DownloadCheck, "", null)',
+                $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.ASN.DeliveryNoteASNInquiryController._DownloadCheck, "", null)',
                     {
                         data: download_parameter,
                         httpMethod: "POST",

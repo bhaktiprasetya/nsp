@@ -364,7 +364,9 @@
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountDetail.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountHeader.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchDetail.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchDetailCheck.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchHeader.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchHeaderCheck.sql" />
     <Content Include="SQL\Common\Login\ReleaseLockLogin.sql" />
     <Content Include="SQL\Common\Login\CheckLockLogin.sql" />
     <Content Include="SQL\Common\FunctionId\GetListFunction.sql" />
@@ -396,6 +398,9 @@
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\_DeliveryNoteASNInquirySearch.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cshtml" />
     <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Header.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Detail.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
