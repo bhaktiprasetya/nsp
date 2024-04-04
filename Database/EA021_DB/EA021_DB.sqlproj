@@ -93,5 +93,7 @@
     <Build Include="dbo\Tables\TB_R_DAILY_ORDER_MANIFEST.sql" />
     <Build Include="dbo\Tables\TB_M_PART_MASTER.sql" />
     <Build Include="dbo\Tables\TB_M_DOCK.sql" />
+    <Build Include="dbo\Tables\TB_R_CASE_LABEL_LAST_SEQ.sql" />
+    <Build Include="dbo\Stored Procedures\sp_GenerateCaseLabel.sql" />
   </ItemGroup>
 </Project>
