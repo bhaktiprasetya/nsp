@@ -117,7 +117,7 @@
                         var data = $(obj).data();
                         for (var key in data) {
                             downloadKey[key] = data[key];
-                           
+
                         }
                         params += data['manifest_no'] + ';' + data['manifest_item'] + '|';
                         downloadKeys.push(downloadKey);
@@ -146,6 +146,26 @@
 
         }
 
+        function doDownloadGrid(manifestNo) {
+            download_parameter['ManifestNo'] = manifestNo;
+            $.disable_enable_button.disable();
+                $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Ordering.ServicePartOrderController._DownloadTxt, "", null)',
+                    {
+                        data: download_parameter,
+                        httpMethod: "POST",
+                        successCallback: function (status) {
+                            $.disable_enable_button.enable();
+
+                        },
+                        failCallback: function (status) {
+                            $.disable_enable_button.enable();
+                            $("#messageContainer").empty();
+                            $("#messageContainer").html(status);
+                        }
+                    });
+
+                $.disable_enable_button.enable();
+        }
 
     </script>
 }

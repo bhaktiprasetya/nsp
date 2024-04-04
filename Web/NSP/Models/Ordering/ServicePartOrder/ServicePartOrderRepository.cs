@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using NPOI.SS.Formula.Functions;
+using System.Collections.Generic;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
@@ -134,6 +135,22 @@ namespace NSP.Models.Ordering.ServicePartOrder
                 db.Close();
             }
             return result;
+        }
+
+        public IEnumerable<string> Download(string ManifestNo)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IEnumerable<string> Result;
+            try
+            {
+                Result = db.Query<string>("Ordering/ServicePartOrder/DownloadTxt", new { ManifestNo });
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
         }
 
 

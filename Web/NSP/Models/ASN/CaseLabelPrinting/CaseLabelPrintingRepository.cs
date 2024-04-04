@@ -43,6 +43,31 @@ namespace NSP.Models.ASN.CaseLabelPrinting
 
         }
 
+        public IList<CaseLabelPrinting> Generate(CaseLabelPrintingSearch param, string UserId)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IList<CaseLabelPrinting> Result;
+            try
+            {
+                Result = db.Fetch<CaseLabelPrinting>("ASN/CaseLabelPrinting/Generate", new
+                {
+                    param.SUPPLIER_CD,
+                    param.COMPANY_CD,
+                    param.QTY,
+                    param.PALLETE_CD,
+                    UserId
+                });
+            }
+            finally
+            {
+                db.Close();
+            }
+
+            return Result;
+
+        }
+
+
         public int Count(CaseLabelPrintingSearch param)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();

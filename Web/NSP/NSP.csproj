@@ -175,6 +175,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>Tdk-Lib\TDKUtility.dll</HintPath>
     </Reference>
+    <Reference Include="Telerik.Reporting, Version=17.2.23.1010, Culture=neutral, PublicKeyToken=a9d7983dfcc261be, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Tdk-Lib\Telerik.Reporting.dll</HintPath>
+    </Reference>
     <Reference Include="Toyota.Common">
       <HintPath>Tdk-Lib\Toyota.Common.dll</HintPath>
     </Reference>
@@ -228,6 +232,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>Tdk-Lib\Toyota.Common.Web.UI.Layout.dll</HintPath>
     </Reference>
+    <Reference Include="Zen.Barcode.Core, Version=3.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Zen.Barcode.Core.Code128.3.1.0\lib\net45\Zen.Barcode.Core.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\App_Start\AutoLogoutModule.cs" />
@@ -241,6 +248,7 @@
     <Compile Include="Common\ExceptionHandler\RefererException.cs" />
     <Compile Include="Common\Helpers\BaseRepoHelper.cs" />
     <Compile Include="Common\Helpers\MimeExtensionHelper.cs" />
+    <Compile Include="Common\Helpers\ReportUtil.cs" />
     <Compile Include="Common\Helpers\Util.cs" />
     <Compile Include="Common\IProcessIDProvider.cs" />
     <Compile Include="Common\Models\MobileOutputModel.cs" />
@@ -359,11 +367,15 @@
     <Content Include="Content\Bootstrap4\plugins\jquery\jquery.min.map" />
     <Content Include="Content\Bootstrap4\plugins\jquery\jquery.slim.min.map" />
     <Content Include="Content\Dashboard\Download\dummy.pdf" />
+    <Content Include="Report\Download\.keep" />
+    <Content Include="Report\CaseLabel.trdx" />
+    <Content Include="Report\CaseLabel.trdp" />
     <None Include="Scripts\jquery-3.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.1.js" />
     <Content Include="Scripts\jquery-3.7.1.min.js" />
     <Content Include="Scripts\jquery-3.7.1.slim.js" />
     <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="SQL\ASN\CaseLabelPrinting\Generate.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\Search.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountDetail.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountHeader.sql" />
@@ -3158,6 +3170,9 @@
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar-interaction\main.d.ts" />
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar-timegrid\main.d.ts" />
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar\main.d.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Report\CaseLabel.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

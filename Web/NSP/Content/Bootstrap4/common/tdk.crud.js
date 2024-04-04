@@ -227,7 +227,8 @@
                    
                 },
                 complete: function (result) {
-                    afterComplete();
+                    if (afterComplete && GetType(afterComplete) == "Function")
+                        afterComplete();
                 }
             });
 

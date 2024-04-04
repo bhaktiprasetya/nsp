@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sqlDataSource1" Width="5.846in" Name="Report2" xmlns="http://schemas.telerik.com/reporting/2023/3.0">
+  <Style Visible="True" />
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="EA021DB" SelectCommand="dbo.sp_GenerateCaseLabel" SelectCommandType="StoredProcedure" Name="sqlDataSource1">
+      <Parameters>
+        <SqlDataSourceParameter DbType="AnsiString" Name="@SUPPLIER_CD" />
+        <SqlDataSourceParameter DbType="AnsiString" Name="@DOCK_CD" />
+        <SqlDataSourceParameter DbType="Int32" Name="@QTY" />
+        <SqlDataSourceParameter DbType="AnsiString" Name="@USER_ID" />
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="4.122in" Name="detail">
+      <Style LineWidth="2pt">
+        <BorderStyle Default="Solid" />
+        <BorderWidth Default="2pt" />
+      </Style>
+      <Items>
+        <TextBox Width="1.4in" Height="1.4in" Left="4.1in" Top="1.2in" Value="= Fields.DockCd" CanGrow="False" CanShrink="False" Name="dockCdDataTextBox">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="64pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="5.2in" Height="0.8in" Left="0.3in" Top="0.2in" Value="= Fields.Title" CanGrow="False" CanShrink="False" Name="titleDataTextBox">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Size="24pt" Bold="False" />
+          </Style>
+        </TextBox>
+        <Barcode Width="3.5in" Height="1.4in" Left="0.3in" Top="1.2in" Value="= Fields.CaseNo" Stretch="True" Checksum="True" Name="barcode1">
+          <Style Visible="True" TextAlign="Center" VerticalAlign="Bottom" />
+          <Encoder>
+            <Code128Encoder ShowText="False" />
+          </Encoder>
+        </Barcode>
+        <TextBox Width="3.5in" Height="0.3in" Left="0.3in" Top="2.7in" Value="= Fields.CaseNo" Name="textBox2">
+          <Style>
+            <Font Size="16pt" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.4in" Height="0.2in" Left="0.3in" Top="3.3in" Value="Printed Date &amp; Time: " Name="textBox1">
+          <Style>
+            <Font Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.4in" Height="0.2in" Left="0.3in" Top="3.6in" Value="= Fields.PrintOn" Name="textBox3">
+          <Style>
+            <Font Size="12pt" />
+          </Style>
+        </TextBox>
+      </Items>
+    </DetailSection>
+  </Items>
+  <PageSettings PaperKind="A4" Landscape="True" ColumnCount="2" ColumnSpacing="0in" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="0mm" Right="0mm" Top="0in" Bottom="0mm" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+</Report>

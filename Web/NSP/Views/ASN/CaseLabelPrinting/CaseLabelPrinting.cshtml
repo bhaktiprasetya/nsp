@@ -37,21 +37,55 @@
             $("#btnDownload").hide();
             $.dropdown.getSupplier($("#cmbSupplierCd"));
 
-            
+
         })
 
-        
+
 
         function doSearch(page) {
             $.crud.doSearch("@Url.Content(NSP.Controllers.ASN.CaseLabelPrintingController._Search)", page,'', completeCallback)
         }
 
         function completeCallback() {
-           
+
         }
         function doClear() {
             location.reload();
 
+        }
+
+        function doGenerate() {
+            var searchParameter = {};
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $.ajax({
+                type: "POST",
+                url: "@Url.Content(NSP.Controllers.ASN.CaseLabelPrintingController._Generate)",
+                headers: headers,
+                data: JSON.stringify(searchParameter),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    $('#datagrid').html(resultMessage);
+                },
+                error: function (resultMessage) {
+
+                    if (resultMessage.responseText.includes("messageCollapse")) {
+                        $.disable_enable_button.enable();
+                        $.messagepanel.showContent(resultMessage.responseText);
+                        $.crud.doInit();
+                    }
+                    else {
+                        $.disable_enable_button.enable();
+                        $.crud.ParseErrorPage();
+                        $.crud.doInit();
+
+                    }
+
+                },
+                complete: function (result) {
+                   
+                }
+            });
         }
 
         function doDownload() {
@@ -66,7 +100,7 @@
 
                 $.download.doDownload(
                     options);
-            
+
 
         }
 

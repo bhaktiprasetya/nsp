@@ -28,6 +28,7 @@ namespace NSP.Controllers.Ordering
         public const String _ServicePartOrder = "/Ordering/ServicePartOrder/";
         public const String _Search = _ServicePartOrder + "Search";
         public const String _Download = _ServicePartOrder + "Download";
+        public const String _DownloadTxt = _ServicePartOrder + "DownloadTxt";
         public const String _DownloadCheck = _ServicePartOrder + "DownloadCheck";
         public const String _Clear = _ServicePartOrder + "Clear";
         public const String _GetMessage = _ServicePartOrder + "GetMessage";
@@ -244,6 +245,12 @@ namespace NSP.Controllers.Ordering
                 IWorkbook wb = download.Download("Download/Ordering/ServicePartOrder/ServicePartOrder_Detail.xlsx", "Ordering/ServicePartOrder/SearchDetailCheck", false, args);
                 return CreateResponse(wb, string.Format("ServicePartOrder_Detail_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
             }
+        }
+
+        public ActionResult DownloadTxt(string ManifestNo)
+        {
+            IEnumerable<string> files = ServicePartOrderRepository.Instance.Download(ManifestNo);
+            return View();
         }
 
         private ActionResult CreateResponse(IWorkbook wb, string output)

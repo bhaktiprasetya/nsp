@@ -1,14 +1,24 @@
-﻿using NSP.Common;
+﻿using NPOI.POIFS.Crypt.Dsig;
+using NSP.Common;
 using NSP.Common.ExceptionHandler;
+using NSP.Common.Helpers;
 using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.ASN.CaseLabelPrinting;
 using NSP.Models.Common;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Drawing.Imaging;
+using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Web;
 using System.Web.Mvc;
+using System.Windows.Forms;
+using Telerik.Reporting;
+using Telerik.Reporting.Processing;
+using Toyota.Common;
 using Toyota.Common.Credential;
 
 namespace NSP.Controllers.ASN
@@ -20,6 +30,7 @@ namespace NSP.Controllers.ASN
 
         public const String _CaseLabelPrinting = "/ASN/CaseLabelPrinting/";
         public const String _Search = _CaseLabelPrinting + "Search";
+        public const String _Generate = _CaseLabelPrinting + "Generate";
         public const String _Download = _CaseLabelPrinting + "Download";
 
         protected override void Startup()
@@ -70,8 +81,6 @@ namespace NSP.Controllers.ASN
 
                     ViewData["CommonDate"] = Constant.FormatDate;
                     ViewData["CommonDateTime"] = Constant.FormatDateTime;
-                    //Session["Header"] = ViewData["Header"];
-                    //Session["Paging"] = ViewData["Paging"];
 
                     return PartialView("_CaseLabelPrintingGrid");
                 }
@@ -88,5 +97,140 @@ namespace NSP.Controllers.ASN
             return View();
         }
 
+
+
+        public ActionResult Generate(CaseLabelPrintingSearch param)
+        {
+           
+
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username;
+
+            Telerik.Reporting.ReportParameterCollection reportParameters = new Telerik.Reporting.ReportParameterCollection();
+            Telerik.Reporting.SqlDataSourceParameterCollection parameters = new Telerik.Reporting.SqlDataSourceParameterCollection
+            {
+                { "@SUPPLIER_CD", System.Data.DbType.String, param.SUPPLIER_CD },
+                { "@DOCK_CD", System.Data.DbType.String, param.PALLETE_CD },
+                { "@QTY", System.Data.DbType.Int32, param.QTY },
+                { "@USER_ID", System.Data.DbType.String, UserName }
+            };
+
+            ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabel.trdp"), "SP_GenerateCaseLabel", parameters);
+            
+
+            ReportProcessor reportProcess = new ReportProcessor();
+            RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
+
+            string outputFile = string.Format("CASELABEL_{0:yyyyMMddHHmmss}", DateTime.Now);
+            FileStream fs = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".pdf", FileMode.Create);
+            fs.Write(result.DocumentBytes, 0, result.DocumentBytes.Length);
+            fs.Flush();
+            fs.Close();
+
+
+            //Generate image for displaying
+
+
+            /* var deviceInfo = new System.Collections.Hashtable();
+             deviceInfo["OutputFormat"] = "JPEG";
+             RenderingResult resultImage = reportProcess.RenderReport("IMAGE", rpt, deviceInfo);
+            // FileStream fsImage = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".jpeg", FileMode.Create);
+             string base64Image = Convert.ToBase64String(resultImage.DocumentBytes);
+           //  fsImage.Write(resultImage.DocumentBytes, 0, resultImage.DocumentBytes.Length);
+
+           //  fsImage.Flush();
+           //  fsImage.Close();*/
+
+            ImageReportExporter img = new ImageReportExporter(rpt, Server.MapPath("~/Report/Download"), outputFile);
+            img.Generate();
+            int counter = img.Counter();
+
+            ViewData["FileName"] = outputFile;
+            ViewData["ImageFiles"] = img.ImageFiles();
+            //ViewData["FileBase64"] = base64Image;
+            return PartialView("_CaseLabelPrintingGrid");
+        }
+
+        public ActionResult Image(string fileName)
+        {
+            string baseFolder = Server.MapPath("~/Report/Download");
+            var path = Path.Combine(baseFolder, fileName);
+            byte[] imageByteData = System.IO.File.ReadAllBytes(path);
+            //return File(imageByteData, "image/jpeg");
+            return File(path, MimeMapping.GetMimeMapping(fileName), fileName);
+            //return File(imageByteData, System.Net.Mime.MediaTypeNames.Application.Octet, fileName + ".jpeg");
+
+        }
+
+        public ActionResult Download(string fileName)
+        {
+            string baseFolder = Server.MapPath("~/Report/Download");
+            fileName = fileName + ".pdf";
+            var path = Path.Combine(baseFolder, fileName);
+            byte[] imageByteData = System.IO.File.ReadAllBytes(path);
+            return File(path, MimeMapping.GetMimeMapping(fileName), fileName);
+        }
+
+        
+
+    }
+
+    public class ImageReportExporter
+    {
+        List<System.IO.Stream> streams = new List<System.IO.Stream>();
+        List<string> filenames = new List<string>();
+        private ReportSource rpt;
+        private string destFolder;
+        private string outputFile;
+        private int counter = 1;
+        public ImageReportExporter(ReportSource rpt, string destFolder, string outputFile)
+        {
+            this.rpt = rpt;
+            this.destFolder = destFolder;
+            this.outputFile = outputFile;
+        }
+
+        public bool Generate()
+        {
+            string documentName = "";
+            ReportProcessor reportProcess = new ReportProcessor();
+            var deviceInfo = new System.Collections.Hashtable();
+            deviceInfo["OutputFormat"] = "JPEG";
+            var result = reportProcess.RenderReport("IMAGE", rpt, deviceInfo, this.CreateStream, out documentName);
+
+            this.CloseStreams();
+
+            return result;
+        }
+
+        public int Counter()
+        {
+            return counter;
+        }
+
+        public List<string> ImageFiles()
+        {
+            return filenames;
+        }
+        private void CloseStreams()
+        {
+            foreach (System.IO.Stream stream in streams)
+            {
+                stream.Close();
+            }
+            streams.Clear();
+        }
+
+        System.IO.Stream CreateStream( string name, string extension, System.Text.Encoding encoding, string mimeType)
+        {
+            string filename = outputFile + "_" + counter.ToString("D2") + ".jpeg";
+            string filePath = System.IO.Path.Combine(this.destFolder, filename);
+
+            System.IO.FileStream fs = new System.IO.FileStream(filePath, System.IO.FileMode.Create);
+            streams.Add(fs);
+            filenames.Add(filename);
+            this.counter++;
+            return fs;
+        }
     }
 }
