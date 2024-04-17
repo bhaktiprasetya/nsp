@@ -1,6 +1,8 @@
 ﻿
 
+using NSP.Common.Validation;
 using NSP.Commons.Models;
+using System.ComponentModel;
 
 namespace NSP.Models.ASN.CaseLabelPrinting
 {
@@ -17,8 +19,15 @@ namespace NSP.Models.ASN.CaseLabelPrinting
     public class CaseLabelPrintingSearch : BaseModel
     {
         public string COMPANY_CD { get; set; }
+        [DisplayName("Supplier")]
+        [ConditionalAttribute(new string[] { "Generate" }, typeof(Mandatory))]
         public string SUPPLIER_CD { get; set; }
+        [DisplayName("Pallete Code")]
+        [ConditionalAttribute(new string[] { "Generate" }, typeof(Mandatory))]
         public string PALLETE_CD { get; set; }
+        [DisplayName("Quantity")]
+        [ConditionalAttribute(new string[] { "Generate" }, typeof(Mandatory))]
+        [ConditionalAttribute(new string[] { "Generate" }, typeof(NumericPrecisionAndScale),  new object[] { 2,0})]
         public string QTY { get; set; }
 
     }

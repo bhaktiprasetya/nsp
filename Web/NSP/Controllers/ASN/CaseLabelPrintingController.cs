@@ -98,57 +98,102 @@ namespace NSP.Controllers.ASN
         }
 
 
-
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
         public ActionResult Generate(CaseLabelPrintingSearch param)
         {
-           
-
-            User currentUser = Lookup.Get<User>();
-            string UserName = currentUser.Username;
-
-            Telerik.Reporting.ReportParameterCollection reportParameters = new Telerik.Reporting.ReportParameterCollection();
-            Telerik.Reporting.SqlDataSourceParameterCollection parameters = new Telerik.Reporting.SqlDataSourceParameterCollection
+            if (ModelState.IsValid)
             {
-                { "@SUPPLIER_CD", System.Data.DbType.String, param.SUPPLIER_CD },
-                { "@DOCK_CD", System.Data.DbType.String, param.PALLETE_CD },
+
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+
+                string Company = currentUser.Company.Id;
+
+
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                    if (param.SUPPLIER_CD.Substring(0, 4) != param.COMPANY_CD)
+                    {
+                        return ShowErrorMessages("Invalid Supplier Code");
+                    }
+                }
+
+                List<SystemMaster> sysQty = SystemMasterRepository.Instance.SearchSystemTypeAndCode("CASE_LABEL", "MAX_PRINT").ToList();
+                if (sysQty.Count > 0)
+                {
+                    string qty = sysQty[0].SYSTEM_VALUE;
+                    if (qty != null && int.Parse(param.QTY) > int.Parse(qty))
+                    {
+                        
+                        
+                    } 
+                }
+
+                IDictionary<string, object> reportParameters = new Dictionary<string, object>
+                {
+                     { "SUPPLIERCD", param.SUPPLIER_CD },
+                    { "DOCKCD", param.PALLETE_CD },
+                    { "QTY", param.QTY },
+                    { "USERID", UserName }
+                };
+
+                /*Telerik.Reporting.ReportParameterCollection reportParameters = new Telerik.Reporting.ReportParameterCollection
+                {
+                    { "SUPPLIERCD", ReportParameterType.String, param.SUPPLIER_CD },
+                    { "DOCKCD", ReportParameterType.String, param.PALLETE_CD },
+                    { "QTY", ReportParameterType.Integer, param.QTY },
+                    { "USERID", ReportParameterType.String, UserName }
+                };*/
+                /*Telerik.Reporting.SqlDataSourceParameterCollection parameters = new Telerik.Reporting.SqlDataSourceParameterCollection
+            {
+                { "@SUPPLIER_CD", System.Data.DbType.AnsiString, param.SUPPLIER_CD },
+                { "@DOCK_CD", System.Data.DbType.AnsiString, param.PALLETE_CD },
                 { "@QTY", System.Data.DbType.Int32, param.QTY },
-                { "@USER_ID", System.Data.DbType.String, UserName }
-            };
+                { "@USER_ID", System.Data.DbType.AnsiString, UserName }
+            };*/
 
-            ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabel.trdp"), "SP_GenerateCaseLabel", parameters);
-            
+                ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabel.trdp"), "SP_GenerateCaseLabel", null, reportParameters);
+                
+                
 
-            ReportProcessor reportProcess = new ReportProcessor();
-            RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
+                ReportProcessor reportProcess = new ReportProcessor();
+                RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
 
-            string outputFile = string.Format("CASELABEL_{0:yyyyMMddHHmmss}", DateTime.Now);
-            FileStream fs = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".pdf", FileMode.Create);
-            fs.Write(result.DocumentBytes, 0, result.DocumentBytes.Length);
-            fs.Flush();
-            fs.Close();
-
-
-            //Generate image for displaying
+                string outputFile = string.Format("CASELABEL_{0:yyyyMMddHHmmss}", DateTime.Now);
+                FileStream fs = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".pdf", FileMode.Create);
+                fs.Write(result.DocumentBytes, 0, result.DocumentBytes.Length);
+                fs.Flush();
+                fs.Close();
 
 
-            /* var deviceInfo = new System.Collections.Hashtable();
-             deviceInfo["OutputFormat"] = "JPEG";
-             RenderingResult resultImage = reportProcess.RenderReport("IMAGE", rpt, deviceInfo);
-            // FileStream fsImage = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".jpeg", FileMode.Create);
-             string base64Image = Convert.ToBase64String(resultImage.DocumentBytes);
-           //  fsImage.Write(resultImage.DocumentBytes, 0, resultImage.DocumentBytes.Length);
+                //Generate image for displaying
 
-           //  fsImage.Flush();
-           //  fsImage.Close();*/
 
-            ImageReportExporter img = new ImageReportExporter(rpt, Server.MapPath("~/Report/Download"), outputFile);
-            img.Generate();
-            int counter = img.Counter();
+                /* var deviceInfo = new System.Collections.Hashtable();
+                 deviceInfo["OutputFormat"] = "JPEG";
+                 RenderingResult resultImage = reportProcess.RenderReport("IMAGE", rpt, deviceInfo);
+                // FileStream fsImage = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".jpeg", FileMode.Create);
+                 string base64Image = Convert.ToBase64String(resultImage.DocumentBytes);
+               //  fsImage.Write(resultImage.DocumentBytes, 0, resultImage.DocumentBytes.Length);
 
-            ViewData["FileName"] = outputFile;
-            ViewData["ImageFiles"] = img.ImageFiles();
-            //ViewData["FileBase64"] = base64Image;
-            return PartialView("_CaseLabelPrintingGrid");
+               //  fsImage.Flush();
+               //  fsImage.Close();*/
+
+                ImageReportExporter img = new ImageReportExporter(rpt, Server.MapPath("~/Report/Download"), outputFile);
+                img.Generate();
+                int counter = img.Counter();
+
+                ViewData["FileName"] = outputFile;
+                ViewData["ImageFiles"] = img.ImageFiles();
+                return PartialView("_CaseLabelPrintingGrid");
+            }
+            else
+            {
+                return ShowErrorMessages();
+            }
         }
 
         public ActionResult Image(string fileName)
@@ -156,18 +201,18 @@ namespace NSP.Controllers.ASN
             string baseFolder = Server.MapPath("~/Report/Download");
             var path = Path.Combine(baseFolder, fileName);
             byte[] imageByteData = System.IO.File.ReadAllBytes(path);
+            System.IO.File.Delete(path);
             //return File(imageByteData, "image/jpeg");
-            return File(path, MimeMapping.GetMimeMapping(fileName), fileName);
+            return File(imageByteData, MimeMapping.GetMimeMapping(fileName), fileName);
             //return File(imageByteData, System.Net.Mime.MediaTypeNames.Application.Octet, fileName + ".jpeg");
 
         }
-
         public ActionResult Download(string fileName)
         {
             string baseFolder = Server.MapPath("~/Report/Download");
             fileName = fileName + ".pdf";
             var path = Path.Combine(baseFolder, fileName);
-            byte[] imageByteData = System.IO.File.ReadAllBytes(path);
+            //byte[] imageByteData = System.IO.File.ReadAllBytes(path);
             return File(path, MimeMapping.GetMimeMapping(fileName), fileName);
         }
 
