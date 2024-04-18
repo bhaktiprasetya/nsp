@@ -95,5 +95,14 @@
     <Build Include="dbo\Tables\TB_M_DOCK.sql" />
     <Build Include="dbo\Tables\TB_R_CASE_LABEL_LAST_SEQ.sql" />
     <Build Include="dbo\Stored Procedures\sp_GenerateCaseLabel.sql" />
+    <Build Include="dbo\Tables\TB_M_FILE_ARCHIVE_PURGE_CONFIG.sql" />
+    <Build Include="dbo\Tables\TB_M_DB_ARCHIVE_PURGE_CONFIG.sql" />
+    <Build Include="dbo\Tables\TB_H_FILE_ARCHIVE_PURGE.sql" />
+    <Build Include="dbo\Tables\TB_H_DB_ARCHIVE_PURGE.sql" />
+    <Build Include="dbo\Stored Procedures\Sp_CO01_UpdateStatusMasterConfigDb.sql" />
+    <Build Include="dbo\Stored Procedures\Sp_CO01_UpdateStatusHistoryDb.sql" />
+    <Build Include="dbo\Stored Procedures\Sp_CO01_SendMail.sql" />
+    <Build Include="dbo\Stored Procedures\Sp_CO01_ProcessDbPurging.sql" />
+    <Build Include="dbo\Stored Procedures\Sp_CO01_ProcessDbArchiving.sql" />
   </ItemGroup>
 </Project>
