@@ -376,6 +376,7 @@
     <Content Include="Scripts\jquery-3.7.1.slim.js" />
     <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
     <Content Include="SQL\ASN\CaseLabelPrinting\Generate.sql" />
+    <Content Include="SQL\ASN\CaseLabelPrinting\UpdateSeq.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\Search.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountDetail.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountHeader.sql" />

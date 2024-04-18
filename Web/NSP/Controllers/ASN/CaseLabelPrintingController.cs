@@ -13,6 +13,7 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
+using System.ServiceModel.Channels;
 using System.Web;
 using System.Web.Mvc;
 using System.Windows.Forms;
@@ -127,8 +128,8 @@ namespace NSP.Controllers.ASN
                     string qty = sysQty[0].SYSTEM_VALUE;
                     if (qty != null && int.Parse(param.QTY) > int.Parse(qty))
                     {
-                        
-                        
+
+                        return ShowErrorMessages("Quantity must be less than or equal to " + qty);
                     } 
                 }
 
@@ -185,6 +186,9 @@ namespace NSP.Controllers.ASN
                 ImageReportExporter img = new ImageReportExporter(rpt, Server.MapPath("~/Report/Download"), outputFile);
                 img.Generate();
                 int counter = img.Counter();
+
+
+                CaseLabelPrintingRepository.Instance.UpdateLastSeq(param, UserName);
 
                 ViewData["FileName"] = outputFile;
                 ViewData["ImageFiles"] = img.ImageFiles();
