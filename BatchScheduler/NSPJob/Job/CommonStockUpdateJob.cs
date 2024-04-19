@@ -2,8 +2,6 @@
 using Hangfire.RecurringJobExtensions;
 using Hangfire.Server;
 using NSPJob.Common;
-using NSPJob.Model.CommonStockUpdate;
-using NSPJob.Models.GetIppcsDataPlanningJob;
 using NSPJob.Util;
 using System.Data;
 using System.Data.SqlClient;

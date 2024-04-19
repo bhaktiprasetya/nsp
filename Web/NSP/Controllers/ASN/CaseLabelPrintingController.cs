@@ -156,7 +156,7 @@ namespace NSP.Controllers.ASN
                 { "@USER_ID", System.Data.DbType.AnsiString, UserName }
             };*/
 
-                ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabel.trdp"), "SP_GenerateCaseLabel", null, reportParameters);
+                ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabel.trdp"), "SP_ASN02_GenerateCaseLabel", null, reportParameters);
                 
                 
 
