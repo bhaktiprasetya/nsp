@@ -1,6 +1,7 @@
 ﻿using NPOI.SS.UserModel;
 using NSP.Common;
 using NSP.Common.ExceptionHandler;
+using NSP.Common.Helpers;
 using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.ASN.DeliveryNoteASNInquiry;
@@ -11,8 +12,11 @@ using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Telerik.Reporting.Processing;
+using Telerik.Reporting;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
+using System.Web.Services.Description;
 
 namespace NSP.Controllers.ASN
 {
@@ -30,6 +34,7 @@ namespace NSP.Controllers.ASN
         public const string _Delete = _DeliveryNoteASNInquiry + "Delete";
         public const String _SaveAdd = _DeliveryNoteASNInquiry + "SaveAdd";
         public const string _SaveEdit = _DeliveryNoteASNInquiry + "SaveEdit";
+        public const String _Generate = _DeliveryNoteASNInquiry + "Generate";
         private DownloadConfig dcHeader = new DownloadConfig();
         private DownloadConfig dcDetail = new DownloadConfig();
         protected override void Startup()
@@ -274,6 +279,32 @@ namespace NSP.Controllers.ASN
             }
         }
 
+        public ActionResult Generate(string ASN_NO)
+        {
+            if (ModelState.IsValid)
+            {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+
+                IDictionary<string, object> reportParameters = new Dictionary<string, object>
+                {
+                    { "ASNNO", ASN_NO },
+                    { "USERID", UserName }
+                };
+
+                ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/DeliveryNote.trdp"), "Sp_ASN07_GenerateDeliveryNote", null, reportParameters);
+                ReportProcessor reportProcess = new ReportProcessor();
+                RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
+                //string outputFile = string.Format(ASN_NO);
+
+                Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                return File(result.DocumentBytes, "application/pdf", ASN_NO + ".pdf");
+            }
+            else
+            {
+                return ShowErrorMessages();
+            }
+        }
 
     }
 }
