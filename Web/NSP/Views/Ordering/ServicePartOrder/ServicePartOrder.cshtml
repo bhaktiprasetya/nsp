@@ -147,6 +147,7 @@
         }
 
         function doDownloadGrid(manifestNo) {
+            var download_parameter = {};
             download_parameter['ManifestNo'] = manifestNo;
             $.disable_enable_button.disable();
                 $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Ordering.ServicePartOrderController._DownloadTxt, "", null)',
@@ -166,6 +167,11 @@
 
                 $.disable_enable_button.enable();
         }
+
+        $(".btnDownloadGrid").click(function () {
+            var manifestNo = $(this).data('ManifestNo');
+            doDownloadGrid(manifestNo);
+        });
 
     </script>
 }
