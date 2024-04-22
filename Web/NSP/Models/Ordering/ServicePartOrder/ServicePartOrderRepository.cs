@@ -137,14 +137,13 @@ namespace NSP.Models.Ordering.ServicePartOrder
             return result;
         }
 
-        public IEnumerable<string> Download(string ManifestNo)
+        public IEnumerable<ServicePartOrder> Download(string ManifestNo)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
-            IEnumerable<string> Result;
+            IEnumerable <ServicePartOrder> Result;
             try
             {
-                Result = db.Query<string>("Ordering/ServicePartOrder/DownloadTxt", new { ManifestNo });
-
+                Result = db.Query<ServicePartOrder>("Ordering/ServicePartOrder/DownloadTxt", new { ManifestNo });
             }
             finally
             {

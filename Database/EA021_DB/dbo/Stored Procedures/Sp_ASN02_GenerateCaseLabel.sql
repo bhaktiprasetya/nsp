@@ -1,5 +1,5 @@
 ﻿
-CREATE PROCEDURE [dbo].[sp_GenerateCaseLabel] @SUPPLIER_CD VARCHAR(6) = '0005-1'
+CREATE PROCEDURE [dbo].[Sp_ASN02_GenerateCaseLabel] @SUPPLIER_CD VARCHAR(6) = '0005-1'
 	,@DOCK_CD VARCHAR(4) = '1L'
 	,@QTY INT = '1'
 	,@USER_ID VARCHAR(20) = 'Teguh'
