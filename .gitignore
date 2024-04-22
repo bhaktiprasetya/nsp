@@ -7,3 +7,4 @@
 /Web/NSP/ErrorLog/*.txt
 
 /Database/EA021_ODB/Import Schema Logs/*.log
+/Web/NSP/Report/Download

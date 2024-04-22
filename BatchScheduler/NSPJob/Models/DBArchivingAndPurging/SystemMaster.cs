@@ -1,4 +1,4 @@
-﻿namespace NSPJob.Models.SPSStockCalculationMinutes
+﻿namespace NSPJob.Models.DBArchivingAndPurging
 {
     public class SystemMaster
     {

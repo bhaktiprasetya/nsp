@@ -1,4 +1,4 @@
-﻿namespace NSPJob.Models.PLaneStockCalcPICS
+﻿namespace NSPJob.Models.DBArchivingAndPurging
 {
     public class Message
     {

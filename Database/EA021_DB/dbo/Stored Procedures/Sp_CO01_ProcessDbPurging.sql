@@ -1,0 +1,323 @@
+﻿
+
+-- =============================================
+-- Author		: FID.Ahmad Thabib, implemented to NSP by FID.Teguh
+-- Create date	: 08-07-2023
+-- Description	: Proces Db Purging
+-- =============================================
+
+CREATE PROCEDURE [dbo].[Sp_CO01_ProcessDbPurging]
+@PROCESS_ID INT
+,@USER_ID VARCHAR(100)
+AS
+BEGIN
+
+  DECLARE @@PROCESS_NAME VARCHAR(100)
+  ,@@PROCESS_SEQ INT
+  ,@@RESULT VARCHAR(MAX)='SUCCESS'
+  ,@@ERROR_FLAG INT=0
+  ,@@MSG_ID VARCHAR(100)
+  ,@@MESSAGE VARCHAR(MAX)
+  ,@@MSG_TYPE VARCHAR(10)
+  ,@@NR_ERR VARCHAR(MAX)
+  ,@@LOCATION VARCHAR(MAX) ='Sp_CO01_ProcessDbPurging' 
+  ,@@PROCESS VARCHAR(MAX)
+  ,@@ARCHIVING_RANGE INT=0
+  ,@@COUNT_DATA INT=0
+  ,@@SEQ_NO INT=1
+  ,@@PROCESS_NM VARCHAR(100)='DB_PURGING'
+  ,@@TABLE_NM VARCHAR(100)=''
+  ,@@TABLE_DEPENDENCY VARCHAR(100)=''
+  ,@@DATA_CONDITION VARCHAR(MAX)=''
+  ,@@DATA_CONDITION_DEPENDENCY VARCHAR(MAX)=''
+  ,@@KEY_CHECKING VARCHAR(100)=''
+  ,@@DB_DEST_NM VARCHAR(100)=''
+  ,@@TABLE_DEST_NM VARCHAR(100)=''
+  ,@@SCHEMA_DEST_NM VARCHAR(100)=''
+  ,@@IS_BACKUP VARCHAR(1)=''
+  ,@@IS_DELETE VARCHAR(1)=''
+  ,@@IS_TRUNCATE VARCHAR(1)=''
+  ,@@QUERY VARCHAR(MAX)=''
+  ,@@START_TIME DATETIME
+  ,@@END_TIME DATETIME
+  ,@@EXECUTION_TIME INT 
+  ,@@COUNT_DATA_PURGING INT
+  ,@@SKIP_STEP INT
+  ,@@SQL_CHECK nvarchar(MAX)
+  ,@@PARAM_CHECK nvarchar(500)
+  ,@@SQL_COUNT nvarchar(MAX)
+  ,@@PARAM_COUNT nvarchar(500)
+  ,@@SQL_ADDER nvarchar(MAX)
+  ,@@COUNT_DATA_CHECK INT=0
+  ,@@SEQ_NO_CHECK INT=1
+  ,@@VAR_CHECK VARCHAR(MAX)=''
+  ,@ACTION_TYPE VARCHAR(50)='' 
+  
+  SET @ACTION_TYPE='DELETE'
+
+  BEGIN TRY
+  DROP TABLE
+  IF EXISTS #TEMP_ARCHIVE_PURGE
+
+  DROP TABLE
+  IF EXISTS ##TEMP_ARCHIVE
+
+  CREATE TABLE #TEMP_ARCHIVE_PURGE
+		(
+			SEQ_NO INT,
+			[PROCESS_SEQ] [int],
+			[PROCESS_NM] [varchar](100),
+			[TABLE_NM] [varchar](100),
+			[TABLE_DEPENDENCY] [varchar](100),
+			[DATA_CONDITION] [varchar](max),
+			[LAST_PROCESS_STS] [char](1) ,
+			[LAST_PROCESS_ID] [bigint] ,
+			[LAST_PROCESSED_DT] [datetime] ,
+			[DB_NM_ARCHIVE] [varchar](100) ,
+			[SCHEMA_NM_ARCHIVE] [varchar](100) ,
+			[TABLE_NM_ARCHIVE] [varchar](100) ,
+			[IS_TRUNCATE] [varchar](1),
+			[IS_DELETE] [varchar](1),
+			[IS_BACKUP] [varchar](1),
+			[KEY_CHECKING] [varchar](1000),
+			[ARCHIVE_PURGING_RANGE] [int] ,
+			[DB_NM_SOURCE] [varchar](100) ,
+			[SCHEMA_NM_SOURCE] [varchar](100) ,
+			[CREATED_BY] [varchar](20) ,
+			[CREATED_DT] [datetime],
+			[CHANGED_BY] [varchar](20) ,
+			[CHANGED_DT] [datetime] ,
+		)
+
+
+		IF (@ACTION_TYPE = 'DELETE')
+		BEGIN
+			INSERT INTO #TEMP_ARCHIVE_PURGE
+			SELECT ROW_NUMBER() OVER (
+					ORDER BY PROCESS_SEQ
+					) SEQ_NO
+				,*
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG
+			WHERE PROCESS_NM = @@PROCESS_NM
+			AND IS_DELETE = 'Y'
+
+			SELECT @@COUNT_DATA = COUNT(*)
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+			JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+			WHERE 1 = 1
+				AND A.PROCESS_NM = @@PROCESS_NM AND A.IS_DELETE = 'Y'
+
+			SELECT @@ARCHIVING_RANGE = A.ARCHIVE_PURGING_RANGE
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+			JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+			WHERE 1 = 1
+				AND A.PROCESS_NM = @@PROCESS_NM AND A.IS_DELETE = 'Y'
+		END
+		
+
+
+		SET @@PROCESS = 'ACTION TYPE : ' + @ACTION_TYPE 
+					EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+						,@@MESSAGE OUTPUT
+						,@@MSG_TYPE OUTPUT
+						,@@NR_ERR OUTPUT
+						,@@PROCESS
+
+					EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+						,@USER_ID
+						,'Action Type Process'
+						,'MVISSTD002I'
+						,@@MESSAGE
+						,@@NR_ERR
+
+
+		IF (@@COUNT_DATA > 0)
+		BEGIN
+			IF (@ACTION_TYPE='DELETE')
+			BEGIN
+				WHILE @@SEQ_NO <= @@COUNT_DATA
+				BEGIN
+				PRINT ('PROCESS_SEQ :' + CAST(@@SEQ_NO AS VARCHAR))
+
+
+				SELECT @@TABLE_NM = A.TABLE_NM
+					,@@DATA_CONDITION = A.DATA_CONDITION
+					,@@KEY_CHECKING = A.KEY_CHECKING
+					,@@IS_BACKUP = A.IS_BACKUP
+					,@@DB_DEST_NM = A.DB_NM_ARCHIVE
+					,@@SCHEMA_DEST_NM = A.SCHEMA_NM_ARCHIVE
+					,@@TABLE_DEST_NM = A.TABLE_NM_ARCHIVE
+					,@@IS_DELETE = A.IS_DELETE
+					,@@IS_TRUNCATE = A.IS_TRUNCATE
+					,@@TABLE_DEPENDENCY = A.TABLE_DEPENDENCY
+				FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+				JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+				WHERE 1 = 1
+					AND A.PROCESS_NM = @@PROCESS_NM
+					AND B.SEQ_NO = @@SEQ_NO
+					AND A.IS_DELETE='Y'
+
+
+				UPDATE A
+				SET A.LAST_PROCESS_STS = 1
+				FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+				JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+				WHERE 1 = 1
+					AND A.PROCESS_NM = @@PROCESS_NM
+					--AND B.SEQ_NO = @@SEQ_NO
+					AND A.TABLE_NM = @@TABLE_NM
+					AND A.IS_DELETE='Y'
+
+				
+				IF (@@IS_DELETE = 'Y')
+				BEGIN
+					SET @@START_TIME = GETDATE()
+					SET @@QUERY = 'DELETE FROM '+@@DB_DEST_NM+'.'+@@SCHEMA_DEST_NM+'.'+@@TABLE_DEST_NM +' WHERE 1=1 AND  '+REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(@@DATA_CONDITION, '{ARCHIVE_PURGING_RANGE}', CAST(@@ARCHIVING_RANGE AS VARCHAR)), '{DB_NM_SOURCE}', @@DB_DEST_NM), '{SCHEMA_NM_SOURCE}', @@SCHEMA_DEST_NM), '{DB_NM_ARCHIVE}', @@DB_DEST_NM), '{SCHEMA_NM_ARCHIVE}', @@SCHEMA_DEST_NM)+''
+
+					DECLARE  @@COUNT_DATA_DELETE INT;
+					SET @@SQL_COUNT = 'SELECT @@COUNT_DATA_DELETE = COUNT(*) FROM '+@@TABLE_NM+' A WHERE 1=1 AND  '+REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(@@DATA_CONDITION, '{ARCHIVE_PURGING_RANGE}', CAST(@@ARCHIVING_RANGE AS VARCHAR)), '{DB_NM_SOURCE}', @@DB_DEST_NM), '{SCHEMA_NM_SOURCE}', @@SCHEMA_DEST_NM), '{DB_NM_ARCHIVE}', @@DB_DEST_NM), '{SCHEMA_NM_ARCHIVE}', @@SCHEMA_DEST_NM)+''
+					SET @@PARAM_COUNT = N'@@COUNT_DATA_DELETE int OUTPUT';
+					EXECUTE sp_executesql @@SQL_COUNT, @@PARAM_COUNT, @@COUNT_DATA_DELETE=@@COUNT_DATA_DELETE OUTPUT;
+
+
+					SET @@PROCESS = 'do delete for table : ' + CAST(@@TABLE_NM AS VARCHAR) 
+					EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+						,@@MESSAGE OUTPUT
+						,@@MSG_TYPE OUTPUT
+						,@@NR_ERR OUTPUT
+						,@@PROCESS
+
+					EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+						,@USER_ID
+						,'Do Purging (delete)'
+						,'MVISSTD002I'
+						,@@MESSAGE
+						,@@NR_ERR
+
+					INSERT INTO TB_H_DB_ARCHIVE_PURGE
+					VALUES (
+						@PROCESS_ID
+						,@@SEQ_NO
+						,@@TABLE_NM
+						,'DELETE'
+						,1
+						,@@COUNT_DATA_DELETE
+						,0
+						,@@START_TIME
+						,GETDATE()
+						,@@QUERY
+						,NULL
+						,NULL
+						)
+
+					EXEC (@@QUERY)
+
+					SET @@END_TIME = GETDATE()
+
+					SELECT @@EXECUTION_TIME = DATEDIFF(second, @@START_TIME, @@END_TIME)
+
+					PRINT ('Exec Time :' + CAST(@@EXECUTION_TIME AS VARCHAR))
+
+					
+				END
+
+				UPDATE TB_H_DB_ARCHIVE_PURGE
+					SET PROCESS_STS = 2
+						,EXECUTION_TIME = @@EXECUTION_TIME
+						,END_TIME = @@END_TIME
+					WHERE PROCESS_ID = @PROCESS_ID
+					AND TABLE_NAME = @@TABLE_NM
+
+					UPDATE TB_M_DB_ARCHIVE_PURGE_CONFIG
+					SET LAST_PROCESS_STS = '2'																																	
+						,LAST_PROCESSED_DT = GETDATE()																		
+						,CHANGED_DT = GETDATE()																		
+					WHERE PROCESS_NM=@@PROCESS_NM AND TABLE_NM = @@TABLE_NM AND IS_DELETE='Y'
+				SET @@SEQ_NO = @@SEQ_NO + 1;
+			END
+
+			SET @@SEQ_NO = 1;
+			END
+			SET @@PROCESS = 'update last purging'
+
+			EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+				,@@MESSAGE OUTPUT
+				,@@MSG_TYPE OUTPUT
+				,@@NR_ERR OUTPUT
+				,@@PROCESS
+
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+				,@USER_ID
+				,'update last purging process'
+				,'MVISSTD002I'
+				,@@MESSAGE
+				,@@NR_ERR
+		END
+		ELSE
+		BEGIN
+			SET @@PROCESS = 'No Data Found'
+
+			EXEC [Sp_Common_GetMessage] 'MVISSTD019E'
+				,@@MESSAGE OUTPUT
+				,@@MSG_TYPE OUTPUT
+				,@@NR_ERR OUTPUT
+				,@@PROCESS
+
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+				,@USER_ID
+				,'Error'
+				,'MVISSTD019E'
+				,@@MESSAGE
+				,@@NR_ERR
+
+			SET @@RESULT = @@PROCESS;
+		END
+	END TRY
+
+	BEGIN CATCH
+		SET @@PROCESS = (SELECT ERROR_MESSAGE())
+			EXEC [Sp_Common_GetMessage] 
+						'MVISSTD019E'
+						,@@MESSAGE OUTPUT
+						,@@MSG_TYPE OUTPUT
+						,@@NR_ERR OUTPUT
+						,@@PROCESS
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'Error Catch Sp','MVISSTD019E',@@MESSAGE,@@NR_ERR
+
+		SET @@PROCESS = 'update last purging'
+				EXEC [Sp_Common_GetMessage] 
+						'MVISSTD002I'
+						,@@MESSAGE OUTPUT
+						,@@MSG_TYPE OUTPUT
+						,@@NR_ERR OUTPUT
+						,@@PROCESS
+
+
+		EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last purging process','MVISSTD002I',@@MESSAGE,@@NR_ERR	
+		
+		UPDATE TB_H_DB_ARCHIVE_PURGE
+		SET PROCESS_STS=3
+		WHERE PROCESS_ID=@PROCESS_ID AND TABLE_NAME= @@TABLE_NM
+
+		UPDATE TB_M_DB_ARCHIVE_PURGE_CONFIG
+		SET LAST_PROCESS_STS = 3																																	
+			,LAST_PROCESSED_DT = GETDATE()																		
+			,CHANGED_DT = GETDATE()																		
+		WHERE PROCESS_NM=@@PROCESS_NM AND TABLE_NM = @@TABLE_NM
+
+
+		SET @@PROCESS = 'update last purging'
+			EXEC [Sp_Common_GetMessage] 
+					'MVISSTD002I'
+					,@@MESSAGE OUTPUT
+					,@@MSG_TYPE OUTPUT
+					,@@NR_ERR OUTPUT
+					,@@PROCESS
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last purging process','MVISSTD002I',@@MESSAGE,@@NR_ERR
+
+		EXEC Sp_CO01_SendMail @PROCESS_ID, @@PROCESS_NM, @USER_ID 
+
+		SELECT @@RESULT = ERROR_MESSAGE()
+	END CATCH
+  SELECT @@RESULT AS Result
+END
