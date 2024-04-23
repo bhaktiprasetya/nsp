@@ -123,7 +123,7 @@ namespace NSPJob.Job
                         if (ErrorFlag == 0)
                         {
                             Log.Info(context, "Step 6. call SP DB Archiving/DB Purging");
-                            WriteLogDetail(context, processId, "MRSCSTD021I", new String[] { "Data Purging/Archiving" }, "Main", UserId);
+                            WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Data Purging/Archiving" }, "Main", UserId);
 
                             var DataArchive = ProcessDBArchivingPurging(context, processId);
                             if (DataArchive != "SUCCESS")

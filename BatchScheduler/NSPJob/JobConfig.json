@@ -2,8 +2,29 @@
   {
     "job-name": "Sample Job",
     "job-type": "NSPJob.Job.SampleJob, NSPJob",
-    "cron-expression": "0 * * * * *",
+    "cron-expression": "0 0 0 31 2 0",
+    "timezone": "SE Asia Standard Time",
+    "queue": "default"
+  },
+  {
+    "job-name": "DB Purging Job",
+    "job-type": "NSPJob.Job.DBArchivingAndPurgingJob, NSPJob",
+    "cron-expression": "0 0 0 31 2 0",
+    "job-data": {
+      "JobType": "DB_PURGING"
+    },
+    "timezone": "SE Asia Standard Time",
+    "queue": "default"
+  },
+  {
+    "job-name": "DB Archiving Job",
+    "job-type": "NSPJob.Job.DBArchivingAndPurgingJob, NSPJob",
+    "cron-expression": "0 0 0 31 2 0",
+    "job-data": {
+      "JobType": "DB_ARCHIVING"
+    },
     "timezone": "SE Asia Standard Time",
     "queue": "default"
   }
+
 ]
