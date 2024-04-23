@@ -107,5 +107,6 @@
     <Build Include="dbo\Tables\TB_T_FORECAST.sql" />
     <Build Include="dbo\Tables\TB_T_ASN.sql" />
     <Build Include="dbo\Stored Procedures\Sp_ASN07_GenerateDeliveryNote.sql" />
+    <Build Include="dbo\Stored Procedures\Sp_OD06_GenerateKanbanReport.sql" />
   </ItemGroup>
 </Project>
