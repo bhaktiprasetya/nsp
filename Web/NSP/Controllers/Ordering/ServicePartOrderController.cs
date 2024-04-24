@@ -1,7 +1,9 @@
-﻿using NPOI.POIFS.Crypt.Dsig;
+﻿using iTextSharp.text.pdf;
+using NPOI.POIFS.Crypt.Dsig;
 using NPOI.SS.UserModel;
 using NSP.Common;
 using NSP.Common.ExceptionHandler;
+using NSP.Common.Helpers;
 using NSP.Common.Validation;
 using NSP.Commons.Helpers;
 using NSP.Controllers.Common;
@@ -23,6 +25,8 @@ using System.Web.Services.Description;
 using System.Web.UI.WebControls.WebParts;
 using System.Windows.Forms;
 using TDKUtility;
+using Telerik.Reporting;
+using Telerik.Reporting.Processing;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
 using Toyota.Common.Web.Platform;
@@ -256,59 +260,100 @@ namespace NSP.Controllers.Ordering
             }
         }
 
-        public async Task<ActionResult> DownloadTxt(string ManifestNo)
+        public async Task<ActionResult> DownloadTxt(string ManifestNo,string poNumber)
         {
-            if (string.IsNullOrEmpty(ManifestNo)) {
+            string pathtxt = HostingEnvironment.MapPath("~/Templates");
+            string fullPathTxt = Path.Combine(pathtxt, "Download/Ordering/ServicePartOrder/ServicePartOrder.txt");
+            string pathpdf = HostingEnvironment.MapPath("~/Report");
+            string fullPathPdf = Path.Combine(pathpdf, "Kanban.trdp");
+
+            if (string.IsNullOrEmpty(ManifestNo))
+            {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800002E", new object[] { "MANIFEST_NO" }));
+            } 
+            
+            if (string.IsNullOrEmpty(ManifestNo))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800002E", new object[] { "PO_NO" }));
             }
 
             var data = ServicePartOrderRepository.Instance.Download(ManifestNo);
 
-            if (!data.Any()) {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLSSTD010E", new object[] { "MANIFEST_NO","Service Part Order" }));
-            }
-
-            string path = HostingEnvironment.MapPath("~/Templates");
-            string fullPath = Path.Combine(path, "Download/Ordering/ServicePartOrder/ServicePartOrder.txt");
-            if (!System.IO.File.Exists(fullPath))
+            if (!data.Any())
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800001E", new object[] { fullPath }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLSSTD010E", new object[] { "MANIFEST_NO", "Service Part Order" }));
             }
 
-            FileStream fs = new FileStream(fullPath, FileMode.Open);
-            StreamReader sr = new StreamReader(fs);
-
-            string templateContent = sr.ReadToEnd();
-            string newContent = string.Empty;
-            var modifiedStream = new MemoryStream();
-            foreach (var item in data)
+            if (!System.IO.File.Exists(fullPathTxt))
             {
-                newContent += MappingTemplate(item, templateContent).Replace(Environment.NewLine,"") + Environment.NewLine;
-            }
-
-            using (var writer = new StreamWriter(modifiedStream, Encoding.UTF8, 1024, true))
-            {
-                await writer.WriteAsync(newContent);
-                await writer.FlushAsync();
-                modifiedStream.Seek(0, SeekOrigin.Begin);
-            }
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800001E", new object[] { fullPathTxt }));
+            } 
             
-            var zipMemoryStream = new MemoryStream();
-            using (var archive = new ZipArchive(zipMemoryStream, ZipArchiveMode.Create, true))
+            if (!System.IO.File.Exists(fullPathPdf))
             {
-                var entry = archive.CreateEntry(string.Format("ServicePartOrder_{0:yyyyMMddHHmmss}.txt", DateTime.Now));
-                using (var entryStream = entry.Open())
-                {
-                    await modifiedStream.CopyToAsync(entryStream);
-                }
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800001E", new object[] { fullPathPdf }));
             }
-            zipMemoryStream.Seek(0, SeekOrigin.Begin);
 
-            fs.Close();
-            Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
-            Response.AppendHeader("Content-Disposition", $"attachment; filename={string.Format("ServicePartOrder_{0:yyyyMMddHHmmss}.zip", DateTime.Now)}");
-            var zipContentType = "application/zip";
-            return new FileStreamResult(zipMemoryStream, zipContentType);
+            FileStream fs = new FileStream(fullPathTxt, FileMode.Open);
+
+            try
+            {
+                StreamReader sr = new StreamReader(fs);
+
+                string templateContent = sr.ReadToEnd();
+                string newContent = string.Empty;
+                var modifiedStream = new MemoryStream();
+                foreach (var item in data)
+                {
+                    newContent += MappingTemplate(item, templateContent).Replace(Environment.NewLine, "") + Environment.NewLine;
+                }
+
+                IDictionary<string, object> reportParameters = new Dictionary<string, object>
+                {
+                    { "MANIFESTNO", ManifestNo },
+                    { "PONO", poNumber }
+                };
+
+                ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/Kanban.trdp"), "Sp_OD06_GenerateKanbanReport", null, reportParameters);
+
+                ReportProcessor reportProcess = new ReportProcessor();
+                RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
+
+                using (var writer = new StreamWriter(modifiedStream, Encoding.UTF8, 1024, true))
+                {
+                    await writer.WriteAsync(newContent);
+                    await writer.FlushAsync();
+                    modifiedStream.Seek(0, SeekOrigin.Begin);
+                }
+
+                var zipMemoryStream = new MemoryStream();
+                using (var archive = new ZipArchive(zipMemoryStream, ZipArchiveMode.Create, true))
+                {
+                    var entry = archive.CreateEntry(string.Format("ServicePartOrder_{0:yyyyMMddHHmmss}.txt", DateTime.Now));
+                    using (var entryStream = entry.Open())
+                    {
+                        await modifiedStream.CopyToAsync(entryStream);
+                    }
+
+                    var entry2 = archive.CreateEntry(string.Format("KanbanReport_{0:yyyyMMddHHmmss}.pdf", DateTime.Now));
+                    using (Stream entryStream = entry2.Open())
+                    {
+                        entryStream.Write(result.DocumentBytes, 0, result.DocumentBytes.Length);
+                    }
+                }
+
+                zipMemoryStream.Seek(0, SeekOrigin.Begin);
+
+                fs.Close();
+                Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                Response.AppendHeader("Content-Disposition", $"attachment; filename={string.Format("ServicePartOrder_{0:yyyyMMddHHmmss}.zip", DateTime.Now)}");
+                var zipContentType = "application/zip";
+                return new FileStreamResult(zipMemoryStream, zipContentType);
+            }
+            finally
+            {
+                fs.Close();
+            }
         }
 
         private static string MappingTemplate(ServicePartOrder data, string templateContent)

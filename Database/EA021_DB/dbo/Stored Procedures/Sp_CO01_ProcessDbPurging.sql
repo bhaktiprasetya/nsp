@@ -117,7 +117,7 @@ BEGIN
 
 
 		SET @@PROCESS = 'ACTION TYPE : ' + @ACTION_TYPE 
-					EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
 						,@@MESSAGE OUTPUT
 						,@@MSG_TYPE OUTPUT
 						,@@NR_ERR OUTPUT
@@ -126,7 +126,7 @@ BEGIN
 					EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
 						,@USER_ID
 						,'Action Type Process'
-						,'MVISSTD002I'
+						,'MNSPSTD002I'
 						,@@MESSAGE
 						,@@NR_ERR
 
@@ -181,7 +181,7 @@ BEGIN
 
 
 					SET @@PROCESS = 'do delete for table : ' + CAST(@@TABLE_NM AS VARCHAR) 
-					EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
 						,@@MESSAGE OUTPUT
 						,@@MSG_TYPE OUTPUT
 						,@@NR_ERR OUTPUT
@@ -190,7 +190,7 @@ BEGIN
 					EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
 						,@USER_ID
 						,'Do Purging (delete)'
-						,'MVISSTD002I'
+						,'MNSPSTD002I'
 						,@@MESSAGE
 						,@@NR_ERR
 
@@ -240,7 +240,7 @@ BEGIN
 			END
 			SET @@PROCESS = 'update last purging'
 
-			EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+			EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
 				,@@MESSAGE OUTPUT
 				,@@MSG_TYPE OUTPUT
 				,@@NR_ERR OUTPUT
@@ -249,7 +249,7 @@ BEGIN
 			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
 				,@USER_ID
 				,'update last purging process'
-				,'MVISSTD002I'
+				,'MNSPSTD002I'
 				,@@MESSAGE
 				,@@NR_ERR
 		END
@@ -257,7 +257,7 @@ BEGIN
 		BEGIN
 			SET @@PROCESS = 'No Data Found'
 
-			EXEC [Sp_Common_GetMessage] 'MVISSTD019E'
+			EXEC [Sp_Common_GetMessage] 'MNSPSTD019E'
 				,@@MESSAGE OUTPUT
 				,@@MSG_TYPE OUTPUT
 				,@@NR_ERR OUTPUT
@@ -266,7 +266,7 @@ BEGIN
 			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
 				,@USER_ID
 				,'Error'
-				,'MVISSTD019E'
+				,'MNSPSTD019E'
 				,@@MESSAGE
 				,@@NR_ERR
 
@@ -277,23 +277,23 @@ BEGIN
 	BEGIN CATCH
 		SET @@PROCESS = (SELECT ERROR_MESSAGE())
 			EXEC [Sp_Common_GetMessage] 
-						'MVISSTD019E'
+						'MNSPSTD019E'
 						,@@MESSAGE OUTPUT
 						,@@MSG_TYPE OUTPUT
 						,@@NR_ERR OUTPUT
 						,@@PROCESS
-			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'Error Catch Sp','MVISSTD019E',@@MESSAGE,@@NR_ERR
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'Error Catch Sp','MNSPSTD019E',@@MESSAGE,@@NR_ERR
 
 		SET @@PROCESS = 'update last purging'
 				EXEC [Sp_Common_GetMessage] 
-						'MVISSTD002I'
+						'MNSPSTD002I'
 						,@@MESSAGE OUTPUT
 						,@@MSG_TYPE OUTPUT
 						,@@NR_ERR OUTPUT
 						,@@PROCESS
 
 
-		EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last purging process','MVISSTD002I',@@MESSAGE,@@NR_ERR	
+		EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last purging process','MNSPSTD002I',@@MESSAGE,@@NR_ERR	
 		
 		UPDATE TB_H_DB_ARCHIVE_PURGE
 		SET PROCESS_STS=3
@@ -308,12 +308,12 @@ BEGIN
 
 		SET @@PROCESS = 'update last purging'
 			EXEC [Sp_Common_GetMessage] 
-					'MVISSTD002I'
+					'MNSPSTD002I'
 					,@@MESSAGE OUTPUT
 					,@@MSG_TYPE OUTPUT
 					,@@NR_ERR OUTPUT
 					,@@PROCESS
-			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last purging process','MVISSTD002I',@@MESSAGE,@@NR_ERR
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last purging process','MNSPSTD002I',@@MESSAGE,@@NR_ERR
 
 		EXEC Sp_CO01_SendMail @PROCESS_ID, @@PROCESS_NM, @USER_ID 
 
