@@ -150,6 +150,8 @@
     <Compile Include="Common\Upload\XLSXUploadProcessor.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SubManifestUpload\SubManifestUploadDTO.cs" />
+    <Compile Include="SubManifestUpload\SubManifestUploadMain.cs" />
     <Compile Include="Util\CSTDPrinterUtil.cs" />
     <Compile Include="Util\CSTDXls2Pdf.cs">
       <SubType>Code</SubType>
@@ -179,6 +181,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="Resources\SqlMapping\SubManifestUpload\SubManifestUpload.xml" />
     <Content Include="Resources\SqlMapping\UPLOAD_CONFIG.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

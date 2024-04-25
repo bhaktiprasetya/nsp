@@ -3,8 +3,8 @@
         xmlns="http://ibatis.apache.org/mapping"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <alias>
-    <typeAlias alias="UploadConfigH" type="RSCBatch.Common.Upload.UploadConfigH"/>
-    <typeAlias alias="UploadConfigD" type="RSCBatch.Common.Upload.UploadConfigD"/>
+    <typeAlias alias="UploadConfigH" type="NSPBatch.Common.Upload.UploadConfigH"/>
+    <typeAlias alias="UploadConfigD" type="NSPBatch.Common.Upload.UploadConfigD"/>
   </alias>
   <resultMaps>
     <resultMap id="UploadConfigDMap" class="UploadConfigD">

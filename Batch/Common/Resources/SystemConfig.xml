@@ -4,7 +4,7 @@
 
   
   <add key="db_server" value="203.0.113.184" />
-  <add key="db_catalog" value="EA021_DB" />
+  <add key="db_catalog" value="EA021_DB_DEV" />
   <add key="db_user" value="nsp_user" />
   <add key="db_password" value="fid123!!" />
   <add key="bfw_db_server" value="203.0.113.184" />

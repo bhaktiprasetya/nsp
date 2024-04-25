@@ -22,7 +22,7 @@ namespace NSPBatch
                     string param = "NCS$NCS_FILE$data$8r99$";
                     Console.WriteLine(param.Split('$').Length);
                 }
-                //if (args.Length == 0) args = new String[] { "SafetyStockUpload", "rsc.admin", "2", @"C:\APP_DATA\NSP\Upload\SafetyStock_UploadTemplate (1)_20230307065630.xlsx" };
+                //if (args.Length == 0) args = new String[] { "SubManifestUpload", "nsp.admin", "2", @"D:\FUJITSU\Code\new-sps\Batch\UploadASNCreation.xlsx" };
                 
 
                 string batchId = args[0] ?? "";
