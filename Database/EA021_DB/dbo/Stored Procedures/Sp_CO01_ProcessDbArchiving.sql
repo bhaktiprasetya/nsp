@@ -326,7 +326,7 @@ BEGIN
  
 		SET @@PROCESS = 'ACTION TYPE : ' + @ACTION_TYPE 
 
-					EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
 
 						,@@MESSAGE OUTPUT
 
@@ -342,7 +342,7 @@ BEGIN
 
 						,'Action Type Process'
 
-						,'MVISSTD002I'
+						,'MNSPSTD002I'
 
 						,@@MESSAGE
 
@@ -454,7 +454,7 @@ BEGIN
 
 					SET @@PROCESS = 'do archiving for table ' + CAST(@@TABLE_NM AS VARCHAR) + ' (range : ' + CAST(@@ARCHIVING_RANGE AS VARCHAR) + ')'
  
-					EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
 
 						,@@MESSAGE OUTPUT
 
@@ -470,7 +470,7 @@ BEGIN
 
 						,'Do Archiving'
 
-						,'MVISSTD002I'
+						,'MNSPSTD002I'
 
 						,@@MESSAGE
 
@@ -803,7 +803,7 @@ BEGIN
  
 					SET @@PROCESS = 'do delete for table : ' + CAST(@@TABLE_NM AS VARCHAR) 
 
-					EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
 
 						,@@MESSAGE OUTPUT
 
@@ -819,7 +819,7 @@ BEGIN
 
 						,'Do Archiving (delete)'
 
-						,'MVISSTD002I'
+						,'MNSPSTD002I'
 
 						,@@MESSAGE
 
@@ -982,7 +982,7 @@ BEGIN
 
 					SET @@PROCESS = 'do truncate for table : ' + CAST(@@TABLE_NM AS VARCHAR) + ')'
  
-					EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
 
 						,@@MESSAGE OUTPUT
 
@@ -998,7 +998,7 @@ BEGIN
 
 						,'Do Archiving'
 
-						,'MVISSTD002I'
+						,'MNSPSTD002I'
 
 						,@@MESSAGE
 
@@ -1080,7 +1080,7 @@ BEGIN
  
 			SET @@PROCESS = 'update last archiving'
  
-			EXEC [Sp_Common_GetMessage] 'MVISSTD002I'
+			EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
 
 				,@@MESSAGE OUTPUT
 
@@ -1096,7 +1096,7 @@ BEGIN
 
 				,'update last archiving process'
 
-				,'MVISSTD002I'
+				,'MNSPSTD002I'
 
 				,@@MESSAGE
 
@@ -1116,7 +1116,7 @@ BEGIN
 
 			SET @@PROCESS = 'No Data Found'
  
-			EXEC [Sp_Common_GetMessage] 'MVISSTD019E'
+			EXEC [Sp_Common_GetMessage] 'MNSPSTD019E'
 
 				,@@MESSAGE OUTPUT
 
@@ -1132,7 +1132,7 @@ BEGIN
 
 				,'Error'
 
-				,'MVISSTD019E'
+				,'MNSPSTD019E'
 
 				,@@MESSAGE
 
@@ -1150,7 +1150,7 @@ BEGIN
 
 			EXEC [Sp_Common_GetMessage] 
 
-						'MVISSTD019E'
+						'MNSPSTD019E'
 
 						,@@MESSAGE OUTPUT
 
@@ -1160,13 +1160,13 @@ BEGIN
 
 						,@@PROCESS
 
-			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'Error Catch Sp','MVISSTD019E',@@MESSAGE,@@NR_ERR
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'Error Catch Sp','MNSPSTD019E',@@MESSAGE,@@NR_ERR
  
 		SET @@PROCESS = 'update last archiving'
 
 				EXEC [Sp_Common_GetMessage] 
 
-						'MVISSTD002I'
+						'MNSPSTD002I'
 
 						,@@MESSAGE OUTPUT
 
@@ -1177,7 +1177,7 @@ BEGIN
 						,@@PROCESS
  
  
-		EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last archiving process','MVISSTD002I',@@MESSAGE,@@NR_ERR	
+		EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last archiving process','MNSPSTD002I',@@MESSAGE,@@NR_ERR	
 
 		UPDATE TB_H_DB_ARCHIVE_PURGE
 
@@ -1200,7 +1200,7 @@ BEGIN
 
 			EXEC [Sp_Common_GetMessage] 
 
-					'MVISSTD002I'
+					'MNSPSTD002I'
 
 					,@@MESSAGE OUTPUT
 
@@ -1210,7 +1210,7 @@ BEGIN
 
 					,@@PROCESS
 
-			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last archiving process','MVISSTD002I',@@MESSAGE,@@NR_ERR
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last archiving process','MNSPSTD002I',@@MESSAGE,@@NR_ERR
  
 		EXEC Sp_CO01_SendMail @PROCESS_ID, @@PROCESS_NM, @USER_ID
  
