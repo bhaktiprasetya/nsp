@@ -8,6 +8,7 @@ using NSPJob.Common;
 using NSPJob.Job;
 using Serilog;
 using System;
+using System.Configuration;
 
 public class Program
 {
@@ -31,6 +32,7 @@ public class Program
                         .AddJsonFile("appsettings.json")
                         .AddJsonFile($"appsettings.{Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production"}.json", true)
                         .Build();
+                   ConfigurationHelper.Initialize(config);
                    app.UseHangfireDashboard("", new DashboardOptions
                    {
                        Authorization = new[] { 

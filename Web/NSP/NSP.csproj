@@ -374,6 +374,8 @@
     <Content Include="Report\CaseLabel.trdx" />
     <Content Include="Report\CaseLabel.trdp" />
     <Content Include="Report\Kanban.trdp" />
+    <Content Include="Report\DeliveryNote.trdp" />
+    <Content Include="Report\SupplierManifest.trdp" />
     <None Include="Scripts\jquery-3.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.1.js" />
     <Content Include="Scripts\jquery-3.7.1.min.js" />

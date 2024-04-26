@@ -50,8 +50,8 @@
             $('._search' + dataName).each(function (i, obj) {
                 searchParameter[$(obj).data('name')] = $(obj).val();
             });
-            searchParameter['page'] = page;
-            searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
+            searchParameter['CurrentPage'] = page;
+            searchParameter['RowsPerPage'] = $('.page-size' + dataName).val() || 10;
             searchParameter['dataSort'] = dataSort;
             searchParameter['dataFilter'] = dataFilter;
 
@@ -107,8 +107,8 @@
             var param = {};
             param = {
                 processId: processId,
-                page: 1,
-                pageSize: 10,
+                CurrentPage: 1,
+                RowsPerPage: 10,
             };
 
             $.ajax({

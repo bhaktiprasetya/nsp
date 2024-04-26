@@ -110,5 +110,9 @@
     <Build Include="dbo\Stored Procedures\Sp_OD06_GenerateKanbanReport.sql" />
     <Build Include="dbo\Tables\TB_T_B16_KANBAN_FILE.sql" />
     <Build Include="dbo\Tables\TB_T_B03_PO_DOMESTIC.sql" />
+    <Build Include="dbo\Tables\TB_T_ASN_UPLOAD.sql" />
+    <Build Include="dbo\Tables\TB_M_UPLOAD_CONFIG_H.sql" />
+    <Build Include="dbo\Tables\TB_M_UPLOAD_CONFIG_D.sql" />
+    <Build Include="dbo\Stored Procedures\SP_ASN04_SubManifest_Upload.sql" />
   </ItemGroup>
 </Project>
