@@ -181,7 +181,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="Resources\SqlMapping\SubManifestUpload\SubManifestUpload.xml" />
+    <Content Include="Resources\SqlMapping\SubManifestUpload\SubManifestUpload.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\SqlMapping\UPLOAD_CONFIG.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

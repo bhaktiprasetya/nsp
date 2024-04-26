@@ -431,6 +431,8 @@
     <Content Include="Views\ASN\CaseLabelPrinting\CaseLabelPrinting.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingGrid.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingSearch.cshtml" />
+    <Content Include="Templates\Upload\ASN\SubManifest_UploadTemplate.xlsx" />
+    <Content Include="Views\Ordering\ServicePartOrder\_ASNUpload.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />
@@ -3171,7 +3173,6 @@
     <Folder Include="Content\Download\" />
     <Folder Include="Content\UploadFile\" />
     <Folder Include="ErrorLog\" />
-    <Folder Include="Templates\Upload\" />
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar-bootstrap\main.d.ts" />
