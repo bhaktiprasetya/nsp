@@ -8,7 +8,7 @@
     [DOCK_CD]       VARCHAR (MAX) NULL,
     [ORDER_DT]      VARCHAR (MAX) NULL,
     [DELIVERY_QTY]  VARCHAR (MAX) NULL,
-    [REMAIN_QTY]    VARCHAR (MAX) NULL,
+    [REMAIN_QTY]    NUMERIC (18)  NULL,
     [DELIVERY_DT]   VARCHAR (MAX) NULL,
     [ROUTE]         VARCHAR (MAX) NULL,
     [RIT]           VARCHAR (MAX) NULL,
@@ -19,6 +19,9 @@
     [SEQ_NO]        BIGINT        NOT NULL,
     [ERR_FLAG]      VARCHAR (1)   NULL,
     [CREATED_BY]    VARCHAR (20)  NOT NULL,
-    [CREATED_DT]    DATETIME      NOT NULL
+    [CREATED_DT]    DATETIME      NOT NULL,
+    [ORDER_QTY]     NUMERIC (18)  NULL
 );
+
+
 
