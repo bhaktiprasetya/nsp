@@ -273,29 +273,29 @@ namespace NSP.Controllers.Ordering
 
             if (string.IsNullOrEmpty(ManifestNo))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800002E", new object[] { "MANIFEST_NO" }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD002E", new object[] { "MANIFEST_NO" }));
             } 
             
             if (string.IsNullOrEmpty(ManifestNo))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800002E", new object[] { "PO_NO" }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD002E", new object[] { "PO_NO" }));
             }
 
             var data = ServicePartOrderRepository.Instance.Download(ManifestNo);
 
             if (!data.Any())
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLSSTD010E", new object[] { "MANIFEST_NO", "Service Part Order" }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD003E", new object[] { "MANIFEST_NO", "Service Part Order" }));
             }
 
             if (!System.IO.File.Exists(fullPathTxt))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800001E", new object[] { fullPathTxt }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullPathTxt }));
             } 
             
             if (!System.IO.File.Exists(fullPathPdf))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800001E", new object[] { fullPathPdf }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullPathPdf }));
             }
 
             FileStream fs = new FileStream(fullPathTxt, FileMode.Open);
@@ -549,7 +549,7 @@ namespace NSP.Controllers.Ordering
             string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/ASN"), templateName);
             if (!System.IO.File.Exists(fullName))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800001E", new object[] { "[" + fullName + "]" }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { "[" + fullName + "]" }));
 
             }
 
