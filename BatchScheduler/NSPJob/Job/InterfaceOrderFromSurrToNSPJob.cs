@@ -64,50 +64,152 @@ namespace NSPJob.Job
 
         protected async Task ProcessData(PerformContext context)
         {
-
-            string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/GetPODomestic.sql"));
-            string[] columns = "DEPOT_CD,SUPPLIER_CD,FACTORY_CD,SUPPLIER_NAME,PO_NO,PO_DT,MAKER_CD,PO_TRANSPORTATION_CD,ORDER_TYPE_SUPPLIER,CROSS_DOCK_FIRM_ORDER,PO_ITEM_NO,DELIVERY_DT,PO_PART_NO,PART_NAME,PO_QTY,SUPPLIER_PART_NO,SEND_DATA_NSP,CREATE_DT,CREATE_BY,UPDATE_DT,UPDATE_BY,PURCHASE_UNIT_PRICE,PURCHASE_PRICE,SEND_DT,SEND_BY,PROCESS_DT,PROCESS_BY,PROCESS_ID".Split(",");
-            IList<KeyValuePair<string, string>> columnMap = new List<KeyValuePair<string, string>>();
-            foreach (string column in columns)
-            {
-                columnMap.Add(new KeyValuePair<string, string>(column, column));
-            }
-            SqlConnection sqlConnection = null;
-            SqlTransaction sqlTransaction = null;
+            int processId = 0;
             try
             {
-                sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
-                sqlConnection.Open();
-                string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/CreatePODomesticTempTable.sql"));
-                SqlCommand command = new SqlCommand(
-                         sql, sqlConnection);
+                processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
 
-                command.ExecuteNonQuery();
-                sqlTransaction = sqlConnection.BeginTransaction();
-                IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_PO_DOMESTIC", columns);
-                foreach (DataTable tbl in dts)
+                Log.Info(context, "Process Id : " + processId.ToString());
+
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get PO Domestic from Surrounding" }, "Get PO Domestic", UserId);
+
+                string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/GetPODomestic.sql"));
+                string[] columns = "DEPOT_CD,SUPPLIER_CD,FACTORY_CD,SUPPLIER_NAME,PO_NO,PO_DT,MAKER_CD,PO_TRANSPORTATION_CD,ORDER_TYPE_SUPPLIER,CROSS_DOCK_FIRM_ORDER,PO_ITEM_NO,DELIVERY_DT,PO_PART_NO,PART_NAME,PO_QTY,SUPPLIER_PART_NO,SEND_DATA_NSP,CREATE_DT,CREATE_BY,UPDATE_DT,UPDATE_BY,PURCHASE_UNIT_PRICE,PURCHASE_PRICE,SEND_DT,SEND_BY,PROCESS_DT,PROCESS_BY,PROCESS_ID".Split(",");
+                IList<KeyValuePair<string, string>> columnMap = new List<KeyValuePair<string, string>>();
+                foreach (string column in columns)
                 {
-                    WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_PO_DOMESTIC", columnMap);
+                    columnMap.Add(new KeyValuePair<string, string>(column, column));
                 }
-                sqlTransaction.Commit();
-            }
-            catch (Exception ex)
-            {
-                if (sqlTransaction != null)
+                SqlConnection sqlConnection = null;
+                SqlTransaction sqlTransaction = null;
+                try
                 {
-                    sqlTransaction.Rollback();
+                    sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
+                    sqlConnection.Open();
+                    string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/CreatePODomesticTempTable.sql"));
+                    SqlCommand command = new SqlCommand(
+                             sql, sqlConnection);
+
+                    command.ExecuteNonQuery();
+                    sqlTransaction = sqlConnection.BeginTransaction();
+                    IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_PO_DOMESTIC", columns);
+                    foreach (DataTable tbl in dts)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get PO Domestic", UserId);
+                        WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_PO_DOMESTIC", columnMap);
+                    }
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_T_B03_PO_DOMESTIC in NSP" }, "Get PO Domestic", UserId);
+                    sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/InsertPODomestic.sql"));
+                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+
+                    sqlTransaction.Commit();
+
+                    
                 }
-                //Log.Error(ex, "Error");
-                //isCommited = false;
-            }
-            finally
-            {
-                if (sqlConnection != null)
+                catch (Exception e)
                 {
-                    sqlConnection.Close();
-                    //connection.Dispose();
+                    ErrorFlag = 2;
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
+                    if (sqlTransaction != null)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Get PO Domestic", UserId);
+                        sqlTransaction.Rollback();
+                    }
+                    isJobSuccess = false;
+                    //Log.Error(ex, "Error");
+                    //isCommited = false;
+                }
+                finally
+                {
+                    if (sqlConnection != null)
+                    {
+                        sqlConnection.Close();
+                        sqlConnection.Dispose();
+                        //connection.Dispose();
+                    }
+
                 }
 
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Kanban File from Surrounding" }, "Get Kanban File", UserId);
+
+                sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/GetKanbanFile.sql"));
+                columns = "DEPOT_CD,SUPPLIER_CD,SUPPLIER_NAME,FACTORY_CD,PO_NO,PO_ITEM_NO,MAKER_CD,PART_NO,PART_NAME,DELIVERY_DT,KANBAN_SERIAL_NO,BACK_NO,DELIVERY_UNIT,KANBAN_CYCLE,RECEIVING_AREA_CD,RECEIVING_CONTAINER_BOX_CD,LOCATION_NO,PALLETIZE_CD,INSPECTION_CD,INNER_PACK_MAT_PART_NO1,INNER_PACK_CAPACITY1,INNER_PACK_MAT_LOCATION_NO1,INNER_PACK_MAT_PART_NO2,INNER_PACK_CAPACITY2,INNER_PACK_MAT_LOCATION_NO2,INNER_PACK_MAT_PART_NO3,INNER_PACK_CAPACITY3,INNER_PACK_MAT_LOCATION_NO3,IND_PACK_MAT_PART_NO,IND_PACK_CAPACITY,IND_PACK_MAT_LOCATION_NO,OUTER_PACK_MAT_PART_NO,OUTER_PACK_CAPACITY,OUTER_PACK_MAT_LOCATION,CAR_FAMILY_CD,CROSS_DOCK_FIRM_ORDER,CREATE_DT,CREATE_BY,UPDATE_DT,UPDATE_BY,PROCESS_DT,PROCESS_BY,PROCESS_ID".Split(",");
+                columnMap = new List<KeyValuePair<string, string>>();
+                foreach (string column in columns)
+                {
+                    columnMap.Add(new KeyValuePair<string, string>(column, column));
+                }
+                sqlConnection = null;
+                sqlTransaction = null;
+                try
+                {
+                    sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
+                    sqlConnection.Open();
+                    string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/CreateKanbanFileTempTable.sql"));
+                    SqlCommand command = new SqlCommand(
+                             sql, sqlConnection);
+
+                    command.ExecuteNonQuery();
+                    sqlTransaction = sqlConnection.BeginTransaction();
+                    IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_KANBAN_FILE", columns);
+                    foreach (DataTable tbl in dts)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get Kanban File", UserId);
+                        WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_KANBAN_FILE", columnMap);
+                    }
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_T_B16_KANBAN_FILE in NSP" }, "Get Kanban File", UserId);
+
+                    sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/InsertKanbanFile.sql"));
+                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+
+                    sqlTransaction.Commit();
+
+
+                }
+                catch (Exception e)
+                {
+                    ErrorFlag = 2;
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
+                    if (sqlTransaction != null)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Get Kanban File", UserId);
+                        sqlTransaction.Rollback();
+                    }
+                    isJobSuccess = false;
+                    //Log.Error(ex, "Error");
+                    //isCommited = false;
+                }
+                finally
+                {
+                    if (sqlConnection != null)
+                    {
+                        sqlConnection.Close();
+                        sqlConnection.Dispose();
+                        //connection.Dispose();
+                    }
+
+                }
+
+                if (ErrorFlag == 0)
+                {
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                }
+                else
+                {
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                }
+            }
+            catch (Exception e)
+            {
+                isJobSuccess = false;
+                Log.Info(context, "ERROR CATCH :" + e.Message);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
             }
             
            

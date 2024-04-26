@@ -16,7 +16,7 @@ namespace NSPJob.Common
 
         }
 
-        public static int WriteLogHeader(string ModuleId, string FunctionId, string UserId)
+        public static int WriteLogHeader(PerformContext context, string ModuleId, string FunctionId, string UserId)
         {
             using (IDbConnection connection = new SqlConnection(ConfigurationHelper.config.GetConnectionString("nsp")))
             {
@@ -41,7 +41,7 @@ namespace NSPJob.Common
                 }
                 catch (Exception ex)
                 {
-                    Log.Error(ex, "Error occured while creating Log Header!");
+                    Log.Error(context, ex, "Error occured while creating Log Header!");
                     connection.Close();
                     connection.Dispose();
                     throw ex;
@@ -50,7 +50,7 @@ namespace NSPJob.Common
             }
         }
 
-        public static int WriteLogFinish(Int32 processId, string UserId, string ProcessName, string ProcessStatus)
+        public static int WriteLogFinish(PerformContext context, Int32 processId, string UserId, string ProcessName, string ProcessStatus)
         {
             using (IDbConnection connection = new SqlConnection(ConfigurationHelper.config.GetConnectionString("nsp")))
             {
@@ -73,7 +73,7 @@ namespace NSPJob.Common
                 }
                 catch (Exception ex)
                 {
-                    Log.Error(ex, "Error occured while creating Log Header!");
+                    Log.Error(context, ex, "Error occured while creating Log Header!");
                     connection.Close();
                     connection.Dispose();
                     throw ex;
