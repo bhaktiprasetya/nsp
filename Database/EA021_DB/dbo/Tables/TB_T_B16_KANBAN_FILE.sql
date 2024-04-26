@@ -4,12 +4,12 @@
     [SUPPLIER_NAME]               VARCHAR (50)  NOT NULL,
     [FACTORY_CD]                  VARCHAR (1)   NOT NULL,
     [PO_NO]                       VARCHAR (20)  NOT NULL,
-    [PO_ITEM_NO]                  NUMERIC (18)  NULL,
+    [PO_ITEM_NO]                  NUMERIC (18)  NOT NULL,
     [MAKER_CD]                    VARCHAR (20)  NOT NULL,
     [PART_NO]                     VARCHAR (12)  NULL,
     [PART_NAME]                   VARCHAR (100) NULL,
     [DELIVERY_DT]                 DATETIME      NULL,
-    [KANBAN_SERIAL_NO]            VARCHAR (5)   NULL,
+    [KANBAN_SERIAL_NO]            VARCHAR (5)   NOT NULL,
     [BACK_NO]                     VARCHAR (4)   NULL,
     [DELIVERY_UNIT]               VARCHAR (4)   NOT NULL,
     [KANBAN_CYCLE]                VARCHAR (5)   NOT NULL,
@@ -41,8 +41,12 @@
     [UPDATE_BY]                   VARCHAR (20)  NULL,
     [PROCESS_DT]                  DATETIME      NULL,
     [PROCESS_BY]                  VARCHAR (10)  NULL,
-    [PROCESS_ID]                  VARCHAR (8)   NULL
+    [PROCESS_ID]                  VARCHAR (8)   NULL,
+    [SEND_DATA_NSP]               VARCHAR (2)   NULL,
+    CONSTRAINT [TB_T_B16_KANBAN_FILE_PK] PRIMARY KEY CLUSTERED ([PO_NO] ASC, [PO_ITEM_NO] ASC, [KANBAN_SERIAL_NO] ASC)
 );
+
+
 
 
 

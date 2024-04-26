@@ -26,8 +26,11 @@
     [SEND_BY]              VARCHAR (20)  NULL,
     [PROCESS_DT]           DATETIME      NULL,
     [PROCESS_BY]           VARCHAR (20)  NULL,
-    [PROCESS_ID]           VARCHAR (8)   NULL
+    [PROCESS_ID]           VARCHAR (8)   NULL,
+    CONSTRAINT [TB_T_B03_PO_DOMESTIC_PK] PRIMARY KEY CLUSTERED ([PO_NO] ASC, [PO_ITEM_NO] ASC)
 );
+
+
 
 
 
