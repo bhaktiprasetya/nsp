@@ -14,7 +14,7 @@
     [PO_PART_NO]           VARCHAR (15)  NOT NULL,
     [PART_NAME]            VARCHAR (100) NULL,
     [PO_QTY]               NUMERIC (18)  NOT NULL,
-    [SUPPLIER_PART_NO]     VARCHAR (100) NOT NULL,
+    [SUPPLIER_PART_NO]     VARCHAR (100) NULL,
     [SEND_DATA_NSP]        VARCHAR (2)   NULL,
     [CREATED_DT]           DATETIME      NOT NULL,
     [CREATED_BY]           VARCHAR (20)  NOT NULL,
@@ -22,10 +22,12 @@
     [UPDATE_BY]            VARCHAR (20)  NULL,
     [PURCHASE_UNIT_PRICE]  DECIMAL (18)  NULL,
     [PURCHASE_PRICE]       DECIMAL (18)  NULL,
-    [SEND_DT]              DATETIME      NOT NULL,
-    [SEND_BY]              VARCHAR (20)  NOT NULL,
+    [SEND_DT]              DATETIME      NULL,
+    [SEND_BY]              VARCHAR (20)  NULL,
     [PROCESS_DT]           DATETIME      NULL,
     [PROCESS_BY]           VARCHAR (20)  NULL,
     [PROCESS_ID]           VARCHAR (8)   NULL
 );
+
+
 

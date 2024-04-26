@@ -6,7 +6,7 @@
     [PO_NO]                       VARCHAR (20)  NOT NULL,
     [PO_ITEM_NO]                  NUMERIC (18)  NULL,
     [MAKER_CD]                    VARCHAR (20)  NOT NULL,
-    [PART_NO]                     VARCHAR (10)  NULL,
+    [PART_NO]                     VARCHAR (12)  NULL,
     [PART_NAME]                   VARCHAR (100) NULL,
     [DELIVERY_DT]                 DATETIME      NULL,
     [KANBAN_SERIAL_NO]            VARCHAR (5)   NULL,
@@ -18,13 +18,13 @@
     [LOCATION_NO]                 VARCHAR (8)   NOT NULL,
     [PALLETIZE_CD]                VARCHAR (2)   NOT NULL,
     [INSPECTION_CD]               VARCHAR (1)   NOT NULL,
-    [INNER_PACK_MAT_PART_NO1]     VARCHAR (8)   NULL,
+    [INNER_PACK_MAT_PART_NO1]     VARCHAR (10)  NULL,
     [INNER_PACK_CAPACITY1]        VARCHAR (2)   NULL,
-    [INNER_PACK_MAT_LOCATION_NO1] VARCHAR (20)  NULL,
+    [INNER_PACK_MAT_LOCATION_NO1] VARCHAR (10)  NULL,
     [INNER_PACK_MAT_PART_NO2]     VARCHAR (10)  NULL,
     [INNER_PACK_CAPACITY2]        VARCHAR (2)   NULL,
     [INNER_PACK_MAT_LOCATION_NO2] VARCHAR (10)  NULL,
-    [INNER_PACK_MAT_PART_NO3]     VARCHAR (6)   NULL,
+    [INNER_PACK_MAT_PART_NO3]     VARCHAR (10)  NULL,
     [INNER_PACK_CAPACITY3]        VARCHAR (2)   NULL,
     [INNER_PACK_MAT_LOCATION_NO3] VARCHAR (10)  NULL,
     [IND_PACK_MAT_PART_NO]        VARCHAR (8)   NULL,
@@ -43,4 +43,6 @@
     [PROCESS_BY]                  VARCHAR (10)  NULL,
     [PROCESS_ID]                  VARCHAR (8)   NULL
 );
+
+
 

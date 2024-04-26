@@ -1,0 +1,32 @@
+﻿
+DROP TABLE IF EXISTS ##TEMP_PO_DOMESTIC ;
+CREATE TABLE ##TEMP_PO_DOMESTIC (
+	DEPOT_CD varchar(2)  NOT NULL,
+	SUPPLIER_CD varchar(5)  NOT NULL,
+	FACTORY_CD varchar(3)  NOT NULL,
+	SUPPLIER_NAME varchar(50)  NULL,
+	PO_NO varchar(20)  NOT NULL,
+	PO_DT datetime NOT NULL,
+	MAKER_CD varchar(20)  NOT NULL,
+	PO_TRANSPORTATION_CD varchar(20)  NULL,
+	ORDER_TYPE_SUPPLIER varchar(1)  NOT NULL,
+	CROSS_DOCK_FIRM_ORDER varchar(5)  NULL,
+	PO_ITEM_NO numeric(18,0) NOT NULL,
+	DELIVERY_DT datetime NOT NULL,
+	PO_PART_NO varchar(15)  NOT NULL,
+	PART_NAME varchar(100)  NULL,
+	PO_QTY numeric(18,0) NOT NULL,
+	SUPPLIER_PART_NO varchar(100)  NULL,
+	SEND_DATA_NSP varchar(2)  NULL,
+	CREATE_DT datetime NOT NULL,
+	CREATE_BY varchar(20)  NOT NULL,
+	UPDATE_DT datetime NULL,
+	UPDATE_BY varchar(20)  NULL,
+	PURCHASE_UNIT_PRICE decimal(18,0) NULL,
+	PURCHASE_PRICE decimal(18,0) NULL,
+	SEND_DT datetime NULL,
+	SEND_BY varchar(20)  NULL,
+	PROCESS_DT datetime NULL,
+	PROCESS_BY varchar(20)  NULL,
+	PROCESS_ID varchar(8)  NULL
+);
