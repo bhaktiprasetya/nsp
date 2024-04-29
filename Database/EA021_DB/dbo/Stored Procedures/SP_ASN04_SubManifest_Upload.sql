@@ -322,7 +322,7 @@ BEGIN
 			SET @ERR_FLAG = '1'
 			SET @BASIC_ERR_CHECK = '1'
 			SET @PROCESS_LOC = 'Delivery Qty Validation Error';
-			SET @MSG_ID = 'MNSPASN001E';
+			SET @MSG_ID = 'MNSPASN009E';
 			EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
 			INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
 			SELECT 
@@ -334,8 +334,9 @@ BEGIN
 				@MSG_ID, 
 				@MSG_TYPE, 
 				REPLACE(
-					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + '] '), 
-					'{1}', ' delivery qty')				
+				REPLACE(
+					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + ']'), 
+					'{1}', 'Delivery Qty'),'{2}','Remain Qty')				
 				FROM ##TMPBusinessCheckingQty
 			PRINT 'Debug Delivery Qty Validation'
 									
@@ -359,7 +360,7 @@ BEGIN
 			SET @ERR_FLAG = '1'
 			SET @BASIC_ERR_CHECK = '1'
 			SET @PROCESS_LOC = 'Delivery Date Validation Error';
-			SET @MSG_ID = 'MNSPASN001E';
+			SET @MSG_ID = 'MNSPASN010E';
 			EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
 			INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
 			SELECT 
@@ -371,8 +372,9 @@ BEGIN
 				@MSG_ID, 
 				@MSG_TYPE, 
 				REPLACE(
-					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + '] '), 
-					'{1}', ' delivery date')				
+				REPLACE(
+					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + ']'), 
+					'{1}', 'Delivery Date '),'{2}',CAST(GETDATE() AS DATE))			
 				FROM ##TMPBusinessCheckingDeliveryDt
 			PRINT 'Debug Delivery Date Validation'
 									
