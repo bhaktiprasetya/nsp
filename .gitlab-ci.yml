@@ -21,8 +21,8 @@ stages:
   - deploy-db
   - build-scheduler
   - deploy-scheduler
-  - build-scheduler-dashboard
-  - deploy-scheduler-dashboard
+#  - build-scheduler-dashboard
+#  - deploy-scheduler-dashboard
 #  - sonarqube
   
 build-job:
