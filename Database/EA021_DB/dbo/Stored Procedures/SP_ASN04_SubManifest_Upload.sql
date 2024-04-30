@@ -302,6 +302,8 @@ BEGIN
 
 		UPDATE A
 		SET PO_NO = COALESCE(B.PO_NO,''), PART_NAME = C.PART_NAME, ORDER_TYPE = B.ORDER_TYPE, REMAIN_QTY = c.REMAIN_QTY
+		, ORDER_DT = b.PO_DT, DOCK_CD = b.DOCK_CD
+		,ORDER_QTY = C.ORDER_QTY
 		FROM TB_T_ASN_UPLOAD A 
 		LEFT JOIN TB_R_PRA_DAILY_ORDER_MANIFEST B ON B.MANIFEST_NO = A.MANIFEST_NO 
 		LEFT JOIN TB_R_PRA_DAILY_ORDER_PART C ON C.MANIFEST_NO = A.MANIFEST_NO and C.MANIFEST_ITEM = A.MANIFEST_ITEM and C.PART_NO = A.PART_NO
@@ -320,7 +322,7 @@ BEGIN
 			SET @ERR_FLAG = '1'
 			SET @BASIC_ERR_CHECK = '1'
 			SET @PROCESS_LOC = 'Delivery Qty Validation Error';
-			SET @MSG_ID = 'MNSPASN001E';
+			SET @MSG_ID = 'MNSPASN009E';
 			EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
 			INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
 			SELECT 
@@ -332,8 +334,9 @@ BEGIN
 				@MSG_ID, 
 				@MSG_TYPE, 
 				REPLACE(
-					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + '] '), 
-					'{1}', ' delivery qty')				
+				REPLACE(
+					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + ']'), 
+					'{1}', 'Delivery Qty'),'{2}','Remain Qty')				
 				FROM ##TMPBusinessCheckingQty
 			PRINT 'Debug Delivery Qty Validation'
 									
@@ -357,7 +360,7 @@ BEGIN
 			SET @ERR_FLAG = '1'
 			SET @BASIC_ERR_CHECK = '1'
 			SET @PROCESS_LOC = 'Delivery Date Validation Error';
-			SET @MSG_ID = 'MNSPASN001E';
+			SET @MSG_ID = 'MNSPASN010E';
 			EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
 			INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
 			SELECT 
@@ -369,8 +372,9 @@ BEGIN
 				@MSG_ID, 
 				@MSG_TYPE, 
 				REPLACE(
-					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + '] '), 
-					'{1}', ' delivery date')				
+				REPLACE(
+					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + ']'), 
+					'{1}', 'Delivery Date '),'{2}',CAST(GETDATE() AS DATE))			
 				FROM ##TMPBusinessCheckingDeliveryDt
 			PRINT 'Debug Delivery Date Validation'
 									
@@ -403,7 +407,7 @@ BEGIN
 				EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Update', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT	
 
 						UPDATE A 
-					   SET [MANIFEST_NO] = B.[MANIFEST_NO]
+					  SET [MANIFEST_NO] = B.[MANIFEST_NO]
 					   ,[MANIFEST_ITEM] = B.[MANIFEST_ITEM]
 					   ,[PART_NO] = B.[PART_NO]
 					   ,[DELIVERY_QTY] = B.[DELIVERY_QTY]
@@ -415,7 +419,13 @@ BEGIN
 					   ,[SUPP_REFF_2] = B.[SUPP_REFF_2]
 					   ,[CHANGED_BY] = 'SYSTEM'
 					   ,[CHANGED_DT] = GETDATE()
-
+					   ,[PO_NO] = B.PO_NO
+					   ,[PART_NAME] = B.PART_NAME
+					   ,[ORDER_TYPE] = B.ORDER_TYPE
+					   ,[ORDER_DT] = B.ORDER_DT
+					   ,[ORDER_QTY] = B.ORDER_QTY
+					   ,[REMAIN_QTY] = B.REMAIN_QTY
+					   ,[DOCK_CD] = B.DOCK_CD
 					    FROM TB_T_ASN A JOIN TB_T_ASN_UPLOAD B 
 						ON A.MANIFEST_NO = B.MANIFEST_NO AND A.MANIFEST_ITEM = B.MANIFEST_ITEM AND CAST(A.DELIVERY_DT AS DATE) = CAST(B.DELIVERY_DT AS DATE)
 						AND A.CASE_NO = B.CASE_NO AND A.RIT = B.RIT AND A.[ROUTE] = B.[ROUTE] AND A.PART_NO = B.PART_NO
@@ -439,7 +449,14 @@ BEGIN
 						   ,[SUPP_REFF_1]
 						   ,[SUPP_REFF_2]
 						   ,[CREATED_BY]
-						   ,[CREATED_DT])
+						   ,[CREATED_DT]
+						   ,[PO_NO]
+						    ,[ORDER_TYPE]
+							,[ORDER_DT]
+							,[ORDER_QTY]
+							,[REMAIN_QTY]
+							,[PART_NAME]
+							,[DOCK_CD])
 					 SELECT
 						   A.[MANIFEST_NO]
 						   ,A.[MANIFEST_ITEM]
@@ -453,6 +470,13 @@ BEGIN
 						   ,A.[SUPP_REFF_2]
 						   ,'SYSTEM'
 						   ,GETDATE() 
+						   ,A.PO_NO
+						   ,A.ORDER_TYPE
+						   ,A.ORDER_DT
+						   ,A.ORDER_QTY
+						   ,A.REMAIN_QTY
+						   ,A.PART_NAME
+						   ,A.DOCK_CD
 						   FROM TB_T_ASN_UPLOAD A where  
 						   A.ERR_FLAG = 'N';
 					END

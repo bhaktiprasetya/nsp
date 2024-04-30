@@ -47,8 +47,11 @@
     [CREATED_DT]              DATETIME      NOT NULL,
     [CHANGED_BY]              VARCHAR (20)  NULL,
     [CHANGED_DT]              DATETIME      NULL,
+    [RECEIVED_DT]             DATETIME      NULL,
     CONSTRAINT [TB_R_PRA_DAILY_ORDER_MANIFEST_PK] PRIMARY KEY CLUSTERED ([MANIFEST_NO] ASC)
 );
+
+
 
 
 

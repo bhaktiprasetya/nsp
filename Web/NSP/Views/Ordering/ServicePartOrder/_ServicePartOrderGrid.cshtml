@@ -25,15 +25,18 @@
     <div class="col-12 col-sm-6 col-md-6 text-right">
         <div class="form-group-sm">
 
-           
+
             @if (DataHeader.Count > 0)
-            {
+            {   
+                <button hidden type="button" class="btn btn-warning btn-std" id="btnUpload" onclick="javascript: doUploadModal()">
+                <i class="fas fa-upload"></i>
+                </button>
                 <button data-rel="tooltip" title="Download files" id="btnDownload" class="btn btn-std btn-warning" onclick="javascript:doDownload()">
                     <i class="fas fa-download "></i>
                 </button>
             }
 
-            </div>
+        </div>
     </div>
 </div>
 <div class="row" style="margin-top:10px">

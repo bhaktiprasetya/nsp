@@ -48,6 +48,10 @@ namespace NSP.Controllers.Ordering
         public const string _Delete = _ServicePartOrder + "Delete";
         public const String _SaveAdd = _ServicePartOrder + "SaveAdd";
         public const string _SaveEdit = _ServicePartOrder + "SaveEdit";
+        #region Code for ASN
+        public const string _Upload = _ServicePartOrder + "Upload";
+        public const string _DownloadTemplate = _ServicePartOrder + "DownloadTemplate";
+        #endregion
         private DownloadConfig dcHeader = new DownloadConfig();
         private DownloadConfig dcDetail = new DownloadConfig();
         protected override void Startup()
@@ -269,29 +273,29 @@ namespace NSP.Controllers.Ordering
 
             if (string.IsNullOrEmpty(ManifestNo))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800002E", new object[] { "MANIFEST_NO" }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD002E", new object[] { "MANIFEST_NO" }));
             } 
             
             if (string.IsNullOrEmpty(ManifestNo))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800002E", new object[] { "PO_NO" }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD002E", new object[] { "PO_NO" }));
             }
 
             var data = ServicePartOrderRepository.Instance.Download(ManifestNo);
 
             if (!data.Any())
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLSSTD010E", new object[] { "MANIFEST_NO", "Service Part Order" }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD003E", new object[] { "MANIFEST_NO", "Service Part Order" }));
             }
 
             if (!System.IO.File.Exists(fullPathTxt))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800001E", new object[] { fullPathTxt }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullPathTxt }));
             } 
             
             if (!System.IO.File.Exists(fullPathPdf))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MSLS131800001E", new object[] { fullPathPdf }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullPathPdf }));
             }
 
             FileStream fs = new FileStream(fullPathTxt, FileMode.Open);
@@ -505,6 +509,55 @@ namespace NSP.Controllers.Ordering
             }
         }
 
-    }
+        #region Code For ASN Upload
+        public ActionResult Upload()
+        {
+            // var type = Request.
+            string fileName;
+            SystemMaster SysMaster = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
+            if (SysMaster == null)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
+            }
 
+            if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
+            {
+                // Directory.CreateDirectory(SysMaster.SYSTEM_VALUE);
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
+            }
+
+            string UploadFolder = SysMaster.SYSTEM_VALUE;
+
+            var file = Request.Files[0];
+
+            fileName = Path.GetFileName(file.FileName);
+            var newFileName = Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+            if (fileName.ToString().ToUpper().Contains(".XLSX").Equals(false))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPASN005E"));
+            }
+
+            var path = Path.Combine(UploadFolder, newFileName + ".xlsx");
+
+            file.SaveAs(path);
+
+            return RegisterODB("ASN04", LookupRepository.Instance.GetFunctionName("ASN04"), "SubManifestUpload", path);
+        }
+        public ActionResult DownloadTemplate(string type)
+        {
+            String templateName = "SubManifest_UploadTemplate.xlsx";
+            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/ASN"), templateName);
+            if (!System.IO.File.Exists(fullName))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { "[" + fullName + "]" }));
+
+            }
+
+
+            byte[] fileBytes = GetFile(fullName);
+            return File(
+                fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
+        }
+        #endregion
+    }
 }

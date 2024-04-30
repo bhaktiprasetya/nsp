@@ -88,20 +88,20 @@ namespace NSP.Controllers.Common
             return Json(ErrorMessages);
         }
 
-        public ActionResult RegisterODB(string FunctionId, string FunctionName, string BatchName, string parameter, int processId)
+        public ActionResult RegisterODB(string FunctionId, string FunctionName, string BatchName, string parameter)
         {
             string ModuleId = FunctionId.Substring(0, 2);
             string controllerName = this.ControllerContext.RouteData.Values["controller"].ToString();
-            //int processId = LogMonitoringRepository.Instance.StartLog(FunctionId, ModuleId, GetCurrentUsername());
+            int processId = LogMonitoringRepository.Instance.StartLog(FunctionId, ModuleId, GetCurrentUsername());
 
-            string messageText = MessageRepository.Instance.getTextMessage("MVISSTD001I", new object[] { "Submitting to Batch Queue" });
-            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MVISSTD001I", messageText, "Batch Queue Registration");
+            string messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
+            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText, "Batch Queue Registration");
             ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, controllerName, GetCurrentUsername(), processId.ToString(), parameter);
-            messageText = MessageRepository.Instance.getTextMessage("MVISSTD001I", new object[] { "Submitting to Batch Queue" });
-            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MVISSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
+            messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
+            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
 
 
-            var messages = MessageRepository.Instance.GetMessage("MVISSTD008I");
+            var messages = MessageRepository.Instance.GetMessage("MNSPSTD008I");
             var message = messages.ToArray()[0];
             messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" onclick=\"javascript:$.RSC.doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
 
@@ -115,14 +115,14 @@ namespace NSP.Controllers.Common
             string ModuleId = FunctionId.Substring(0, 2);
             string controllerName = this.ControllerContext.RouteData.Values["controller"].ToString();
             //LogMonitoringRepository.Instance.StartLog(FunctionId, ModuleId, GetCurrentUsername());
-            string messageText = MessageRepository.Instance.getTextMessage("MVISSTD001I", new object[] { "Submitting to Batch Queue" });
-            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MVISSTD001I", messageText, "Batch Queue Registration");
+            string messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
+            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText, "Batch Queue Registration");
             ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, BatchName, GetCurrentUsername(), processId.ToString(), parameter);
-            messageText = MessageRepository.Instance.getTextMessage("MVISSTD001I", new object[] { "Submitting to Batch Queue" });
-            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MVISSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
+            messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
+            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
 
 
-            var messages = MessageRepository.Instance.GetMessage("MVISSTD024I");
+            var messages = MessageRepository.Instance.GetMessage("MNSPSTD024I");
             var message = messages.ToArray()[0];
             messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" onclick=\"javascript:doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
 
@@ -136,18 +136,18 @@ namespace NSP.Controllers.Common
             string controllerName = this.ControllerContext.RouteData.Values["controller"].ToString();
             //int processId = LogMonitoringRepository.Instance.StartLog(FunctionId, ModuleId, GetCurrentUsername());
 
-            string messageText = MessageRepository.Instance.getTextMessage("MVISSTD001I", new object[] { "Submitting to Batch Queue" });
-            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MVISSTD001I", messageText, "Batch Queue Registration");
+            string messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
+            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText, "Batch Queue Registration");
             ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, BatchName, GetCurrentUsername(), processId.ToString(), parameter);
-            messageText = MessageRepository.Instance.getTextMessage("MVISSTD001I", new object[] { "Submitting to Batch Queue" });
-            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MVISSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
+            messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
+            LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
         }
 
         public ActionResult GetLogMessage(string FunctionId, string FunctionName, int processId)
         {
             string messageText = "";
 
-            var messages = MessageRepository.Instance.GetMessage("MVISSTD008I");
+            var messages = MessageRepository.Instance.GetMessage("MNSPSTD008I");
             var message = messages.ToArray()[0];
             messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" onclick=\"javascript:doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
 
