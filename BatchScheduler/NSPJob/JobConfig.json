@@ -32,6 +32,13 @@
     "cron-expression": "0 0 0 31 2 0",
     "timezone": "SE Asia Standard Time",
     "queue": "default"
+  },
+  {
+    "job-name": "Interface Delivery Note ASN to Surrounding",
+    "job-type": "NSPJob.Job.InterfaceDeliveryNoteASNtoSurrounding, NSPJob",
+    "cron-expression": "0 0 0 31 2 0",
+    "timezone": "SE Asia Standard Time",
+    "queue": "default"
   }
 
 ]
