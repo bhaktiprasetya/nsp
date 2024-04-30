@@ -58,8 +58,12 @@
     [ITEM_RECEIVED]           NUMERIC (18) NULL,
     [QTY_RECEIVED]            NUMERIC (18) NULL,
     [COMPLETE_DT]             DATETIME     NULL,
+    [PO_ITEM]                 NUMERIC (18) NULL,
+    [CASE_NO]                 VARCHAR (9)  NULL,
     CONSTRAINT [TB_R_DAILY_ORDER_MANIFEST_PK] PRIMARY KEY CLUSTERED ([MANIFEST_NO] ASC, [SUB_MANIFEST_NO] ASC)
 );
+
+
 
 
 
