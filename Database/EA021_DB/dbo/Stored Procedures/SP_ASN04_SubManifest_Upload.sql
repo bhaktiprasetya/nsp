@@ -62,7 +62,7 @@ BEGIN
 			EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Basic validation', 'MNSPSTD006E', @MSG_TXT, @NR_ERR OUTPUT			
 		end
 	end
-
+	--
 	 --start main upload
 	IF @RESULT = 0
 	begin
