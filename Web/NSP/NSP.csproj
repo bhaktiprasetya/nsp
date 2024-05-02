@@ -448,7 +448,6 @@
     <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreation.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationButtons.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationGrid.cshtml" />
-    <Content Include="Templates\Upload\ASN\UploadASNCreation.xlsx" />
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestGrid.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreationSubmanifest.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestSearch.cshtml" />
