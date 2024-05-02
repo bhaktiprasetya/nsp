@@ -275,6 +275,7 @@
     <Compile Include="Common\Validation\ValidateExtraPayloadAttribute.cs" />
     <Compile Include="Controllers\ASN\CaseLabelPrintingController.cs" />
     <Compile Include="Controllers\ASN\DeliveryNoteASNInquiryController.cs" />
+    <Compile Include="Controllers\ASN\DeliveryNoteCreationController.cs" />
     <Compile Include="Controllers\Common\FileController.cs" />
     <Compile Include="Controllers\Common\ErrorHandlerController.cs" />
     <Compile Include="Controllers\Common\SystemMasterMaintenanceController.cs" />
@@ -291,6 +292,8 @@
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrintingRepository.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiryRepository.cs" />
+    <Compile Include="Models\ASN\DeliveryNoteCreation\DeliveryNoteCreation.cs" />
+    <Compile Include="Models\ASN\DeliveryNoteCreation\DeliveryNoteCreationRepository.cs" />
     <Compile Include="Models\Common\AjaxResult.cs" />
     <Compile Include="Models\Common\BaseResult.cs" />
     <Compile Include="Models\Common\ComboboxModel.cs" />
@@ -377,8 +380,19 @@
     <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
     <Content Include="SQL\ASN\CaseLabelPrinting\Generate.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\Search.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSubmitManifest.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteAllRow.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteRow.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\GetRitGridDropdown.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSaveEdit.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSubmit.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNCount.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestCount.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSearch.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSearch.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountDetail.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountHeader.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\GetCaseNoGridDropdown.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchDetail.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchDetailCheck.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchHeader.sql" />
@@ -387,6 +401,7 @@
     <Content Include="SQL\Common\Login\CheckLockLogin.sql" />
     <Content Include="SQL\Common\FunctionId\GetListFunction.sql" />
     <Content Include="SQL\Common\LogMonitoring\DownloadHeader.sql" />
+    <Content Include="SQL\Common\Lookup\GetRitDropdown.sql" />
     <Content Include="SQL\Common\Lookup\GetSupplierDropdown.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveEdit.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
@@ -422,6 +437,13 @@
     <Content Include="Views\ASN\CaseLabelPrinting\CaseLabelPrinting.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingGrid.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingSearch.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreation.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationButtons.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationGrid.cshtml" />
+    <Content Include="Templates\Upload\ASN\UploadASNCreation.xlsx" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestGrid.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreationSubmanifest.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestSearch.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />
@@ -3162,7 +3184,7 @@
     <Folder Include="Content\Download\" />
     <Folder Include="Content\UploadFile\" />
     <Folder Include="ErrorLog\" />
-    <Folder Include="Templates\Upload\" />
+    <Folder Include="Views\Default\" />
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar-bootstrap\main.d.ts" />
