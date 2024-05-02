@@ -15,7 +15,6 @@
 <div id="datagrid">
     @Html.Partial("_ServicePartOrderGrid")
 </div>
-@Html.Partial("_ASNUpload")
 
 <div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
 <div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
@@ -177,83 +176,6 @@
             $('#modalMessagePanel').empty();
             $('#modalMessagePanelUpload').empty();
         }
-
-        function doUpload() {
-            $.messagepanel.close();
-            var status = false;
-            var isValid = false;
-            var allowedExtension = ['xlsx'];
-            var fileExtension = document.getElementById('fuSubManifest').value.split('.').pop().toLowerCase();
-            for (var index in allowedExtension) {
-                if (fileExtension === allowedExtension[index]) {
-                    isValid = true;
-                }
-            }
-            status = isValid;
-            if (status) {
-                //$.messagebox.show("Upload", $.ICS.getMessage(MSLSSTD007C),  "INF", "CONFIRM", "doUploadProcess()","");
-                $.messagebox.show(
-                    "Upload Data",
-                    "MNSPSTD007C: Are you sure you want to upload the file?",
-                    "INF",
-                    "CONFIRM",
-                    "doUploadProcess()",
-                    ""
-                );
-            }
-
-        }
-
-        function doUploadProcess() {
-            var status = 0;
-            var formData = new FormData();
-            var file = $("#fuSubManifest").get(0).files;
-            console.log(file);
-            var l_file = file.length;
-            var base_url = "@Url.Content(NSP.Controllers.Ordering.ServicePartOrderController._Upload)";
-            for (var i = 0; i < l_file; i++) {
-                var file = document.getElementById("fuSubManifest").files[i];
-                formData.append("FileUpload", file);
-            }
-            //formData.append("type", $('input[name="radioUploadType"]:checked').val());
-            $.disable_enable_button.enable();
-            $.ajax({
-                type: "POST",
-                url: base_url,
-                data: formData,
-                contentType: false,
-                processData: false,
-                success: function (resultMessage) {
-                    $.disable_enable_button.enable();
-                    $('#upload-modal').modal('toggle');
-                    $.messagepanel.showContent(resultMessage);
-                    //restartUpload();
-                    $('#fuSubManifest').val('');
-                    $('.custom-file-label').text('Choose file');
-                },
-                error: function (resultMessage) {
-                    $.disable_enable_button.enable();
-                    $("#modalMessagePanelUpload").html(resultMessage.responseText);
-                    $('#fuSubManifest').val('');
-                    $('.custom-file-label').text('Choose file');
-                }
-            })
-        }
-
-        function doDownloadTemplate() {
-        $('#modalMessagePanelUpload').empty();
-        $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Ordering.ServicePartOrderController._DownloadTemplate, "", null)',
-            {
-                data: {
-                    type: $('input[name="radioUploadType"]:checked').val()
-                },
-                failCallback: function(status) {
-                    $("#modalMessagePanelUpload").html(status);
-                    //$.messagepanel.showContent(status);
-                }
-            });
-
-    }
 
     </script>
 }

@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web;
+using System.Web.Hosting;
 using System.Web.Mvc;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
@@ -22,7 +23,6 @@ namespace NSP.Controllers.ASN
     {
         // GET: DeliveryNoteCreation
         public const String _DeliveryNoteASNCreation = "/ASN/DeliveryNoteCreation/";
-        public const String _DownloadTemplate = _DeliveryNoteASNCreation + "DownloadTemplate";
         public const String _AddNewManifest = _DeliveryNoteASNCreation + "AddNewManifest";
         public const String _SearchSubmanifest = _DeliveryNoteASNCreation + "SearchSubmanifest";
         public const String _SearchASN = _DeliveryNoteASNCreation + "SearchASN";
@@ -33,7 +33,8 @@ namespace NSP.Controllers.ASN
         public const String _GetRitGridDropdown = _DeliveryNoteASNCreation + "GetRitGridDropdown";
         public const String _SaveEditASN = _DeliveryNoteASNCreation + "SaveEditASN";
         public const String _SubmitASN = _DeliveryNoteASNCreation + "SubmitASN";
-        
+        public const string _Upload = _DeliveryNoteASNCreation + "Upload";
+        public const string _DownloadTemplate = _DeliveryNoteASNCreation + "DownloadTemplate";
         private void Initialize()
         {
             Settings.Title = "Delivery Note/ASN Creation";
@@ -48,25 +49,55 @@ namespace NSP.Controllers.ASN
         protected override void Startup()
         {
             Initialize();
-        }       
-        public ActionResult DownloadTemplate()
+        }
+        public ActionResult Upload()
         {
-            try
+            // var type = Request.
+            string fileName;
+            SystemMaster SysMaster = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
+            if (SysMaster == null)
             {
-                string fileName = "UploadASNCreation.xlsx";
-                string filePath = AppDomain.CurrentDomain.BaseDirectory + "Templates/Upload/ASN/" + fileName;
-                byte[] fileData = System.IO.File.ReadAllBytes(filePath);
-                string contentType = MimeMapping.GetMimeMapping(filePath);
-                var cd = new System.Net.Mime.ContentDisposition { FileName = fileName, Inline = true };
-
-                Response.AppendHeader("Content-Disposition", cd.ToString());
-                return File(fileData, contentType);
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
             }
-            catch (Exception ex)
+
+            if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
             {
-
-                return ShowErrorMessages(ex.Message);
+                // Directory.CreateDirectory(SysMaster.SYSTEM_VALUE);
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
             }
+
+            string UploadFolder = SysMaster.SYSTEM_VALUE;
+
+            var file = Request.Files[0];
+
+            fileName = Path.GetFileName(file.FileName);
+            var newFileName = Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+            if (fileName.ToString().ToUpper().Contains(".XLSX").Equals(false))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPASN005E"));
+            }
+
+            var path = Path.Combine(UploadFolder, newFileName + ".xlsx");
+
+            file.SaveAs(path);
+
+            return RegisterODB("ASN04", LookupRepository.Instance.GetFunctionName("ASN04"), "SubManifestUpload", path);
+        }
+
+        public ActionResult DownloadTemplate(string type)
+        {
+            String templateName = "SubManifest_UploadTemplate.xlsx";
+            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/ASN"), templateName);
+            if (!System.IO.File.Exists(fullName))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { "[" + fullName + "]" }));
+
+            }
+
+
+            byte[] fileBytes = GetFile(fullName);
+            return File(
+                fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
         }
 
         //[HttpPost]

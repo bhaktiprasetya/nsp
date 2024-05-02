@@ -48,10 +48,7 @@ namespace NSP.Controllers.Ordering
         public const string _Delete = _ServicePartOrder + "Delete";
         public const String _SaveAdd = _ServicePartOrder + "SaveAdd";
         public const string _SaveEdit = _ServicePartOrder + "SaveEdit";
-        #region Code for ASN
-        public const string _Upload = _ServicePartOrder + "Upload";
-        public const string _DownloadTemplate = _ServicePartOrder + "DownloadTemplate";
-        #endregion
+       
         private DownloadConfig dcHeader = new DownloadConfig();
         private DownloadConfig dcDetail = new DownloadConfig();
         protected override void Startup()
