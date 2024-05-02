@@ -408,7 +408,6 @@
     <Content Include="SQL\Common\Login\CheckLockLogin.sql" />
     <Content Include="SQL\Common\FunctionId\GetListFunction.sql" />
     <Content Include="SQL\Common\LogMonitoring\DownloadHeader.sql" />
-    <Content Include="SQL\Common\Lookup\GetRitDropdown.sql" />
     <Content Include="SQL\Common\Lookup\GetSupplierDropdown.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveEdit.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
