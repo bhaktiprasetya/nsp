@@ -1,0 +1,1230 @@
+﻿ 
+-- =============================================
+
+-- Author		: FID.Ahmad Thabib, implemented in NSP by FID.Teguh
+
+-- Create date	: 08-07-2023
+
+-- Description	: Proces Db Archiving
+
+-- =============================================
+
+CREATE PROCEDURE [dbo].[Sp_CO01_ProcessDbArchiving] @PROCESS_ID INT
+
+	,@USER_ID VARCHAR(100)
+
+AS
+ 
+BEGIN
+
+	DECLARE @@PROCESS_NAME VARCHAR(100)
+
+		,@@PROCESS_SEQ INT
+
+		,@@RESULT VARCHAR(MAX) = 'SUCCESS'
+
+		,@@ERROR_FLAG INT = 0
+
+		,@@MSG_ID VARCHAR(100)
+
+		,@@MESSAGE VARCHAR(MAX)
+
+		,@@MSG_TYPE VARCHAR(10)
+
+		,@@NR_ERR VARCHAR(MAX)
+
+		,@@LOCATION VARCHAR(MAX) = 'Sp_CO01_ProcessDbArchiving'
+
+		,@@PROCESS VARCHAR(MAX)
+
+		,@@ARCHIVING_RANGE INT = 0
+
+		,@@COUNT_DATA INT = 0
+
+		,@@SEQ_NO INT = 1
+
+		,@@PROCESS_NM VARCHAR(100) = 'DB_ARCHIVING'
+
+		,@@TABLE_NM VARCHAR(100) = ''
+
+		,@@TABLE_DEPENDENCY VARCHAR(100) = ''
+
+		,@@DATA_CONDITION VARCHAR(MAX) = ''
+
+		,@@DATA_CONDITION_DEPENDENCY VARCHAR(MAX) = ''
+
+		,@@KEY_CHECKING VARCHAR(MAX) = ''
+
+		,@@DB_DEST_NM VARCHAR(100) = ''
+
+		,@@TABLE_DEST_NM VARCHAR(100) = ''
+
+		,@@SCHEMA_DEST_NM VARCHAR(100) = ''
+
+		,@@DB_SOURCE_NM VARCHAR(100) = ''
+
+		,@@SCHEMA_SOURCE_NM VARCHAR(100) = ''
+
+		,@@IS_BACKUP VARCHAR(1) = ''
+
+		,@@IS_DELETE VARCHAR(1) = ''
+
+		,@@IS_TRUNCATE VARCHAR(1) = ''
+
+		,@@QUERY VARCHAR(MAX) = ''
+
+		,@@START_TIME DATETIME
+
+		,@@END_TIME DATETIME
+
+		,@@EXECUTION_TIME INT
+
+		,@@COUNT_DATA_BACKUP INT
+
+		,@@SKIP_STEP INT
+
+		,@@SQL_CHECK NVARCHAR(MAX)
+
+		,@@PARAM_CHECK NVARCHAR(500)
+
+		,@@SQL_COUNT NVARCHAR(MAX)
+
+		,@@PARAM_COUNT NVARCHAR(500)
+
+		,@@SQL_ADDER NVARCHAR(MAX)
+
+		,@@COUNT_DATA_CHECK INT = 0
+
+		,@@SEQ_NO_CHECK INT = 1
+
+		,@@VAR_CHECK VARCHAR(MAX) = ''
+ 
+	DECLARE @LOOP_ACTION INT = 1, @MAX_LOOP INT = 3,@ACTION_TYPE VARCHAR(50)='' 
+
+	WHILE (@LOOP_ACTION <= @MAX_LOOP)
+
+	BEGIN
+
+		IF (@LOOP_ACTION = 1)
+
+		BEGIN
+
+			SET @ACTION_TYPE='BACKUP'
+
+		END
+
+		ELSE IF (@LOOP_ACTION = 2)
+
+		BEGIN
+
+			SET @ACTION_TYPE='DELETE'
+
+		END
+
+		ELSE IF (@LOOP_ACTION = 3)
+
+		BEGIN
+
+			SET @ACTION_TYPE='TRUNCATE'
+
+		END
+ 
+		BEGIN TRY
+
+		--IF OBJECT_ID('tempdb..#TEMP_ARCHIVE_PURGE') IS NOT NULL DROP TABLE #TEMP_ARCHIVE_PURGE
+
+		--IF OBJECT_ID('tempdb..##TEMP_ARCHIVE') IS NOT NULL
+
+		DROP TABLE
+
+		IF EXISTS #TEMP_ARCHIVE_PURGE
+ 
+		DROP TABLE
+
+		IF EXISTS ##TEMP_ARCHIVE
+ 
+		CREATE TABLE #TEMP_ARCHIVE_PURGE
+
+		(
+
+			SEQ_NO INT,
+
+			[PROCESS_SEQ] [int],
+
+			[PROCESS_NM] [varchar](100),
+
+			[TABLE_NM] [varchar](100),
+
+			[TABLE_DEPENDENCY] [varchar](100),
+
+			[DATA_CONDITION] [varchar](max),
+
+			[LAST_PROCESS_STS] [char](1) ,
+
+			[LAST_PROCESS_ID] [bigint] ,
+
+			[LAST_PROCESSED_DT] [datetime] ,
+
+			[DB_NM_ARCHIVE] [varchar](100) ,
+
+			[SCHEMA_NM_ARCHIVE] [varchar](100) ,
+
+			[TABLE_NM_ARCHIVE] [varchar](100) ,
+
+			[IS_TRUNCATE] [varchar](1),
+
+			[IS_DELETE] [varchar](1),
+
+			[IS_BACKUP] [varchar](1),
+
+			[KEY_CHECKING] [varchar](1000),
+
+			[ARCHIVE_PURGING_RANGE] [int] ,
+
+			[DB_NM_SOURCE] [varchar](100) ,
+
+			[SCHEMA_NM_SOURCE] [varchar](100) ,
+
+			[CREATED_BY] [varchar](20) ,
+
+			[CREATED_DT] [datetime],
+
+			[CHANGED_BY] [varchar](20) ,
+
+			[CHANGED_DT] [datetime] ,
+
+		)
+ 
+		IF (@ACTION_TYPE = 'BACKUP')
+
+		BEGIN
+
+			INSERT INTO #TEMP_ARCHIVE_PURGE
+
+			SELECT ROW_NUMBER() OVER (
+
+					ORDER BY PROCESS_SEQ
+
+					) SEQ_NO
+
+				,*
+
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG
+
+			WHERE PROCESS_NM = @@PROCESS_NM
+
+			AND IS_BACKUP = 'Y'
+ 
+			SELECT @@COUNT_DATA = COUNT(*)
+
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+			JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+			WHERE 1 = 1
+
+				AND A.PROCESS_NM = @@PROCESS_NM AND A.IS_BACKUP = 'Y'
+ 
+			SELECT @@ARCHIVING_RANGE = A.ARCHIVE_PURGING_RANGE
+
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+			JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+			WHERE 1 = 1
+
+				AND A.PROCESS_NM = @@PROCESS_NM AND A.IS_BACKUP = 'Y'
+ 
+		PRINT ('Count Data :' + CAST(@@COUNT_DATA AS VARCHAR))
+
+		END
+
+		ELSE IF (@ACTION_TYPE = 'DELETE')
+
+		BEGIN
+
+			INSERT INTO #TEMP_ARCHIVE_PURGE
+
+			SELECT ROW_NUMBER() OVER (
+
+					ORDER BY PROCESS_SEQ
+
+					) SEQ_NO
+
+				,*
+
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG
+
+			WHERE PROCESS_NM = @@PROCESS_NM
+
+			AND IS_DELETE = 'Y'
+ 
+			SELECT @@COUNT_DATA = COUNT(*)
+
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+			JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+			WHERE 1 = 1
+
+				AND A.PROCESS_NM = @@PROCESS_NM AND A.IS_DELETE = 'Y'
+ 
+			SELECT @@ARCHIVING_RANGE = A.ARCHIVE_PURGING_RANGE
+
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+			JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+			WHERE 1 = 1
+
+				AND A.PROCESS_NM = @@PROCESS_NM AND A.IS_DELETE = 'Y'
+
+		END
+
+		ELSE IF (@ACTION_TYPE = 'TRUNCATE')
+
+		BEGIN
+
+			INSERT INTO #TEMP_ARCHIVE_PURGE
+
+			SELECT ROW_NUMBER() OVER (
+
+					ORDER BY PROCESS_SEQ
+
+					) SEQ_NO
+
+				,*
+
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG
+
+			WHERE PROCESS_NM = @@PROCESS_NM
+
+			AND IS_TRUNCATE = 'Y'
+ 
+			SELECT @@COUNT_DATA = COUNT(*)
+
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+			JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+			WHERE 1 = 1
+
+				AND A.PROCESS_NM = @@PROCESS_NM AND A.IS_TRUNCATE = 'Y'
+ 
+			SELECT @@ARCHIVING_RANGE = A.ARCHIVE_PURGING_RANGE
+
+			FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+			JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+			WHERE 1 = 1
+
+				AND A.PROCESS_NM = @@PROCESS_NM AND A.IS_TRUNCATE = 'Y'
+
+		END
+ 
+ 
+		SET @@PROCESS = 'ACTION TYPE : ' + @ACTION_TYPE 
+
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
+
+						,@@MESSAGE OUTPUT
+
+						,@@MSG_TYPE OUTPUT
+
+						,@@NR_ERR OUTPUT
+
+						,@@PROCESS
+ 
+					EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+
+						,@USER_ID
+
+						,'Action Type Process'
+
+						,'MNSPSTD002I'
+
+						,@@MESSAGE
+
+						,@@NR_ERR
+ 
+ 
+		IF (@@COUNT_DATA > 0)
+
+		BEGIN
+
+			IF (@ACTION_TYPE='BACKUP')
+
+			BEGIN
+
+				WHILE @@SEQ_NO <= @@COUNT_DATA
+
+				BEGIN
+
+				PRINT ('PROCESS_SEQ :' + CAST(@@SEQ_NO AS VARCHAR))
+ 
+ 
+				SELECT @@TABLE_NM = A.TABLE_NM
+
+					,@@DATA_CONDITION = A.DATA_CONDITION
+
+					,@@KEY_CHECKING = A.KEY_CHECKING
+
+					,@@IS_BACKUP = A.IS_BACKUP
+
+					,@@DB_SOURCE_NM = A.DB_NM_SOURCE
+
+					,@@SCHEMA_SOURCE_NM = A.SCHEMA_NM_SOURCE
+
+					,@@DB_DEST_NM = A.DB_NM_ARCHIVE
+
+					,@@SCHEMA_DEST_NM = A.SCHEMA_NM_ARCHIVE
+
+					,@@TABLE_DEST_NM = A.TABLE_NM_ARCHIVE
+
+					,@@IS_DELETE = A.IS_DELETE
+
+					,@@IS_TRUNCATE = A.IS_TRUNCATE
+
+				FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+				JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+				WHERE 1 = 1
+
+					AND A.PROCESS_NM = @@PROCESS_NM
+
+					AND B.SEQ_NO = @@SEQ_NO
+
+					AND A.IS_BACKUP='Y'
+ 
+				UPDATE A
+
+				SET A.LAST_PROCESS_STS = 1
+
+					,A.LAST_PROCESS_ID = @PROCESS_ID
+
+					,A.LAST_PROCESSED_DT = GETDATE()
+
+					,A.CHANGED_BY = @USER_ID
+
+					,A.CHANGED_DT = GETDATE()
+
+				FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+				JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+				WHERE 1 = 1
+
+					AND A.PROCESS_NM = @@PROCESS_NM
+
+					--AND B.SEQ_NO = @@SEQ_NO
+
+					AND A.TABLE_NM = @@TABLE_NM
+
+					AND A.IS_BACKUP='Y'
+ 
+				
+ 
+				PRINT ('Is Backup :' + @@IS_BACKUP)
+ 
+				IF (@@IS_BACKUP = 'Y')
+
+				BEGIN
+
+					SET @@SKIP_STEP = 0;
+
+					SET @@SQL_COUNT = 'SELECT @@COUNT_DATA_BACKUP = COUNT(*) FROM ' + @@DB_SOURCE_NM + '.' + @@SCHEMA_SOURCE_NM + '.' + @@TABLE_NM +  ' A WHERE 1=1 AND  ' + REPLACE(@@DATA_CONDITION, '{ARCHIVE_PURGING_RANGE}', @@ARCHIVING_RANGE) + ''
+
+					SET @@PARAM_COUNT = N'@@COUNT_DATA_BACKUP int OUTPUT';
+ 
+					EXECUTE sp_executesql @@SQL_COUNT
+
+						,@@PARAM_COUNT
+
+						,@@COUNT_DATA_BACKUP = @@COUNT_DATA_BACKUP OUTPUT;
+ 
+					PRINT ('Query Count data :' + @@SQL_COUNT)
+
+					PRINT ('Count data backup :' + CAST(@@COUNT_DATA_BACKUP AS VARCHAR))
+ 
+					SET @@START_TIME = GETDATE()
+
+					SET @@QUERY = 'INSERT INTO ' + @@DB_DEST_NM + '.' + @@SCHEMA_DEST_NM + '.' + @@TABLE_DEST_NM + ' SELECT A.* FROM ' + @@DB_SOURCE_NM + '.' + @@SCHEMA_SOURCE_NM + '.' + @@TABLE_NM + ' A WHERE 1=1 AND  ' + REPLACE(@@DATA_CONDITION, '{ARCHIVE_PURGING_RANGE}', @@ARCHIVING_RANGE) + ''
+
+					SET @@PROCESS = 'do archiving for table ' + CAST(@@TABLE_NM AS VARCHAR) + ' (range : ' + CAST(@@ARCHIVING_RANGE AS VARCHAR) + ')'
+ 
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
+
+						,@@MESSAGE OUTPUT
+
+						,@@MSG_TYPE OUTPUT
+
+						,@@NR_ERR OUTPUT
+
+						,@@PROCESS
+ 
+					EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+
+						,@USER_ID
+
+						,'Do Archiving'
+
+						,'MNSPSTD002I'
+
+						,@@MESSAGE
+
+						,@@NR_ERR
+ 
+					INSERT INTO TB_H_DB_ARCHIVE_PURGE
+
+					VALUES (
+
+						@PROCESS_ID
+
+						,@@SEQ_NO
+
+						,@@TABLE_NM
+
+						,'BACKUP'
+
+						,1
+
+						,@@COUNT_DATA_BACKUP
+
+						,0
+
+						,@@START_TIME
+
+						,GETDATE()
+
+						,@@QUERY
+
+						,NULL
+
+						,NULL
+
+						)
+ 
+					IF (
+
+							@@KEY_CHECKING IS NOT NULL
+
+							AND @@KEY_CHECKING <> ''
+
+							)
+
+					BEGIN
+
+						DECLARE @FIRST_KEY VARCHAR(100);
+ 
+						SELECT @FIRST_KEY = splitdata
+
+						FROM Fn_Common_SplitString(@@KEY_CHECKING, ';')
+
+						WHERE rownumber = 1
+ 
+						--Remarked by fid.dina 22-Aug-2023
+
+						/*SET @@QUERY = ' 
+
+						DROP TABLE IF EXISTS ##TEMP_ARCHIVE
+
+						SELECT  A.* INTO ##TEMP_ARCHIVE FROM ' + @@DB_SOURCE_NM + '.' + @@SCHEMA_SOURCE_NM + '.' + @@TABLE_NM + ' A LEFT JOIN ' + @@DB_DEST_NM + '.' + @@SCHEMA_DEST_NM + '.' + @@TABLE_DEST_NM + ' B ON A.' + REPLACE(@@KEY_CHECKING, ';', '+A.') + ' = B.' + REPLACE(@@KEY_CHECKING, ';', '+B.') + ' WHERE 1=1 AND ' + REPLACE(REPLACE(REPLACE(@@DATA_CONDITION, '{ARCHIVE_PURGING_RANGE}', CAST(@@ARCHIVING_RANGE AS VARCHAR)), '{DB_NM_SOURCE}', @@DB_SOURCE_NM), '{SCHEMA_NM_SOURCE}', @@DB_DEST_NM) + ' AND  B.' + @FIRST_KEY + ' IS NULL '
+
+						*/
+
+						--Remarked by fid.dina 22-Aug-2023
+ 
+						--Added by fid.dina 22-Aug-2023
+
+						SET @@QUERY = ' 
+
+						DROP TABLE IF EXISTS ##TEMP_ARCHIVE
+
+						SELECT  A.* INTO ##TEMP_ARCHIVE FROM ' + @@DB_SOURCE_NM + '.' + @@SCHEMA_SOURCE_NM + '.' + @@TABLE_NM + ' A LEFT JOIN ' + @@DB_DEST_NM + '.' + @@SCHEMA_DEST_NM + '.' + @@TABLE_DEST_NM + ' B ON ' + REPLACE(REPLACE(@@KEY_CHECKING, ';', '+'), '{X}', 'A') + ' = ' + REPLACE(REPLACE(@@KEY_CHECKING, ';', '+'), '{X}', 'B') + ' WHERE 1=1 AND ' + REPLACE(REPLACE(REPLACE(@@DATA_CONDITION, '{ARCHIVE_PURGING_RANGE}', CAST(@@ARCHIVING_RANGE AS VARCHAR)), '{DB_NM_SOURCE}', @@DB_SOURCE_NM), '{SCHEMA_NM_SOURCE}', @@DB_DEST_NM) + ' AND  ' + REPLACE(@FIRST_KEY, '{X}', 'B') + ' IS NULL '
+
+						--Added by fid.dina 22-Aug-2023
+ 
+						PRINT ('Query Insert Temp Archive :' + @@QUERY)
+ 
+						EXEC (@@QUERY)
+ 
+						DECLARE @@QUERY_INSERT VARCHAR(MAX)
+ 
+						SET @@QUERY_INSERT = ('INSERT INTO ' + @@DB_DEST_NM + '.' + @@SCHEMA_DEST_NM + '.' + @@TABLE_DEST_NM + ' SELECT *FROM ##TEMP_ARCHIVE')
+ 
+						PRINT ('Query Insert Temp Archive Last:' + @@QUERY_INSERT)
+ 
+						EXEC (@@QUERY_INSERT)
+ 
+						SET @@END_TIME = GETDATE()
+ 
+						SELECT @@EXECUTION_TIME = DATEDIFF(second, @@START_TIME, @@END_TIME)
+ 
+ 
+						DECLARE @@COUNT_ARCHIVE INT;
+
+						SELECT @@COUNT_ARCHIVE = COUNT(*)FROM ##TEMP_ARCHIVE
+
+						UPDATE TB_H_DB_ARCHIVE_PURGE
+
+						SET PROCESS_STS = 2
+
+							,EXECUTION_TIME = @@EXECUTION_TIME
+
+							,END_TIME = @@END_TIME
+
+							,ROW_PROCESSED = @@COUNT_ARCHIVE
+
+						WHERE PROCESS_ID = @PROCESS_ID
+
+							AND TABLE_NAME = @@TABLE_NM
+ 
+						UPDATE TB_M_DB_ARCHIVE_PURGE_CONFIG
+
+						SET LAST_PROCESS_STS = '2'																																	
+
+							,LAST_PROCESSED_DT = GETDATE()																		
+
+							,CHANGED_DT = GETDATE()																		
+
+						WHERE PROCESS_NM=@@PROCESS_NM AND TABLE_NM = @@TABLE_NM
+
+					END
+ 
+					PRINT ('Skip Step Value (0 next process, 1 skip):' + CAST(@@SKIP_STEP AS VARCHAR))
+ 
+					IF (
+
+							@@SKIP_STEP = 0
+
+							AND @@COUNT_DATA_BACKUP > 0
+
+							OR (
+
+								@@KEY_CHECKING IS NULL
+
+								AND @@KEY_CHECKING = ''
+
+								)
+
+							)
+
+					BEGIN
+
+						PRINT ('Query Archive Db :' + @@QUERY)
+ 
+						EXEC (@@QUERY)
+ 
+						SET @@END_TIME = GETDATE()
+ 
+						SELECT @@EXECUTION_TIME = DATEDIFF(second, @@START_TIME, @@END_TIME)
+ 
+						PRINT ('Exec Time :' + CAST(@@EXECUTION_TIME AS VARCHAR))
+ 
+						UPDATE TB_H_DB_ARCHIVE_PURGE
+
+						SET PROCESS_STS = 2
+
+							,EXECUTION_TIME = @@EXECUTION_TIME
+
+							,END_TIME = @@END_TIME
+
+						WHERE PROCESS_ID = @PROCESS_ID
+
+							AND TABLE_NAME = @@TABLE_NM
+ 
+						UPDATE TB_M_DB_ARCHIVE_PURGE_CONFIG
+
+						SET LAST_PROCESS_STS = '2'																																	
+
+							,LAST_PROCESSED_DT = GETDATE()																		
+
+							,CHANGED_DT = GETDATE()																		
+
+						WHERE PROCESS_NM=@@PROCESS_NM AND TABLE_NM = @@TABLE_NM AND IS_BACKUP='Y'
+
+					END
+
+					ELSE IF (@@COUNT_DATA_BACKUP = 0)
+
+					BEGIN
+
+						SET @@END_TIME = GETDATE()
+ 
+						SELECT @@EXECUTION_TIME = DATEDIFF(second, @@START_TIME, @@END_TIME)
+ 
+						PRINT ('Exec Time :' + CAST(@@EXECUTION_TIME AS VARCHAR))
+ 
+ 
+						UPDATE TB_H_DB_ARCHIVE_PURGE
+
+						SET PROCESS_STS = 3
+
+							,EXECUTION_TIME = @@EXECUTION_TIME
+
+							,END_TIME = @@END_TIME
+
+							,[ERROR_MESSAGE] = 'No data found'
+
+						WHERE PROCESS_ID = @PROCESS_ID
+
+							AND TABLE_NAME = @@TABLE_NM
+ 
+						UPDATE TB_M_DB_ARCHIVE_PURGE_CONFIG
+
+						SET LAST_PROCESS_STS = '3'																																	
+
+							,LAST_PROCESSED_DT = GETDATE()																		
+
+							,CHANGED_DT = GETDATE()																		
+
+						WHERE PROCESS_NM=@@PROCESS_NM AND TABLE_NM = @@TABLE_NM AND IS_BACKUP='Y'
+
+					END
+
+				END
+ 
+				SET @@SEQ_NO = @@SEQ_NO + 1;
+
+			END
+ 
+			SET @@SEQ_NO = 1;
+
+			END
+
+ 
+			IF (@ACTION_TYPE='DELETE')
+
+			BEGIN
+
+				WHILE @@SEQ_NO <= @@COUNT_DATA
+
+				BEGIN
+
+				PRINT ('PROCESS_SEQ :' + CAST(@@SEQ_NO AS VARCHAR))
+ 
+ 
+				SELECT @@TABLE_NM = A.TABLE_NM
+
+					,@@DATA_CONDITION = A.DATA_CONDITION
+
+					,@@KEY_CHECKING = A.KEY_CHECKING
+
+					,@@IS_BACKUP = A.IS_BACKUP
+
+					,@@DB_DEST_NM = A.DB_NM_ARCHIVE
+
+					,@@SCHEMA_DEST_NM = A.SCHEMA_NM_ARCHIVE
+
+					,@@TABLE_DEST_NM = A.TABLE_NM_ARCHIVE
+
+					,@@IS_DELETE = A.IS_DELETE
+
+					,@@IS_TRUNCATE = A.IS_TRUNCATE
+
+					,@@TABLE_DEPENDENCY = A.TABLE_DEPENDENCY
+
+				FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+				JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+				WHERE 1 = 1
+
+					AND A.PROCESS_NM = @@PROCESS_NM
+
+					AND B.SEQ_NO = @@SEQ_NO
+
+					AND A.IS_DELETE='Y'
+ 
+ 
+				UPDATE A
+
+				SET A.LAST_PROCESS_STS = 1
+
+				FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+				JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+				WHERE 1 = 1
+
+					AND A.PROCESS_NM = @@PROCESS_NM
+
+					--AND B.SEQ_NO = @@SEQ_NO
+
+					AND A.TABLE_NM = @@TABLE_NM
+
+					AND A.IS_DELETE='Y'
+ 
+				
+
+				IF (@@IS_DELETE = 'Y')
+
+				BEGIN
+
+					IF (ISNULL(@@TABLE_DEPENDENCY, '') <> '')
+
+					BEGIN
+
+						SELECT @@DATA_CONDITION_DEPENDENCY = A.DATA_CONDITION
+
+						FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+						JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+						WHERE 1 = 1
+
+							AND A.PROCESS_NM = @@PROCESS_NM
+
+							AND A.TABLE_NM = @@TABLE_DEPENDENCY
+
+							AND A.IS_DELETE='Y'
+ 
+						SET @@QUERY = 'DELETE A FROM ' + @@TABLE_DEPENDENCY + ' A WHERE 1=1 AND  ' + REPLACE(@@DATA_CONDITION_DEPENDENCY, '{ARCHIVE_PURGING_RANGE}', @@ARCHIVING_RANGE) + ''
+ 
+						EXEC (@@QUERY)
+
+					END
+ 
+					SET @@START_TIME = GETDATE()
+
+					SET @@QUERY = 'DELETE A FROM ' + @@TABLE_NM +  ' A WHERE 1=1 AND  ' + REPLACE(@@DATA_CONDITION, '{ARCHIVE_PURGING_RANGE}', @@ARCHIVING_RANGE) + ''
+
+ 
+					DECLARE  @@COUNT_DATA_DELETE INT;
+
+					SET @@SQL_COUNT = 'SELECT @@COUNT_DATA_DELETE = COUNT(*) FROM '+@@TABLE_NM+' A WHERE 1=1 AND  '+REPLACE(@@DATA_CONDITION,'{ARCHIVE_PURGING_RANGE}',@@ARCHIVING_RANGE)+''
+
+					SET @@PARAM_COUNT = N'@@COUNT_DATA_DELETE int OUTPUT';
+
+					EXECUTE sp_executesql @@SQL_COUNT, @@PARAM_COUNT, @@COUNT_DATA_DELETE=@@COUNT_DATA_DELETE OUTPUT;
+ 
+ 
+					SET @@PROCESS = 'do delete for table : ' + CAST(@@TABLE_NM AS VARCHAR) 
+
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
+
+						,@@MESSAGE OUTPUT
+
+						,@@MSG_TYPE OUTPUT
+
+						,@@NR_ERR OUTPUT
+
+						,@@PROCESS
+ 
+					EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+
+						,@USER_ID
+
+						,'Do Archiving (delete)'
+
+						,'MNSPSTD002I'
+
+						,@@MESSAGE
+
+						,@@NR_ERR
+ 
+					INSERT INTO TB_H_DB_ARCHIVE_PURGE
+
+					VALUES (
+
+						@PROCESS_ID
+
+						,@@SEQ_NO
+
+						,@@TABLE_NM
+
+						,'DELETE'
+
+						,1
+
+						,@@COUNT_DATA_DELETE
+
+						,0
+
+						,@@START_TIME
+
+						,GETDATE()
+
+						,@@QUERY
+
+						,NULL
+
+						,NULL
+
+						)
+ 
+					EXEC (@@QUERY)
+ 
+					SET @@END_TIME = GETDATE()
+ 
+					SELECT @@EXECUTION_TIME = DATEDIFF(second, @@START_TIME, @@END_TIME)
+ 
+					PRINT ('Exec Time :' + CAST(@@EXECUTION_TIME AS VARCHAR))
+ 
+					
+
+				END
+ 
+				UPDATE TB_H_DB_ARCHIVE_PURGE
+
+					SET PROCESS_STS = 2
+
+						,EXECUTION_TIME = @@EXECUTION_TIME
+
+						,END_TIME = @@END_TIME
+
+					WHERE PROCESS_ID = @PROCESS_ID
+
+					AND TABLE_NAME = @@TABLE_NM
+ 
+					UPDATE TB_M_DB_ARCHIVE_PURGE_CONFIG
+
+					SET LAST_PROCESS_STS = '2'																																	
+
+						,LAST_PROCESSED_DT = GETDATE()																		
+
+						,CHANGED_DT = GETDATE()																		
+
+					WHERE PROCESS_NM=@@PROCESS_NM AND TABLE_NM = @@TABLE_NM AND IS_DELETE='Y'
+
+				SET @@SEQ_NO = @@SEQ_NO + 1;
+
+			END
+ 
+			SET @@SEQ_NO = 1;
+
+			END
+
+ 
+			IF (@ACTION_TYPE='TRUNCATE')
+
+				BEGIN
+
+				WHILE @@SEQ_NO <= @@COUNT_DATA
+
+				BEGIN
+
+				PRINT ('PROCESS_SEQ :' + CAST(@@SEQ_NO AS VARCHAR))
+
+				SELECT @@TABLE_NM = A.TABLE_NM
+
+					,@@DATA_CONDITION = A.DATA_CONDITION
+
+					,@@KEY_CHECKING = A.KEY_CHECKING
+
+					,@@IS_BACKUP = A.IS_BACKUP
+
+					,@@DB_DEST_NM = A.DB_NM_ARCHIVE
+
+					,@@SCHEMA_DEST_NM = A.SCHEMA_NM_ARCHIVE
+
+					,@@TABLE_DEST_NM = A.TABLE_NM_ARCHIVE
+
+					,@@IS_DELETE = A.IS_DELETE
+
+					,@@IS_TRUNCATE = A.IS_TRUNCATE
+
+				FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+				JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+				WHERE 1 = 1
+
+					AND A.PROCESS_NM = @@PROCESS_NM
+
+					AND B.SEQ_NO = @@SEQ_NO
+
+					AND A.IS_TRUNCATE='Y'
+ 
+ 
+				UPDATE A
+
+				SET A.LAST_PROCESS_STS = 1
+
+				FROM TB_M_DB_ARCHIVE_PURGE_CONFIG A
+
+				JOIN #TEMP_ARCHIVE_PURGE B ON A.TABLE_NM = B.TABLE_NM
+
+				WHERE 1 = 1
+
+					AND A.PROCESS_NM = @@PROCESS_NM
+
+					--AND B.SEQ_NO = @@SEQ_NO
+
+					AND A.TABLE_NM = @@TABLE_NM
+
+					AND A.IS_TRUNCATE='Y'
+ 
+				
+ 
+				PRINT ('Is Truncate :' + @@IS_TRUNCATE)
+ 
+				IF (@@IS_TRUNCATE = 'Y')
+
+				BEGIN
+
+					SET @@SQL_COUNT = 'SELECT @@COUNT_DATA_DELETE = COUNT(*) FROM ' + @@TABLE_NM 
+
+					SET @@PARAM_COUNT = N'@@COUNT_DATA_DELETE int OUTPUT';
+ 
+					EXECUTE sp_executesql @@SQL_COUNT
+
+						,@@PARAM_COUNT
+
+						,@@COUNT_DATA_DELETE = @@COUNT_DATA_DELETE OUTPUT;
+ 
+ 
+					SET @@START_TIME = GETDATE()
+
+					SET @@QUERY = 'TRUNCATE TABLE ' + @@TABLE_NM + ' '
+
+					SET @@PROCESS = 'do truncate for table : ' + CAST(@@TABLE_NM AS VARCHAR) + ')'
+ 
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
+
+						,@@MESSAGE OUTPUT
+
+						,@@MSG_TYPE OUTPUT
+
+						,@@NR_ERR OUTPUT
+
+						,@@PROCESS
+ 
+					EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+
+						,@USER_ID
+
+						,'Do Archiving'
+
+						,'MNSPSTD002I'
+
+						,@@MESSAGE
+
+						,@@NR_ERR
+ 
+					INSERT INTO TB_H_DB_ARCHIVE_PURGE
+
+					VALUES (
+
+						@PROCESS_ID
+
+						,@@SEQ_NO
+
+						,@@TABLE_NM
+
+						,'TRUNCATE'
+
+						,1
+
+						,@@COUNT_DATA_DELETE
+
+						,0
+
+						,@@START_TIME
+
+						,GETDATE()
+
+						,@@QUERY
+
+						,NULL
+
+						,NULL
+
+						)
+ 
+					EXEC (@@QUERY)
+ 
+					SET @@END_TIME = GETDATE()
+ 
+					SELECT @@EXECUTION_TIME = DATEDIFF(second, @@START_TIME, @@END_TIME)
+ 
+					PRINT ('Exec Time :' + CAST(@@EXECUTION_TIME AS VARCHAR))
+ 
+					
+
+				END
+ 
+ 
+				UPDATE TB_H_DB_ARCHIVE_PURGE
+
+					SET PROCESS_STS = 2
+
+						,EXECUTION_TIME = @@EXECUTION_TIME
+
+						,END_TIME = @@END_TIME
+
+					WHERE PROCESS_ID = @PROCESS_ID
+
+					AND TABLE_NAME = @@TABLE_NM
+ 
+					UPDATE TB_M_DB_ARCHIVE_PURGE_CONFIG
+
+					SET LAST_PROCESS_STS = '2'																																	
+
+						,LAST_PROCESSED_DT = GETDATE()																		
+
+						,CHANGED_DT = GETDATE()																		
+
+					WHERE PROCESS_NM=@@PROCESS_NM AND TABLE_NM = @@TABLE_NM AND IS_TRUNCATE='Y'
+ 
+				SET @@SEQ_NO = @@SEQ_NO + 1;
+
+			END
+
+			SET @@SEQ_NO = 1;
+
+			END
+
+ 
+			SET @@PROCESS = 'update last archiving'
+ 
+			EXEC [Sp_Common_GetMessage] 'MNSPSTD002I'
+
+				,@@MESSAGE OUTPUT
+
+				,@@MSG_TYPE OUTPUT
+
+				,@@NR_ERR OUTPUT
+
+				,@@PROCESS
+ 
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+
+				,@USER_ID
+
+				,'update last archiving process'
+
+				,'MNSPSTD002I'
+
+				,@@MESSAGE
+
+				,@@NR_ERR
+ 
+			--EXEC Sp_0404_UpdateStatusMasterConfigDb @PROCESS_ID
+
+			--	,@@PROCESS_NM
+
+			--	,2
+
+		END
+
+		ELSE IF (@@COUNT_DATA = 0 AND @LOOP_ACTION=1)
+
+		BEGIN
+
+			SET @@PROCESS = 'No Data Found'
+ 
+			EXEC [Sp_Common_GetMessage] 'MNSPSTD019E'
+
+				,@@MESSAGE OUTPUT
+
+				,@@MSG_TYPE OUTPUT
+
+				,@@NR_ERR OUTPUT
+
+				,@@PROCESS
+ 
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID
+
+				,@USER_ID
+
+				,'Error'
+
+				,'MNSPSTD019E'
+
+				,@@MESSAGE
+
+				,@@NR_ERR
+ 
+			SET @@RESULT = @@PROCESS;
+
+		END
+
+	END TRY
+ 
+	BEGIN CATCH
+
+		SET @@PROCESS = (SELECT ERROR_MESSAGE())
+
+			EXEC [Sp_Common_GetMessage] 
+
+						'MNSPSTD019E'
+
+						,@@MESSAGE OUTPUT
+
+						,@@MSG_TYPE OUTPUT
+
+						,@@NR_ERR OUTPUT
+
+						,@@PROCESS
+
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'Error Catch Sp','MNSPSTD019E',@@MESSAGE,@@NR_ERR
+ 
+		SET @@PROCESS = 'update last archiving'
+
+				EXEC [Sp_Common_GetMessage] 
+
+						'MNSPSTD002I'
+
+						,@@MESSAGE OUTPUT
+
+						,@@MSG_TYPE OUTPUT
+
+						,@@NR_ERR OUTPUT
+
+						,@@PROCESS
+ 
+ 
+		EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last archiving process','MNSPSTD002I',@@MESSAGE,@@NR_ERR	
+
+		UPDATE TB_H_DB_ARCHIVE_PURGE
+
+		SET PROCESS_STS=3
+
+		WHERE PROCESS_ID=@PROCESS_ID AND TABLE_NAME= @@TABLE_NM
+ 
+		UPDATE TB_M_DB_ARCHIVE_PURGE_CONFIG
+
+		SET LAST_PROCESS_STS = 3																																	
+
+			,LAST_PROCESSED_DT = GETDATE()																		
+
+			,CHANGED_DT = GETDATE()																		
+
+		WHERE PROCESS_NM=@@PROCESS_NM AND TABLE_NM = @@TABLE_NM
+ 
+ 
+		SET @@PROCESS = 'update last archiving'
+
+			EXEC [Sp_Common_GetMessage] 
+
+					'MNSPSTD002I'
+
+					,@@MESSAGE OUTPUT
+
+					,@@MSG_TYPE OUTPUT
+
+					,@@NR_ERR OUTPUT
+
+					,@@PROCESS
+
+			EXEC [dbo].[Sp_Common_LogWriteDetail] @PROCESS_ID,@USER_ID,'update last archiving process','MNSPSTD002I',@@MESSAGE,@@NR_ERR
+ 
+		EXEC Sp_CO01_SendMail @PROCESS_ID, @@PROCESS_NM, @USER_ID
+ 
+		SELECT @@RESULT = ERROR_MESSAGE()
+ 
+		SET @LOOP_ACTION = @MAX_LOOP + 1;
+
+	END CATCH
+ 
+	SET @LOOP_ACTION = @LOOP_ACTION+1;
+
+	END
+
+ 
+	SELECT @@RESULT AS Result
+
+END

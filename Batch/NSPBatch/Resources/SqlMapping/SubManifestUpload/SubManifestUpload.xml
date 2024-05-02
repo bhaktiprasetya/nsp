@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="SubManifestUpload"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<alias>
+		<typeAlias alias="SubManifestUploadDTO" type="NSPBatch.SubManifestUpload.SubManifestUploadDTO"/>
+	</alias>
+
+	<statements>
+		<delete id="SubManifestUpload.DeleteTemp" parameterClass="System.String">
+			DELETE FROM TB_T_ASN_UPLOAD
+		</delete>
+
+		<select id="SubManifestUpload.Upload" parameterClass="SubManifestUploadDTO">
+			SP_ASN04_SubManifest_Upload #ProcessId#, #UserId# , #ErrFlag#, #Result#
+		</select>
+	</statements>
+</sqlMap>

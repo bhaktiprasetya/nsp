@@ -11,7 +11,7 @@
 )
 SELECT 
 	@ProcessId --NEWID()
-	,	'VISION'
+	,	'NSP'
 	--,	@FunctBatch  
 	,	@FunctScreen
 	, 'BATCH'

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.EnterpriseServices.CompensatingResourceManager;
 using System.Linq;
 using System.Web;
 using System.Xml;
@@ -18,6 +19,7 @@ namespace NSP.Common.Helpers
 
         public static ReportSource CreateReport(string reportPath, string sqlCommand,
             Telerik.Reporting.SqlDataSourceParameterCollection parameters = null,
+            IDictionary<string,object> reportParameters = null,
             Telerik.Reporting.SqlDataSourceCommandType commandType = Telerik.Reporting.SqlDataSourceCommandType.StoredProcedure
         )
         {
@@ -41,6 +43,15 @@ namespace NSP.Common.Helpers
                 if (parameters != null)
                     sqlDataSource.Parameters.AddRange(parameters);
             }
+
+            if (reportParameters != null)
+            {
+                foreach (ReportParameter rp in report.ReportParameters)
+                {
+                    rp.Value = reportParameters[rp.Name];
+                }
+            }
+                //report.ReportParameters.AddRange(reportParameters);
 
             var irs = new InstanceReportSource() { ReportDocument = report };
 

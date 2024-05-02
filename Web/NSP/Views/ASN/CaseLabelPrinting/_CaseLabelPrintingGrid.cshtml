@@ -42,7 +42,7 @@
 </div>
 <div class="row" style="margin-top:10px">
     <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 425px;">
             <div id="reportView" class="table-responsive">
                 @* @if (fileName != null)
         {
@@ -55,7 +55,7 @@
                     int i = 0;
                     foreach (var item in filenames)
                     {
-                        <img src="@Url.Action("Image", "CaseLabelPrinting", new { fileName = item })" alt="Image" />
+                        <img src="@Url.Action("Image", "CaseLabelPrinting", new { fileName = item })" alt="Image" style="height: 60%; width: 60%; object-fit: cover"/>
                         
                     }
                 }

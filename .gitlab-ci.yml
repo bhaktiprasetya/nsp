@@ -21,8 +21,8 @@ stages:
   - deploy-db
   - build-scheduler
   - deploy-scheduler
-  - build-scheduler-dashboard
-  - deploy-scheduler-dashboard
+#  - build-scheduler-dashboard
+#  - deploy-scheduler-dashboard
 #  - sonarqube
   
 build-job:
@@ -123,36 +123,36 @@ deploy-scheduler-job:
     #- '& "$env:INSTALL_UTIL" C:\APP_BFW\NSP\NSPBatchService.exe'
     - net start  "NSP Job Scheduler Service"
 
-build-scheduler-dashboard-job:
-  stage: build-scheduler-dashboard
-  only:
-    refs:
-      - master
-    changes:
-      - BatchScheduler/NSPJob/**/*
-      - BatchScheduler/NSPJobDashboard/**/*
-  script:
-    - echo Building ....
-    - cd BatchScheduler
-    - 'dotnet restore'
-    - 'dotnet msbuild NSPJobDashboard/NSPJobDashboard.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
+#build-scheduler-dashboard-job:
+#  stage: build-scheduler-dashboard
+#  only:
+#    refs:
+#      - master
+#    changes:
+#      - BatchScheduler/NSPJob/**/*
+#      - BatchScheduler/NSPJobDashboard/**/*
+#  script:
+#    - echo Building ....
+#    - cd BatchScheduler
+#    - 'dotnet restore'
+#    - 'dotnet msbuild NSPJobDashboard/NSPJobDashboard.csproj /t:Build /p:Configuration=Release /clp:ErrorsOnly'
 
-deploy-scheduler-dashboard-job:
-  stage: deploy-scheduler-dashboard
-  only:
-    refs:
-      - master
-    changes:
-      - BatchScheduler/NSPJob/**/*
-      - BatchScheduler/NSPJobDashboard/**/*
-  variables:
-    GIT_STRATEGY: none
-  script:
-    - C:\windows\System32\inetsrv\appcmd.exe  stop site /site.name:nsp_job_dashboard
-    - sleep 30
-    - cd BatchScheduler
-    - 'dotnet msbuild NSPJobDashboard/build.xml'
-    - C:\windows\System32\inetsrv\appcmd.exe  start site /site.name:nsp_job_dashboard
+#deploy-scheduler-dashboard-job:
+#  stage: deploy-scheduler-dashboard
+#  only:
+#    refs:
+#      - master
+#    changes:
+#      - BatchScheduler/NSPJob/**/*
+#      - BatchScheduler/NSPJobDashboard/**/*
+#  variables:
+#    GIT_STRATEGY: none
+#  script:
+#    - C:\windows\System32\inetsrv\appcmd.exe  stop site /site.name:nsp_job_dashboard
+#    - sleep 30
+#    - cd BatchScheduler
+#    - 'dotnet msbuild NSPJobDashboard/build.xml'
+#    - C:\windows\System32\inetsrv\appcmd.exe  start site /site.name:nsp_job_dashboard
     
 build-batch-job:
   stage: build-batch

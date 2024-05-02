@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Toyota.Common.Credential;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
@@ -83,6 +84,27 @@ namespace NSP.Models.ASN.CaseLabelPrinting
                 db.Close();
             }
             return result;
+        }
+
+        public void UpdateLastSeq(CaseLabelPrintingSearch param, string UserId)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            try
+            {
+                db.Execute("ASN/CaseLabelPrinting/UpdateSeq", new
+                {
+                    param.SUPPLIER_CD,
+                    param.QTY,
+                    USER_ID = UserId
+                });
+            }
+            finally
+            {
+                db.Close();
+            }
+
+          
+
         }
     }
 }

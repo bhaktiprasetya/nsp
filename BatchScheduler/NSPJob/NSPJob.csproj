@@ -23,7 +23,24 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Sql\" />
+    <None Update="Sql\InterfaceOrderFromSurrToNSP\CreateKanbanFileTempTable.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceOrderFromSurrToNSP\CreatePODomesticTempTable.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceOrderFromSurrToNSP\GetKanbanFile.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceOrderFromSurrToNSP\GetPODomestic.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceOrderFromSurrToNSP\InsertKanbanFile.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceOrderFromSurrToNSP\InsertPODomestic.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,7 @@
 ﻿using NPOI.SS.UserModel;
 using NSP.Common;
 using NSP.Common.ExceptionHandler;
+using NSP.Common.Helpers;
 using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.ASN.DeliveryNoteASNInquiry;
@@ -11,8 +12,12 @@ using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Telerik.Reporting.Processing;
+using Telerik.Reporting;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
+using System.Web.Services.Description;
+using System.IO.Compression;
 
 namespace NSP.Controllers.ASN
 {
@@ -30,6 +35,7 @@ namespace NSP.Controllers.ASN
         public const string _Delete = _DeliveryNoteASNInquiry + "Delete";
         public const String _SaveAdd = _DeliveryNoteASNInquiry + "SaveAdd";
         public const string _SaveEdit = _DeliveryNoteASNInquiry + "SaveEdit";
+        public const String _Generate = _DeliveryNoteASNInquiry + "Generate";
         private DownloadConfig dcHeader = new DownloadConfig();
         private DownloadConfig dcDetail = new DownloadConfig();
         protected override void Startup()
@@ -274,6 +280,61 @@ namespace NSP.Controllers.ASN
             }
         }
 
+        public ActionResult Generate(string ASN_NO, string MANIFEST_NO, string SUB_MANIFEST_NO)
+        {
+            if (ModelState.IsValid)
+            {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+
+                IDictionary<string, object> reportParameters = new Dictionary<string, object>
+                {
+                    { "ASNNO", ASN_NO },
+                    { "USERID", UserName }
+                };
+
+                IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
+                {
+                    { "MANIFESTNO", MANIFEST_NO },
+                    { "USERID", UserName }
+                };
+
+                ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/DeliveryNote.trdp"), "Sp_ASN07_GenerateDeliveryNote", null, reportParameters);
+                ReportProcessor reportProcess = new ReportProcessor();
+                RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
+
+                ReportSource rpt2 = ReportUtil.CreateReport(Server.MapPath("~/Report/SupplierManifest.trdp"), "Sp_ASN08_GenerateSupplierManifest", null, reportParameters2);
+                ReportProcessor reportProcess2 = new ReportProcessor();
+                RenderingResult result2 = reportProcess2.RenderReport("pdf", rpt2, null);
+
+                var zipMemoryStream = new MemoryStream();
+                using (var archive = new ZipArchive(zipMemoryStream, ZipArchiveMode.Create, true))
+                {
+                    var entry = archive.CreateEntry(string.Format("ASN_NO_" + ASN_NO + ".pdf"));
+                    using (Stream entryStream = entry.Open())
+                    {
+                        entryStream.Write(result.DocumentBytes, 0, result.DocumentBytes.Length);
+                    }
+
+                    var entry2 = archive.CreateEntry(string.Format("SUB_MANIFEST_NO_" + SUB_MANIFEST_NO + ".pdf"));
+                    using (Stream entryStream = entry2.Open())
+                    {
+                        entryStream.Write(result2.DocumentBytes, 0, result2.DocumentBytes.Length);
+                    }
+                }
+
+                zipMemoryStream.Seek(0, SeekOrigin.Begin);
+
+                Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                Response.AppendHeader("Content-Disposition", $"attachment; filename={string.Format("DeliveryNote_{0:yyyyMMddHHmmss}.zip", DateTime.Now)}");
+                var zipContentType = "application/zip";
+                return new FileStreamResult(zipMemoryStream, zipContentType);
+            }
+            else
+            {
+                return ShowErrorMessages();
+            }
+        }
 
     }
 }

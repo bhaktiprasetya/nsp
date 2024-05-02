@@ -1,0 +1,533 @@
+﻿CREATE PROCEDURE [dbo].[SP_ASN04_SubManifest_Upload]
+	@PROCESS_ID bigint = 2,
+	@USER_ID VARCHAR(20) = 'SYSTEM',
+	@ERR_FLAG VARCHAR(1) = '0' OUTPUT,
+	@RESULT INT = 0 OUTPUT
+AS
+BEGIN 
+  DECLARE  @PROCESS_STATUS VARCHAR(10)
+		,@CURRENT_DATE VARCHAR (6) = (SELECT CONVERT(VARCHAR(6),GETDATE(),112))
+		,@TOT_REC INT
+		,@TOT_ERROR INT
+		,@TOT_SUCCESS INT
+		,@TOTAL INT
+		,@PROCESS_LOC VARCHAR(MAX)
+		,@MODULE_ID VARCHAR(15)
+		,@REMARK VARCHAR(10)
+		,@PROCESS_ERR VARCHAR(MAX)
+		,@PROCESS_STS VARCHAR(1)
+		,@READ_FLAG CHAR(1)
+		,@CURR_DATE VARCHAR(30)
+		,@PROCESS_NAME VARCHAR(MAX) = 'Sub Manifest Upload'
+		,@FUNCTION_LOCKED BIT = 0
+		,@RUN_PROCESS_ID VARCHAR(MAX)
+		,@MSG_ID VARCHAR(20)
+		,@MSG_TXT VARCHAR(MAX)
+		,@LINE_NO NUMERIC(16,0)
+		,@PARAM varchar(max)
+		,@ERR_LOC VARCHAR(20) = 'Lock Checking'
+		,@BASIC_ERR_CHECK VARCHAR(1) = '0'
+		,@MSG_TYPE VARCHAR (10)
+		,@FUNCTION_ID VARCHAR (12) = 'RSC10.003'		
+		,@NR_ERR INT = NULL
+		,@LOCK_REF VARCHAR(50)
+		,@KANBAN_ADDRESS_CKD VARCHAR(MAX);
+
+
+   BEGIN TRY
+   SET @LOCK_REF = @FUNCTION_ID
+	EXEC [dbo].Sp_Common_LockingProcess @PROCESS_ID, @FUNCTION_ID, @LOCK_REF,
+			@USER_ID,'',@PROCESS_ERR,@PROCESS_STS OUTPUT;
+
+	IF @PROCESS_STS != '0'	
+	BEGIN
+		SET @RESULT = 1
+	END
+	ELSE 
+	BEGIN
+		SET @RESULT = 0
+		SET @FUNCTION_LOCKED = 1;		
+	END   
+
+	DROP TABLE IF EXISTS ##T_ASN_UPLOAD;
+
+	IF @RESULT = 0
+	begin
+		 --check if the file has any data at all
+		if (select count(1) from TB_T_ASN_UPLOAD) = 0 
+		begin
+			set @RESULT = 1
+			set @PROCESS_STS = '1'
+			EXEC [Sp_Common_GetMessage] 'MNSPSTD006E', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+			EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Basic validation', 'MNSPSTD006E', @MSG_TXT, @NR_ERR OUTPUT			
+		end
+	end
+
+	 --start main upload
+	IF @RESULT = 0
+	begin
+		UPDATE A
+		SET ERR_FLAG = 'N' 
+		FROM TB_T_ASN_UPLOAD A
+
+		SELECT A.* INTO ##T_ASN_UPLOAD 
+		FROM TB_T_ASN_UPLOAD A
+
+		/*
+		1. Mandatory Checking Validation
+		*/
+
+		EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+		SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','mandatory checking')
+		EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Mandatory validation', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
+
+		DROP TABLE IF EXISTS ##TMPMandatoryChecking
+		SELECT * INTO ##TMPMandatoryChecking
+		FROM TB_T_ASN_UPLOAD T
+		WHERE PROCESS_ID = @PROCESS_ID
+			AND	(COALESCE(T.MANIFEST_NO,'') = ''
+						OR COALESCE(T.PART_NO,'') = ''
+						OR COALESCE(T.DELIVERY_DT,'') = ''
+						OR COALESCE(T.CASE_NO,'') = ''
+						OR COALESCE(T.RIT,0) = 0
+						)
+
+		IF EXISTS (SELECT 1 FROM ##TMPMandatoryChecking T)
+		BEGIN
+		PRINT 'Debug 6  Mandatory Checking Validation'
+	
+		SET @ERR_FLAG = '1'
+		SET @BASIC_ERR_CHECK = '1'
+		
+		SET @PROCESS_LOC = 'Mandatory Checking';
+		SET @MSG_ID = 'MNSPASN001E';
+		EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+		INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
+		SELECT @PROCESS_ID, @USER_ID, ROW_NUMBER() OVER (ORDER BY PROCESS_ID) + (SELECT MAX(SEQ_NO) FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), GETDATE(), 
+			@PROCESS_LOC, @MSG_ID, @MSG_TYPE, REPLACE(REPLACE(@MSG_TXT, '{0}', CASE 
+			WHEN ISNULL(MANIFEST_NO, '') = '' THEN 'Manifest No, '
+			WHEN ISNULL(PART_NO, '') = '' THEN 'Part No, '
+			WHEN ISNULL(DELIVERY_DT, '') = '' THEN 'Delivery Date, '
+			WHEN ISNULL(CASE_NO, '') = '' THEN 'Case No, '
+			--WHEN ISNULL(SAFETY_PCS, '') = '' THEN 'Safety Stock (Pcs) , '
+			WHEN ISNULL(RIT, 0) = 0 THEN 'Rit'
+			END), '{1}', '[' + CAST(SEQ_NO AS VARCHAR) + '] ')
+		FROM ##TMPMandatoryChecking			
+
+
+			UPDATE TB_T_ASN_UPLOAD
+			SET ERR_FLAG = 'Y'
+			WHERE 1=1
+			--and PROCESS_ID = @PROCESS_ID
+					AND	(COALESCE(MANIFEST_NO,'') = ''
+						OR COALESCE(PART_NO,'') = ''
+						OR COALESCE(DELIVERY_DT,'') = ''
+						OR COALESCE(CASE_NO,'') = ''
+						OR COALESCE(RIT,0) = 0
+						)
+		END
+
+		/*
+		2. Format Checking Save
+		*/
+
+		EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+		SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','format checking')
+		EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Format Check', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
+
+		DROP TABLE IF EXISTS ##TMPFormatChecking
+		SELECT * INTO ##TMPFormatChecking
+		FROM TB_T_ASN_UPLOAD T
+		WHERE 
+		(LEN(T.MANIFEST_NO) > 16
+			OR LEN(T.PART_NO) > 20
+			OR LEN(T.CASE_NO) > 9
+			OR LEN(T.[ROUTE]) > 10
+			OR LEN(T.RIT) > 2
+			OR LEN(T.SUPP_REFF_1) > 25
+			OR LEN(T.SUPP_REFF_2) > 25
+			)
+
+		IF EXISTS (SELECT 1 FROM ##TMPFormatChecking)		
+		BEGIN
+
+			PRINT 'Debug 8 Length Checking Validation'
+			SET @ERR_FLAG = '1'
+			SET @BASIC_ERR_CHECK = '1'
+			SET @PROCESS_LOC = 'Length Check Error';
+			SET @MSG_ID = 'MNSPASN004E';
+			EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+			INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
+			SELECT @PROCESS_ID, @USER_ID, ROW_NUMBER() OVER (ORDER BY PROCESS_ID) + (SELECT MAX(SEQ_NO) FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), GETDATE(), 
+				@PROCESS_LOC, @MSG_ID, @MSG_TYPE, REPLACE(REPLACE(REPLACE(@MSG_TXT, '{1}', CASE 
+				WHEN LEN(MANIFEST_NO) > 16 THEN 'Manifest No '
+				WHEN LEN(PART_NO) > 20 THEN 'Part No '
+				WHEN LEN(CASE_NO) > 9 THEN 'Case No '
+				WHEN LEN([ROUTE]) > 10 THEN 'Route '
+				WHEN LEN(RIT) > 2 THEN 'Rit' 
+				WHEN LEN(SUPP_REFF_1) > 25 THEN 'Supplier Ref No.1 '
+				WHEN LEN(SUPP_REFF_2) > 25 THEN 'Supplier Ref No.2 'END), '{2}', CASE
+				--WHEN TRY_PARSE(PRICE_AMT AS NUMERIC(16,5)) = 0 THEN 'Price Amount'END), '{1}', CASE
+				WHEN LEN(MANIFEST_NO) > 16 THEN '16 '
+				WHEN LEN(PART_NO) > 20 THEN '20 '
+				WHEN LEN(CASE_NO) > 9 THEN '9 '
+				WHEN LEN([ROUTE]) > 10 THEN '10 '
+				WHEN LEN(RIT) > 2 THEN '2' 
+				WHEN LEN(SUPP_REFF_1) > 25 THEN '25 '
+				WHEN LEN(SUPP_REFF_2) > 25 THEN '25 'END), '{0}', CASE 
+				--WHEN TRY_PARSE(PRICE_AMT AS NUMERIC(16,5)) = 0 THEN PRICE_AMT + ', ' END), '{2}', CASE 
+				WHEN LEN(MANIFEST_NO) > 16 THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] '
+				WHEN LEN(PART_NO) > 20 THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] '
+				WHEN LEN(CASE_NO) > 9 THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] '
+				WHEN LEN([ROUTE]) > 10 THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] '
+				WHEN LEN(RIT) > 2 THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] '
+				WHEN LEN(SUPP_REFF_1) > 25 THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] ' 
+				WHEN LEN(SUPP_REFF_2) > 25 THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] 'END)
+				--WHEN TRY_PARSE(PRICE_AMT AS NUMERIC(16,5)) = 0 THEN 'Row [' +  CONVERT(VARCHAR,SEQ_NO) + '],  Material No ' + [MAT_NO] + ',Prod Purpose ' + [PROD_PURPOSE_CD] + ',Source Type ' + [SOURCE_TYPE] + ',Plant Code ' + [PLANT_CD] + ',Costing Run ID ' + [COSTING_RUN_ID] + ',Version ' + [VERSION] + ',Condition Type Code ' + [CONDITION_TYPE_CD] + ',Inventory Flag ' + [INVENTORY_FLAG] +',Currency Code ' + [CURR_CD] END)
+			FROM ##TMPFormatChecking
+			PRINT 'Debug 8 Format Length ValidatioN2'
+			
+			UPDATE TB_T_ASN_UPLOAD 
+			SET ERR_FLAG = 'Y'
+			WHERE 1=1
+			--and PROCESS_ID = @PROCESS_ID
+			AND		(LEN(MANIFEST_NO) > 16
+			OR LEN(PART_NO) > 20
+			OR LEN(CASE_NO) > 9
+			OR LEN([ROUTE]) > 10
+			OR LEN(RIT) > 2
+			OR LEN(SUPP_REFF_1) > 25
+			OR LEN(SUPP_REFF_2) > 25)
+		END
+
+		DROP TABLE IF EXISTS ##TMPFormatChecking2
+		SELECT * INTO ##TMPFormatChecking2
+		FROM TB_T_ASN_UPLOAD T
+		WHERE 
+		(
+			ISNUMERIC(T.MANIFEST_ITEM) = 0
+			OR ISNUMERIC(T.DELIVERY_QTY) = 0	
+			OR ISDATE(T.DELIVERY_DT) = 0
+		)
+
+		IF EXISTS (SELECT 1 FROM ##TMPFormatChecking2)		
+		BEGIN
+
+			PRINT 'Debug 8 Format Checking Validation'
+			SET @ERR_FLAG = '1'
+			SET @BASIC_ERR_CHECK = '1'
+			SET @PROCESS_LOC = 'Format Check Error';
+			SET @MSG_ID = 'MNSPASN003E';
+			EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+			INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
+			SELECT @PROCESS_ID, @USER_ID, ROW_NUMBER() OVER (ORDER BY PROCESS_ID) + (SELECT MAX(SEQ_NO) FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), GETDATE(), 
+				@PROCESS_LOC, @MSG_ID, @MSG_TYPE, REPLACE(REPLACE(REPLACE(@MSG_TXT, '{1}', CASE 
+				WHEN ISNUMERIC(MANIFEST_ITEM) = 0 THEN 'Item No' 
+				WHEN ISNUMERIC(DELIVERY_QTY) = 0 THEN 'Delivery Qty' 
+				WHEN ISDATE(DELIVERY_DT) = 0 THEN 'Delivery Date' 
+				END), '{2}', CASE
+				--WHEN TRY_PARSE(PRICE_AMT AS NUMERIC(16,5)) = 0 THEN 'Price Amount'END), '{1}', CASE
+				WHEN ISNUMERIC(MANIFEST_ITEM) = 0 THEN 'Numeric' 
+				WHEN ISNUMERIC(DELIVERY_QTY) = 0 THEN 'Numeric' 
+				WHEN ISDATE(DELIVERY_DT) = 0 THEN ' Date' 
+				END), '{0}', CASE 
+				--WHEN TRY_PARSE(PRICE_AMT AS NUMERIC(16,5)) = 0 THEN PRICE_AMT + ', ' END), '{2}', CASE 
+				WHEN ISNUMERIC(MANIFEST_ITEM) = 0  THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] '
+				WHEN ISNUMERIC(DELIVERY_QTY) = 0 THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] '
+				WHEN ISDATE(DELIVERY_DT) = 0 THEN '[' + CAST(SEQ_NO AS VARCHAR) + '] '
+				 END)
+				--WHEN TRY_PARSE(PRICE_AMT AS NUMERIC(16,5)) = 0 THEN 'Row [' +  CONVERT(VARCHAR,SEQ_NO) + '],  Material No ' + [MAT_NO] + ',Prod Purpose ' + [PROD_PURPOSE_CD] + ',Source Type ' + [SOURCE_TYPE] + ',Plant Code ' + [PLANT_CD] + ',Costing Run ID ' + [COSTING_RUN_ID] + ',Version ' + [VERSION] + ',Condition Type Code ' + [CONDITION_TYPE_CD] + ',Inventory Flag ' + [INVENTORY_FLAG] +',Currency Code ' + [CURR_CD] END)
+			FROM ##TMPFormatChecking2
+			PRINT 'Debug 8 Format Checking ValidatioN2'
+			
+			UPDATE TB_T_ASN_UPLOAD 
+			SET ERR_FLAG = 'Y'
+			WHERE 1=1
+			--and PROCESS_ID = @PROCESS_ID
+			AND		( ISNUMERIC(MANIFEST_ITEM) = 0
+			OR ISNUMERIC(DELIVERY_QTY) = 0
+			OR ISDATE(DELIVERY_DT) = 0)
+		END
+
+		/*
+		3. Duplication Checking
+		*/
+
+		EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+		SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','duplication data checking between uploaded data')
+		EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Duplication Checking', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
+
+		DROP TABLE IF EXISTS ##TMPDuplicationChecking;
+
+		WITH cte AS (
+			SELECT PROCESS_ID, MANIFEST_NO, MANIFEST_ITEM, count(*) as occurence
+			FROM ##T_ASN_UPLOAD
+			GROUP BY 
+				PROCESS_ID, MANIFEST_NO, MANIFEST_ITEM
+			HAVING 
+				COUNT(*) > 1
+		)
+		SELECT M.SEQ_NO,M.PROCESS_ID, M.MANIFEST_NO, M.MANIFEST_ITEM
+		INTO ##TMPDuplicationChecking
+		FROM ##T_ASN_UPLOAD M
+			INNER JOIN cte ON 
+				cte.MANIFEST_NO = M.MANIFEST_NO AND cte.MANIFEST_ITEM = M.MANIFEST_ITEM 
+
+		IF EXISTS (SELECT 1 FROM ##TMPDuplicationChecking)					
+		BEGIN
+			PRINT 'Debug 7  Duplication Checking Validation'
+			EXEC [Sp_Common_GetMessage] 'MNSPASN002E', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+			SET @ERR_FLAG = '1'
+			SET @PROCESS_LOC = 'Duplication Checking';
+		SET @MSG_ID = 'MNSPASN002E';
+		EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+		INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
+		SELECT @PROCESS_ID, @USER_ID, ROW_NUMBER() OVER (ORDER BY PROCESS_ID) + (SELECT MAX(SEQ_NO) FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), GETDATE(), 
+			@PROCESS_LOC, @MSG_ID, @MSG_TYPE, REPLACE(REPLACE(REPLACE(@MSG_TXT, '{0}', CAST(SEQ_NO AS VARCHAR)),'{1}', ' Manifest No, Manifest Item '),'{2}',[MANIFEST_NO]+', '+ CAST([MANIFEST_ITEM] as varchar))
+		FROM ##TMPDuplicationChecking
+						
+			UPDATE A
+			SET ERR_FLAG = 'Y'
+			FROM TB_T_ASN_UPLOAD A JOIN ##TMPDuplicationChecking B
+			ON A.MANIFEST_NO = B.MANIFEST_NO AND A.MANIFEST_ITEM = B.MANIFEST_ITEM	
+		END
+
+		/*
+		3. Business Checking
+		*/
+
+		EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+		SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','business checking')
+		EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Business Checking', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
+
+		UPDATE A
+		SET PO_NO = COALESCE(B.PO_NO,''), PART_NAME = C.PART_NAME, ORDER_TYPE = B.ORDER_TYPE, REMAIN_QTY = c.REMAIN_QTY
+		, ORDER_DT = b.PO_DT, DOCK_CD = b.DOCK_CD
+		,ORDER_QTY = C.ORDER_QTY
+		FROM TB_T_ASN_UPLOAD A 
+		LEFT JOIN TB_R_PRA_DAILY_ORDER_MANIFEST B ON B.MANIFEST_NO = A.MANIFEST_NO 
+		LEFT JOIN TB_R_PRA_DAILY_ORDER_PART C ON C.MANIFEST_NO = A.MANIFEST_NO and C.MANIFEST_ITEM = A.MANIFEST_ITEM and C.PART_NO = A.PART_NO
+
+		DROP TABLE IF EXISTS ##TMPBusinessCheckingQty
+		SELECT * INTO ##TMPBusinessCheckingQty
+		FROM TB_T_ASN_UPLOAD T
+		WHERE 
+		(
+			T.DELIVERY_QTY > t.REMAIN_QTY
+		)
+
+			IF EXISTS (SELECT 1 FROM ##TMPBusinessCheckingQty)
+		begin
+			PRINT 'Debug Delivery Qty'
+			SET @ERR_FLAG = '1'
+			SET @BASIC_ERR_CHECK = '1'
+			SET @PROCESS_LOC = 'Delivery Qty Validation Error';
+			SET @MSG_ID = 'MNSPASN009E';
+			EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+			INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
+			SELECT 
+				@PROCESS_ID, 
+				@USER_ID, 
+				ROW_NUMBER() OVER (ORDER BY PROCESS_ID) + (SELECT MAX(SEQ_NO) FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), 
+				GETDATE(), 
+				@PROCESS_LOC, 
+				@MSG_ID, 
+				@MSG_TYPE, 
+				REPLACE(
+				REPLACE(
+					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + ']'), 
+					'{1}', 'Delivery Qty'),'{2}','Remain Qty')				
+				FROM ##TMPBusinessCheckingQty
+			PRINT 'Debug Delivery Qty Validation'
+									
+			UPDATE A
+			SET ERR_FLAG = 'Y'
+			FROM TB_T_ASN_UPLOAD A JOIN ##TMPBusinessCheckingQty B
+			ON A.MANIFEST_NO = B.MANIFEST_NO AND A.MANIFEST_ITEM = B.MANIFEST_ITEM 
+		end
+
+		DROP TABLE IF EXISTS ##TMPBusinessCheckingDeliveryDt
+		SELECT * INTO ##TMPBusinessCheckingDeliveryDt
+		FROM TB_T_ASN_UPLOAD T
+		WHERE 
+		(
+			CAST(T.DELIVERY_DT as date) < CAST(GETDATE() as date)
+		)
+
+			IF EXISTS (SELECT 1 FROM ##TMPBusinessCheckingDeliveryDt)
+		begin
+			PRINT 'Debug Delivery Date'
+			SET @ERR_FLAG = '1'
+			SET @BASIC_ERR_CHECK = '1'
+			SET @PROCESS_LOC = 'Delivery Date Validation Error';
+			SET @MSG_ID = 'MNSPASN010E';
+			EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+			INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
+			SELECT 
+				@PROCESS_ID, 
+				@USER_ID, 
+				ROW_NUMBER() OVER (ORDER BY PROCESS_ID) + (SELECT MAX(SEQ_NO) FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), 
+				GETDATE(), 
+				@PROCESS_LOC, 
+				@MSG_ID, 
+				@MSG_TYPE, 
+				REPLACE(
+				REPLACE(
+					REPLACE(@MSG_TXT, '{0}', '[' + CAST(SEQ_NO AS VARCHAR) + ']'), 
+					'{1}', 'Delivery Date '),'{2}',CAST(GETDATE() AS DATE))			
+				FROM ##TMPBusinessCheckingDeliveryDt
+			PRINT 'Debug Delivery Date Validation'
+									
+			UPDATE A
+			SET ERR_FLAG = 'Y'
+			FROM TB_T_ASN_UPLOAD A JOIN ##TMPBusinessCheckingDeliveryDt B
+			ON A.MANIFEST_NO = B.MANIFEST_NO AND A.MANIFEST_ITEM = B.MANIFEST_ITEM 
+		end
+
+		/*
+		4. Business Process
+		*/
+		IF EXISTS (SELECT 1 FROM TB_T_ASN_UPLOAD WHERE ERR_FLAG = 'N')		
+		BEGIN
+		
+		EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+		SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','business')
+		EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Business Process', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
+
+			DROP TABLE IF EXISTS ##TMPBusinessProcess
+			SELECT A.* INTO ##TMPBusinessProcess
+			FROM TB_T_ASN_UPLOAD A
+			INNER JOIN TB_T_ASN B ON A.MANIFEST_NO = B.MANIFEST_NO AND A.MANIFEST_ITEM = B.MANIFEST_ITEM AND CAST(A.DELIVERY_DT AS DATE) = CAST(B.DELIVERY_DT AS DATE)
+			AND A.CASE_NO = B.CASE_NO AND A.RIT = B.RIT AND A.[ROUTE] = B.[ROUTE] AND A.PART_NO = B.PART_NO
+
+			IF EXISTS (SELECT 1 FROM ##TMPBusinessProcess WHERE ERR_FLAG = 'N')		
+				BEGIN
+				EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+				SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','update data into temporary table')
+				EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Update', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT	
+
+						UPDATE A 
+					  SET [MANIFEST_NO] = B.[MANIFEST_NO]
+					   ,[MANIFEST_ITEM] = B.[MANIFEST_ITEM]
+					   ,[PART_NO] = B.[PART_NO]
+					   ,[DELIVERY_QTY] = B.[DELIVERY_QTY]
+					   ,[DELIVERY_DT] = CAST (B.[DELIVERY_DT] AS DATE)
+					   ,[CASE_NO] = B.[CASE_NO]
+					   ,[ROUTE] = B.[ROUTE]
+					   ,[RIT] = B.[RIT]
+					   ,[SUPP_REFF_1] = B.[SUPP_REFF_1]
+					   ,[SUPP_REFF_2] = B.[SUPP_REFF_2]
+					   ,[CHANGED_BY] = 'SYSTEM'
+					   ,[CHANGED_DT] = GETDATE()
+					   ,[PO_NO] = B.PO_NO
+					   ,[PART_NAME] = B.PART_NAME
+					   ,[ORDER_TYPE] = B.ORDER_TYPE
+					   ,[ORDER_DT] = B.ORDER_DT
+					   ,[ORDER_QTY] = B.ORDER_QTY
+					   ,[REMAIN_QTY] = B.REMAIN_QTY
+					   ,[DOCK_CD] = B.DOCK_CD
+					    FROM TB_T_ASN A JOIN TB_T_ASN_UPLOAD B 
+						ON A.MANIFEST_NO = B.MANIFEST_NO AND A.MANIFEST_ITEM = B.MANIFEST_ITEM AND CAST(A.DELIVERY_DT AS DATE) = CAST(B.DELIVERY_DT AS DATE)
+						AND A.CASE_NO = B.CASE_NO AND A.RIT = B.RIT AND A.[ROUTE] = B.[ROUTE] AND A.PART_NO = B.PART_NO
+						where B.ERR_FLAG = 'N'
+				END
+				ELSE
+				BEGIN
+					EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+					SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','insert data into temporary table')
+					EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Insert', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT	
+					
+					INSERT INTO [dbo].[TB_T_ASN]
+						   ([MANIFEST_NO]
+						   ,[MANIFEST_ITEM]
+						   ,[PART_NO]
+						   ,[DELIVERY_QTY]
+						   ,[DELIVERY_DT]
+						   ,[CASE_NO]
+						   ,[ROUTE]
+						   ,[RIT]
+						   ,[SUPP_REFF_1]
+						   ,[SUPP_REFF_2]
+						   ,[CREATED_BY]
+						   ,[CREATED_DT]
+						   ,[PO_NO]
+						    ,[ORDER_TYPE]
+							,[ORDER_DT]
+							,[ORDER_QTY]
+							,[REMAIN_QTY]
+							,[PART_NAME]
+							,[DOCK_CD])
+					 SELECT
+						   A.[MANIFEST_NO]
+						   ,A.[MANIFEST_ITEM]
+						   ,A.[PART_NO]
+						   ,A.[DELIVERY_QTY]
+						   ,A.[DELIVERY_DT]
+						   ,A.[CASE_NO]
+						   ,A.[ROUTE]
+						   ,A.[RIT]
+						   ,A.[SUPP_REFF_1]
+						   ,A.[SUPP_REFF_2]
+						   ,'SYSTEM'
+						   ,GETDATE() 
+						   ,A.PO_NO
+						   ,A.ORDER_TYPE
+						   ,A.ORDER_DT
+						   ,A.ORDER_QTY
+						   ,A.REMAIN_QTY
+						   ,A.PART_NAME
+						   ,A.DOCK_CD
+						   FROM TB_T_ASN_UPLOAD A where  
+						   A.ERR_FLAG = 'N';
+					END
+			END
+		END
+	
+
+		-- release lock
+	IF @FUNCTION_LOCKED = 1
+	BEGIN
+		EXEC [dbo].Sp_Common_UnlockFunction @PROCESS_ID, @FUNCTION_ID;
+
+		--SELECT @TOT_REC = COUNT(1) FROM TB_T_SAFETY_STOCK WHERE PROCESS_ID = @PROCESS_ID
+		SELECT @TOT_ERROR = COUNT(1) FROM TB_T_ASN_UPLOAD WHERE PROCESS_ID = @PROCESS_ID AND ERR_FLAG = 'Y'
+		--SELECT @TOT_SUCCESS = COUNT(1) FROM TB_T_SAFETY_STOCK WHERE PROCESS_ID = @PROCESS_ID AND (ERR_FLAG IS NULL OR ERR_FLAG = 'N')
+			
+		--SET @PROCESS_LOC = 'Summarize';
+		--SET @MSG_ID = 'MRSCSTD028I';
+		--EXEC [SP_COMMON_MESSAGE_GET] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+		--INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])
+		--SELECT @PROCESS_ID, @USER_ID, (SELECT MAX(SEQ_NO) + 1 FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), GETDATE(), 
+		--@PROCESS_LOC, @MSG_ID, @MSG_TYPE, REPLACE(REPLACE(REPLACE(@MSG_TXT, '{0}', @TOT_REC), '{1}', @TOT_SUCCESS), '{2}', @TOT_ERROR)
+		
+		--PRINT 'Debug SUKSES'	
+		--PRINT 'CEK FLAG FINISH ' +@ERR_FLAG	
+
+		if @TOT_ERROR > 0
+		begin
+			set @PROCESS_STS = 1
+		end				
+	END
+	
+	EXEC [dbo].Sp_Common_LogWriteFinish @PROCESS_ID,@USER_ID,  @PROCESS_NAME, @PROCESS_STS , @NR_ERR;
+   END TRY
+   BEGIN CATCH
+    PRINT 'Debug CATCH ERROR'
+
+		SET @PROCESS_LOC = 'System Error';
+		SET @MSG_ID = 'MNSPSTD003I';
+		SET @MSG_TXT = error_message();
+		EXEC [dbo].Sp_Common_LogWriteDetail @PROCESS_ID,@USER_ID, @PROCESS_LOC, @MSG_ID, @MSG_TXT, @NR_ERR;
+		
+		print error_message()
+
+		SET @RESULT = 2
+		SET @PROCESS_STS = '2'
+
+		EXEC [Sp_Common_GetMessage] @MSG_ID, @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+		SET @MSG_TXT = REPLACE(@MSG_TXT,'{0}',@PROCESS_NAME)
+		EXEC [dbo].Sp_Common_LogWriteFinish @PROCESS_ID,@USER_ID,  @PROCESS_NAME, @PROCESS_STS , @NR_ERR;
+		PRINT 'Debug CATCH ERROR1'
+		PRINT @PROCESS_STS
+  END CATCH
+END

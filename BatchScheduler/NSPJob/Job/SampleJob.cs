@@ -10,6 +10,8 @@ namespace NSPJob.Job
         {
             context.SetJobData("NewIntVal", 99);
 
+            /* */
+
             var newIntVal = context.GetJobData<int>("NewIntVal");
 
             context.WriteLine($"NewIntVal:{newIntVal}");

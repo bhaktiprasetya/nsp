@@ -12,7 +12,7 @@
 
 
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Supplier</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Supplier*</label>
 
                     <div class="input-group  col-8 col-sm-8 col-md-8">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="1">
@@ -25,10 +25,10 @@
             </div>
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Dock Code</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Pallete Code*</label>
 
                     <div class="input-group  col-8 col-sm-8 col-md-8">
-                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbDockCd" data-name="DOCK_CD" data-dropdown-id="DOCK_CD" tabindex="2">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbDockCd" data-name="PALLETE_CD" data-dropdown-id="PALLETE_CD" tabindex="2">
                             <option />
                         </select>
 
@@ -40,10 +40,10 @@
             </div>
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Quantity</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Quantity*</label>
 
                     <div class="input-group  col-8 col-sm-8 col-md-8">
-                        <input type="text" class="form-control _search" id="txtQuantity" data-name="QUANTITY" tabindex="8" maxlength="3" />
+                        <input type="text" class="form-control _search masking" id="txtQuantity" data-name="QTY" tabindex="3" maxlength="2" onkeypress="return isNumberKey(event)"  />
 
                     </div>
                 </div>
@@ -59,9 +59,8 @@
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
 
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:doGenerate()" tabindex="6">Search</button>
+                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:doGenerate()" tabindex="6">Generate</button>
 
-                    <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
 
                 </div>
             </div>
