@@ -1,0 +1,50 @@
+﻿
+DECLARE 
+	    @@COUNT INT
+	   ,@@MSG varchar(max)='SUCCESS'
+       ,@@COUNTDUPLICATE INT
+	   
+	   
+SET @@COUNT = (SELECT count(*) from [TB_T_ASN] WHERE 
+MANIFEST_NO = @MANIFEST_NO  
+AND MANIFEST_ITEM = @MANIFEST_ITEM
+AND PO_NO = @PO_NO
+ )
+
+
+IF @@COUNT > 0 
+BEGIN
+	--DELETE EXISITING DATA IN TB_T_ASN
+	DELETE FROM TB_T_ASN WHERE MANIFEST_NO = @MANIFEST_NO
+						 AND MANIFEST_ITEM = @MANIFEST_ITEM 
+						 AND PO_NO = @PO_NO
+						 
+END
+
+
+INSERT INTO [dbo].[TB_T_ASN]
+           ([MANIFEST_NO]
+           ,[MANIFEST_ITEM]
+           ,[PO_NO]
+           ,[ORDER_TYPE]
+           ,[PART_NO]
+           ,[PART_NAME]
+           ,[REMAIN_QTY]
+           ,[CREATED_BY]
+           ,[CREATED_DT]
+           )
+     VALUES
+           (RTRIM(LTRIM(@MANIFEST_NO))
+           ,RTRIM(LTRIM(@MANIFEST_ITEM))
+           ,RTRIM(LTRIM(@PO_NO))
+           ,RTRIM(LTRIM(@ORDER_TYPE))
+           ,RTRIM(LTRIM(@PART_NO))
+           ,RTRIM(LTRIM(@PART_NAME))
+		   ,RTRIM(LTRIM(@REMAIN_QTY))
+           ,RTRIM(LTRIM(@USERNAME))
+           ,RTRIM(LTRIM(GETDATE()))
+           )
+
+SELECT @@MSG AS RESULT
+
+

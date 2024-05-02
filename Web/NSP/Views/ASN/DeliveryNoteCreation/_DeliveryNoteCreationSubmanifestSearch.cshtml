@@ -1,0 +1,131 @@
+﻿@*@using NSP.Models.Common;
+    @using NSP.Controllers;
+    @using NSP.Models.ASN.DeliveryNoteCreation;*@
+
+
+
+@using NSP.Models.Common;
+@using NSP.Controllers;
+
+<form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("SearchSubmanifest")">
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">*Manifest No</label>
+                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                        <input type="text" class="form-control _search" id="MANIFEST_NO_SRC" data-name="MANIFEST_NO_SRC" tabindex="2" maxlength="15" />
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Order Date</label>
+                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                        <input class="form-control date-picker _search" id="PO_DATE_SRC" type="text" data-date-format="dd.mm.yyyy" data-name="PO_DATE_SRC" />
+                        <div class="input-group-append" style="max-height: 24.8px;">
+                            <span class="input-group-text">
+                                <i class="far fa-calendar-alt"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Order Type</label>
+
+                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="ORDER_TYPE_SRC" data-name="ORDER_TYPE_SRC" data-dropdown-id="ORDER_TYPE" tabindex="6">
+                            <option />
+                        </select>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+                <div class="form-group row _header">
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Dock Code</label>
+
+                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="DOCK_CD_SRC" data-name="DOCK_CD_SRC" data-dropdown-id="DOCK_CD" tabindex="7">
+                            <option />
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-3 col-sm-3 col-md-3 text-left">
+                <div class="form-group-sm">
+
+                    <button type="button" class="btn btn-primary btn-std" id ="btnSubmit" disabled onclick="javascript:ConfirmSubmit()" tabindex="5" style="width: 100px; height: 30px;">Submit</button>
+
+                </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md-6 text-right">
+                <div class="form-group-sm">
+
+                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:SearchSubmanifest(1)" tabindex="5" style="width: 250px; height: 30px;">Search</button>
+
+                </div>
+            </div>
+            <div class="col-3 col-sm-3 col-md-3 text-right">
+                <div class="form-group-sm">
+
+
+                    <button type="button" class="btn btn-primary" onclick="javascript:CancelAddSubmanifest()" btn-std" tabindex="7" style="width: 100px; height: 30px" data-dismiss="modal">Back</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<script type="text/javascript">
+
+
+</script>
+
+
+<!--<input type="hidden" id="form-mode" />
+<div class="modal modal-fullscreen-xl" id="mdl-submanifest" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content modal-submanifest">
+            <div class="modal-header" style="background-color: darkblue ">
+                <h3 class="modal-title" style="color:white">Add SubManifest</h3>-->
+                @*<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>*@
+            <!--</div>
+            <div class="modal-body">
+                <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
+                </form>
+
+                
+
+            </div>
+        </div>
+    </div>
+
+</div>-->
+
+
+
+<script type="text/javascript">
+    $("#tScrollBody").scroll(function () {
+        $("#tScrollHead").scrollLeft($("#tScrollBody").scrollLeft());
+    });
+
+
+
+</script>
+

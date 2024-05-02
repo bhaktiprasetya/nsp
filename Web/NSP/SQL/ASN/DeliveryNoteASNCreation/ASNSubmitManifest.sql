@@ -1,0 +1,1 @@
+﻿exec [dbo].[Sp_ASN03_SubmitASN] @@USER_ID = @USER_ID
