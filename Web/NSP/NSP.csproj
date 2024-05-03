@@ -451,6 +451,7 @@
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestGrid.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreationSubmanifest.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestSearch.cshtml" />
+    <Content Include="Templates\Upload\ASN\SubManifest_UploadTemplate.xlsx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />
@@ -3191,7 +3192,6 @@
     <Folder Include="Content\Download\" />
     <Folder Include="Content\UploadFile\" />
     <Folder Include="ErrorLog\" />
-    <Folder Include="Templates\Upload\" />
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar-bootstrap\main.d.ts" />
