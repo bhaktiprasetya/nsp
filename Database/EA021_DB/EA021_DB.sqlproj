@@ -117,5 +117,6 @@
     <Build Include="dbo\Tables\TB_T_H0204_RECEIVING_UPDATE.sql" />
     <Build Include="dbo\Tables\TB_R_DRIVER_DATA.sql" />
     <Build Include="dbo\Stored Procedures\Sp_ASN03_SubmitASN.sql" />
+    <Build Include="dbo\Stored Procedures\SP_GR01_UpdateGRStatus.sql" />
   </ItemGroup>
 </Project>
