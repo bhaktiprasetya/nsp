@@ -33,6 +33,10 @@
             $.crud.doInitElement();
             $.crud.doInit();
 
+            $("#btnDeleteASN").hide();
+            $("#btnSubmitASN").hide();
+
+
             doSearch(1);
 
             $(document).on("change", "input[data-name='DELIVERY_DT']", function () {
@@ -56,6 +60,7 @@
 
                 });
             });
+
 
         })
 

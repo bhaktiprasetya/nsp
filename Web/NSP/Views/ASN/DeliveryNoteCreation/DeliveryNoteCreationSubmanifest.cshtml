@@ -48,7 +48,7 @@
         function SearchSubmanifest(page) {
             var manifestNo = document.getElementById("MANIFEST_NO_SRC").value;
             var poDate = document.getElementById("PO_DATE_SRC").value;
-            
+
             if (!manifestNo && !poDate) {
                 $.messagepanel.show("MNSPASN007E: Manifest No. or Order Date cannot be empty for search operation.");
             } else {
@@ -59,7 +59,7 @@
         }
 
         function CancelAddSubmanifest() {
-            window.location.href = '@Url.Action("CancelNewManifest" , "DeliveryNoteCreation")';
+            window.location.href = '@Url.Action("NewManifest" , "DeliveryNoteCreation")';
         }
 
         function doEditGrid(obj) {
@@ -160,6 +160,7 @@
                 success: function (response) {
                     $.messagepanel.showContent(response);
                     console.log(response);
+                     window.location.href = '@Url.Action("NewManifest", "DeliveryNoteCreation")';
                 },
                 error: function (xhr, status, error) {
 

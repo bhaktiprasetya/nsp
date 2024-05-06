@@ -37,7 +37,7 @@ namespace NSP.Controllers.ASN
         public const string _DownloadTemplate = _DeliveryNoteASNCreation + "DownloadTemplate";
         private void Initialize()
         {
-            Settings.Title = "Delivery Note/ASN Creation";
+            Settings.Title = "ASN Creation";
             bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
             if (!IsValidReferer)
             {
@@ -194,15 +194,16 @@ namespace NSP.Controllers.ASN
         public ActionResult AddNewManifest()
         {
             Initialize();
-            Settings.Title = "Delivery Note/ASN Creation/Add Submanifest";
+            Settings.Title = "ASN Creation/Add Submanifest";
             return View("DeliveryNoteCreationSubmanifest");
         }
 
-        public ActionResult CancelNewManifest()
+        public ActionResult NewManifest()
         {
             Initialize();
-            Settings.Title = "Delivery Note/ASN Creation";
+            Settings.Title = "ASN Creation";
             return View("DeliveryNoteCreation");
+            //return RedirectToAction("SearchASN");
         }
 
         #region ASN
@@ -212,50 +213,51 @@ namespace NSP.Controllers.ASN
         public ActionResult SearchASN(DeliveryNoteCreation param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
-            //if (ModelState.IsValid)
-            //{
+            if (ModelState.IsValid)
+            {
                 User currentUser = Lookup.Get<User>();
-            string UserName = currentUser.Username;
-            string Company = currentUser.Company.Id;
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
 
 
-            if (!UserName.Contains("admin") && Company != "1000")
-            {
-                param.COMPANY_CD = Company;
-            }
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
 
-            bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
-            if (IsvalidSupplier == false)
-            {
-                IList<DeliveryNoteCreation> Result = new List<DeliveryNoteCreation>();
-                ViewData["Header"] = Result;
-                ViewData["Paging"] = new PagingModel(0, page, pageSize);
-                //return PartialView("_DeliveryNoteCreationSubmanifestGrid");
-                return View("_DeliveryNoteCreationGrid");
+                bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
+                if (IsvalidSupplier == false)
+                {
+                    IList<DeliveryNoteCreation> Result = new List<DeliveryNoteCreation>();
+                    ViewData["Header"] = Result;
+                    ViewData["Paging"] = new PagingModel(0, page, pageSize);
+                    //return PartialView("_DeliveryNoteCreationSubmanifestGrid");
+                    return View("_DeliveryNoteCreationGrid");
+                }
+                else
+                {
+                    //List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
+                    List<DeliveryNoteCreation> data = DeliveryNoteCreationRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+
+                    ViewData["Header"] = data;
+                    int count = DeliveryNoteCreationRepository.Instance.Count(param);
+                    ViewData["Paging"] = new PagingModel(count, page, pageSize);
+
+                    ViewData["CommonDate"] = Constant.FormatDate;
+                    ViewData["CommonDateTime"] = Constant.FormatDateTime;
+                    //Session["Header"] = ViewData["Header"];
+                    //Session["Paging"] = ViewData["Paging"];
+
+                    return View("_DeliveryNoteCreationGrid");
+                }
             }
             else
             {
-                //List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
-                List<DeliveryNoteCreation> data = DeliveryNoteCreationRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+                return ShowErrorMessages();
 
-                ViewData["Header"] = data;
-                int count = DeliveryNoteCreationRepository.Instance.Count(param);
-                ViewData["Paging"] = new PagingModel(count, page, pageSize);
-
-                ViewData["CommonDate"] = Constant.FormatDate;
-                ViewData["CommonDateTime"] = Constant.FormatDateTime;
-                //Session["Header"] = ViewData["Header"];
-                //Session["Paging"] = ViewData["Paging"];
-
-                return View("_DeliveryNoteCreationGrid");
             }
-            //}
-            //else
-            //{
-            //    return ShowErrorMessages();
-
-            //}
         }
+
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
@@ -263,33 +265,33 @@ namespace NSP.Controllers.ASN
         public ActionResult SubmitASN(DeliveryNoteCreation param)
         {
 
-            //if (ModelState.IsValid)
-            //{
-            User currentUser = Lookup.Get<User>();
-            string UserName = currentUser.Username;
-            string Company = currentUser.Company.Id;
+            if (ModelState.IsValid)
+            {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
 
 
-            if (!UserName.Contains("admin") && Company != "1000")
-            {
-                param.COMPANY_CD = Company;
-            }
-           
-            string result = DeliveryNoteCreationRepository.Instance.SubmitASN(param, UserName);
-            if (result == "SUCCESS")
-            {
-                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
+
+                string result = DeliveryNoteCreationRepository.Instance.SubmitASN(param, UserName);
+                if (result == "SUCCESS")
+                {
+                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+                }
+                else
+                {
+                    return ShowErrorMessages(result);
+                }
             }
             else
             {
-                return ShowErrorMessages(result);
-            }
-            //}
-            //else
-            //{
-            //    return ShowErrorMessages();
+                return ShowErrorMessages();
 
-            //}
+            }
         }
 
         [HttpPost]
@@ -298,34 +300,34 @@ namespace NSP.Controllers.ASN
         public ActionResult SaveEditASN(DeliveryNoteCreation obj)
         {
 
-            //if (ModelState.IsValid)
-            //{
-            User currentUser = Lookup.Get<User>();
-            string UserName = currentUser.Username;
-            string Company = currentUser.Company.Id;
-
-
-            //if (!UserName.Contains("admin") && Company != "1000")
-            //{
-            //    param.COMPANY_CD = Company;
-            //}
-
-            string result = DeliveryNoteCreationRepository.Instance.SaveAdd(obj, UserName);
-            //string result = "SUCCESS";
-            if (result == "SUCCESS")
+            if (ModelState.IsValid)
             {
-                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+
+
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    obj.COMPANY_CD = Company;
+                }
+
+                string result = DeliveryNoteCreationRepository.Instance.SaveAdd(obj, UserName);
+                //string result = "SUCCESS";
+                if (result == "SUCCESS")
+                {
+                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+                }
+                else
+                {
+                    return ShowErrorMessages(result);
+                }
             }
             else
             {
-                return ShowErrorMessages(result);
-            }
-            //}
-            //else
-            //{
-            //    return ShowErrorMessages();
+                return ShowErrorMessages();
 
-            //}
+            }
         }
 
         [HttpPost]
@@ -373,10 +375,10 @@ namespace NSP.Controllers.ASN
                 string Company = currentUser.Company.Id;
 
 
-                //if (!UserName.Contains("admin") && Company != "1000")
-                //{
-                //    param.COMPANY_CD = Company;
-                //}
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
 
                 bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
                 if (IsvalidSupplier == false)
@@ -417,33 +419,33 @@ namespace NSP.Controllers.ASN
         public ActionResult SubmitSubmanifest(List<DeliveryNoteCreation> checkedData)
         {
 
-            //if (ModelState.IsValid)
-            //{
-            User currentUser = Lookup.Get<User>();
-            string UserName = currentUser.Username;
-            string Company = currentUser.Company.Id;
-
-
-            //if (!UserName.Contains("admin") && Company != "1000")
-            //{
-            //    param.COMPANY_CD = Company;
-            //}
-
-            string result = DeliveryNoteCreationRepository.Instance.SubmitSubmanifest(checkedData, UserName);
-            if (result == "SUCCESS")
+            if (ModelState.IsValid)
             {
-                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+
+
+                //if (!UserName.Contains("admin") && Company != "1000")
+                //{
+                //    checkedData.COMPANY_CD = Company;
+                //}
+
+                string result = DeliveryNoteCreationRepository.Instance.SubmitSubmanifest(checkedData, UserName);
+                if (result == "SUCCESS")
+                {
+                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+                }
+                else
+                {
+                    return ShowErrorMessages(result);
+                }
             }
             else
             {
-                return ShowErrorMessages(result);
-            }
-            //}
-            //else
-            //{
-            //    return ShowErrorMessages();
+                return ShowErrorMessages();
 
-            //}
+            }
         }
         #endregion submanifest
 
