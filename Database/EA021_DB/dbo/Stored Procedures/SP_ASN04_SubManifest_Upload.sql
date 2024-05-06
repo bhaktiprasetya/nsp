@@ -1,4 +1,5 @@
-﻿CREATE PROCEDURE [dbo].[SP_ASN04_SubManifest_Upload]
+﻿
+CREATE PROCEDURE [dbo].[SP_ASN04_SubManifest_Upload]
 	@PROCESS_ID bigint = 2,
 	@USER_ID VARCHAR(20) = 'SYSTEM',
 	@ERR_FLAG VARCHAR(1) = '0' OUTPUT,
@@ -28,7 +29,7 @@ BEGIN
 		,@ERR_LOC VARCHAR(20) = 'Lock Checking'
 		,@BASIC_ERR_CHECK VARCHAR(1) = '0'
 		,@MSG_TYPE VARCHAR (10)
-		,@FUNCTION_ID VARCHAR (12) = 'RSC10.003'		
+		,@FUNCTION_ID VARCHAR (12) = 'ASN04'		
 		,@NR_ERR INT = NULL
 		,@LOCK_REF VARCHAR(50)
 		,@KANBAN_ADDRESS_CKD VARCHAR(MAX);
@@ -62,7 +63,7 @@ BEGIN
 			EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Basic validation', 'MNSPSTD006E', @MSG_TXT, @NR_ERR OUTPUT			
 		end
 	end
-
+	--
 	 --start main upload
 	IF @RESULT = 0
 	begin

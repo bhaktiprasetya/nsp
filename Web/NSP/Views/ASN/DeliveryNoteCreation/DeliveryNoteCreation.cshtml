@@ -1,0 +1,350 @@
+﻿
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_DeliveryNoteCreationButtons")
+
+<div id="datagrid">
+    @Html.Partial("_DeliveryNoteCreationGrid")
+</div>
+
+@*<div id="mdlSubmanifest">
+        @Html.Partial("_DeliveryNoteCreationSubmanifest")
+    </div>*@
+
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+        var deliveryDate = "";
+        var route = "";
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+
+            doSearch(1);
+
+            $(document).on("change", "input[data-name='DELIVERY_DT']", function () {
+                deliveryDate = $(this).val();
+                route = $("input[data-name='ROUTE']").val();
+
+                console.log("delDate:" + deliveryDate);
+                console.log("route:" + route);
+
+                $("#cmbRit").each(function () {
+
+                    var dropdownRit = $("<select>");
+                    dropdownRit.attr("id", this.id);
+                    dropdownRit.attr("data-name", "RIT");
+                    dropdownRit.attr("class", "form-control _edit mandatory");
+                    dropdownRit.attr("data-mandatory", "EDIT");
+
+                    $.dropdown.getRitGrid(dropdownRit);
+
+                    $(this).replaceWith(dropdownRit);
+
+                });
+            });
+
+        })
+
+        function AddNewManifest() {
+            window.location.href = '@Url.Action("AddNewManifest" , "DeliveryNoteCreation")';
+        }
+        //document.getElementById("AddNewManifest").addEventListener("click", function() {
+
+        function doSearch(page) {
+            $.crud.doSearch("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._SearchASN)", page, '','')
+        }
+
+        function downloadTemplate() {
+            var options = {};
+            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.ASN.DeliveryNoteCreationController._DownloadTemplate, "", null)'
+
+            $.download.doDownload(
+                options);
+
+            $.disable_enable_button.enable();
+        }
+
+        function browse() {
+            document.getElementById('fileInput').click();
+        }
+
+        document.getElementById('fileInput').addEventListener('change', function () {
+            var fileInput = document.getElementById('fileInput');
+            var lblFileName = document.getElementById('lblFileName');
+
+            if (fileInput.files.length > 0) {
+                var selectedFile = fileInput.files[0];
+                lblFileName.value = selectedFile.name;
+            }
+        });
+
+        function doEditGrid(obj) {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                $(row).find(".grid-checkbox-body").prop("checked", false);
+            });
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+            //$("#actBtnSaveCanCel").show();
+            doEdit();
+
+            $("#txtDeliveryQty").each(function () {
+                var textField = $("<input type='text'>");
+                textField.attr("id", this.id);
+                textField.attr("data-name", "DELIVERY_QTY");
+                textField.attr("class", "form-control _edit mandatory");
+                textField.attr("data-mandatory", "EDIT");
+                textField.attr("maxlength", "4");
+                textField.attr("size", "4");
+                textField.val(this.value);
+                textField.on("input", function (e) {
+                    var newValue = e.target.value.replace(/[^1-9]/g, '');
+                    e.target.value = newValue.substring(0, 9999);
+                });
+                $(this).replaceWith(textField);
+            });
+
+            $("#txtDeliveryDate").each(function () {
+                var calendarField = $("<input type='date'>");
+                calendarField.attr("id", this.id);
+                calendarField.attr("data-name", "DELIVERY_DT");
+                calendarField.attr("class", "form-control _edit mandatory");
+                calendarField.attr("data-mandatory", "EDIT");
+                calendarField.val(this.value);
+
+                $(this).replaceWith(calendarField);
+            });
+
+            $("#cmbCASE_NO").each(function () {
+
+                var dropdownCS = $("<select>");
+                dropdownCS.attr("id", this.id);
+                dropdownCS.attr("data-name", "CASE_NO");
+                dropdownCS.attr("class", "form-control _edit mandatory");
+                dropdownCS.attr("data-mandatory", "EDIT");
+
+                $.dropdown.getCaseNoGrid(dropdownCS);
+
+                $(this).replaceWith(dropdownCS);
+
+            });
+
+
+        }
+
+        function doDeleteGrid(obj) {
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+             $.crud.doDelete("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._DeleteRow)");
+        }
+
+        function doDeleteAllGrid() {
+            //$("#" + $(obj).attr("cb")).prop("checked", true);
+            $("table .grid-checkbox-body").prop("checked", true);
+            $.crud.doDelete("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._DeleteAllRow)");
+        }
+
+        function doEdit() {
+            $.crud.doEdit();
+        }
+
+        function doCancel() {
+            $.crud.doCancel("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._SearchASN)");
+        }
+
+        function doSave() {
+
+            $.crud.doSaveEdit("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._SaveEditASN)");
+
+        }
+
+        function completeCallback() {
+            document.getElementById('btnManifestEdit').style.visibility = 'visible';
+        }
+
+        function doCheck(data) {
+            $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
+        }
+
+        function doCheckAll(data) {
+            $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+        }
+
+        function ConfirmSubmit() {
+                $.messagebox.show(
+                    "Submit ASN",
+                    "MVISSTD002C: Are you sure you want to proceed?",
+                    "INF",
+                    "CONFIRM",
+                    "SubmitASN()",
+                    ""
+                );
+            }
+
+
+        function SubmitASN() {
+             var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $.ajax({
+                url: "@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._SubmitASN)",
+                headers: headers,
+                type: 'POST',
+                contentType: 'application/json',
+                success: function (response) {
+                    doSearch(1);
+                    $.messagepanel.showContent(response);
+                },
+                error: function (data) {
+                    $.messagepanel.showContent(data.responseText);
+                }
+            });
+        }
+
+        $.dropdown = {
+            doInitToken: function () {
+                return doGetToken();
+            },
+
+            getCaseNoGrid: function (obj) {
+                var $this = $(obj);
+                var headers = {};
+                headers['__RequestVerificationToken'] = this.doInitToken();
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._GetCaseNoGrid)",
+                    headers: headers,
+                    async: false,
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (data) {
+                        $(obj).empty();
+                        $.each(data, function (index) {
+                            $(obj).append($("<option></option>").attr("value", data[index]['VALUE']).text(data[index]['DESCRIPTION'])
+                                //$(obj).append($("<option></option>").val(data[index]['VALUE']).html(data[index]['DESCRIPTION']);
+                            )
+                        });
+
+                        if ($(obj).hasClass('chosen-select')) {
+                            $(obj).trigger("chosen:updated");
+                        }
+                    },
+                    error: function (err) {
+                        console.log(err);
+                        //$.messagepanel.showContent(err.responseText);
+                        $.crud.ParseErrorPage();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+
+            },
+
+            getRitGrid: function (obj) {
+                var $this = $(obj);
+                var headers = {};
+                headers['__RequestVerificationToken'] = this.doInitToken();
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._GetRitGridDropdown)",
+                    headers: headers,
+                    async: false,
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify({ DELIVERY_DT: deliveryDate, ROUTE: route }),
+                    dataType: "json",
+                    success: function (data) {
+                        $(obj).empty();
+                        $.each(data, function (index) {
+                            $(obj).append($("<option></option>").attr("value", data[index]['VALUE']).text(data[index]['DESCRIPTION'])
+                                //$(obj).append($("<option></option>").val(data[index]['VALUE']).html(data[index]['DESCRIPTION']);
+                            )
+                        });
+
+                        if ($(obj).hasClass('chosen-select')) {
+                            $(obj).trigger("chosen:updated");
+                        }
+                    },
+                    error: function (err) {
+                        console.log(err);
+                        //$.messagepanel.showContent(err.responseText);
+                        $.crud.ParseErrorPage();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+
+            }
+        }
+
+        function doUpload() {
+            $.messagepanel.close();
+            var status = false;
+            var isValid = false;
+            var allowedExtension = ['xlsx'];
+            var fileExtension = document.getElementById('fileInput').value.split('.').pop().toLowerCase();
+            for (var index in allowedExtension) {
+                if (fileExtension === allowedExtension[index]) {
+                    isValid = true;
+                }
+            }
+            status = isValid;
+            if (status) {
+                //$.messagebox.show("Upload", $.ICS.getMessage(MSLSSTD007C),  "INF", "CONFIRM", "doUploadProcess()","");
+                $.messagebox.show(
+                    "Upload Data",
+                    "MNSPSTD007C: Are you sure you want to upload the file?",
+                    "INF",
+                    "CONFIRM",
+                    "doUploadProcess()",
+                    ""
+                );
+            }
+
+        }
+
+        function doUploadProcess() {
+            var status = 0;
+            var formData = new FormData();
+            var file = $("#fileInput").get(0).files;
+            console.log(file);
+            var l_file = file.length;
+            var base_url = "@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._Upload)";
+            for (var i = 0; i < l_file; i++) {
+                var file = document.getElementById("fileInput").files[i];
+                formData.append("FileUpload", file);
+            }
+            //formData.append("type", $('input[name="radioUploadType"]:checked').val());
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage);
+                    //restartUpload();
+                    $('#fileInput').val('');
+                    //$('.custom-file-label').text('Choose file');
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage.responseText);
+                    $('#fileInput').val('');
+                }
+            })
+        }
+
+    </script>
+}

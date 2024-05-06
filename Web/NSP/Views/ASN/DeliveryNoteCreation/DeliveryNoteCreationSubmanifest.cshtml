@@ -1,0 +1,171 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_DeliveryNoteCreationSubmanifestSearch")
+
+@*<div class="text-center" style="margin-bottom: 3px">
+        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+    </div>*@
+
+<div id="datagrid">
+    @Html.Partial("_DeliveryNoteCreationSubmanifestGrid")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+        /*document.getElementById("btnSubmit").disabled = true;*/
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+
+            var deliveryDate = "";
+            var route = "";
+
+            $(document).on("change", "input[data-name='DELIVERY_DATE']", function () {
+                deliveryDate = $(this).val();
+                route = $("input[data-name='ROUTE']").val();
+
+                console.log("delDate:" + deliveryDate);
+                console.log("route:" + route);
+            });
+
+
+
+
+        });
+
+        function SearchSubmanifest(page) {
+            var manifestNo = document.getElementById("MANIFEST_NO_SRC").value;
+            var poDate = document.getElementById("PO_DATE_SRC").value;
+            
+            if (!manifestNo && !poDate) {
+                $.messagepanel.show("MNSPASN007E: Manifest No. or Order Date cannot be empty for search operation.");
+            } else {
+                 $.crud.doSearch("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._SearchSubmanifest)", page, '', '')
+            }
+
+
+        }
+
+        function CancelAddSubmanifest() {
+            window.location.href = '@Url.Action("CancelNewManifest" , "DeliveryNoteCreation")';
+        }
+
+        function doEditGrid(obj) {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                $(row).find(".grid-checkbox-body").prop("checked", false);
+            });
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+            $("#actBtnSaveCanCel").show();
+            doEdit();
+
+            $("#txtDeliveryQty").each(function () {
+                var textField = $("<input type='text'>");
+                textField.attr("id", this.id);
+                textField.attr("data-name", "DELIVERY_QTY");
+                textField.attr("class", "form-control _edit mandatory");
+                textField.attr("data-mandatory", "EDIT");
+                textField.attr("maxlength", "4");
+                textField.attr("size", "4");
+                textField.val(this.value);
+                textField.on("input", function (e) {
+                    var newValue = e.target.value.replace(/[^1-9]/g, '');
+                    e.target.value = newValue.substring(0, 9999);
+                });
+                $(this).replaceWith(textField);
+            });
+
+            $("#txtDeliveryDate").each(function () {
+                var calendarField = $("<input type='date'>");
+                calendarField.attr("id", this.id);
+                calendarField.attr("data-name", "DELIVERY_DATE");
+                calendarField.attr("class", "form-control _edit mandatory");
+                calendarField.attr("data-mandatory", "EDIT");
+                calendarField.val(this.value);
+
+                $(this).replaceWith(calendarField);
+            });
+        }
+
+        function doEdit() {
+            $.crud.doEdit();
+        }
+
+        function doCheck(data) {
+            $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
+        }
+
+        function doCheckAll(data) {
+            $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+        }
+
+        function ConfirmSubmit() {
+            if ($(".grid-checkbox-body:checked").length == 0) {
+                $.messagepanel.show("MVISSTD008E:At least one record should be selected for Submit Manifest operation");
+                return;
+            } else {
+                $.messagebox.show(
+                    "Submit Manifest",
+                    "MVISSTD002C: Are you sure you want to proceed?",
+                    "INF",
+                    "CONFIRM",
+                    "SubmitManifest()",
+                    ""
+                );
+            }
+        }
+
+        function SubmitManifest() {
+
+            var checkedData = [];
+            var checkboxes = document.querySelectorAll('.grid-checkbox-body:checked');
+
+            checkboxes.forEach(function (checkbox) {
+                var dataObj = {
+                    MANIFEST_NO: checkbox.getAttribute('data-MANIFEST_NO'),
+                    ITEM_NO: checkbox.getAttribute('data-ITEM_NO'),
+                    PO_NO: checkbox.getAttribute('data-PO_NO'),
+                    ORDER_TYPE: checkbox.getAttribute('data-ORDER_TYPE'),
+                    PART_NO: checkbox.getAttribute('data-PART_NO'),
+                    PART_NAME: checkbox.getAttribute('data-PART_NAME'),
+                    DOCK_CD: checkbox.getAttribute('data-DOCK_CD'),
+                    ORDER_DT: checkbox.getAttribute('data-ORDER_DT'),
+                    ORDER_QTY: checkbox.getAttribute('data-ORDER_QTY'),
+                    REMAIN_QTY: checkbox.getAttribute('data-REMAIN_QTY')
+                };
+                checkedData.push(dataObj);
+            });
+            console.log('DATA:', checkedData);
+
+
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $.ajax({
+                url: "@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._SubmitSubmanifest)",
+                headers: headers,
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ checkedData: checkedData }),
+                success: function (response) {
+                    $.messagepanel.showContent(response);
+                    console.log(response);
+                },
+                error: function (xhr, status, error) {
+
+                    console.error(error);
+                }
+            });
+        }
+    </script>
+}

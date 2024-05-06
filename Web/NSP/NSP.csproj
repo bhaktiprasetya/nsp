@@ -278,12 +278,12 @@
     <Compile Include="Common\Validation\ValidateExtraPayloadAttribute.cs" />
     <Compile Include="Controllers\ASN\CaseLabelPrintingController.cs" />
     <Compile Include="Controllers\ASN\DeliveryNoteASNInquiryController.cs" />
+    <Compile Include="Controllers\ASN\DeliveryNoteCreationController.cs" />
     <Compile Include="Controllers\Common\FileController.cs" />
     <Compile Include="Controllers\Common\ErrorHandlerController.cs" />
     <Compile Include="Controllers\Common\SystemMasterMaintenanceController.cs" />
     <Compile Include="Controllers\DefaultController.cs" />
     <Compile Include="Controllers\LoginValidateController.cs" />
-	<Compile Include="Controllers\Master\SubSupplierMaintenanceController.cs" />
     <Compile Include="Controllers\Ordering\ServicePartOrderController.cs" />
     <Compile Include="Controllers\OtpController.cs" />
     <Compile Include="Controllers\Common\BaseController.cs" />
@@ -295,8 +295,8 @@
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrintingRepository.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiryRepository.cs" />
-	<Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenance.cs" />
-	<Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenanceRepository.cs" />
+    <Compile Include="Models\ASN\DeliveryNoteCreation\DeliveryNoteCreation.cs" />
+    <Compile Include="Models\ASN\DeliveryNoteCreation\DeliveryNoteCreationRepository.cs" />
     <Compile Include="Models\Common\AjaxResult.cs" />
     <Compile Include="Models\Common\BaseResult.cs" />
     <Compile Include="Models\Common\ComboboxModel.cs" />
@@ -387,8 +387,19 @@
     <Content Include="SQL\ASN\CaseLabelPrinting\Generate.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\UpdateSeq.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\Search.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSubmitManifest.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteAllRow.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteRow.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\GetRitGridDropdown.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSaveEdit.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSubmit.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNCount.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestCount.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSearch.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSearch.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountDetail.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountHeader.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\GetCaseNoGridDropdown.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchDetail.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchDetailCheck.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchHeader.sql" />
@@ -402,10 +413,6 @@
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Delete.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
-	<Content Include="SQL\Master\SubSupplierMaintenance\Delete.sql" />
-	<Content Include="SQL\Master\SubSupplierMaintenance\SaveAdd.sql" />
-	<Content Include="SQL\Master\SubSupplierMaintenance\SaveEdit.sql" />
-	<Content Include="SQL\Master\SubSupplierMaintenance\Search.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\CountDetail.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\CountHeader.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchDetailCheck.sql" />
@@ -438,11 +445,13 @@
     <Content Include="Views\ASN\CaseLabelPrinting\CaseLabelPrinting.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingGrid.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingSearch.cshtml" />
-	<Content Include="Views\Master\SubSupplierMaintenance\SubSupplierMaintenance.cshtml" />
-	<Content Include="Views\Master\SubSupplierMaintenance\_SubSupplierMaintenanceGrid.cshtml" />
-	<Content Include="Views\Master\SubSupplierMaintenance\_SubSupplierMaintenanceSearch.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreation.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationButtons.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationGrid.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestGrid.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreationSubmanifest.cshtml" />
+    <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestSearch.cshtml" />
     <Content Include="Templates\Upload\ASN\SubManifest_UploadTemplate.xlsx" />
-    <Content Include="Views\Ordering\ServicePartOrder\_ASNUpload.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />
