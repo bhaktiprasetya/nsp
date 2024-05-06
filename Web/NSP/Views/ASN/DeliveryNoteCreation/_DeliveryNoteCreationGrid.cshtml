@@ -1,0 +1,326 @@
+﻿@using NSP.Models.Common;
+@using NSP.Models.ASN.DeliveryNoteCreation;
+
+@{
+
+    PagingModel pg = ViewData["Paging"] != null ? (PagingModel)ViewData["Paging"]
+                                                : new PagingModel(0, 1, 10);
+
+    List<DeliveryNoteCreation> DNCData = (List<DeliveryNoteCreation>)ViewData["Header"] != null ? (List<DeliveryNoteCreation>)ViewData["Header"] : new List<DeliveryNoteCreation>();
+
+
+    string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "dd-MM-yyyy hh:MM:ss";
+
+}
+<style>
+    #templaterow {
+        display: none;
+    }
+
+    .text-left {
+        word-wrap: break-word;
+    }
+
+    .text-right {
+        word-wrap: break-word;
+    }
+
+    .text-center {
+        word-wrap: break-word;
+    }
+</style>
+
+<div class="row" style="margin-top:10px">
+    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
+        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+            <table id="dynamic-tableASN" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+                   data-mobile-responsive="true">
+                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
+                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
+                        <th style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col">
+                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkAll" onclick="doCheckAll(this)" />
+                        </th>
+
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Manifest No </th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Item No.</th>
+                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">PO No.</th>
+                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Order Type</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part No.</th> @*5*@
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part Name</th>
+                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Dock Code</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Order Date</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Qty</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Remain Qty</th> @*10*@
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Delivery Qty</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Delivery Date</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Route</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Rit</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Case No.</th> @*15*@
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Ref 1</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Ref 2</th>
+                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="col-3 col-sm-3">
+                    <tr id="hiddenrow" class="d-none"></tr>
+                    <tr id="hiddenrow" class="d-none"></tr>
+                    <tr id="hiddenrow" class="d-none"></tr>
+
+                    <tr id="templaterow" class="form-group form-group-xs">
+                        <td style="width: 20px" class="text-center grid-checkbox-col">
+                            <input type="checkbox" class="grid-checkbox grid-checkbox-body" onclick="doCheck(this)" />
+                        </td>
+                        <td style="width: 100px" class="text-center" id="row_col_2">
+                            <div class="input-group">
+                                <div class="input-group">
+                                    <input type="text" class="form-control _edit mandatory" id="txtManifestNo" data-name="MANIFEST_NO" maxlength="50"  data-enabled="EDIT" data-mandatory="EDIT" readonly/>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="width: 100px" class="text-center" id="row_col_3">
+                            <div class="input-group">
+                                <div class="input-group">
+                                    <input type="text" class="form-control _edit mandatory" id="txtItemNo" data-name="MANIFEST_ITEM"  maxlength="50" data-enabled="EDIT" data-mandatory="EDIT" readonly/>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td style="width: 75px " id="row_col_6">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtPoNo" data-name="PO_NO"  data-enabled="EDIT" data-mandatory="EDIT" readonly/>
+                            </div>
+                        </td>
+
+                        <td style="width: 75px" id="row_col_9">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtOrderType" data-name="ORDER_TYPE"  data-enabled="EDIT" readonly/>
+                            </div>
+                        </td>
+
+                        <td style="width: 100px" class="text-left" id="row_col_26">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtPartNo" data-name="PART_NO"
+                                       data-enabled="EDIT"
+                                       readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_27">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtPartName" data-name="PART_NAME"
+                                       data-enabled="EDIT"
+                                       readonly />
+                            </div>
+                        </td>
+                        <td style="width: 75px" class="text-left" id="row_col_28">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtDockCode" data-name="DOCK_CD"
+                                       data-enabled="EDIT"
+                                       readonly />
+                            </div>
+                        </td>
+                        <td style="width: 100px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtOrderDate" data-name="ORDER_DATE"
+                                       data-enabled="EDIT"
+                                       readonly />
+                            </div>
+                        </td>
+                        <td style="width: 65px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtOrderQty" data-name="ORDER_QTY"
+                                       data-enabled="EDIT"
+                                       data-mandatory="EDIT"
+                                       readonly />
+                            </div>
+                        </td>
+                        <td style="width: 65px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtRemainQty" data-name="REMAIN_QTY"
+                                       data-enabled="EDIT"
+                                       data-mandatory="EDIT"
+                                       readonly />
+                            </div>
+                        </td>
+                        <td style="width: 100px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtDeliveryQty" data-name="DELIVERY_QTY" data-enabled="EDIT" data-mandatory="EDIT"/>
+                            </div>
+                        </td>
+                        <td style="width: 100px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtDeliveryDate" data-name="DELIVERY_DT" data-enabled="EDIT" data-mandatory="EDIT"/>
+                            </div>
+                        </td>
+                        <td style="width: 100px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtRoute" data-name="ROUTE"
+                                       data-enabled="EDIT"
+                                       readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="cmbRit" data-name="RIT" data-dropdown-id="RIT" data-enabled="EDIT" data-mandatory="EDIT" />
+                            </div>
+                        </td>
+                        <td style="width: 100px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="cmbCASE_NO" data-name="CASE_NO" data-dropdown-id="CASE_NO" data-enabled="EDIT" />
+                            </div>
+                        </td>
+                        <td style="width: 100px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtRef1" data-name="SUPP_REFF_1" data-enabled="EDIT" data-mandatory="EDIT"/>
+                            </div>
+                        </td>
+                        <td style="width: 100px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtRef2" data-name="SUPP_REFF_2" data-enabled="EDIT" data-mandatory="EDIT"/>
+                            </div>
+                        </td>
+
+                        <td style="width: 120px" class="text-center" id="row_col_1">
+
+                            <button type="button" class="btn btn-primary btn-std " id="btnSave" onclick="javascript: doSave()" data-enabled="EDIT">
+                                <i class="fas fa-save"></i>
+                            </button>
+
+                            <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="EDIT">
+                                <i class="fas fa-window-close"></i>
+                            </button>
+
+                        </td>
+
+                    </tr>
+                    @if (DNCData.Count > 0)
+                    {
+                        int i = 0;
+                        foreach (var item in DNCData)
+                        {
+                            <tr class="removed isrow" id="row-@item.MANIFEST_NO">
+                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
+                                           data-MANIFEST_NO="@item.MANIFEST_NO"
+                                           data-MANIFEST_ITEM="@item.MANIFEST_ITEM"
+                                           data-PO_NO="@item.PO_NO"
+                                           onclick="doCheck(this)" />
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
+                                    @item.MANIFEST_NO
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 75px">
+                                    @item.MANIFEST_ITEM
+                                </td>
+
+                                <td class="text-left " style="word-wrap: break-word; width: 75px">
+                                    @item.PO_NO
+                                </td>
+
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
+                                    @item.ORDER_TYPE
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
+                                    @item.PART_NO @*5*@
+                                </td>
+                                <td class="text-left " style="word-wrap: break-word; width: 150px">
+                                    @item.PART_NAME
+                                </td>
+                                <td class="text-left " style="word-wrap: break-word; width: 75px">
+                                    @item.DOCK_CD
+                                </td>
+
+                                <td class="text-left " style="word-wrap: break-word; width: 150px">
+                                    @item.PO_DT
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.ORDER_QTY
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.REMAIN_QTY @*10*@
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.DELIVERY_QTY
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
+                                    @item.DELIVERY_DT.ToString("yyyy/MM/dd")
+                                </td>
+                                <td class="text-center " style="word-wrap: break-word; width: 100px">
+                                    @item.SUB_ROUTE_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
+                                    @item.RIT
+                                </td>
+                                <td class="text-center " style="word-wrap: break-word; width: 100px">
+                                    @item.CASE_NO @*15*@
+                                </td>
+                                <td class="text-left " style="word-wrap: break-word; width: 100px">
+                                    @item.SUPP_REFF_1
+                                </td>
+                                <td class="text-left " style="word-wrap: break-word; width: 100px">
+                                    @item.SUPP_REFF_2
+                                </td>
+
+                                <td style="width: 120px" class="actBtnGrid">
+                                    <div class="actBtnEditDelete text-center">
+
+                                        <button type="button" class="btn btn-primary btn-std" id="btnEditGrid" cb="cb-@i" onclick="javascript: doEditGrid(this)">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </button>
+
+                                        <button type="button" class="btn btn-danger btn-std" id="btnDeleteGrid" cb="cb-@i" onclick="javascript: doDeleteGrid(this)">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+
+                                    </div>
+                                    <div class="actBtnSaveCanCel text-center" style="display: none; width: 150px">
+
+                                        <button type="button" class="btn btn-primary btn-std" id="btnSave" onclick="javascript: doSave()" data-enabled="EDIT">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+
+                                        <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="EDIT">
+                                            <i class="fas fa-window-close"></i>
+                                        </button>
+
+
+
+                                    </div>
+                                </td>
+
+
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr class="removed text-center">
+                            <td colspan="20"> MNSPSTD006E : No Data Found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+        <div>
+            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+                <tfoot>
+                    <tr>
+                        <td colspan="8">
+                            @Html.Partial("_UIPaging", pg)
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $("#tScrollBody").scroll(function () {
+        $("#tScrollHead").scrollLeft($("#tScrollBody").scrollLeft());
+    });
+
+
+
+</script>
