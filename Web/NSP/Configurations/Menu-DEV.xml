@@ -36,5 +36,17 @@
 		</menu-item>-->
 
 	</menu-item>
+	<menu-item Id="Master" Enabled="True" Visible="True" Url="#" Text="Master" Description="Master" Glyph="cubes">
+		
+		<menu-item Id="SubSupplierMaintenance" Enabled="True" Visible="True" Url="Master/SubSupplierMaintenance" Text="Sub Supplier Maintenance" Description="Sub Supplier Maintenance" Glyph="file">
+			<authorization>
+				<role Id="NSP-ADMIN"/>
+			</authorization>
+		</menu-item>
+		<!--<menu-item Id="ReportPainterRetrieval" Enabled="True" Visible="True" Url="Common/ReportPainterRetrieval" Text="Report Painter Retrieval" Description="Report Painter Retrieval" Glyph="file">
+		
+		</menu-item>-->
+
+	</menu-item>
 
 </menu>
