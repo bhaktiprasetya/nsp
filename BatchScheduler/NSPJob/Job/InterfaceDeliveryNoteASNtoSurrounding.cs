@@ -7,6 +7,7 @@ using System.Data;
 using Oracle.ManagedDataAccess.Client;
 using Dapper;
 using NSPJob.Models.InterfaceDeliveryNoteASNtoSurrounding;
+using System.Diagnostics;
 
 namespace NSPJob.Job
 {
@@ -17,7 +18,7 @@ namespace NSPJob.Job
         private bool isJobSuccess = true;
         private string UserId = "Scheduler";
         private string FunctionId = "ASN10";
-        private string ModuleId = "ASN";
+        private string ModuleId = "AS";
         private string ProcessName = "Interface Delivery Note ASN to Surrounding";
         private string JobType = "";
         int ErrorFlag = 0;
@@ -64,41 +65,72 @@ namespace NSPJob.Job
 
         protected async Task ProcessData(PerformContext context)
         {
-            OracleConnection Connection = null;
-            OracleTransaction Transaction = null;
-
+            int processId = 0;
             try
             {
-                Connection = new OracleConnection(_configuration.GetConnectionString("DPV"));
-                Connection.Open();
+                OracleConnection Connection = null;
+                OracleTransaction Transaction = null;
 
-                Transaction = Connection.BeginTransaction();
-
-                List<DVPtable> ListDVP = GetDVPData();
-
-                if (ListDVP.Count > 0)
+                try
                 {
-                    for (int i = 0; i < ListDVP.Count(); i++)
+                    processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
+                    Log.Info(context, "Process Id : " + processId.ToString());
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get ASN from NSP" }, "Get ASN", UserId);
+
+                    Connection = new OracleConnection(_configuration.GetConnectionString("DPV"));
+                    Connection.Open();
+
+                    Transaction = Connection.BeginTransaction();
+
+                    List<DVPtable> ListDVP = GetDVPData();
+
+                    if (ListDVP.Count > 0)
                     {
-                        InsertDVP(ListDVP[i], Connection);
+                        for (int i = 0; i < ListDVP.Count(); i++)
+                        {
+                            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {ListDVP.Count} records to Table in DVP" }, "Insert ASN", UserId);
+                            InsertDVP(ListDVP[i], Connection);
+                        }
+                    }
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_R_SUPPLIER_ASN in DVP" }, "Insert ASN", UserId);
+
+                    Transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    if (Transaction != null)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Insert ASN", UserId);
+                        Transaction.Rollback();
+                    }
+                }
+                finally
+                {
+                    if (Connection != null)
+                    {
+                        Connection.Close();
+                        Connection.Dispose();
                     }
                 }
 
-                Transaction.Commit();
-            }
-            catch (Exception ex)
-            {
-                if (Transaction != null)
+                if (ErrorFlag == 0)
                 {
-                    Transaction.Rollback();
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                }
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
                 }
             }
-            finally
+            catch (Exception e)
             {
-                if (Connection != null)
-                {
-                    Connection.Close();
-                }
+                isJobSuccess = false;
+                Log.Info(context, "ERROR CATCH :" + e.Message);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
             }
         }
 
