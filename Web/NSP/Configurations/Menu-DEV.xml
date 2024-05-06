@@ -34,5 +34,9 @@
 		</menu-item>-->
    
   </menu-item>
+	<menu-item Id="Master" Enabled="True" Visible="True" Url="#" Text="Master" Description="Master" Glyph="cubes">
+		<menu-item Id="SubSupplierMaintenance" Enabled="True" Visible="True" Url="Master/SubSupplierMaintenance" Text="Sub Supplier Maintenance" Description="Sub Supplier Maintenance" Glyph="file">
+		</menu-item>
+	</menu-item>
   
 </menu>
