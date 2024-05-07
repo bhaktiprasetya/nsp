@@ -84,8 +84,14 @@ namespace NSPJob.Job
 
                 using (IDbCommand command = sqlConnection.CreateCommand())
                 {
-                    command.CommandText = "SELECT * FROM TB_S_ORDER_PART_TO_ADM";
-                    command.CommandType = CommandType.Text;
+                    command.CommandText = "Sp_OD02_GetDataOrderNSPToADM";
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Transaction = sqlTransaction;
+
+                    IDbDataParameter parameter = command.CreateParameter();
+                    parameter.ParameterName = "@PROCESS_ID";
+                    parameter.Value = processId;
+                    command.Parameters.Add(parameter);
 
                     var datas = new List<NSPOrderToADM>();
                     using (IDataReader reader = command.ExecuteReader())
@@ -102,111 +108,112 @@ namespace NSPJob.Job
                             data.DOCK_CD = reader.IsDBNull(6) ? null : reader.GetString(6);
                             data.ORDER_NO = reader.IsDBNull(7) ? null : reader.GetString(7);
                             data.CAR_FAMILY_CD = reader.IsDBNull(8) ? null : reader.GetString(8);
-                            data.PART_NO = reader.IsDBNull(9) ? null : reader.GetString(9); /*10*/
-                            data.KANBAN_PRINT_ADDRESS = reader.IsDBNull(10) ? null : reader.GetString(10);
-                            data.ORDER_TYPE = reader.IsDBNull(11) ? null : reader.GetString(11);
-                            data.ORDER_RELEASE_DT = reader.IsDBNull(12) ? null : reader.GetString(12);
-                            data.KANBAN_NO = reader.IsDBNull(13) ? null : reader.GetString(13);
-                            data.QTY_PER_CONTAINER = reader.IsDBNull(14) ? null : reader.GetString(14); /*15*/
-                            data.ORDER_QTY = reader.IsDBNull(15) ? null : reader.GetString(15);
-                            data.ORDER_PLAN_QTY_LOT = reader.IsDBNull(16) ? null : reader.GetString(16);
-                            data.BUILD_OUT_FLAG = reader.IsDBNull(17) ? null : reader.GetString(17);
-                            data.BUILD_OUT_QTY = reader.IsDBNull(18) ? null : reader.GetString(18);
-                            data.AICO_CEPT_FLAG = reader.IsDBNull(19) ? null : reader.GetString(19); /*20*/
+                            data.RE_EXPORT_CD = reader.IsDBNull(9) ? null : reader.GetString(9);
+                            data.PART_NO = reader.IsDBNull(10) ? null : reader.GetString(10); /*10*/
+                            data.KANBAN_PRINT_ADDRESS = reader.IsDBNull(11) ? null : reader.GetString(11);
+                            data.ORDER_TYPE = reader.IsDBNull(12) ? null : reader.GetString(12);
+                            data.ORDER_RELEASE_DT = reader.IsDBNull(13) ? (DateTime?)null : reader.GetDateTime(13);
+                            data.KANBAN_NO = reader.IsDBNull(14) ? null : reader.GetString(14);
+                            data.QTY_PER_CONTAINER = reader.IsDBNull(15) ? 0 : reader.GetInt32(15);  /*15*/
+                            data.ORDER_QTY = reader.IsDBNull(16) ? 0 : reader.GetInt32(16);
+                            data.ORDER_PLAN_QTY_LOT = reader.IsDBNull(17) ? 0 : reader.GetInt32(17);
+                            data.BUILD_OUT_FLAG = reader.IsDBNull(18) ? null : reader.GetString(18);
+                            data.BUILD_OUT_QTY = reader.IsDBNull(19) ? null : reader.GetString(19);
+                            data.AICO_CEPT_FLAG = reader.IsDBNull(20) ? null : reader.GetString(20); /*20*/
 
-                            data.SUB_SUPP_NAME = reader.IsDBNull(20) ? null : reader.GetString(20);
-                            data.PART_NAME = reader.IsDBNull(21) ? null : reader.GetString(21);
-                            data.ORDER_MODE = reader.IsDBNull(22) ? null : reader.GetString(22);
-                            data.SHIPPING_DT = reader.IsDBNull(23) ? null : reader.GetString(23);
-                            data.ARRIVAL_DT = reader.IsDBNull(24) ? null : reader.GetString(24); /*25*/
-                            data.P_LANE_CD = reader.IsDBNull(25) ? null : reader.GetString(25);
-                            data.P_LANE_SEQ = reader.IsDBNull(26) ? null : reader.GetString(26);
-                            data.P_LANE_DT = reader.IsDBNull(27) ? null : reader.GetString(27);
-                            data.SUB_ROUTE_CD = reader.IsDBNull(28) ? null : reader.GetString(28);
-                            data.SUB_ROUTE_SEQ = reader.IsDBNull(29) ? null : reader.GetString(29); /*30*/
-                            data.SUB_ROUTE_DT = reader.IsDBNull(30) ? null : reader.GetString(30);
-                            data.FST_X_DOC_CD = reader.IsDBNull(31) ? null : reader.GetString(31);
-                            data.FST_X_PLANT_CD = reader.IsDBNull(32) ? null : reader.GetString(32);
-                            data.FST_X_SHIPPING_DOCK_CD = reader.IsDBNull(33) ? null : reader.GetString(33);
-                            data.FST_X_DOCK_ARRIVAL_D = reader.IsDBNull(34) ? null : reader.GetString(34); /*35*/
-                            data.FST_X_DOCK_DEPART_DT = reader.IsDBNull(35) ? null : reader.GetString(35);
-                            data.FST_X_DOCK_ROUTE_GRP_CD = reader.IsDBNull(36) ? null : reader.GetString(36);
-                            data.FST_X_DOCK_SEQ_NO = reader.IsDBNull(37) ? null : reader.GetString(37);
-                            data.FST_X_ROUTE_DT = reader.IsDBNull(38) ? null : reader.GetString(38);
-                            data.SND_X_DOC_CD = reader.IsDBNull(39) ? null : reader.GetString(39); /*40*/
+                            data.SUB_SUPP_NAME = reader.IsDBNull(21) ? null : reader.GetString(21);
+                            data.PART_NAME = reader.IsDBNull(22) ? null : reader.GetString(22);
+                            data.ORDER_MODE = reader.IsDBNull(23) ? null : reader.GetString(23);
+                            data.SHIPPING_DT = reader.IsDBNull(24) ? (DateTime?)null : reader.GetDateTime(24);
+                            data.ARRIVAL_DT = reader.IsDBNull(25) ? (DateTime?)null : reader.GetDateTime(25); /*25*/
+                            data.P_LANE_CD = reader.IsDBNull(26) ? null : reader.GetString(26);
+                            data.P_LANE_SEQ = reader.IsDBNull(27) ? null : reader.GetString(27);
+                            data.P_LANE_DT = reader.IsDBNull(28) ? (DateTime?)null : reader.GetDateTime(28);
+                            data.SUB_ROUTE_CD = reader.IsDBNull(29) ? null : reader.GetString(29);
+                            data.SUB_ROUTE_SEQ = reader.IsDBNull(30) ? null : reader.GetString(30); /*30*/
+                            data.SUB_ROUTE_DT = reader.IsDBNull(31) ? (DateTime?)null : reader.GetDateTime(31);
+                            data.FST_X_DOC_CD = reader.IsDBNull(32) ? null : reader.GetString(32);
+                            data.FST_X_PLANT_CD = reader.IsDBNull(33) ? null : reader.GetString(33);
+                            data.FST_X_SHIPPING_DOCK_CD = reader.IsDBNull(34) ? null : reader.GetString(34);
+                            data.FST_X_DOCK_ARRIVAL_D = reader.IsDBNull(35) ? (DateTime?)null : reader.GetDateTime(35); /*35*/
+                            data.FST_X_DOCK_DEPART_DT = reader.IsDBNull(36) ? (DateTime?)null : reader.GetDateTime(36);
+                            data.FST_X_DOCK_ROUTE_GRP_CD = reader.IsDBNull(37) ? null : reader.GetString(37);
+                            data.FST_X_DOCK_SEQ_NO = reader.IsDBNull(38) ? null : reader.GetString(38);
+                            data.FST_X_ROUTE_DT = reader.IsDBNull(39) ? (DateTime?)null : reader.GetDateTime(39);
+                            data.SND_X_DOC_CD = reader.IsDBNull(40) ? null : reader.GetString(40); /*40*/
 
-                            data.SND_X_PLANT_CD = reader.IsDBNull(40) ? null : reader.GetString(40);
-                            data.SND_X_SHIPPING_DOCK_CD = reader.IsDBNull(41) ? null : reader.GetString(41);
-                            data.SND_X_DOCK_ARRIVAL_DT = reader.IsDBNull(42) ? null : reader.GetString(42);
-                            data.SND_X_DOCK_DEPART_DT = reader.IsDBNull(43) ? null : reader.GetString(43);
-                            data.SND_X_DOCK_ROUTE_GRP_CD = reader.IsDBNull(44) ? null : reader.GetString(44); /*45*/
-                            data.SND_X_DOCK_SEQ_NO = reader.IsDBNull(45) ? null : reader.GetString(45);
-                            data.TRD_X_DOC_CD = reader.IsDBNull(46) ? null : reader.GetString(46);
-                            data.TRD_X_PLANT_CD = reader.IsDBNull(47) ? null : reader.GetString(47);
-                            data.TRD_X_SHIPPING_DOCK_CD = reader.IsDBNull(48) ? null : reader.GetString(48);
-                            data.TRD_X_DOCK_ARRIVAL_DT = reader.IsDBNull(49) ? null : reader.GetString(49); /*50*/
-                            data.TRD_X_DOCK_DEPART_DT = reader.IsDBNull(50) ? null : reader.GetString(50);
-                            data.TRD_X_DOCK_ROUTE_GRP_CD = reader.IsDBNull(51) ? null : reader.GetString(51);
-                            data.TRD_X_DOCK_SEQ_NO = reader.IsDBNull(52) ? null : reader.GetString(52);
-                            data.TRD_X_ROUTE_DT = reader.IsDBNull(53) ? null : reader.GetString(53);
-                            data.MANIFEST_PRINT_POINT_CD = reader.IsDBNull(54) ? null : reader.GetString(34); /*55*/
-                            data.MANIFEST_PRINT_DATE_PLANT = reader.IsDBNull(55) ? null : reader.GetString(55);
-                            data.MANIFEST_PRINT_DATE_LOCAL = reader.IsDBNull(56) ? null : reader.GetString(56);
-                            data.KANBAN_PRINT_POINT_CD = reader.IsDBNull(57) ? null : reader.GetString(57);
-                            data.KANBAN_PRINT_DATE_PLANT = reader.IsDBNull(58) ? null : reader.GetString(58);
-                            data.KANBAN_PRINT_DATE_LOCAL = reader.IsDBNull(59) ? null : reader.GetString(59); /*60*/
+                            data.SND_X_PLANT_CD = reader.IsDBNull(41) ? null : reader.GetString(41);
+                            data.SND_X_SHIPPING_DOCK_CD = reader.IsDBNull(42) ? null : reader.GetString(42);
+                            data.SND_X_DOCK_ARRIVAL_DT = reader.IsDBNull(43) ? (DateTime?)null : reader.GetDateTime(43);
+                            data.SND_X_DOCK_DEPART_DT = reader.IsDBNull(44) ? (DateTime?)null : reader.GetDateTime(44);
+                            data.SND_X_DOCK_ROUTE_GRP_CD = reader.IsDBNull(45) ? null : reader.GetString(45); /*45*/
+                            data.SND_X_DOCK_SEQ_NO = reader.IsDBNull(46) ? null : reader.GetString(46);
+                            data.TRD_X_DOC_CD = reader.IsDBNull(47) ? null : reader.GetString(47);
+                            data.TRD_X_PLANT_CD = reader.IsDBNull(48) ? null : reader.GetString(48);
+                            data.TRD_X_SHIPPING_DOCK_CD = reader.IsDBNull(49) ? null : reader.GetString(499);
+                            data.TRD_X_DOCK_ARRIVAL_DT = reader.IsDBNull(50) ? (DateTime?)null : reader.GetDateTime(50); /*50*/
+                            data.TRD_X_DOCK_DEPART_DT = reader.IsDBNull(51) ? (DateTime?)null : reader.GetDateTime(51);
+                            data.TRD_X_DOCK_ROUTE_GRP_CD = reader.IsDBNull(52) ? null : reader.GetString(52);
+                            data.TRD_X_DOCK_SEQ_NO = reader.IsDBNull(53) ? null : reader.GetString(53);
+                            data.TRD_X_ROUTE_DT = reader.IsDBNull(54) ? (DateTime?)null : reader.GetDateTime(54);
+                            data.MANIFEST_PRINT_POINT_CD = reader.IsDBNull(55) ? null : reader.GetString(55); /*55*/
+                            data.MANIFEST_PRINT_DATE_PLANT = reader.IsDBNull(56) ? null : reader.GetString(56);
+                            data.MANIFEST_PRINT_DATE_LOCAL = reader.IsDBNull(57) ? null : reader.GetString(57);
+                            data.KANBAN_PRINT_POINT_CD = reader.IsDBNull(58) ? null : reader.GetString(58);
+                            data.KANBAN_PRINT_DATE_PLANT = reader.IsDBNull(59) ? null : reader.GetString(59);
+                            data.KANBAN_PRINT_DATE_LOCAL = reader.IsDBNull(60) ? null : reader.GetString(60); /*60*/
 
                             data.CONVEYANCE_ROUTE = reader.IsDBNull(60) ? null : reader.GetString(60);
-                            data.FERRY_PORT_ARRIVAL_DT = reader.IsDBNull(61) ? null : reader.GetString(61);
-                            data.FERRY_PORT_DEPART_DT = reader.IsDBNull(62) ? null : reader.GetString(62);
+                            data.FERRY_PORT_ARRIVAL_DT = reader.IsDBNull(61) ? (DateTime?)null : reader.GetDateTime(62);
+                            data.FERRY_PORT_DEPART_DT = reader.IsDBNull(63) ? (DateTime?)null : reader.GetDateTime(63);
                             data.PRINT_FLAG = reader.IsDBNull(63) ? null : reader.GetString(63);
-                            data.PRINT_DT = reader.IsDBNull(64) ? null : reader.GetString(64); /*65*/
-                            data.RECEIVE_FLAG = reader.IsDBNull(65) ? null : reader.GetString(65);
-                            data.RECEIVE_DT = reader.IsDBNull(66) ? null : reader.GetString(66);
+                            data.PRINT_DT = reader.IsDBNull(64) ? (DateTime?)null : reader.GetDateTime(64);
+                            data.RECEIVE_FLAG = reader.IsDBNull(65) ? null : reader.GetString(65);  /*65*/
+                            data.RECEIVE_DT = reader.IsDBNull(66) ? (DateTime?)null : reader.GetDateTime(66);
                             data.USAGE_FLAG = reader.IsDBNull(67) ? null : reader.GetString(67);
-                            data.USAGE_DT = reader.IsDBNull(68) ? null : reader.GetString(68);
-                            data.DELETION_FLAG = reader.IsDBNull(69) ? null : reader.GetString(69); /*70*/
-                            data.DELETION_DT = reader.IsDBNull(70) ? null : reader.GetString(70);
+                            data.USAGE_DT = reader.IsDBNull(68) ? (DateTime?)null : reader.GetDateTime(68);
+                            data.DELETION_FLAG = reader.IsDBNull(69) ? null : reader.GetString(69); 
+                            data.DELETION_DT = reader.IsDBNull(70) ? (DateTime?)null : reader.GetDateTime(70); /*70*/
                             data.DROP_STATUS_FLAG = reader.IsDBNull(71) ? null : reader.GetString(71);
-                            data.DROP_STATUS_DT = reader.IsDBNull(72) ? null : reader.GetString(72);
-                            data.RECEIVED_QTY = reader.IsDBNull(73) ? null : reader.GetString(73);
-                            data.SAP_FLAG = reader.IsDBNull(74) ? null : reader.GetString(74); /*75*/
-                            data.SAP_DT = reader.IsDBNull(75) ? null : reader.GetString(75);
+                            data.DROP_STATUS_DT = reader.IsDBNull(72) ? (DateTime?)null : reader.GetDateTime(72);
+                            data.RECEIVED_QTY = reader.IsDBNull(73) ? 0 : reader.GetInt32(73);
+                            data.SAP_FLAG = reader.IsDBNull(74) ? null : reader.GetString(74);
+                            data.SAP_DT = reader.IsDBNull(75) ? (DateTime?)null : reader.GetDateTime(75);  /*75*/
                             data.TOTAL_PAG = reader.IsDBNull(76) ? null : reader.GetString(76);
                             data.EKBS_FLAG = reader.IsDBNull(77) ? null : reader.GetString(77);
-                            data.EKBS_DT = reader.IsDBNull(78) ? null : reader.GetString(78);
-                            data.PAT_DP_FLAG = reader.IsDBNull(79) ? null : reader.GetString(79); /*80*/
+                            data.EKBS_DT = reader.IsDBNull(78) ? (DateTime?)null : reader.GetDateTime(78);
+                            data.PAT_DP_FLAG = reader.IsDBNull(79) ? null : reader.GetString(79);
+                            data.PAT_PL_FLAG = reader.IsDBNull(80) ? null : reader.GetString(80);  /*80*/
 
-                            data.PAT_PL_FLAG = reader.IsDBNull(80) ? null : reader.GetString(80);
                             data.RECEIVE_PLANT_NAME = reader.IsDBNull(81) ? null : reader.GetString(81);
                             data.PACKAGE_TYPE = reader.IsDBNull(82) ? null : reader.GetString(82);
                             data.SUPPLIER_INFO1 = reader.IsDBNull(83) ? null : reader.GetString(83);
-                            data.SUPPLIER_INFO2 = reader.IsDBNull(84) ? null : reader.GetString(84); /*85*/
-                            data.SUPPLIER_INFO3 = reader.IsDBNull(85) ? null : reader.GetString(85);
+                            data.SUPPLIER_INFO2 = reader.IsDBNull(84) ? null : reader.GetString(84);
+                            data.SUPPLIER_INFO3 = reader.IsDBNull(85) ? null : reader.GetString(85);  /*85*/
                             data.PRINT_CD = reader.IsDBNull(86) ? null : reader.GetString(86);
                             data.IMPORTER_INFO1 = reader.IsDBNull(87) ? null : reader.GetString(87);
                             data.IMPORTER_INFO2 = reader.IsDBNull(88) ? null : reader.GetString(88);
-                            data.IMPORTER_INFO3 = reader.IsDBNull(89) ? null : reader.GetString(89); /*90*/
-                            data.IMPORTER_INFO4 = reader.IsDBNull(90) ? null : reader.GetString(90);
+                            data.IMPORTER_INFO3 = reader.IsDBNull(89) ? null : reader.GetString(89); 
+                            data.IMPORTER_INFO4 = reader.IsDBNull(90) ? null : reader.GetString(90); /*90*/
                             data.PART_BARCODE = reader.IsDBNull(91) ? null : reader.GetString(91);
                             data.MOD_DST_CD = reader.IsDBNull(92) ? null : reader.GetString(92);
                             data.CASE_NO = reader.IsDBNull(93) ? null : reader.GetString(93);
-                            data.PLN_PCK_DT = reader.IsDBNull(94) ? null : reader.GetString(94); /*95*/
-                            data.BOX_NO = reader.IsDBNull(95) ? null : reader.GetString(95);
+                            data.PLN_PCK_DT = reader.IsDBNull(94) ? (DateTime?)null : reader.GetDateTime(94);  
+                            data.BOX_NO = reader.IsDBNull(95) ? null : reader.GetString(95); /*95*/
                             data.CONT_SNO = reader.IsDBNull(96) ? null : reader.GetString(96);
                             data.PROCESS_TYPE = reader.IsDBNull(97) ? null : reader.GetString(97);
                             data.REMARK = reader.IsDBNull(98) ? null : reader.GetString(98);
-                            data.SUPPLIER_CD = reader.IsDBNull(99) ? null : reader.GetString(99); /*100*/
+                            data.SUPPLIER_CD = reader.IsDBNull(99) ? null : reader.GetString(99);
+                            data.SUPPLIER_PLANT_CD = reader.IsDBNull(100) ? null : reader.GetString(100);  /*100*/
 
-                            data.SUPPLIER_PLANT_CD = reader.IsDBNull(100) ? null : reader.GetString(100);
                             data.SHIP_TO_PARTY = reader.IsDBNull(101) ? null : reader.GetString(101);
                             data.ADM_ORDER_TYPE = reader.IsDBNull(102) ? null : reader.GetString(102);
-                            data.MANIFEST_ITEM_NO = reader.IsDBNull(103) ? null : reader.GetString(103); 
+                            data.MANIFEST_ITEM_NO = reader.IsDBNull(103) ? null : reader.GetString(103);
                             datas.Add(data);
                         }
                     }
 
-                  
+
 
                     // Declare MemoryStream outside the using block
                     MemoryStream memoryStream = new MemoryStream();
@@ -214,7 +221,7 @@ namespace NSPJob.Job
                     foreach (var row in datas)
                     {
                         writer.WriteLine(
-                           $"{row.MANIFEST_NO}\t{row.SUB_SUPP_CD}\t{row.SUB_SUPP_PLANT}\t{row.SHIPPING_DOCK}\t{row.COMPANY_CD}\t" + 
+                           $"{row.MANIFEST_NO}\t{row.SUB_SUPP_CD}\t{row.SUB_SUPP_PLANT}\t{row.SHIPPING_DOCK}\t{row.COMPANY_CD}\t" +
                            $"{row.RCV_PLANT_CD}\t{row.DOCK_CD}\t{row.ORDER_NO}\t{row.CAR_FAMILY_CD}\t{row.PART_NO}\t" + /*10*/
 
                            $"{row.KANBAN_PRINT_ADDRESS}\t{row.ORDER_TYPE}\t{row.ORDER_RELEASE_DT}\t{row.KANBAN_NO}\t{row.QTY_PER_CONTAINER}\t" +
@@ -229,8 +236,23 @@ namespace NSPJob.Job
                            $"{row.SND_X_PLANT_CD}\t{row.SND_X_SHIPPING_DOCK_CD}\t{row.SND_X_DOCK_ARRIVAL_DT}\t{row.SND_X_DOCK_DEPART_DT}\t{row.SND_X_DOCK_ROUTE_GRP_CD}\t" +
                            $"{row.SND_X_DOCK_SEQ_NO}\t{row.TRD_X_DOC_CD}\t{row.TRD_X_PLANT_CD}\t{row.TRD_X_SHIPPING_DOCK_CD}\t{row.TRD_X_DOCK_ARRIVAL_DT}\t" + /*50*/
 
+                           $"{row.TRD_X_DOCK_DEPART_DT}\t{row.TRD_X_DOCK_ROUTE_GRP_CD}\t{row.TRD_X_DOCK_SEQ_NO}\t{row.TRD_X_ROUTE_DT}\t{row.MANIFEST_PRINT_POINT_CD}\t" +
+                           $"{row.MANIFEST_PRINT_DATE_PLANT}\t{row.MANIFEST_PRINT_DATE_LOCAL}\t{row.KANBAN_PRINT_POINT_CD}\t{row.KANBAN_PRINT_DATE_PLANT}\t{row.KANBAN_PRINT_DATE_LOCAL}\t" + /*60*/
 
-                           $"{row.SUPPLIER_PLANT_CD}\t{row.SHIP_TO_PARTY}\t{row.ADM_ORDER_TYPE}\t{row.MANIFEST_ITEM_NO}");
+                           $"{row.CONVEYANCE_ROUTE}\t{row.FERRY_PORT_ARRIVAL_DT}\t{row.PRINT_FLAG}\t{row.PRINT_DT}\t{row.RECEIVE_FLAG}\t" +
+                           $"{row.RECEIVE_DT}\t{row.USAGE_FLAG}\t{row.USAGE_DT}\t{row.DELETION_FLAG}\t{row.DELETION_DT}\t" + /*70*/
+
+                           $"{row.DROP_STATUS_FLAG}\t{row.DROP_STATUS_DT}\t{row.RECEIVED_QTY}\t{row.SAP_FLAG}\t{row.SAP_DT}\t" +
+                           $"{row.TOTAL_PAG}\t{row.EKBS_FLAG}\t{row.EKBS_DT}\t{row.PAT_DP_FLAG}\t{row.PAT_PL_FLAG}\t" + /*80*/
+
+                           $"{row.RECEIVE_PLANT_NAME}\t{row.PACKAGE_TYPE}\t{row.SUPPLIER_INFO1}\t{row.SUPPLIER_INFO2}\t{row.SUPPLIER_INFO3}\t" +
+                           $"{row.PRINT_CD}\t{row.IMPORTER_INFO1}\t{row.IMPORTER_INFO2}\t{row.IMPORTER_INFO3}\t{row.IMPORTER_INFO4}\t" + /*90*/
+
+                           $"{row.PART_BARCODE}\t{row.MOD_DST_CD}\t{row.CASE_NO}\t{row.PLN_PCK_DT}\t{row.BOX_NO}\t" +
+                           $"{row.CONT_SNO}\t{row.PROCESS_TYPE}\t{row.REMARK}\t{row.SUPPLIER_CD}\t{row.SUPPLIER_PLANT_CD}\t" + /*100*/
+
+                           $"{row.SHIP_TO_PARTY}\t{row.ADM_ORDER_TYPE}\t{row.MANIFEST_ITEM_NO}");
+                           
                     }
 
                     writer.Flush(); // Flush the writer to ensure all data is written to the streamusing block disposes the StreamWriter and implicitly the MemoryStream
