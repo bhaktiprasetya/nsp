@@ -17,6 +17,7 @@ using FluentFTP;
 using NSPJob.Models.Common;
 using System;
 using System.Diagnostics;
+using Microsoft.VisualBasic;
 
 
 namespace NSPJob.Job
@@ -97,6 +98,32 @@ namespace NSPJob.Job
 
                 long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName);
                 DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
+
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Update Success Send Flag" }, "Update Success Send Flag", UserId);
+
+                if (ErrorFlag == 0)
+                {
+                    string sqlUpdate = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToADM/UpdateFlagDOM.sql"));
+                    SqlCommand command = new SqlCommand(
+                                sqlUpdate, sqlConnection);
+                    command.Transaction = sqlTransaction;
+                    command.ExecuteNonQuery();
+
+                    sqlTransaction.Commit();
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Update Success Send Flag" }, "Update Success Send Flag", UserId);
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                }
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Update Success Send Flag" }, "Update Success Send Flag", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                }
+
+
             }
             catch (Exception e)
             {
@@ -161,19 +188,31 @@ namespace NSPJob.Job
                     fileLength = memoryStreamTxt.Length;
                 }
                 else {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .txt", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error data not found" }, "Generate .txt", UserId);
                     ErrorFlag++;
                 }
             }
 
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"send file .txt via ftp" }, "Send file via ftp", UserId);
-            string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName + ".txt");
-            UploadFileToFTPAsync(mInterface, tempFilePath, fileName + ".txt", UserId, processId, context);
+
+            if (ErrorFlag == 0)
+            {
+                string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName + ".txt");
+                UploadFileToFTPAsync(mInterface, tempFilePath, fileName + ".txt", UserId, processId, context);
+            }
+            else {
+                ErrorFlag++;
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+            }
+            
+           
             return fileLength;
         }
 
         private void DoProcessCTF(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName, long fileLength)
         {
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .CTF save to memory" }, "Generate .CTF", UserId);
+
             IDbCommand command2 = sqlConnection.CreateCommand();
 
             command2.Transaction = sqlTransaction;
@@ -198,7 +237,6 @@ namespace NSPJob.Job
             using (IDataReader reader = command2.ExecuteReader())
             {
                 StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .CTF save to memory" }, "Generate .CTF", UserId);
                 if (reader.Read())
                 {
                     reader.Close();
@@ -216,26 +254,22 @@ namespace NSPJob.Job
                 }
                 else
                 {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .CFT", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error data not found" }, "Generate .CFT", UserId);
                     ErrorFlag++;
                 }
-            }
 
-            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Send file .CTF via ftp" }, "Send file via ftp", UserId);
-            string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
-            UploadFileToFTPAsync(mInterface, tempFilePathCtf, fileName + ".CTF", UserId, processId, context);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Send file .CTF via ftp" }, "Send file via ftp", UserId);
 
-            if (ErrorFlag == 0)
-            {
-
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
-                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
-            }
-            else
-            {
-
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
-                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                if (ErrorFlag == 0)
+                {
+                    string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
+                    UploadFileToFTPAsync(mInterface, tempFilePathCtf, fileName + ".CTF", UserId, processId, context);
+                }
+                else
+                {
+                    ErrorFlag++;
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                }
             }
         }
 
@@ -280,10 +314,10 @@ namespace NSPJob.Job
 
                 if (client.FileExists(mInterface.PATH_SUCCES_FTP + fileName))
                 {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Move file to Archive Folder" }, "Send file via ftp", userId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully move file to archive folder" }, "Send file via ftp", userId);
                 }
                 else {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error Move file to Archive Folder" }, "Send file via ftp", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
                     ErrorFlag++;
                 }
 
