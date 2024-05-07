@@ -24,6 +24,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\GetASN.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>	
+    <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\InsertDVP.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>	
+    <None Update="Sql\InterfaceOrderFromSurrToNSP\CreateKanbanFileTempTable.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
     <None Update="Sql\InterfaceOrderFromSurrToADM\GetMasterInterface.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -43,6 +52,18 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Sql\InterfaceOrderFromSurrToNSP\InsertPODomestic.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\CreateProcurementControlTempTable.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\GetProcurementControl.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\InsertProcurementControl.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\UpdateOrInsertPartMaster.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>

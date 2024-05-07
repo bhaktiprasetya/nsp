@@ -5,7 +5,7 @@
 		</menu-item>
 	</menu-item>
 	<menu-item Id="ASN" Enabled="True" Visible="True" Url="#" Text="ASN" Description="ASN" Glyph="cubes">
-		<menu-item Id="DeliveryNoteCreation" Enabled="True" Visible="True" Url="ASN/DeliveryNoteCreation" Text="Delivery Note / ASN Creation" Description="Delivery Note/ ASN Creation" Glyph="file">
+		<menu-item Id="DeliveryNoteCreation" Enabled="True" Visible="True" Url="ASN/DeliveryNoteCreation" Text="ASN Creation" Description="ASN Creation" Glyph="file">
 		</menu-item>
 		<menu-item Id="CaseLabelPrinting" Enabled="True" Visible="True" Url="ASN/CaseLabelPrinting" Text="Case Label Printing" Description="Case Label Printing" Glyph="file">
 		</menu-item>
@@ -27,6 +27,18 @@
 			</authorization>
 		</menu-item>
 		<menu-item Id="SystemMasterMaintenance" Enabled="True" Visible="True" Url="Common/SystemMasterMaintenance" Text="System Master Maintenance" Description="System Master Maintenance" Glyph="file">
+			<authorization>
+				<role Id="NSP-ADMIN"/>
+			</authorization>
+		</menu-item>
+		<!--<menu-item Id="ReportPainterRetrieval" Enabled="True" Visible="True" Url="Common/ReportPainterRetrieval" Text="Report Painter Retrieval" Description="Report Painter Retrieval" Glyph="file">
+		
+		</menu-item>-->
+
+	</menu-item>
+	<menu-item Id="Master" Enabled="True" Visible="True" Url="#" Text="Master" Description="Master" Glyph="cubes">
+		
+		<menu-item Id="SubSupplierMaintenance" Enabled="True" Visible="True" Url="Master/SubSupplierMaintenance" Text="Sub Supplier Maintenance" Description="Sub Supplier Maintenance" Glyph="file">
 			<authorization>
 				<role Id="NSP-ADMIN"/>
 			</authorization>

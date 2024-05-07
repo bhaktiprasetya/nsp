@@ -17,7 +17,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string ORDER_TYPE { get; set; }
         public string PART_NO { get; set; }
         public string ITEM_NO { get; set; }
-
+        public string file { get; set; }
+        
         public string PART_NAME { get; set; }
         public string PO_DT { get; set; }
         public string DOCK_CD { get; set; }

@@ -1,0 +1,206 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_SubSupplierMaintenanceSearch")
+
+@*<div class="text-center" style="margin-bottom: 3px">
+        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+    </div>*@
+
+<div id="datagrid">
+    @Html.Partial("_SubSupplierMaintenanceGrid")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <style type="text/css">
+
+        input[type=radio] {
+            transform: scale(1.3);
+        }
+    </style>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+
+            //hide add action component button
+            $("#btnAddRow").hide();
+            $("#btnSaveRow").hide();
+            $("#removeGridBtn").hide();
+
+
+            $('input[type=radio][name=SearchType]').click(function () {
+
+
+                $('#dynamic-table tbody').empty();
+                $('#dynamic-table tbody').html('<tr class="removed text-center"><td colspan="20"> MNSPSTD006E : No Data Found</td></tr>');
+
+                });
+
+            //$("#rbSearchTypeH").prop("checked", true).trigger("click");;
+
+        })
+
+        function doCheck(data) {
+            $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
+            checkedChange();
+        }
+
+        function doCheckAll(data) {
+            $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+            checkedChange();
+        }
+
+        function checkedChange() {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                if ($(row).find(".grid-checkbox-body").prop("checked")) {
+                    $('#btnDelete').removeAttr('disabled');
+                }
+            });
+        }
+
+        function doSearch(page) {
+            $.crud.doSearch("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._Search)", page, '', completeCallback);
+        }
+
+        function doDeleteGrid(obj) {
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+             $.crud.doDelete("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._Delete)");
+        }
+
+
+        function doCancel() {
+            $.crud.doCancel("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._Search)");
+        }
+
+        function doSaveRow() {
+            $("#btnAddRow").hide();
+            $("#btnSaveRow").hide();
+            $("#btnCancel").hide();
+
+            $("#btnClear").show();
+            $("#btnAdd").show();
+            $("#btnSearch").show();
+
+            $("#searchCriteria").show();
+        }
+
+        function completeCallback() {
+            console.log("callback");
+        }
+
+        function doClear() {
+            location.reload();
+        }
+
+        function doEditGrid(obj) {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                $(row).find(".grid-checkbox-body").prop("checked", false);
+            });
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+            $("#actBtnSaveCan").show();
+            doEdit();
+
+            $("#txtSupplierCd").each(function () {
+                var textField = $("<input type='text'>");
+                textField.attr("id", this.id);
+                textField.attr("data-name", "SUPPLIER_CD");
+                textField.attr("class", "form-control _edit mandatory");
+                textField.attr("data-mandatory", "EDIT");
+                textField.attr("maxlength", "4");
+                textField.attr("size", "4");
+                textField.val(this.value);
+                //textField.on("input", function (e) {
+                //    var newValue = e.target.value.replace(/[^1-9]/g, '');
+                //    e.target.value = newValue.substring(0, 9999);
+                //});
+                $(this).replaceWith(textField);
+            });
+
+            //$("#txtSubSupplierCd").each(function () {
+            //    var textarea = $("<textarea id='textarea'></textarea>");
+            //    textarea.attr("id", this.id);
+            //    textarea.attr("data-name", "SUB_SUPPLIER_CD");
+            //    textarea.attr("class", "form-control _add _edit");
+            //    textarea.attr("maxlength", "5000");
+            //    textarea.attr("rows", 2);
+            //    textarea.attr("cols", 40);
+            //    textarea.val(this.value);
+            //    $(this).replaceWith(textarea);
+            //});
+
+            //$("#txtSuplierCd").each(function () {
+            //    var textareaSystemFile = $("<textarea id='textarea'></textarea>");
+            //    textareaSystemFile.attr("id", this.id);
+            //    textareaSystemFile.attr("data-name", "SUPPLIER_CD");
+            //    textareaSystemFile.attr("class", "form-control _add _edit mandatory");
+            //    textareaSystemFile.attr("data-mandatory", "ADD EDIT");
+            //    textareaSystemFile.attr("maxlength", "5000");
+            //    textareaSystemFile.attr("rows", 2);
+            //    textareaSystemFile.attr("cols", 40);
+            //    textareaSystemFile.val(this.value);
+            //    $(this).replaceWith(textareaSystemFile);
+            //});
+        }
+
+        function doEdit() {
+            $.crud.doEdit();
+        }
+
+        function doAdd() {
+            $(".actBtnEditDelete").hide();
+
+            $.crud.doAdd();
+
+
+            //$("#txtSubSupplierCd").each(function () {
+            //    var textarea = $("<textarea id='textarea'></textarea>");
+            //    textarea.attr("id", this.id);
+            //    textarea.attr("data-name", "SUB_SUPPLIER_CD");
+            //    textarea.attr("class", "form-control _add _edit mandatory");
+            //    textarea.attr("maxlength", "5000");
+            //    textarea.attr("rows", 2);
+            //    textarea.attr("cols", 40);
+            //    textarea.val(this.value);
+            //    $(this).replaceWith(textarea);
+            //});
+
+
+            //$("#txtSupplierCd").each(function () {
+            //    var textareaSystemFile = $("<textarea id='textareaSystemValue'></textarea>");
+            //    textareaSystemFile.attr("id", this.id);
+            //    textareaSystemFile.attr("data-name", "SUPPLIER_CD");
+            //    textareaSystemFile.attr("class", "form-control _add _edit mandatory");
+            //    textareaSystemFile.attr("data-mandatory", "ADD EDIT");
+            //    textareaSystemFile.attr("maxlength", "5000");
+            //    textareaSystemFile.attr("rows", 2);
+            //    textareaSystemFile.attr("cols", 40);
+            //    textareaSystemFile.val(this.value);
+            //    $(this).replaceWith(textareaSystemFile);
+            //});
+        }
+
+        function doSave() {
+            if ($('#form-mode').val() == 'ADD') {
+
+                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._SaveAdd)");
+
+            } else if ($('#form-mode').val() == 'EDIT') {
+                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._SaveEdit)");
+            }
+        }
+
+    </script>
+}
