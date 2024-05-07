@@ -9,6 +9,14 @@ using Dapper;
 using NSPJob.Models.InterfaceDeliveryNoteASNtoSurrounding;
 using NSPJob.Models.InterfaceOrderFromSurrToADM;
 using System.Text;
+using System.Transactions;
+using System.Data.Common;
+using System.Net;
+using System.IO;
+using FluentFTP;
+using NSPJob.Models.Common;
+using System;
+using System.Diagnostics;
 
 
 namespace NSPJob.Job
@@ -23,7 +31,7 @@ namespace NSPJob.Job
         private string ModuleId = "GR";
         private string ProcessName = "Interface Order from Surrounding to ADM";
         private string JobType = "";
-        int ErrorFlag = 0;
+        public int ErrorFlag = 0;
         private string ErrorMessage = "";
         int _chunkRowLimit = 4000;
 
@@ -76,98 +84,32 @@ namespace NSPJob.Job
                 sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
                 sqlConnection.Open();
 
+                processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface Order from Surrounding to ADM" }, "Start Log", UserId);
+
+                string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToADM/GetMasterInterface.sql"));
+                MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
+                var fileName = mInterface.FILE_ID.Substring(0, Math.Min(mInterface.FILE_ID.Length, 8)) + DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
+
                 sqlTransaction = sqlConnection.BeginTransaction();
 
-                processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 Log.Info(context, "Process Id : " + processId.ToString());
 
-                using (IDbCommand command = sqlConnection.CreateCommand())
-                {
-                    command.CommandText = "Sp_GR02_GetDataOrderToADM";
-                    command.CommandType = CommandType.StoredProcedure;
-
-                    IDbDataParameter parameter = command.CreateParameter();
-                    parameter.ParameterName = "@PROCESS_ID";
-                    parameter.Value = processId;
-                    command.Parameters.Add(parameter);
-
-                    var datas = new List<OrderToADM>();
-                    using (IDataReader reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            var data = new OrderToADM();
-                            data.RCV_NO = reader.IsDBNull(0) ? null : reader.GetString(0);
-                            data.PROCESS_ID = reader.IsDBNull(1) ? 0 : reader.GetInt64(1);
-                            data.INVOICE_NO = reader.IsDBNull(2) ? null : reader.GetString(2);
-                            data.CASE_NO = reader.IsDBNull(3) ? 0 : reader.GetInt32(3);
-                            data.PO_TAM = reader.IsDBNull(4) ? null : reader.GetString(4);
-                            data.PO_TMMIN = reader.IsDBNull(5) ? null : reader.GetString(5);
-                            data.SUPPLIER_TAM = reader.IsDBNull(6) ? null : reader.GetString(6);
-                            data.SUPPLIER_TMMIN = reader.IsDBNull(7) ? null : reader.GetString(7);
-                            data.PART_NO = reader.IsDBNull(8) ? null : reader.GetString(8);
-                            data.MATERIAL_DESC = reader.IsDBNull(9) ? null : reader.GetString(9);
-                            data.UNLOADING_DT = reader.IsDBNull(10) ? (DateTime?)null : reader.GetDateTime(10);
-                            data.BINING_DT = reader.IsDBNull(11) ? (DateTime?)null : reader.GetDateTime(11);
-                            data.UNLOADING_QTY = reader.IsDBNull(12) ? 0 : reader.GetInt32(12);
-                            data.BINING_QTY = reader.IsDBNull(13) ? 0 : reader.GetInt32(13);
-                            datas.Add(data);
-                        }
-                    }
-
-                    //string filePath = @"D:\FUJITSU\output.txt";
-
-                    // Write data to file
-                    //using (StreamWriter writer = new StreamWriter(filePath))
-                    //{
-                    //    foreach (var row in datas)
-                    //    {
-                    //        writer.WriteLine($"{row.RCV_NO}\t{row.INVOICE_NO}\t{row.CASE_NO}\t{row.PO_TAM}" +
-                    //            $"\t{row.PO_TMMIN}\t{row.SUPPLIER_TAM}\t{row.SUPPLIER_TMMIN}\t" +
-                    //            $"{row.PART_NO}\t{row.MATERIAL_DESC}\t{row.UNLOADING_DT}\t" +
-                    //            $"{row.BINING_DT}\t{row.UNLOADING_QTY}\t{row.BINING_QTY}");
-                    //    }
-                    //}
-
-                    // Declare MemoryStream outside the using block
-                    MemoryStream memoryStream = new MemoryStream();
-                    StreamWriter writer = new StreamWriter(memoryStream, Encoding.UTF8);
-                    foreach (var row in datas)
-                    {
-                        writer.WriteLine($"{row.RCV_NO}\t{row.INVOICE_NO}\t{row.CASE_NO}\t{row.PO_TAM}" +
-                            $"\t{row.PO_TMMIN}\t{row.SUPPLIER_TAM}\t{row.SUPPLIER_TMMIN}\t" +
-                            $"{row.PART_NO}\t{row.MATERIAL_DESC}\t{row.UNLOADING_DT}\t" +
-                            $"{row.BINING_DT}\t{row.UNLOADING_QTY}\t{row.BINING_QTY}");
-                    }
-
-                    writer.Flush(); // Flush the writer to ensure all data is written to the streamusing block disposes the StreamWriter and implicitly the MemoryStream
-
-                    // Reset the position of the MemoryStream to the beginning
-                    memoryStream.Position = 0;
-
-                    // Convert the MemoryStream to byte array
-                    byte[] dataArr = memoryStream.ToArray();
-
-                    // Example path to the shared folder on the server
-                    string serverFolderPath = @"D:\FUJITSU"; // Replace with your server and shared folder path
-
-                    // Save the data to a file in the shared folder
-                    string fileName = "data.txt"; // Specify the file name
-                    string filePath = Path.Combine(serverFolderPath, fileName);
-                    File.WriteAllBytes(filePath, dataArr);
-
-                    Console.WriteLine("Data saved to: " + filePath);
-
-                    // Dispose the MemoryStream when you're done with it
-                    memoryStream.Dispose();
-                    writer.Dispose();
-                }
+                long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName);
+                DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
                 if (sqlTransaction != null)
                 {
-                    sqlTransaction.Rollback();
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
+                    if (sqlTransaction != null)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Process Data to ADM", UserId);
+                        sqlTransaction.Rollback();
+                    }
+
+                    isJobSuccess = false;
                 }
             }
             finally
@@ -179,88 +121,174 @@ namespace NSPJob.Job
             }
         }
 
-
-        public IEnumerable<DataTable> GetData(string sql, string table, string[] columns)
+        private long DoProcessTxt(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName)
         {
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"get data NSP to TB_S_ORDER_TO_ADM" }, "Get Data NSP", UserId);
 
-            bool firstLineOfChunk = true;
-            int chunkRowCount = 0;
-            DataTable chunkDataTable = null;
+            IDbCommand command = sqlConnection.CreateCommand();
 
-            using (IDbConnection connection = new OracleConnection(_configuration.GetConnectionString("DPV")))
+            command.Transaction = sqlTransaction;
+
+            command.CommandText = "SP_GR02_SEND_ORDER_TO_ADM_BATCH_PROCESS";
+            command.CommandType = CommandType.StoredProcedure;
+
+            IDbDataParameter parameter = command.CreateParameter();
+            parameter.ParameterName = "@ri_n_process_id";
+            parameter.Value = processId;
+            command.Parameters.Add(parameter);
+
+            var fileLength = (long)0;
+            MemoryStream memoryStreamTxt = new MemoryStream();
+            using (IDataReader reader = command.ExecuteReader())
             {
-                connection.Open();
-                try
-                {
-                    var data = connection.Query(sql, buffered: false);
-                    foreach (var row in data)
-                    {
-                        IDictionary<string, object> rowDict = (IDictionary<string, object>)row;
-                        /*foreach (var kv in rowDict)
-                        {
-                            Console.WriteLine($"{kv.Key}: {kv.Value}");
-                        }
-                        Console.WriteLine(rowDict.ToString());
-                        break;*/
-                        if (firstLineOfChunk)
-                        {
-                            firstLineOfChunk = false;
-                            chunkDataTable = CreateEmptyDataTable(columns, table);
-                        }
-                        AddRow(chunkDataTable, columns, row);
-                        chunkRowCount++;
+                StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
 
-                        if (chunkRowCount == _chunkRowLimit)
+                if (reader.Read())
+                {
+                    reader.Close();
+
+                    using (IDataReader readerAgain = command.ExecuteReader())
+                    {
+                        while (readerAgain.Read())
                         {
-                            firstLineOfChunk = true;
-                            chunkRowCount = 0;
-                            yield return chunkDataTable;
-                            chunkDataTable = null;
+                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
+                            writer.WriteLine(data);
                         }
                     }
-                    Console.WriteLine(data);
-
+                   
+                    writer.Flush();
+                    fileLength = memoryStreamTxt.Length;
                 }
-                finally
-                {
-                    connection.Close();
+                else {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .txt", UserId);
+                    ErrorFlag++;
                 }
             }
-            
-            //return last set of data which less then chunk size
-            if (null != chunkDataTable)
-                yield return chunkDataTable;
-        }
-        private DataTable CreateEmptyDataTable(string[] columnList, string table)
-        {
 
-            var dataTable = new DataTable(table);
-            dataTable.Columns.AddRange(columnList.Select(v => new DataColumn(v)).ToArray());
-            return dataTable;
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"send file .txt via ftp" }, "Send file via ftp", UserId);
+            string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName + ".txt");
+            UploadFileToFTPAsync(mInterface, tempFilePath, fileName + ".txt", UserId, processId, context);
+            return fileLength;
         }
 
-        private void AddRow(DataTable dataTable, string[] columnList, IDictionary<string, object> data)
+        private void DoProcessCTF(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName, long fileLength)
         {
-            DataRow newRow = dataTable.NewRow();
-            for (int columnIndex = 0; columnIndex < columnList.Length; columnIndex++)
+            IDbCommand command2 = sqlConnection.CreateCommand();
+
+            command2.Transaction = sqlTransaction;
+            command2.CommandText = "SP_GR02_SEND_ORDER_TO_ADM_BATCH_GENERATE_CTF";
+            command2.CommandType = CommandType.StoredProcedure;
+
+            IDbDataParameter parameter1 = command2.CreateParameter();
+            parameter1.ParameterName = "@ri_n_process_id";
+            parameter1.Value = processId;
+            command2.Parameters.Add(parameter1);
+
+            IDbDataParameter parameter2 = command2.CreateParameter();
+            parameter2.ParameterName = "@ri_v_user_id";
+            parameter2.Value = "SYSTEM";
+            command2.Parameters.Add(parameter2);
+
+            IDbDataParameter parameter3 = command2.CreateParameter();
+            parameter3.ParameterName = "@l_v_file_size";
+            parameter3.Value = fileLength;
+            command2.Parameters.Add(parameter3);
+            MemoryStream memoryStreamCtf = new MemoryStream();
+            using (IDataReader reader = command2.ExecuteReader())
             {
-                newRow[columnList[columnIndex]] = data[columnList[columnIndex]];
-            }
-            dataTable.Rows.Add(newRow);
-        }
-
-        public void WriteChunkData(SqlConnection connection, SqlTransaction transaction, DataTable table, string distinationTable, IList<KeyValuePair<string, string>> mapList)
-        {
-            using (var bulkCopy = new SqlBulkCopy(connection, SqlBulkCopyOptions.Default, transaction))
-            {
-                bulkCopy.BatchSize = _chunkRowLimit;
-                bulkCopy.BulkCopyTimeout = 0;//unlimited
-                bulkCopy.DestinationTableName = distinationTable;
-                foreach (KeyValuePair<string, string> map in mapList)
+                StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .CTF save to memory" }, "Generate .CTF", UserId);
+                if (reader.Read())
                 {
-                    bulkCopy.ColumnMappings.Add(map.Key, map.Value);
+                    reader.Close();
+
+                    using (IDataReader readerAgain = command2.ExecuteReader())
+                    {
+                        while (readerAgain.Read())
+                        {
+                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
+                            writer.WriteLine(data);
+                        }
+                    }
+
+                    writer.Flush();
                 }
-                bulkCopy.WriteToServer(table, DataRowState.Added);
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .CFT", UserId);
+                    ErrorFlag++;
+                }
+            }
+
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Send file .CTF via ftp" }, "Send file via ftp", UserId);
+            string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
+            UploadFileToFTPAsync(mInterface, tempFilePathCtf, fileName + ".CTF", UserId, processId, context);
+
+            if (ErrorFlag == 0)
+            {
+
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+            }
+            else
+            {
+
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+            }
+        }
+
+        static string WriteMemoryStreamToTempFile(MemoryStream memoryStream,string fileName)
+        {
+            try
+            {
+                // Generate a unique file name
+                string tempFilePath = Path.Combine(Path.GetTempPath(), fileName + ".txt");
+
+                // Write MemoryStream contents to the temporary file
+                using (FileStream fileStream = new FileStream(tempFilePath, FileMode.Create, FileAccess.Write))
+                {
+                    memoryStream.WriteTo(fileStream);
+                }
+
+                return tempFilePath;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                return null;
+            }
+        }
+
+        void UploadFileToFTPAsync(MInterface mInterface,string tempFilePath, string fileName,string userId,int processId, PerformContext context)
+        {
+            // Generate a unique file name
+            using (FtpClient client = new FtpClient(mInterface.FTP, mInterface.USERNAME_FTP, mInterface.PASSWORD_FTP))
+            {
+                // Connect to the FTP server
+                client.Connect();
+
+                // Ensure the destination folder exists
+                if (!client.DirectoryExists(mInterface.PATH_SUCCES_FTP))
+                {
+                    client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
+                }
+
+                // Upload the file to the FTP server
+                client.UploadFile(tempFilePath, mInterface.PATH_SUCCES_FTP + fileName);
+
+                if (client.FileExists(mInterface.PATH_SUCCES_FTP + fileName))
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Move file to Archive Folder" }, "Send file via ftp", userId);
+                }
+                else {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error Move file to Archive Folder" }, "Send file via ftp", UserId);
+                    ErrorFlag++;
+                }
+
+                // Delete the temporary file
+                File.Delete(tempFilePath);
             }
         }
     }
