@@ -419,8 +419,8 @@ namespace NSP.Controllers.ASN
         public ActionResult SubmitSubmanifest(List<DeliveryNoteCreation> checkedData)
         {
 
-            if (ModelState.IsValid)
-            {
+            //if (ModelState.IsValid)
+            //{
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
@@ -440,12 +440,12 @@ namespace NSP.Controllers.ASN
                 {
                     return ShowErrorMessages(result);
                 }
-            }
-            else
-            {
-                return ShowErrorMessages();
+            //}
+            //else
+            //{
+            //    return ShowErrorMessages();
 
-            }
+            //}
         }
         #endregion submanifest
 
