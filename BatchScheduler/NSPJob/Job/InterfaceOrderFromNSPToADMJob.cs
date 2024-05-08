@@ -4,12 +4,17 @@ using NSPJob.Common;
 using NSPJob.Util;
 using System.Data.SqlClient;
 using System.Data;
-using Oracle.ManagedDataAccess.Client;
-using Dapper;
-using NSPJob.Models.InterfaceDeliveryNoteASNtoSurrounding;
-using NSPJob.Models.InterfaceOrderFromSurrToADM;
-using System.Text;
 using NSPJob.Models.InterfaceOrderFromNSPToADMJob;
+using System.Text;
+using System.Transactions;
+using System.Data.Common;
+using System.Net;
+using System.IO;
+using FluentFTP;
+using NSPJob.Models.Common;
+using System;
+using System.Diagnostics;
+using Dapper;
 
 
 namespace NSPJob.Job
@@ -77,206 +82,19 @@ namespace NSPJob.Job
                 sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
                 sqlConnection.Open();
 
+                processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface Order Part from NSP to ADM" }, "Start Log", UserId);
+
+                string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderPartFromNSPToADM/GetMasterInterface.sql"));
+                MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
+                var fileName = mInterface.FILE_ID.Substring(0, Math.Min(mInterface.FILE_ID.Length, 8)) + DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
+
                 sqlTransaction = sqlConnection.BeginTransaction();
 
-                processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 Log.Info(context, "Process Id : " + processId.ToString());
+                long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName);
+                DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
 
-                using (IDbCommand command = sqlConnection.CreateCommand())
-                {
-                    command.CommandText = "Sp_OD02_GetDataOrderNSPToADM";
-                    command.CommandType = CommandType.StoredProcedure;
-                    command.Transaction = sqlTransaction;
-
-                    IDbDataParameter parameter = command.CreateParameter();
-                    parameter.ParameterName = "@PROCESS_ID";
-                    parameter.Value = processId;
-                    command.Parameters.Add(parameter);
-
-                    var datas = new List<NSPOrderToADM>();
-                    using (IDataReader reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            var data = new NSPOrderToADM();
-                            data.MANIFEST_NO = reader.IsDBNull(0) ? null : reader.GetString(0);
-                            data.SUB_SUPP_CD = reader.IsDBNull(1) ? null : reader.GetString(1);
-                            data.SUB_SUPP_PLANT = reader.IsDBNull(2) ? null : reader.GetString(2);
-                            data.SHIPPING_DOCK = reader.IsDBNull(3) ? null : reader.GetString(3);
-                            data.COMPANY_CD = reader.IsDBNull(4) ? null : reader.GetString(4); /*5*/
-                            data.RCV_PLANT_CD = reader.IsDBNull(5) ? null : reader.GetString(5);
-                            data.DOCK_CD = reader.IsDBNull(6) ? null : reader.GetString(6);
-                            data.ORDER_NO = reader.IsDBNull(7) ? null : reader.GetString(7);
-                            data.CAR_FAMILY_CD = reader.IsDBNull(8) ? null : reader.GetString(8);
-                            data.RE_EXPORT_CD = reader.IsDBNull(9) ? null : reader.GetString(9);
-                            data.PART_NO = reader.IsDBNull(10) ? null : reader.GetString(10); /*10*/
-                            data.KANBAN_PRINT_ADDRESS = reader.IsDBNull(11) ? null : reader.GetString(11);
-                            data.ORDER_TYPE = reader.IsDBNull(12) ? null : reader.GetString(12);
-                            data.ORDER_RELEASE_DT = reader.IsDBNull(13) ? (DateTime?)null : reader.GetDateTime(13);
-                            data.KANBAN_NO = reader.IsDBNull(14) ? null : reader.GetString(14);
-                            data.QTY_PER_CONTAINER = reader.IsDBNull(15) ? 0 : reader.GetInt32(15);  /*15*/
-                            data.ORDER_QTY = reader.IsDBNull(16) ? 0 : reader.GetInt32(16);
-                            data.ORDER_PLAN_QTY_LOT = reader.IsDBNull(17) ? 0 : reader.GetInt32(17);
-                            data.BUILD_OUT_FLAG = reader.IsDBNull(18) ? null : reader.GetString(18);
-                            data.BUILD_OUT_QTY = reader.IsDBNull(19) ? null : reader.GetString(19);
-                            data.AICO_CEPT_FLAG = reader.IsDBNull(20) ? null : reader.GetString(20); /*20*/
-
-                            data.SUB_SUPP_NAME = reader.IsDBNull(21) ? null : reader.GetString(21);
-                            data.PART_NAME = reader.IsDBNull(22) ? null : reader.GetString(22);
-                            data.ORDER_MODE = reader.IsDBNull(23) ? null : reader.GetString(23);
-                            data.SHIPPING_DT = reader.IsDBNull(24) ? (DateTime?)null : reader.GetDateTime(24);
-                            data.ARRIVAL_DT = reader.IsDBNull(25) ? (DateTime?)null : reader.GetDateTime(25); /*25*/
-                            data.P_LANE_CD = reader.IsDBNull(26) ? null : reader.GetString(26);
-                            data.P_LANE_SEQ = reader.IsDBNull(27) ? null : reader.GetString(27);
-                            data.P_LANE_DT = reader.IsDBNull(28) ? (DateTime?)null : reader.GetDateTime(28);
-                            data.SUB_ROUTE_CD = reader.IsDBNull(29) ? null : reader.GetString(29);
-                            data.SUB_ROUTE_SEQ = reader.IsDBNull(30) ? null : reader.GetString(30); /*30*/
-                            data.SUB_ROUTE_DT = reader.IsDBNull(31) ? (DateTime?)null : reader.GetDateTime(31);
-                            data.FST_X_DOC_CD = reader.IsDBNull(32) ? null : reader.GetString(32);
-                            data.FST_X_PLANT_CD = reader.IsDBNull(33) ? null : reader.GetString(33);
-                            data.FST_X_SHIPPING_DOCK_CD = reader.IsDBNull(34) ? null : reader.GetString(34);
-                            data.FST_X_DOCK_ARRIVAL_D = reader.IsDBNull(35) ? (DateTime?)null : reader.GetDateTime(35); /*35*/
-                            data.FST_X_DOCK_DEPART_DT = reader.IsDBNull(36) ? (DateTime?)null : reader.GetDateTime(36);
-                            data.FST_X_DOCK_ROUTE_GRP_CD = reader.IsDBNull(37) ? null : reader.GetString(37);
-                            data.FST_X_DOCK_SEQ_NO = reader.IsDBNull(38) ? null : reader.GetString(38);
-                            data.FST_X_ROUTE_DT = reader.IsDBNull(39) ? (DateTime?)null : reader.GetDateTime(39);
-                            data.SND_X_DOC_CD = reader.IsDBNull(40) ? null : reader.GetString(40); /*40*/
-
-                            data.SND_X_PLANT_CD = reader.IsDBNull(41) ? null : reader.GetString(41);
-                            data.SND_X_SHIPPING_DOCK_CD = reader.IsDBNull(42) ? null : reader.GetString(42);
-                            data.SND_X_DOCK_ARRIVAL_DT = reader.IsDBNull(43) ? (DateTime?)null : reader.GetDateTime(43);
-                            data.SND_X_DOCK_DEPART_DT = reader.IsDBNull(44) ? (DateTime?)null : reader.GetDateTime(44);
-                            data.SND_X_DOCK_ROUTE_GRP_CD = reader.IsDBNull(45) ? null : reader.GetString(45); /*45*/
-                            data.SND_X_DOCK_SEQ_NO = reader.IsDBNull(46) ? null : reader.GetString(46);
-                            data.TRD_X_DOC_CD = reader.IsDBNull(47) ? null : reader.GetString(47);
-                            data.TRD_X_PLANT_CD = reader.IsDBNull(48) ? null : reader.GetString(48);
-                            data.TRD_X_SHIPPING_DOCK_CD = reader.IsDBNull(49) ? null : reader.GetString(499);
-                            data.TRD_X_DOCK_ARRIVAL_DT = reader.IsDBNull(50) ? (DateTime?)null : reader.GetDateTime(50); /*50*/
-                            data.TRD_X_DOCK_DEPART_DT = reader.IsDBNull(51) ? (DateTime?)null : reader.GetDateTime(51);
-                            data.TRD_X_DOCK_ROUTE_GRP_CD = reader.IsDBNull(52) ? null : reader.GetString(52);
-                            data.TRD_X_DOCK_SEQ_NO = reader.IsDBNull(53) ? null : reader.GetString(53);
-                            data.TRD_X_ROUTE_DT = reader.IsDBNull(54) ? (DateTime?)null : reader.GetDateTime(54);
-                            data.MANIFEST_PRINT_POINT_CD = reader.IsDBNull(55) ? null : reader.GetString(55); /*55*/
-                            data.MANIFEST_PRINT_DATE_PLANT = reader.IsDBNull(56) ? null : reader.GetString(56);
-                            data.MANIFEST_PRINT_DATE_LOCAL = reader.IsDBNull(57) ? null : reader.GetString(57);
-                            data.KANBAN_PRINT_POINT_CD = reader.IsDBNull(58) ? null : reader.GetString(58);
-                            data.KANBAN_PRINT_DATE_PLANT = reader.IsDBNull(59) ? null : reader.GetString(59);
-                            data.KANBAN_PRINT_DATE_LOCAL = reader.IsDBNull(60) ? null : reader.GetString(60); /*60*/
-
-                            data.CONVEYANCE_ROUTE = reader.IsDBNull(60) ? null : reader.GetString(60);
-                            data.FERRY_PORT_ARRIVAL_DT = reader.IsDBNull(61) ? (DateTime?)null : reader.GetDateTime(62);
-                            data.FERRY_PORT_DEPART_DT = reader.IsDBNull(63) ? (DateTime?)null : reader.GetDateTime(63);
-                            data.PRINT_FLAG = reader.IsDBNull(63) ? null : reader.GetString(63);
-                            data.PRINT_DT = reader.IsDBNull(64) ? (DateTime?)null : reader.GetDateTime(64);
-                            data.RECEIVE_FLAG = reader.IsDBNull(65) ? null : reader.GetString(65);  /*65*/
-                            data.RECEIVE_DT = reader.IsDBNull(66) ? (DateTime?)null : reader.GetDateTime(66);
-                            data.USAGE_FLAG = reader.IsDBNull(67) ? null : reader.GetString(67);
-                            data.USAGE_DT = reader.IsDBNull(68) ? (DateTime?)null : reader.GetDateTime(68);
-                            data.DELETION_FLAG = reader.IsDBNull(69) ? null : reader.GetString(69); 
-                            data.DELETION_DT = reader.IsDBNull(70) ? (DateTime?)null : reader.GetDateTime(70); /*70*/
-                            data.DROP_STATUS_FLAG = reader.IsDBNull(71) ? null : reader.GetString(71);
-                            data.DROP_STATUS_DT = reader.IsDBNull(72) ? (DateTime?)null : reader.GetDateTime(72);
-                            data.RECEIVED_QTY = reader.IsDBNull(73) ? 0 : reader.GetInt32(73);
-                            data.SAP_FLAG = reader.IsDBNull(74) ? null : reader.GetString(74);
-                            data.SAP_DT = reader.IsDBNull(75) ? (DateTime?)null : reader.GetDateTime(75);  /*75*/
-                            data.TOTAL_PAG = reader.IsDBNull(76) ? null : reader.GetString(76);
-                            data.EKBS_FLAG = reader.IsDBNull(77) ? null : reader.GetString(77);
-                            data.EKBS_DT = reader.IsDBNull(78) ? (DateTime?)null : reader.GetDateTime(78);
-                            data.PAT_DP_FLAG = reader.IsDBNull(79) ? null : reader.GetString(79);
-                            data.PAT_PL_FLAG = reader.IsDBNull(80) ? null : reader.GetString(80);  /*80*/
-
-                            data.RECEIVE_PLANT_NAME = reader.IsDBNull(81) ? null : reader.GetString(81);
-                            data.PACKAGE_TYPE = reader.IsDBNull(82) ? null : reader.GetString(82);
-                            data.SUPPLIER_INFO1 = reader.IsDBNull(83) ? null : reader.GetString(83);
-                            data.SUPPLIER_INFO2 = reader.IsDBNull(84) ? null : reader.GetString(84);
-                            data.SUPPLIER_INFO3 = reader.IsDBNull(85) ? null : reader.GetString(85);  /*85*/
-                            data.PRINT_CD = reader.IsDBNull(86) ? null : reader.GetString(86);
-                            data.IMPORTER_INFO1 = reader.IsDBNull(87) ? null : reader.GetString(87);
-                            data.IMPORTER_INFO2 = reader.IsDBNull(88) ? null : reader.GetString(88);
-                            data.IMPORTER_INFO3 = reader.IsDBNull(89) ? null : reader.GetString(89); 
-                            data.IMPORTER_INFO4 = reader.IsDBNull(90) ? null : reader.GetString(90); /*90*/
-                            data.PART_BARCODE = reader.IsDBNull(91) ? null : reader.GetString(91);
-                            data.MOD_DST_CD = reader.IsDBNull(92) ? null : reader.GetString(92);
-                            data.CASE_NO = reader.IsDBNull(93) ? null : reader.GetString(93);
-                            data.PLN_PCK_DT = reader.IsDBNull(94) ? (DateTime?)null : reader.GetDateTime(94);  
-                            data.BOX_NO = reader.IsDBNull(95) ? null : reader.GetString(95); /*95*/
-                            data.CONT_SNO = reader.IsDBNull(96) ? null : reader.GetString(96);
-                            data.PROCESS_TYPE = reader.IsDBNull(97) ? null : reader.GetString(97);
-                            data.REMARK = reader.IsDBNull(98) ? null : reader.GetString(98);
-                            data.SUPPLIER_CD = reader.IsDBNull(99) ? null : reader.GetString(99);
-                            data.SUPPLIER_PLANT_CD = reader.IsDBNull(100) ? null : reader.GetString(100);  /*100*/
-
-                            data.SHIP_TO_PARTY = reader.IsDBNull(101) ? null : reader.GetString(101);
-                            data.ADM_ORDER_TYPE = reader.IsDBNull(102) ? null : reader.GetString(102);
-                            data.MANIFEST_ITEM_NO = reader.IsDBNull(103) ? null : reader.GetString(103);
-                            datas.Add(data);
-                        }
-                    }
-
-
-
-                    // Declare MemoryStream outside the using block
-                    MemoryStream memoryStream = new MemoryStream();
-                    StreamWriter writer = new StreamWriter(memoryStream, Encoding.UTF8);
-                    foreach (var row in datas)
-                    {
-                        writer.WriteLine(
-                           $"{row.MANIFEST_NO}\t{row.SUB_SUPP_CD}\t{row.SUB_SUPP_PLANT}\t{row.SHIPPING_DOCK}\t{row.COMPANY_CD}\t" +
-                           $"{row.RCV_PLANT_CD}\t{row.DOCK_CD}\t{row.ORDER_NO}\t{row.CAR_FAMILY_CD}\t{row.PART_NO}\t" + /*10*/
-
-                           $"{row.KANBAN_PRINT_ADDRESS}\t{row.ORDER_TYPE}\t{row.ORDER_RELEASE_DT}\t{row.KANBAN_NO}\t{row.QTY_PER_CONTAINER}\t" +
-                           $"{row.ORDER_QTY}\t{row.ORDER_PLAN_QTY_LOT}\t{row.BUILD_OUT_FLAG}\t{row.BUILD_OUT_QTY}\t{row.AICO_CEPT_FLAG}\t" + /*20*/
-
-                           $"{row.SUB_SUPP_NAME}\t{row.PART_NAME}\t{row.ORDER_MODE}\t{row.SHIPPING_DT}\t{row.ARRIVAL_DT}\t" +
-                           $"{row.P_LANE_CD}\t{row.P_LANE_SEQ}\t{row.P_LANE_DT}\t{row.SUB_ROUTE_CD}\t{row.SUB_ROUTE_SEQ}\t" + /*30*/
-
-                           $"{row.SUB_ROUTE_DT}\t{row.FST_X_DOC_CD}\t{row.FST_X_PLANT_CD}\t{row.FST_X_SHIPPING_DOCK_CD}\t{row.FST_X_DOCK_ARRIVAL_D}\t" +
-                           $"{row.FST_X_DOCK_DEPART_DT}\t{row.FST_X_DOCK_ROUTE_GRP_CD}\t{row.FST_X_DOCK_SEQ_NO}\t{row.FST_X_ROUTE_DT}\t{row.SND_X_DOC_CD}\t" + /*40*/
-
-                           $"{row.SND_X_PLANT_CD}\t{row.SND_X_SHIPPING_DOCK_CD}\t{row.SND_X_DOCK_ARRIVAL_DT}\t{row.SND_X_DOCK_DEPART_DT}\t{row.SND_X_DOCK_ROUTE_GRP_CD}\t" +
-                           $"{row.SND_X_DOCK_SEQ_NO}\t{row.TRD_X_DOC_CD}\t{row.TRD_X_PLANT_CD}\t{row.TRD_X_SHIPPING_DOCK_CD}\t{row.TRD_X_DOCK_ARRIVAL_DT}\t" + /*50*/
-
-                           $"{row.TRD_X_DOCK_DEPART_DT}\t{row.TRD_X_DOCK_ROUTE_GRP_CD}\t{row.TRD_X_DOCK_SEQ_NO}\t{row.TRD_X_ROUTE_DT}\t{row.MANIFEST_PRINT_POINT_CD}\t" +
-                           $"{row.MANIFEST_PRINT_DATE_PLANT}\t{row.MANIFEST_PRINT_DATE_LOCAL}\t{row.KANBAN_PRINT_POINT_CD}\t{row.KANBAN_PRINT_DATE_PLANT}\t{row.KANBAN_PRINT_DATE_LOCAL}\t" + /*60*/
-
-                           $"{row.CONVEYANCE_ROUTE}\t{row.FERRY_PORT_ARRIVAL_DT}\t{row.PRINT_FLAG}\t{row.PRINT_DT}\t{row.RECEIVE_FLAG}\t" +
-                           $"{row.RECEIVE_DT}\t{row.USAGE_FLAG}\t{row.USAGE_DT}\t{row.DELETION_FLAG}\t{row.DELETION_DT}\t" + /*70*/
-
-                           $"{row.DROP_STATUS_FLAG}\t{row.DROP_STATUS_DT}\t{row.RECEIVED_QTY}\t{row.SAP_FLAG}\t{row.SAP_DT}\t" +
-                           $"{row.TOTAL_PAG}\t{row.EKBS_FLAG}\t{row.EKBS_DT}\t{row.PAT_DP_FLAG}\t{row.PAT_PL_FLAG}\t" + /*80*/
-
-                           $"{row.RECEIVE_PLANT_NAME}\t{row.PACKAGE_TYPE}\t{row.SUPPLIER_INFO1}\t{row.SUPPLIER_INFO2}\t{row.SUPPLIER_INFO3}\t" +
-                           $"{row.PRINT_CD}\t{row.IMPORTER_INFO1}\t{row.IMPORTER_INFO2}\t{row.IMPORTER_INFO3}\t{row.IMPORTER_INFO4}\t" + /*90*/
-
-                           $"{row.PART_BARCODE}\t{row.MOD_DST_CD}\t{row.CASE_NO}\t{row.PLN_PCK_DT}\t{row.BOX_NO}\t" +
-                           $"{row.CONT_SNO}\t{row.PROCESS_TYPE}\t{row.REMARK}\t{row.SUPPLIER_CD}\t{row.SUPPLIER_PLANT_CD}\t" + /*100*/
-
-                           $"{row.SHIP_TO_PARTY}\t{row.ADM_ORDER_TYPE}\t{row.MANIFEST_ITEM_NO}");
-                           
-                    }
-
-                    writer.Flush(); // Flush the writer to ensure all data is written to the streamusing block disposes the StreamWriter and implicitly the MemoryStream
-
-                    // Reset the position of the MemoryStream to the beginning
-                    memoryStream.Position = 0;
-
-                    // Convert the MemoryStream to byte array
-                    byte[] dataArr = memoryStream.ToArray();
-
-                    // Example path to the shared folder on the server
-                    string serverFolderPath = @"D:\FUJITSU"; // Replace with your server and shared folder path
-
-                    // Save the data to a file in the shared folder
-                    string fileName = "data.txt"; // Specify the file name
-                    string filePath = Path.Combine(serverFolderPath, fileName);
-                    File.WriteAllBytes(filePath, dataArr);
-
-                    Console.WriteLine("Data saved to: " + filePath);
-
-                    // Dispose the MemoryStream when you're done with it
-                    memoryStream.Dispose();
-                    writer.Dispose();
-                }
             }
             catch (Exception ex)
             {
@@ -295,87 +113,176 @@ namespace NSPJob.Job
         }
 
 
-        public IEnumerable<DataTable> GetData(string sql, string table, string[] columns)
+        private long DoProcessTxt(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName)
         {
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"get data NSP to TB_S_ORDER_PART_TO_ADM" }, "Get Data NSP", UserId);
 
-            bool firstLineOfChunk = true;
-            int chunkRowCount = 0;
-            DataTable chunkDataTable = null;
+            IDbCommand command = sqlConnection.CreateCommand();
 
-            using (IDbConnection connection = new OracleConnection(_configuration.GetConnectionString("DPV")))
+            command.Transaction = sqlTransaction;
+
+            command.CommandText = "SP_OD02_SEND_ORDER_PART_TO_ADM_BATCH_PROCESS";
+            command.CommandType = CommandType.StoredProcedure;
+
+            IDbDataParameter parameter = command.CreateParameter();
+            parameter.ParameterName = "@PROCESS_ID";
+            parameter.Value = processId;
+            command.Parameters.Add(parameter);
+
+            var fileLength = (long)0;
+            MemoryStream memoryStreamTxt = new MemoryStream();
+            using (IDataReader reader = command.ExecuteReader())
             {
-                connection.Open();
-                try
-                {
-                    var data = connection.Query(sql, buffered: false);
-                    foreach (var row in data)
-                    {
-                        IDictionary<string, object> rowDict = (IDictionary<string, object>)row;
-                        /*foreach (var kv in rowDict)
-                        {
-                            Console.WriteLine($"{kv.Key}: {kv.Value}");
-                        }
-                        Console.WriteLine(rowDict.ToString());
-                        break;*/
-                        if (firstLineOfChunk)
-                        {
-                            firstLineOfChunk = false;
-                            chunkDataTable = CreateEmptyDataTable(columns, table);
-                        }
-                        AddRow(chunkDataTable, columns, row);
-                        chunkRowCount++;
+                StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
 
-                        if (chunkRowCount == _chunkRowLimit)
+                if (reader.Read())
+                {
+                    reader.Close();
+
+                    using (IDataReader readerAgain = command.ExecuteReader())
+                    {
+                        while (readerAgain.Read())
                         {
-                            firstLineOfChunk = true;
-                            chunkRowCount = 0;
-                            yield return chunkDataTable;
-                            chunkDataTable = null;
+                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
+                            writer.WriteLine(data);
                         }
                     }
-                    Console.WriteLine(data);
 
+                    writer.Flush();
+                    fileLength = memoryStreamTxt.Length;
                 }
-                finally
+                else
                 {
-                    connection.Close();
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .txt", UserId);
+                    ErrorFlag++;
                 }
             }
 
-            //return last set of data which less then chunk size
-            if (null != chunkDataTable)
-                yield return chunkDataTable;
-        }
-        private DataTable CreateEmptyDataTable(string[] columnList, string table)
-        {
-
-            var dataTable = new DataTable(table);
-            dataTable.Columns.AddRange(columnList.Select(v => new DataColumn(v)).ToArray());
-            return dataTable;
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"send file .txt via ftp" }, "Send file via ftp", UserId);
+            string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName + ".txt");
+            UploadFileToFTPAsync(mInterface, tempFilePath, fileName + ".txt", UserId, processId, context);
+            return fileLength;
         }
 
-        private void AddRow(DataTable dataTable, string[] columnList, IDictionary<string, object> data)
+        private void DoProcessCTF(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName, long fileLength)
         {
-            DataRow newRow = dataTable.NewRow();
-            for (int columnIndex = 0; columnIndex < columnList.Length; columnIndex++)
+            IDbCommand command2 = sqlConnection.CreateCommand();
+
+            command2.Transaction = sqlTransaction;
+            command2.CommandText = "SP_OD02_SEND_ORDER_PART_NSP_TO_ADM_BATCH_GENERATE_CTF";
+            command2.CommandType = CommandType.StoredProcedure;
+
+            IDbDataParameter parameter1 = command2.CreateParameter();
+            parameter1.ParameterName = "@ri_n_process_id";
+            parameter1.Value = processId;
+            command2.Parameters.Add(parameter1);
+
+            IDbDataParameter parameter2 = command2.CreateParameter();
+            parameter2.ParameterName = "@ri_v_user_id";
+            parameter2.Value = "SYSTEM";
+            command2.Parameters.Add(parameter2);
+
+            IDbDataParameter parameter3 = command2.CreateParameter();
+            parameter3.ParameterName = "@l_v_file_size";
+            parameter3.Value = fileLength;
+            command2.Parameters.Add(parameter3);
+            MemoryStream memoryStreamCtf = new MemoryStream();
+            using (IDataReader reader = command2.ExecuteReader())
             {
-                newRow[columnList[columnIndex]] = data[columnList[columnIndex]];
-            }
-            dataTable.Rows.Add(newRow);
-        }
-
-        public void WriteChunkData(SqlConnection connection, SqlTransaction transaction, DataTable table, string distinationTable, IList<KeyValuePair<string, string>> mapList)
-        {
-            using (var bulkCopy = new SqlBulkCopy(connection, SqlBulkCopyOptions.Default, transaction))
-            {
-                bulkCopy.BatchSize = _chunkRowLimit;
-                bulkCopy.BulkCopyTimeout = 0;//unlimited
-                bulkCopy.DestinationTableName = distinationTable;
-                foreach (KeyValuePair<string, string> map in mapList)
+                StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .CTF save to memory" }, "Generate .CTF", UserId);
+                if (reader.Read())
                 {
-                    bulkCopy.ColumnMappings.Add(map.Key, map.Value);
+                    reader.Close();
+
+                    using (IDataReader readerAgain = command2.ExecuteReader())
+                    {
+                        while (readerAgain.Read())
+                        {
+                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
+                            writer.WriteLine(data);
+                        }
+                    }
+
+                    writer.Flush();
                 }
-                bulkCopy.WriteToServer(table, DataRowState.Added);
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .CFT", UserId);
+                    ErrorFlag++;
+                }
+            }
+
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Send file .CTF via ftp" }, "Send file via ftp", UserId);
+            string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
+            UploadFileToFTPAsync(mInterface, tempFilePathCtf, fileName + ".CTF", UserId, processId, context);
+
+            if (ErrorFlag == 0)
+            {
+
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+            }
+            else
+            {
+
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+            }
+        }
+
+        static string WriteMemoryStreamToTempFile(MemoryStream memoryStream, string fileName)
+        {
+            try
+            {
+                // Generate a unique file name
+                string tempFilePath = Path.Combine(Path.GetTempPath(), fileName + ".txt");
+
+                // Write MemoryStream contents to the temporary file
+                using (FileStream fileStream = new FileStream(tempFilePath, FileMode.Create, FileAccess.Write))
+                {
+                    memoryStream.WriteTo(fileStream);
+                }
+
+                return tempFilePath;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                return null;
+            }
+        }
+
+        void UploadFileToFTPAsync(MInterface mInterface, string tempFilePath, string fileName, string userId, int processId, PerformContext context)
+        {
+            // Generate a unique file name
+            using (FtpClient client = new FtpClient(mInterface.FTP, mInterface.USERNAME_FTP, mInterface.PASSWORD_FTP))
+            {
+                // Connect to the FTP server
+                client.Connect();
+
+                // Ensure the destination folder exists
+                if (!client.DirectoryExists(mInterface.PATH_SUCCES_FTP))
+                {
+                    client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
+                }
+
+                // Upload the file to the FTP server
+                client.UploadFile(tempFilePath, mInterface.PATH_SUCCES_FTP + fileName);
+
+                if (client.FileExists(mInterface.PATH_SUCCES_FTP + fileName))
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Move file to Archive Folder" }, "Send file via ftp", userId);
+                }
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error Move file to Archive Folder" }, "Send file via ftp", UserId);
+                    ErrorFlag++;
+                }
+
+                // Delete the temporary file
+                File.Delete(tempFilePath);
             }
         }
     }
