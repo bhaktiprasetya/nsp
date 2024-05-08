@@ -291,7 +291,7 @@
     <Compile Include="Controllers\Common\LogMonitoringController.cs" />
     <Compile Include="Controllers\Common\MaterialLookupController.cs" />
     <Compile Include="Controllers\Common\MessageController.cs" />
-	<Compile Include="Controllers\Master\SubSupplierMaintenanceController.cs" />
+    <Compile Include="Controllers\Master\SubSupplierMaintenanceController.cs" />
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrinting.cs" />
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrintingRepository.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cs" />
@@ -301,8 +301,8 @@
     <Compile Include="Models\Common\AjaxResult.cs" />
     <Compile Include="Models\Common\BaseResult.cs" />
     <Compile Include="Models\Common\ComboboxModel.cs" />
-	<Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenance.cs" />
-	<Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenanceRepository.cs" />
+    <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenance.cs" />
+    <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenanceRepository.cs" />
     <Compile Include="Controllers\Common\LookupController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
@@ -423,10 +423,10 @@
     <Content Include="SQL\Ordering\ServicePartOrder\DownloadTxt.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchHeaderCheck.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchHeader.sql" />
-	<Content Include="SQL\Master\SubSupplierMaintenance\Delete.sql" />
-	<Content Include="SQL\Master\SubSupplierMaintenance\SaveAdd.sql" />
-	<Content Include="SQL\Master\SubSupplierMaintenance\SaveEdit.sql" />
-	<Content Include="SQL\Master\SubSupplierMaintenance\Search.sql" />
+    <Content Include="SQL\Master\SubSupplierMaintenance\Delete.sql" />
+    <Content Include="SQL\Master\SubSupplierMaintenance\SaveAdd.sql" />
+    <Content Include="SQL\Master\SubSupplierMaintenance\SaveEdit.sql" />
+    <Content Include="SQL\Master\SubSupplierMaintenance\Search.sql" />
     <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder.txt" />
     <Content Include="Views\Common\SystemMasterMaintenance\SystemMasterMaintenance.cshtml" />
     <Content Include="Views\Common\SystemMasterMaintenance\_SystemMasterMaintenanceGrid.cshtml" />
@@ -443,9 +443,9 @@
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\_DeliveryNoteASNInquiryGrid.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\_DeliveryNoteASNInquirySearch.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cshtml" />
-	<Content Include="Views\Master\SubSupplierMaintenance\SubSupplierMaintenance.cshtml" />
-	<Content Include="Views\Master\SubSupplierMaintenance\_SubSupplierMaintenanceGrid.cshtml" />
-	<Content Include="Views\Master\SubSupplierMaintenance\_SubSupplierMaintenanceSearch.cshtml" />
+    <Content Include="Views\Master\SubSupplierMaintenance\SubSupplierMaintenance.cshtml" />
+    <Content Include="Views\Master\SubSupplierMaintenance\_SubSupplierMaintenanceGrid.cshtml" />
+    <Content Include="Views\Master\SubSupplierMaintenance\_SubSupplierMaintenanceSearch.cshtml" />
     <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Header.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -461,7 +461,7 @@
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestGrid.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreationSubmanifest.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestSearch.cshtml" />
-    <Content Include="Templates\Upload\ASN\SubManifest_UploadTemplate.xlsx" />
+    <Content Include="Templates\Upload\ASN\Submanifest %28ASN%29 Template.xlsx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />
