@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [dbo].[SP_ASN04_SubManifest_Upload]
+﻿CREATE PROCEDURE [dbo].[SP_ASN04_SubManifest_Upload]
 	@PROCESS_ID bigint = 2,
 	@USER_ID VARCHAR(20) = 'SYSTEM',
 	@ERR_FLAG VARCHAR(1) = '0' OUTPUT,
@@ -133,8 +132,8 @@ BEGIN
 		*/
 
 		EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
-		SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','format checking')
-		EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Format Check', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
+		SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','length and format data checking')
+		EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Length and format data checking', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
 
 		DROP TABLE IF EXISTS ##TMPFormatChecking
 		SELECT * INTO ##TMPFormatChecking
@@ -298,8 +297,8 @@ BEGIN
 		*/
 
 		EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
-		SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','business checking')
-		EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Business Checking', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
+		SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','do business validation data checking')
+		EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Do business validation data checking', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
 
 		UPDATE A
 		SET PO_NO = COALESCE(B.PO_NO,''), PART_NAME = C.PART_NAME, ORDER_TYPE = B.ORDER_TYPE, REMAIN_QTY = c.REMAIN_QTY
