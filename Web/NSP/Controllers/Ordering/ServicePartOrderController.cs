@@ -312,7 +312,7 @@ namespace NSP.Controllers.Ordering
                 IDictionary<string, object> reportParameters = new Dictionary<string, object>
                 {
                     { "MANIFESTNO", ManifestNo },
-                    { "PONO", poNumber }
+                    { "PONO", poNumber } 
                 };
 
                 ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/Kanban.trdp"), "Sp_OD06_GenerateKanbanReport", null, reportParameters);
