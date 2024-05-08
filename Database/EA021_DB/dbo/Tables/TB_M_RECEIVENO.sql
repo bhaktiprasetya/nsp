@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[TB_M_RECEIVENO] (
+    [YEAR]   INT NULL,
+    [MONTH]  INT NULL,
+    [DAY]    INT NULL,
+    [SEQ_NO] INT NULL
+);
+
