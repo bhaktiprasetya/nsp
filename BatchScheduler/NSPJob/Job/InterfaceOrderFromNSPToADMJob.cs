@@ -93,8 +93,30 @@ namespace NSPJob.Job
 
                 Log.Info(context, "Process Id : " + processId.ToString());
                 long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName);
+                
                 DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
 
+                if (ErrorFlag == 0)
+                {
+                    string sqlUpdate = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderPartFromNSPToADM/UpdateFlagPRADOM.sql"));
+                    SqlCommand command = new SqlCommand(
+                                sqlUpdate, sqlConnection);
+                    command.Transaction = sqlTransaction;
+                    command.ExecuteNonQuery();
+
+                    sqlTransaction.Commit();
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Update Success Send Flag" }, "Update Success Send Flag", UserId);
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                }
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Update Success Send Flag" }, "Update Success Send Flag", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                }
             }
             catch (Exception ex)
             {
@@ -160,8 +182,18 @@ namespace NSPJob.Job
             }
 
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"send file .txt via ftp" }, "Send file via ftp", UserId);
-            string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName + ".txt");
-            UploadFileToFTPAsync(mInterface, tempFilePath, fileName + ".txt", UserId, processId, context);
+
+            if (ErrorFlag == 0)
+            {
+                string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName + ".txt");
+                UploadFileToFTPAsync(mInterface, tempFilePath, fileName + ".txt", UserId, processId, context);
+            }
+            else
+            {
+                ErrorFlag++;
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+            }
+
             return fileLength;
         }
 
@@ -215,20 +247,17 @@ namespace NSPJob.Job
             }
 
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Send file .CTF via ftp" }, "Send file via ftp", UserId);
-            string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
-            UploadFileToFTPAsync(mInterface, tempFilePathCtf, fileName + ".CTF", UserId, processId, context);
+
 
             if (ErrorFlag == 0)
             {
-
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
-                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
+                UploadFileToFTPAsync(mInterface, tempFilePathCtf, fileName + ".CTF", UserId, processId, context);
             }
             else
             {
-
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
-                DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                ErrorFlag++;
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
             }
         }
 
