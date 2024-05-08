@@ -379,6 +379,8 @@ namespace NSP.Controllers.ASN
                 {
                     param.COMPANY_CD = Company;
                 }
+             
+               
 
                 bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
                 if (IsvalidSupplier == false)

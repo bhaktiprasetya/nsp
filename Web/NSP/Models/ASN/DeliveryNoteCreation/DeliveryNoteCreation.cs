@@ -47,6 +47,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string PO_DATE_SRC { get; set; }
         public string DOCK_CD_SRC { get; set; }
         public string MANIFEST_NO { get; set; }
+        public string WHERE { get; set; }
     }
 
     public class DeliveryNoteCreationSubmanifest : BaseModel
