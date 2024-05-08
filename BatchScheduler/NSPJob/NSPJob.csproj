@@ -54,6 +54,9 @@
     <None Update="Sql\InterfaceOrderFromSurrToNSP\InsertPODomestic.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\InterfaceOrderPartFromNSPToADM\GetMasterInterface.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\CreateProcurementControlTempTable.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
