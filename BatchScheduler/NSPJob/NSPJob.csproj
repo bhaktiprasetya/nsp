@@ -30,6 +30,9 @@
     <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\InsertDVP.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>	
+    <None Update="Sql\InterfaceOrderFromSurrToADM\UpdateFlagDOM.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>	
     <None Update="Sql\InterfaceOrderFromSurrToNSP\CreateKanbanFileTempTable.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	</None>

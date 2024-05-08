@@ -1,0 +1,24 @@
+﻿CREATE TABLE [dbo].[TB_S_ORDER_TO_ADM] (
+    [RCV_NO]         VARCHAR (11)  NULL,
+    [INVOICE_NO]     VARCHAR (10)  NULL,
+    [CASE_NO]        INT           NULL,
+    [PO_TAM]         VARCHAR (16)  NULL,
+    [PO_TMMIN]       VARCHAR (16)  NULL,
+    [SUPPLIER_TAM]   VARCHAR (10)  NULL,
+    [SUPPLIER_TMMIN] VARCHAR (10)  NULL,
+    [PART_NO]        VARCHAR (20)  NULL,
+    [MATERIAL_DESC]  VARCHAR (10)  NULL,
+    [UNLOADING_DT]   DATETIME      NULL,
+    [BINING_DT]      DATETIME      NULL,
+    [UNLOADING_QTY]  INT           NULL,
+    [BINING_QTY]     INT           NULL,
+    [CREATED_BY]     VARCHAR (50)  NULL,
+    [CREATED_DT]     DATETIME      NULL,
+    [CHANGED_BY]     VARCHAR (50)  NULL,
+    [CHANGED_DT]     DATETIME      NULL,
+    [PROCESS_ID]     BIGINT        NULL,
+    [VALIDATION_STS] VARCHAR (50)  NULL,
+    [SEND_ADM_STS]   VARCHAR (50)  NULL,
+    [ERROR_MSG]      VARCHAR (MAX) NULL
+);
+

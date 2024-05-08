@@ -86,7 +86,7 @@ namespace NSP.Controllers.ASN
 
         public ActionResult DownloadTemplate(string type)
         {
-            String templateName = "SubManifest_UploadTemplate.xlsx";
+            String templateName = "Submanifest (ASN) Template.xlsx";
             string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/ASN"), templateName);
             if (!System.IO.File.Exists(fullName))
             {
