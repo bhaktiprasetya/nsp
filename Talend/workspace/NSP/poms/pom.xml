@@ -11,6 +11,8 @@
   <modules>
     <module>code/routines</module>
     <module>jobs/process/NSP/nsp_pm02_nsppartlisttospex_0.1</module>
+    <module>jobs/process/demo/onboardingdemojob_0.1</module>
+    <module>jobs/process/NSP/nsp_testjob_0.1</module>
   </modules>
   <properties>
     <talend.project.name>NSP</talend.project.name>
