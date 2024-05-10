@@ -28,6 +28,7 @@
     <script type="text/javascript">
         var deliveryDate = "";
         var route = "";
+        var hideBtn = 0;
 
         $(document).ready(function () {
             $.crud.doInitElement();
@@ -36,6 +37,7 @@
             $("#btnDeleteASN").hide();
             $("#btnSubmitASN").hide();
 
+            console.log(hideBtn);
 
             doSearch(1);
 
