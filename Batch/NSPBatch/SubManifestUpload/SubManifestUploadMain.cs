@@ -1,15 +1,19 @@
 ﻿using Common.STD.Base;
 using Common.STD.Util;
 using IBatisNet.Common.Logging;
+using IBatisNet.DataMapper.Configuration.Statements;
 using Microsoft.VisualBasic.Logging;
+using NPOI.POIFS.Crypt.Dsig;
 using NSPBatch.Common.Upload;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static NPOI.HSSF.Util.HSSFColor;
 
 namespace NSPBatch.SubManifestUpload
 {
@@ -36,6 +40,7 @@ namespace NSPBatch.SubManifestUpload
 
                 using (FileStream fs = File.Open(filePath, FileMode.Open))
                 {
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Read data and insert into temporary table" }, "Read data and insert into temporary table", userId);
                     XlsxUploadProcessor xlsx = new XlsxUploadProcessor("SubManifestUpload", processId, userId);
                     xlsx.Upload(fs);
                 }

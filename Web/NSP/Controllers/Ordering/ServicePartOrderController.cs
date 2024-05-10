@@ -321,7 +321,7 @@ namespace NSP.Controllers.Ordering
                 RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
 
                 if (result.DocumentBytes == null) {
-                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "Kanban Report not found" }));
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "Detail data PO_NO and MANIFEST_NO not found" }));
                 }
 
                 using (var writer = new StreamWriter(modifiedStream, Encoding.UTF8, 1024, true))
