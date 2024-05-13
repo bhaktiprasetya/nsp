@@ -39,13 +39,13 @@
 	<None Update="Sql\InterfaceMasterSupplierFromSurroundingToNSPJob\UpdateOrInsertMasterSupplier.sql">
 		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	</None>
-    <None Update="Sql\InterfaceOrderFromSurrToADM\UpdateFlagDOM.sql">
+    <None Update="Sql\InterfaceGRFromNSPToADM\UpdateFlagDOM.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>	
     <None Update="Sql\InterfaceOrderFromSurrToNSP\CreateKanbanFileTempTable.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	</None>
-    <None Update="Sql\InterfaceOrderFromSurrToADM\GetMasterInterface.sql">
+    <None Update="Sql\InterfaceGRFromNSPToADM\GetMasterInterface.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Sql\InterfaceOrderFromSurrToNSP\CreateKanbanFileTempTable.sql">

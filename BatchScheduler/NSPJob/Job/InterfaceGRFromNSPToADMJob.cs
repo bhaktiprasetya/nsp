@@ -87,7 +87,7 @@ namespace NSPJob.Job
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface Order from Surrounding to ADM" }, "Start Log", UserId);
 
-                string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToADM/GetMasterInterface.sql"));
+                string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetMasterInterface.sql"));
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
                 var fileName = mInterface.FILE_ID.Substring(0, Math.Min(mInterface.FILE_ID.Length, 8)) + DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
 
@@ -102,7 +102,7 @@ namespace NSPJob.Job
 
                 if (ErrorFlag == 0)
                 {
-                    string sqlUpdate = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToADM/UpdateFlagDOM.sql"));
+                    string sqlUpdate = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/UpdateFlagDOM.sql"));
                     SqlCommand command = new SqlCommand(
                                 sqlUpdate, sqlConnection);
                     command.Transaction = sqlTransaction;
