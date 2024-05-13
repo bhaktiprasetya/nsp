@@ -2,48 +2,70 @@
 @using NSP.Controllers;
 
 @*<style>
-    #BtnUpload {
-        display: none; /* Hide the input element */
-    }
-</style>*@
+        #BtnUpload {
+            display: none; /* Hide the input element */
+        }
+    </style>*@
 
 <form role="form" class="form-horizontal _criteria" id="buttonForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
 
     <div class="card-body">
         <div class="row">
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-3 control-label">Upload</label>
-                    <div class="input-group col-8 col-sm-8 col-md-8">
+                    <label class="col-3 col-sm-3 col-md-3 ">Upload</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
                         <input type="text" class="form-control _search" id="lblFileName" data-name="file" tabindex="8" maxlength="10" readonly />
-                        <input type="file" class="form-control-file" id="fileInput" tabindex="9"  style="display:none;">
-                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:browse()" tabindex="10">Browse</button>
-                        <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
-                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:doUpload()" tabindex="11">Upload</button>
-                        <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label "></label>
+
+                    <div class="input-group  col-3 col-sm-3 col-md-3">
+                        <a href="#" onclick="javascript:downloadTemplate()" style="margin: auto;">Download Template</a>
                     </div>
                 </div>
             </div>
-        </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                <div class="form-group row">
 
+                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:browse()" tabindex="10">Browse</button>
+                    <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:doUpload()" tabindex="11">Upload</button>
+                    <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label "></label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                    
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label "></label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9" style="max-height: 26px;">
+                        
+                    </div>
+                </div>
+            </div>
+
+        </div>
         <div class="row">
-            <div class="col-6 col-sm-6 col-md-6 col-lg-6" style="margin-top: 5px;">
-                <div class="input-group col-6 col-sm-6 col-md-6 col-lg-6" style="text-align : right">
-                    <a href="#" onclick="javascript:downloadTemplate()" style="margin: auto;">Download Template</a>
-                </div>
+            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;">
+                
             </div>
-            <div class="col-6 col-sm-6 col-md-6 col-lg-6 text-right">
-                <div class="form-group-sm">
-
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:AddNewManifest()" tabindex="6">Add</button>
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:doDeleteAllGrid()" tabindex="6">Delete</button>
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:ConfirmSubmit()" tabindex="6">Submit</button>
-
-                </div>
-            </div>
+          
         </div>
-        
     </div>
+
+    <input type="file" class="form-control-file" id="fileInput" tabindex="9" style="display:none;">
 </form>
 <script type="text/javascript">
 

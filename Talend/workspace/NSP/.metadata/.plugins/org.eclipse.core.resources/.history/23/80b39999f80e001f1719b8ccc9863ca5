@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:TalendProperties="http://www.talend.org/properties">
+  <TalendProperties:Property xmi:id="_OAgloQXMEe-_a-BwvQrW7w" id="_x4b4gA2eEe-soJXE1cqGgg" label="NSP_INV05_SPEXToSurrounding" version="0.1" statusCode="" item="_OAglowXMEe-_a-BwvQrW7w" displayName="NSP_INV05_SPEXToSurrounding">
+    <author href="../../talend.project#_XWCPIAEtEe-SAsAe8DVeog"/>
+    <additionalProperties xmi:id="_OArkwAXMEe-_a-BwvQrW7w" key="created_product_fullname" value="Talend Open Studio for Big Data"/>
+    <additionalProperties xmi:id="_OArkwQXMEe-_a-BwvQrW7w" key="created_product_version" value="7.3.1.20200219_1130"/>
+    <additionalProperties xmi:id="_OArkwgXMEe-_a-BwvQrW7w" key="created_date" value="2024-05-09T07:55:07.638+0700"/>
+    <additionalProperties xmi:id="_OArkwwXMEe-_a-BwvQrW7w" key="modified_product_fullname" value="Talend Open Studio for Big Data"/>
+    <additionalProperties xmi:id="_OArkxAXMEe-_a-BwvQrW7w" key="modified_product_version" value="7.3.1.20200219_1130"/>
+    <additionalProperties xmi:id="_OArkxQXMEe-_a-BwvQrW7w" key="modified_date" value="2024-05-11T01:05:38.867+0700"/>
+    <additionalProperties xmi:id="_9rpSwQ2cEe-soJXE1cqGgg" key="import_product_fullname" value="Talend Open Studio for Big Data"/>
+    <additionalProperties xmi:id="_9rpSwg2cEe-soJXE1cqGgg" key="import_product_version" value="7.3.1.20200219_1130"/>
+    <additionalProperties xmi:id="_9rpSww2cEe-soJXE1cqGgg" key="import_date" value="2024-05-10T20:38:40.482+0700"/>
+  </TalendProperties:Property>
+  <TalendProperties:ItemState xmi:id="_x5LfYA2eEe-soJXE1cqGgg" path="NSP" locked="true" lockDate="2024-05-10T20:41:55.371+0700">
+    <locker href="../../talend.project#_XWCPIAEtEe-SAsAe8DVeog"/>
+  </TalendProperties:ItemState>
+  <TalendProperties:ProcessItem xmi:id="_OAglowXMEe-_a-BwvQrW7w" property="_OAgloQXMEe-_a-BwvQrW7w" state="_x5LfYA2eEe-soJXE1cqGgg">
+    <process href="NSP_INV05_SPEXToSurrounding_0.1.item#/"/>
+  </TalendProperties:ProcessItem>
+</xmi:XMI>

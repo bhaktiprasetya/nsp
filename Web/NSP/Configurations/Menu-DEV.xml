@@ -5,7 +5,7 @@
 		</menu-item>
 	</menu-item>
 	<menu-item Id="ASN" Enabled="True" Visible="True" Url="#" Text="ASN" Description="ASN" Glyph="cubes">
-		<menu-item Id="DeliveryNoteCreation" Enabled="True" Visible="True" Url="ASN/DeliveryNoteCreation" Text="Delivery Note / ASN Creation" Description="Delivery Note/ ASN Creation" Glyph="file">
+		<menu-item Id="DeliveryNoteCreation" Enabled="True" Visible="True" Url="ASN/DeliveryNoteCreation" Text="ASN Creation" Description="ASN Creation" Glyph="file">
 		</menu-item>
 		<menu-item Id="CaseLabelPrinting" Enabled="True" Visible="True" Url="ASN/CaseLabelPrinting" Text="Case Label Printing" Description="Case Label Printing" Glyph="file">
 		</menu-item>

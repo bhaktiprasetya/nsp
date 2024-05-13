@@ -28,8 +28,39 @@
     .text-center {
         word-wrap: break-word;
     }
-</style>
 
+
+    .grid-checkbox {
+        display: none;
+    }
+</style>
+<div class="row">
+    <div class="col-12 col-sm-6 col-md-6">
+
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 text-right">
+        <div class="form-group-sm">
+
+            <button type="button" id="addASN" class="btn btn-primary btn-std" onclick="javascript:AddNewManifest()" tabindex="6">Add</button>
+
+            @if (DNCData.Count > 0)
+            {
+                <button type="button" id="btnDeleteASN" class="btn btn-danger btn-std" onclick="javascript:doDeleteAllGrid()" tabindex="6">Delete</button>
+
+
+                <button type="button" id="btnSubmitASN" class="btn btn-secondary btn-std" onclick="javascript:ConfirmSubmit()" tabindex="6">Submit</button>
+            }
+            else
+            {
+                <button type="button" id="btnSubmitdis" class="btn btn-danger btn-std" tabindex="6" disabled >Delete</button>
+
+                <button type="button" id="btnSubmitdis" class="btn btn-secondary btn-std" tabindex="6" disabled >Submit</button>
+            }
+
+        </div>
+    </div>
+</div>
 <div class="row" style="margin-top:10px">
     <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
         <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
@@ -73,27 +104,27 @@
                         <td style="width: 100px" class="text-center" id="row_col_2">
                             <div class="input-group">
                                 <div class="input-group">
-                                    <input type="text" class="form-control _edit mandatory" id="txtManifestNo" data-name="MANIFEST_NO" maxlength="50"  data-enabled="EDIT" data-mandatory="EDIT" readonly/>
+                                    <input type="text" class="form-control _edit mandatory" id="txtManifestNo" data-name="MANIFEST_NO" maxlength="50" data-enabled="EDIT" data-mandatory="EDIT" readonly />
                                 </div>
                             </div>
                         </td>
                         <td style="width: 100px" class="text-center" id="row_col_3">
                             <div class="input-group">
                                 <div class="input-group">
-                                    <input type="text" class="form-control _edit mandatory" id="txtItemNo" data-name="MANIFEST_ITEM"  maxlength="50" data-enabled="EDIT" data-mandatory="EDIT" readonly/>
+                                    <input type="text" class="form-control _edit mandatory" id="txtItemNo" data-name="MANIFEST_ITEM" maxlength="50" data-enabled="EDIT" data-mandatory="EDIT" readonly />
                                 </div>
                             </div>
                         </td>
 
                         <td style="width: 75px " id="row_col_6">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtPoNo" data-name="PO_NO"  data-enabled="EDIT" data-mandatory="EDIT" readonly/>
+                                <input type="text" class="form-control _edit mandatory" id="txtPoNo" data-name="PO_NO" data-enabled="EDIT" data-mandatory="EDIT" readonly />
                             </div>
                         </td>
 
                         <td style="width: 75px" id="row_col_9">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtOrderType" data-name="ORDER_TYPE"  data-enabled="EDIT" readonly/>
+                                <input type="text" class="form-control _edit mandatory" id="txtOrderType" data-name="ORDER_TYPE" data-enabled="EDIT" readonly />
                             </div>
                         </td>
 
@@ -143,12 +174,12 @@
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtDeliveryQty" data-name="DELIVERY_QTY" data-enabled="EDIT" data-mandatory="EDIT"/>
+                                <input type="text" class="form-control _edit mandatory" id="txtDeliveryQty" data-name="DELIVERY_QTY" data-enabled="EDIT" data-mandatory="EDIT" />
                             </div>
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtDeliveryDate" data-name="DELIVERY_DT" data-enabled="EDIT" data-mandatory="EDIT"/>
+                                <input type="text" class="form-control _edit mandatory" id="txtDeliveryDate" data-name="DELIVERY_DT" data-enabled="EDIT" data-mandatory="EDIT" />
                             </div>
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
@@ -170,12 +201,12 @@
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtRef1" data-name="SUPP_REFF_1" data-enabled="EDIT" data-mandatory="EDIT"/>
+                                <input type="text" class="form-control _edit mandatory" id="txtRef1" data-name="SUPP_REFF_1" data-enabled="EDIT" data-mandatory="EDIT" />
                             </div>
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtRef2" data-name="SUPP_REFF_2" data-enabled="EDIT" data-mandatory="EDIT"/>
+                                <input type="text" class="form-control _edit mandatory" id="txtRef2" data-name="SUPP_REFF_2" data-enabled="EDIT" data-mandatory="EDIT" />
                             </div>
                         </td>
 
@@ -321,6 +352,13 @@
         $("#tScrollHead").scrollLeft($("#tScrollBody").scrollLeft());
     });
 
+
+     if (@Json.Encode(DNCData) !== null) {
+
+        var DNCDataCount = @DNCData.Count;
+
+        console.log("DNCData count: " + DNCDataCount);
+    }
 
 
 </script>

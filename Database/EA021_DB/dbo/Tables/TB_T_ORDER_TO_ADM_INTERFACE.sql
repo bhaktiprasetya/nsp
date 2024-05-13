@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[TB_T_ORDER_TO_ADM_INTERFACE] (
+    [PROCESS_ID]  BIGINT        NOT NULL,
+    [FUNCTION_ID] VARCHAR (30)  NOT NULL,
+    [STAGE]       INT           NOT NULL,
+    [DATA]        VARCHAR (MAX) NULL
+);
+

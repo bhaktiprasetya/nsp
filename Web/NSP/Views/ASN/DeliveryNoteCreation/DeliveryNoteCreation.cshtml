@@ -28,10 +28,16 @@
     <script type="text/javascript">
         var deliveryDate = "";
         var route = "";
+        var hideBtn = 0;
 
         $(document).ready(function () {
             $.crud.doInitElement();
             $.crud.doInit();
+
+            $("#btnDeleteASN").hide();
+            $("#btnSubmitASN").hide();
+
+            console.log(hideBtn);
 
             doSearch(1);
 
@@ -56,6 +62,7 @@
 
                 });
             });
+
 
         })
 

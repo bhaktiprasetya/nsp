@@ -41,8 +41,8 @@
     "queue": "default"
   },
   {
-    "job-name": "Interface Order From Surrounding to ADM",
-    "job-type": "NSPJob.Job.InterfaceOrderFromSurrToADMJob, NSPJob",
+    "job-name": "Interface GR From NSP To ADM",
+    "job-type": "NSPJob.Job.InterfaceGRFromNSPToADMJob, NSPJob",
     "cron-expression": "0 0 0 31 2 0",
     "timezone": "SE Asia Standard Time",
     "queue": "default"
@@ -50,6 +50,20 @@
   {
     "job-name": "Interface Part Master from Surrounding to NSP",
     "job-type": "NSPJob.Job.InterfacePartMasterFromSurroundingToNSPJob, NSPJob",
+    "cron-expression": "0 0 0 31 2 0",
+    "timezone": "SE Asia Standard Time",
+    "queue": "default"
+  },
+  {
+    "job-name": "Interface Order from NSP to ADM",
+    "job-type": "NSPJob.Job.InterfaceOrderFromNSPToADMJob, NSPJob",
+    "cron-expression": "0 0 0 31 2 0",
+    "timezone": "SE Asia Standard Time",
+    "queue": "default"
+  },
+  {
+    "job-name": "Interface Master Supplier from Surrounding to NSP",
+    "job-type": "NSPJob.Job.InterfaceMasterSupplierFromSurroundingToNSPJob, NSPJob",
     "cron-expression": "0 0 0 31 2 0",
     "timezone": "SE Asia Standard Time",
     "queue": "default"

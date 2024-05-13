@@ -1,0 +1,318 @@
+﻿using Hangfire.RecurringJobExtensions;
+using Hangfire.Server;
+using NSPJob.Common;
+using NSPJob.Util;
+using System.Data.SqlClient;
+using System.Data;
+using NSPJob.Models.InterfaceOrderFromNSPToADMJob;
+using System.Text;
+using System.Transactions;
+using System.Data.Common;
+using System.Net;
+using System.IO;
+using FluentFTP;
+using NSPJob.Models.Common;
+using System;
+using System.Diagnostics;
+using Dapper;
+
+
+namespace NSPJob.Job
+{
+    public class InterfaceOrderFromNSPToADMJob : IRecurringJob
+    {
+        private readonly IConfiguration _configuration;
+        private string rscConnString;
+        private bool isJobSuccess = true;
+        private string UserId = "Scheduler";
+        private string FunctionId = "OD02";
+        private string ModuleId = "OD";
+        private string ProcessName = "Interface Order from NSP to ADM";
+        private string JobType = "";
+        int ErrorFlag = 0;
+        private string ErrorMessage = "";
+        int _chunkRowLimit = 4000;
+
+        static string Dir = AppDomain.CurrentDomain.BaseDirectory + @"\Sql\";
+
+        public InterfaceOrderFromNSPToADMJob(IConfiguration configuration)
+        {
+            _configuration = configuration;
+            rscConnString = _configuration.GetConnectionString("nsp");
+        }
+
+        [SkipConcurrentExecution(5)]
+        [SkipWhenPreviousJobIsRunning]
+        public void Execute(PerformContext context)
+        {
+            Log.Info(context, "Worker running at:" + DateTimeOffset.Now);//# context.WriteLine("Worker running at:" + DateTimeOffset.Now);
+            #region Do Stuff
+            isJobSuccess = true;
+            JobType = context.GetJobData<String>("JobType");
+            try
+            {
+                Task task = ProcessData(context);
+                task.Wait();
+            }
+            catch (Exception ex)
+            {
+                Log.Error(context, ex, "Error occured while execute sp!");
+                isJobSuccess = false;
+
+            }
+
+            #endregion
+
+            Log.Info(context, "Worker ended for SP: " + DateTimeOffset.Now);
+            if (!isJobSuccess)
+            {
+                throw new JobFailedException("Job Failed");
+            }
+        }
+
+
+        protected async Task ProcessData(PerformContext context)
+        {
+            int processId = 0;
+            SqlConnection sqlConnection = null;
+            SqlTransaction sqlTransaction = null;
+
+            try
+            {
+                sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
+                sqlConnection.Open();
+
+                processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface Order Part from NSP to ADM" }, "Start Log", UserId);
+
+                string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderPartFromNSPToADM/GetMasterInterface.sql"));
+                MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
+                var fileName = mInterface.FILE_ID.Substring(0, Math.Min(mInterface.FILE_ID.Length, 8)) + DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
+
+                sqlTransaction = sqlConnection.BeginTransaction();
+
+                Log.Info(context, "Process Id : " + processId.ToString());
+                long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName);
+                
+                DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
+
+                if (ErrorFlag == 0)
+                {
+                    string sqlUpdate = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderPartFromNSPToADM/UpdateFlagPRADOM.sql"));
+                    SqlCommand command = new SqlCommand(
+                                sqlUpdate, sqlConnection);
+                    command.Transaction = sqlTransaction;
+                    command.ExecuteNonQuery();
+
+                    sqlTransaction.Commit();
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Update Success Send Flag" }, "Update Success Send Flag", UserId);
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                }
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Update Success Send Flag" }, "Update Success Send Flag", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                }
+            }
+            catch (Exception ex)
+            {
+                if (sqlTransaction != null)
+                {
+                    sqlTransaction.Rollback();
+                }
+            }
+            finally
+            {
+                if (sqlConnection != null)
+                {
+                    sqlConnection.Close();
+                }
+            }
+        }
+
+
+        private long DoProcessTxt(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName)
+        {
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"get data NSP to TB_S_ORDER_PART_TO_ADM" }, "Get Data NSP", UserId);
+
+            IDbCommand command = sqlConnection.CreateCommand();
+
+            command.Transaction = sqlTransaction;
+
+            command.CommandText = "SP_OD02_SEND_ORDER_PART_TO_ADM_BATCH_PROCESS";
+            command.CommandType = CommandType.StoredProcedure;
+
+            IDbDataParameter parameter = command.CreateParameter();
+            parameter.ParameterName = "@PROCESS_ID";
+            parameter.Value = processId;
+            command.Parameters.Add(parameter);
+
+            var fileLength = (long)0;
+            MemoryStream memoryStreamTxt = new MemoryStream();
+            using (IDataReader reader = command.ExecuteReader())
+            {
+                StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
+
+                if (reader.Read())
+                {
+                    reader.Close();
+
+                    using (IDataReader readerAgain = command.ExecuteReader())
+                    {
+                        while (readerAgain.Read())
+                        {
+                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
+                            writer.WriteLine(data);
+                        }
+                    }
+
+                    writer.Flush();
+                    fileLength = memoryStreamTxt.Length;
+                }
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .txt", UserId);
+                    ErrorFlag++;
+                }
+            }
+
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"send file .txt via ftp" }, "Send file via ftp", UserId);
+
+            if (ErrorFlag == 0)
+            {
+                string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName + ".txt");
+                UploadFileToFTPAsync(mInterface, tempFilePath, fileName + ".txt", UserId, processId, context);
+            }
+            else
+            {
+                ErrorFlag++;
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+            }
+
+            return fileLength;
+        }
+
+        private void DoProcessCTF(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName, long fileLength)
+        {
+            IDbCommand command2 = sqlConnection.CreateCommand();
+
+            command2.Transaction = sqlTransaction;
+            command2.CommandText = "SP_OD02_SEND_ORDER_PART_NSP_TO_ADM_BATCH_GENERATE_CTF";
+            command2.CommandType = CommandType.StoredProcedure;
+
+            IDbDataParameter parameter1 = command2.CreateParameter();
+            parameter1.ParameterName = "@ri_n_process_id";
+            parameter1.Value = processId;
+            command2.Parameters.Add(parameter1);
+
+            IDbDataParameter parameter2 = command2.CreateParameter();
+            parameter2.ParameterName = "@ri_v_user_id";
+            parameter2.Value = "SYSTEM";
+            command2.Parameters.Add(parameter2);
+
+            IDbDataParameter parameter3 = command2.CreateParameter();
+            parameter3.ParameterName = "@l_v_file_size";
+            parameter3.Value = fileLength;
+            command2.Parameters.Add(parameter3);
+            MemoryStream memoryStreamCtf = new MemoryStream();
+            using (IDataReader reader = command2.ExecuteReader())
+            {
+                StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .CTF save to memory" }, "Generate .CTF", UserId);
+                if (reader.Read())
+                {
+                    reader.Close();
+
+                    using (IDataReader readerAgain = command2.ExecuteReader())
+                    {
+                        while (readerAgain.Read())
+                        {
+                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
+                            writer.WriteLine(data);
+                        }
+                    }
+
+                    writer.Flush();
+                }
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .CFT", UserId);
+                    ErrorFlag++;
+                }
+            }
+
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Send file .CTF via ftp" }, "Send file via ftp", UserId);
+
+
+            if (ErrorFlag == 0)
+            {
+                string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
+                UploadFileToFTPAsync(mInterface, tempFilePathCtf, fileName + ".CTF", UserId, processId, context);
+            }
+            else
+            {
+                ErrorFlag++;
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+            }
+        }
+
+        static string WriteMemoryStreamToTempFile(MemoryStream memoryStream, string fileName)
+        {
+            try
+            {
+                // Generate a unique file name
+                string tempFilePath = Path.Combine(Path.GetTempPath(), fileName + ".txt");
+
+                // Write MemoryStream contents to the temporary file
+                using (FileStream fileStream = new FileStream(tempFilePath, FileMode.Create, FileAccess.Write))
+                {
+                    memoryStream.WriteTo(fileStream);
+                }
+
+                return tempFilePath;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                return null;
+            }
+        }
+
+        void UploadFileToFTPAsync(MInterface mInterface, string tempFilePath, string fileName, string userId, int processId, PerformContext context)
+        {
+            // Generate a unique file name
+            using (FtpClient client = new FtpClient(mInterface.FTP, mInterface.USERNAME_FTP, mInterface.PASSWORD_FTP))
+            {
+                // Connect to the FTP server
+                client.Connect();
+
+                // Ensure the destination folder exists
+                if (!client.DirectoryExists(mInterface.PATH_SUCCES_FTP))
+                {
+                    client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
+                }
+
+                // Upload the file to the FTP server
+                client.UploadFile(tempFilePath, mInterface.PATH_SUCCES_FTP + fileName);
+
+                if (client.FileExists(mInterface.PATH_SUCCES_FTP + fileName))
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Move file to Archive Folder" }, "Send file via ftp", userId);
+                }
+                else
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error Move file to Archive Folder" }, "Send file via ftp", UserId);
+                    ErrorFlag++;
+                }
+
+                // Delete the temporary file
+                File.Delete(tempFilePath);
+            }
+        }
+    }
+}

@@ -45,141 +45,21 @@
                             <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
                         </th>
 
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Manifest No. </th>
-                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Item No.</th>
-                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">PO No.</th>
-                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Order Type</th>
-                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part No.</th> @*5*@
-                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part Name</th>
-                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Dock Code</th>
+                        <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Manifest No. </th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px; " class="text-center control-label ">Item No.</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px; " class="text-center control-label ">PO No.</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Order Type</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part No.</th> @*5*@
+                        <th style="width: 420px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part Name</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Dock Code</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Order Date</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Qty</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Remain Qty</th> @*10*@
-                        <!--<th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Delivery Qty</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Delivery Date</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label" data-field="ROUTE">Route</th>
-                        <th style="width: 175px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label" data-field="RIT">Rit</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Case No.</th>--> @*15*@
-                        <!--<th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Ref 1</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Ref 2</th>
-                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Action</th>-->
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Qty</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Remain Qty</th> @*10*@
+                       
                     </tr>
                 </thead>
                 <tbody class="col-3 col-sm-3">
-                    <!--<tr id="hiddenrow" class="d-none"></tr>
-                    <tr id="hiddenrow" class="d-none"></tr>
-                    <tr id="hiddenrow" class="d-none"></tr>
-
-                    <tr id="templaterow" class="form-group form-group-xs">
-                        <td style="width: 20px" class="text-center grid-checkbox-col">
-                            <input type="checkbox" class="grid-checkbox grid-checkbox-body" onclick="doCheck(this)" />
-                        </td>
-                        <td style="width: 100px" class="text-center" id="row_col_2">
-                            <div class="input-group">
-                                <div class="input-group">
-                                    <input type="text" class="form-control" id="txtManifestNo" data-name="MANIFEST_NO" maxlength="50" readonly data-enabled="ADD" data-mandatory="ADD" />
-                                </div>
-                            </div>
-                        </td>
-                        <td style="width: 100px" class="text-center" id="row_col_3">
-                            <div class="input-group">
-                                <div class="input-group">
-                                    <input type="text" class="form-control" id="txtItemNo" data-name="ITEM_NO" readonly maxlength="50" data-enabled="ADD" data-mandatory="ADD" />
-                                </div>
-                            </div>
-                        </td>
-
-                        <td style="width: 75px " id="row_col_6">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtPoNo" data-name="PO_NO" readonly data-enabled="EDIT" data-mandatory="EDIT" />
-                            </div>
-                        </td>
-
-                        <td style="width: 75px" id="row_col_9">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtOrderType" data-name="ORDER_TYPE" readonly data-enabled="EDIT" />
-                            </div>
-                        </td>
-
-                        <td style="width: 100px" class="text-left" id="row_col_26">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtPartNo" data-name="PART_NO"--> @*data-enabled="ADD"*@ <!--readonly />
-                            </div>
-                        </td>
-                        <td style="width: 150px" class="" id="row_col_27">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtPartName" data-name="PART_NAME"--> @*data-enabled="ADD"*@ <!--readonly />
-                            </div>
-                        </td>
-                        <td style="width: 75px" class="text-left" id="row_col_28">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtDockCode" data-name="DOCK_CD"--> @*data-enabled="ADD"*@ <!--readonly />
-                            </div>
-                        </td>
-                        <td style="width: 100px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtOrderDate" data-name="ORDER_DATE"--> @*data-enabled="ADD"*@ <!--readonly />
-                            </div>
-                        </td>
-                        <td style="width: 65px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtOrderQty" data-name="ORDER_QTY"--> @*data-enabled="ADD"*@ <!--readonly />
-                            </div>
-                        </td>
-                        <td style="width: 65px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtRemainQty" data-name="REMAIN_QTY"--> @*data-enabled="ADD"*@ <!--readonly />
-                            </div>
-                        </td>
-                        <td style="width: 100px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtDeliveryQty" data-name="DELIVERY_QTY" data-enabled="EDIT" />
-                            </div>
-                        </td>
-                        <td style="width: 100px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtDeliveryDate" data-name="DELIVERY_DATE" data-enabled="EDIT" />
-                            </div>
-                        </td>
-                        <td style="width: 100px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtRoute" data-name="ROUTE"--> @*data-enabled="EDIT"*@ <!--readonly />
-                            </div>
-                        </td>
-                        <td style="width: 150px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="cmbRit" data-name="RIT" data-enabled="EDIT"/>
-                            </div>
-                        </td>
-                        <td style="width: 100px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="cmbCASE_NO" data-name="CASE_NO" data-dropdown-id="CASE_NO" data-enabled="EDIT" />
-                            </div>
-                        </td>
-                        <td style="width: 100px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtRef1" data-name="REF_1" data-enabled="EDIT" />
-                            </div>
-                        </td>
-                        <td style="width: 100px" class="" id="row_col_29">
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="txtRef2" data-name="REF_2" data-enabled="EDIT" />
-                            </div>
-                        </td>
-
-                        <td style="width: 100px" class="text-center" id="row_col_1">
-
-                            <button type="button" class="btn btn-primary btn-std " id="btnSave" onclick="javascript: doSave()" data-enabled="ADD EDIT">
-                                <i class="fas fa-save"></i>
-                            </button>
-
-                            <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="ADD EDIT">
-                                <i class="fas fa-window-close"></i>
-                            </button>
-
-                        </td>
-
-                    </tr>-->
+                  
                     @if (SubmanifestData.Count > 0)
                     {
                         int i = 0;

@@ -312,13 +312,17 @@ namespace NSP.Controllers.Ordering
                 IDictionary<string, object> reportParameters = new Dictionary<string, object>
                 {
                     { "MANIFESTNO", ManifestNo },
-                    { "PONO", poNumber }
+                    { "PONO", poNumber } 
                 };
 
                 ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/Kanban.trdp"), "Sp_OD06_GenerateKanbanReport", null, reportParameters);
 
                 ReportProcessor reportProcess = new ReportProcessor();
                 RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
+
+                if (result.DocumentBytes == null) {
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "Detail data PO_NO and MANIFEST_NO not found" }));
+                }
 
                 using (var writer = new StreamWriter(modifiedStream, Encoding.UTF8, 1024, true))
                 {
@@ -505,56 +509,5 @@ namespace NSP.Controllers.Ordering
                 return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", output);
             }
         }
-
-        #region Code For ASN Upload
-        public ActionResult Upload()
-        {
-            // var type = Request.
-            string fileName;
-            SystemMaster SysMaster = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
-            if (SysMaster == null)
-            {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
-            }
-
-            if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
-            {
-                // Directory.CreateDirectory(SysMaster.SYSTEM_VALUE);
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
-            }
-
-            string UploadFolder = SysMaster.SYSTEM_VALUE;
-
-            var file = Request.Files[0];
-
-            fileName = Path.GetFileName(file.FileName);
-            var newFileName = Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
-            if (fileName.ToString().ToUpper().Contains(".XLSX").Equals(false))
-            {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPASN005E"));
-            }
-
-            var path = Path.Combine(UploadFolder, newFileName + ".xlsx");
-
-            file.SaveAs(path);
-
-            return RegisterODB("ASN04", LookupRepository.Instance.GetFunctionName("ASN04"), "SubManifestUpload", path);
-        }
-        public ActionResult DownloadTemplate(string type)
-        {
-            String templateName = "SubManifest_UploadTemplate.xlsx";
-            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/ASN"), templateName);
-            if (!System.IO.File.Exists(fullName))
-            {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { "[" + fullName + "]" }));
-
-            }
-
-
-            byte[] fileBytes = GetFile(fullName);
-            return File(
-                fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
-        }
-        #endregion
     }
 }

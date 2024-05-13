@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:TalendProperties="http://www.talend.org/properties">
+  <TalendProperties:Property xmi:id="_gQSNUAEtEe-SAsAe8DVeog" id="_gQPxEAEtEe-SAsAe8DVeog" label="ParAccelDropTargetTable" version="0.1" item="_gQSNUgEtEe-SAsAe8DVeog">
+    <author href="../../../talend.project#_XWCPIAEtEe-SAsAe8DVeog"/>
+    <additionalProperties xmi:id="_gQV3sAEtEe-SAsAe8DVeog" key="created_product_fullname" value="Talend Open Studio for Big Data"/>
+    <additionalProperties xmi:id="_gQV3sQEtEe-SAsAe8DVeog" key="created_product_version" value="7.3.1.20200219_1130"/>
+    <additionalProperties xmi:id="_gQV3sgEtEe-SAsAe8DVeog" key="created_date" value="2024-04-23T11:54:02.155+0700"/>
+    <additionalProperties xmi:id="_gQV3swEtEe-SAsAe8DVeog" key="modified_product_fullname" value="Talend Open Studio for Big Data"/>
+    <additionalProperties xmi:id="_gQV3tAEtEe-SAsAe8DVeog" key="modified_product_version" value="7.3.1.20200219_1130"/>
+    <additionalProperties xmi:id="_gQV3tQEtEe-SAsAe8DVeog" key="modified_date" value="2024-04-23T11:54:02.155+0700"/>
+    <additionalProperties xmi:id="_9waeCQ2cEe-soJXE1cqGgg" key="import_product_fullname" value="Talend Open Studio for Big Data"/>
+    <additionalProperties xmi:id="_9waeCg2cEe-soJXE1cqGgg" key="import_product_version" value="7.3.1.20200219_1130"/>
+    <additionalProperties xmi:id="_9waeCw2cEe-soJXE1cqGgg" key="import_date" value="2024-05-09T07:42:06.771+0700"/>
+  </TalendProperties:Property>
+  <TalendProperties:ItemState xmi:id="_gQSNUQEtEe-SAsAe8DVeog" path="ParAccel/system"/>
+  <TalendProperties:SQLPatternItem xmi:id="_gQSNUgEtEe-SAsAe8DVeog" property="_gQSNUAEtEe-SAsAe8DVeog" state="_gQSNUQEtEe-SAsAe8DVeog" system="true" eltName="ParAccel">
+    <content href="ParAccelDropTargetTable_0.1.item#/"/>
+  </TalendProperties:SQLPatternItem>
+</xmi:XMI>

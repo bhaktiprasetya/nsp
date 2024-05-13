@@ -23,7 +23,7 @@
 
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Order Date</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">*Order Date</label>
                     <div class="input-group  col-8 col-sm-8 col-md-8">
                         <input class="form-control date-picker _search" id="PO_DATE_SRC" type="text" data-date-format="dd.mm.yyyy" data-name="PO_DATE_SRC" />
                         <div class="input-group-append" style="max-height: 24.8px;">
@@ -67,23 +67,24 @@
         <div class="row">
             <div class="col-3 col-sm-3 col-md-3 text-left">
                 <div class="form-group-sm">
-
-                    <button type="button" class="btn btn-primary btn-std" id ="btnSubmit" disabled onclick="javascript:ConfirmSubmit()" tabindex="5" style="width: 100px; height: 30px;">Submit</button>
-
+                   
                 </div>
             </div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
 
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:SearchSubmanifest(1)" tabindex="5" style="width: 250px; height: 30px;">Search</button>
+                   
 
                 </div>
             </div>
             <div class="col-3 col-sm-3 col-md-3 text-right">
                 <div class="form-group-sm">
 
-
+                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:SearchSubmanifest(1)" tabindex="5" style="width: 100px; height: 30px;">Search</button>
+                    <button type="button" class="btn btn-primary btn-std" id="btnSubmit" disabled onclick="javascript:ConfirmSubmit()" tabindex="5" style="width: 150px; height: 30px;">Submit to Draft</button>
                     <button type="button" class="btn btn-primary" onclick="javascript:CancelAddSubmanifest()" btn-std" tabindex="7" style="width: 100px; height: 30px" data-dismiss="modal">Back</button>
+
+
 
                 </div>
             </div>

@@ -53,6 +53,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         }
         public IList<DeliveryNoteCreationSubmanifest> Search(DeliveryNoteCreationSubmanifestSearch param, long rowStart, long rowEnd)
         {
+            
             IDBContext db = DatabaseManager.Instance.GetContext();
             IList<DeliveryNoteCreationSubmanifest> Result;
             try
@@ -63,6 +64,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                     param.PO_DATE_SRC,
                     param.ORDER_TYPE_SRC,
                     param.DOCK_CD_SRC,
+                    param.COMPANY_CD,
                     RowStart = rowStart,
                     RowEnd = rowEnd
                 };
@@ -258,7 +260,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             return Result;
         }
 
-
+          
 
         public void DeleteAllRow(DeliveryNoteCreation[] objs)
         {
