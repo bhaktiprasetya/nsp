@@ -170,7 +170,7 @@ namespace NSPJob.Job
                 StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
 
-                if (reader.Read())
+                if (reader.Read()) 
                 {
                     reader.Close();
 
