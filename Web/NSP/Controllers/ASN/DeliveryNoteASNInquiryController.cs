@@ -64,12 +64,12 @@ namespace NSP.Controllers.ASN
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "CASE_RECEIVED", ColumnHeader = "Case Received" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "ITEM_RECEIVED", ColumnHeader = "Item Received" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "QTY_RECEIVED", ColumnHeader = "Qty Received" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SUPP_REFF_1", ColumnHeader = "Reff 1" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "SUPP_REFF_2", ColumnHeader = "Reff 2" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "DELIVERY_DT_ADJUST", ColumnHeader = "Delivery Date (ADJ)" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "COMPLETE_DT", ColumnHeader = "Complete Date" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "STATUS", ColumnHeader = "Status" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "_CREATED_DT", ColumnHeader = "Created Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "SUPP_REFF_1", ColumnHeader = "Reff 1" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SUPP_REFF_2", ColumnHeader = "Reff 2" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "DELIVERY_DT_ADJUST", ColumnHeader = "Delivery Date (ADJ)" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "COMPLETE_DT", ColumnHeader = "Complete Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "STATUS", ColumnHeader = "Status" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "_CREATED_DT", ColumnHeader = "Created Date" });
 
             dcDetail.Header.StartRow = 2;
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "No" });
