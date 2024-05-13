@@ -75,6 +75,7 @@ namespace NSPJob.Job
                 {
                     processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                     Log.Info(context, "Process Id : " + processId.ToString());
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Start Log" }, "Start Log", UserId);
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get ASN from NSP" }, "Get ASN", UserId);
 
                     Connection = new OracleConnection(_configuration.GetConnectionString("DPV"));
@@ -98,6 +99,8 @@ namespace NSPJob.Job
                 }
                 catch (Exception ex)
                 {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { ex.Message }, "Error ASN", UserId);
+
                     if (Transaction != null)
                     {
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Insert ASN", UserId);
