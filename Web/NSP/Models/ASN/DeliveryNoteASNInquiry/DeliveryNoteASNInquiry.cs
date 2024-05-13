@@ -48,8 +48,10 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
         public string QTY_RECEIVED { get; set; }
         public string COMPLETE_DT { get; set; }
         public string STATUS { get; set; }
+        public string SUPP_REFF_1 { get; set; }
+        public string SUPP_REFF_2 { get; set; }
 
-        
+
         //detail
         public string ASN_NO { get; set; }
         public string CASE_NO { get; set; }

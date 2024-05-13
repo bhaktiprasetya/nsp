@@ -64,6 +64,8 @@ namespace NSP.Controllers.ASN
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "CASE_RECEIVED", ColumnHeader = "Case Received" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "ITEM_RECEIVED", ColumnHeader = "Item Received" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "QTY_RECEIVED", ColumnHeader = "Qty Received" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SUPP_REFF_1", ColumnHeader = "Reff 1" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "SUPP_REFF_2", ColumnHeader = "Reff 2" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "DELIVERY_DT_ADJUST", ColumnHeader = "Delivery Date (ADJ)" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "COMPLETE_DT", ColumnHeader = "Complete Date" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "STATUS", ColumnHeader = "Status" });
@@ -310,13 +312,13 @@ namespace NSP.Controllers.ASN
                 var zipMemoryStream = new MemoryStream();
                 using (var archive = new ZipArchive(zipMemoryStream, ZipArchiveMode.Create, true))
                 {
-                    var entry = archive.CreateEntry(string.Format("ASN_NO_" + ASN_NO + ".pdf"));
+                    var entry = archive.CreateEntry(string.Format(ASN_NO + ".pdf"));
                     using (Stream entryStream = entry.Open())
                     {
                         entryStream.Write(result.DocumentBytes, 0, result.DocumentBytes.Length);
                     }
 
-                    var entry2 = archive.CreateEntry(string.Format("SUB_MANIFEST_NO_" + SUB_MANIFEST_NO + ".pdf"));
+                    var entry2 = archive.CreateEntry(string.Format(SUB_MANIFEST_NO + ".pdf"));
                     using (Stream entryStream = entry2.Open())
                     {
                         entryStream.Write(result2.DocumentBytes, 0, result2.DocumentBytes.Length);

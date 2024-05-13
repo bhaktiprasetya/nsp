@@ -16,7 +16,9 @@ SELECT ROW_NUMBER() OVER(ORDER BY A.MANIFEST_NO asc) AS seq_no
 	,A.ITEM_RECEIVED									
 	,A.QTY_RECEIVED									
 	,A.DELIVERY_DT_ADJUST									
-	,A.COMPLETE_DT									
+	,A.COMPLETE_DT	
+	,A.SUPP_REFF_1
+	,A.SUPP_REFF_2
 	,A.STATUS									
 	,A.CREATED_DT as _CREATED_DT
 	,'H' AS SearchType
