@@ -1,0 +1,45 @@
+﻿using NSP.Common.Validation;
+using NSP.Commons.Models;
+using System;
+using System.ComponentModel;
+
+namespace NSP.Models.Master.Timeline
+{
+    public class TimelineOrderAssignment : BaseModel
+    {
+        public string PK { get; set; }  
+        [DisplayName("TL Type")]
+        public string TL_TYPE { get; set; }
+        [DisplayName("Route")]
+        public string RTEGRPCD { get; set; }
+        [DisplayName("Rit")]
+        public int? RUNSEQ { get; set; }
+        [DisplayName("Route Date")]
+        public DateTime? RTEDATE { get; set; }
+        [DisplayName("Rcv Dock Cd")] 
+        public string RCVCOMPDOCKCD { get; set; }
+        [DisplayName("Supp Cd")]
+        public string SUPPCD { get; set; }
+        [DisplayName("Supp Plant Cd")]
+        public string SUPPPLANTCD { get; set; }
+        [DisplayName("Supp Dock Cd")]
+        public string SUPPDOCKCD { get; set; }
+        [DisplayName("Unload Start DTM")] 
+        public DateTime? DHNDSTRTIME2 { get; set; }
+        [DisplayName("Unload End DTM")] 
+        public DateTime? DHNDENDTIME2 { get; set; }
+        [DisplayName("Unload Start Date")]
+        public DateTime? UNLOADSTRDATE { get; set; }
+        [DisplayName("Unload Start Time")]
+        public DateTime? UNLOADSTRTIME { get; set; }
+        [DisplayName("Unload End Date")]
+        public DateTime? UNLOADENDDATE { get; set; }
+        [DisplayName("Unload End Time")]
+        public DateTime? UNLOADENDTIME { get; set; }
+        public DateTime? DORDDATE { get; set; }
+        public DateTime? ORDDATE { get; set; }
+        public int? ORDSEQ { get; set; }
+        public int? PLANE { get; set; }
+    }
+    
+}
