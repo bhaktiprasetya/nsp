@@ -25,7 +25,7 @@ namespace NSPJob.Job
         private string ErrorMessage = "";
         int _chunkRowLimit = 4000;
 
-        static string Dir = System.IO.Directory.GetCurrentDirectory() + @"\Sql\";
+        static string Dir = AppDomain.CurrentDomain.BaseDirectory + @"\Sql\";
 
         public InterfaceDeliveryNoteASNtoSurrounding(IConfiguration configuration)
         {
