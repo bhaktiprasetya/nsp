@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:TalendProperties="http://www.talend.org/properties">
+  <TalendProperties:Property xmi:id="_gK7zQAEtEe-SAsAe8DVeog" id="_gKvmAAEtEe-SAsAe8DVeog" label="MySQLFilterColumns" version="0.1" item="_gK7zQgEtEe-SAsAe8DVeog">
+    <author href="../../../talend.project#_XWCPIAEtEe-SAsAe8DVeog"/>
+    <additionalProperties xmi:id="_gLGyYAEtEe-SAsAe8DVeog" key="created_product_fullname" value="Talend Open Studio for Big Data"/>
+    <additionalProperties xmi:id="_gLGyYQEtEe-SAsAe8DVeog" key="created_product_version" value="7.3.1.20200219_1130"/>
+    <additionalProperties xmi:id="_gLGyYgEtEe-SAsAe8DVeog" key="created_date" value="2024-04-23T11:54:01.606+0700"/>
+    <additionalProperties xmi:id="_gLGyYwEtEe-SAsAe8DVeog" key="modified_product_fullname" value="Talend Open Studio for Big Data"/>
+    <additionalProperties xmi:id="_gLGyZAEtEe-SAsAe8DVeog" key="modified_product_version" value="7.3.1.20200219_1130"/>
+    <additionalProperties xmi:id="_gLGyZQEtEe-SAsAe8DVeog" key="modified_date" value="2024-04-23T11:54:01.606+0700"/>
+    <additionalProperties xmi:id="_9vhGIw2cEe-soJXE1cqGgg" key="import_product_fullname" value="Talend Open Studio for Big Data"/>
+    <additionalProperties xmi:id="_9vhGJA2cEe-soJXE1cqGgg" key="import_product_version" value="7.3.1.20200219_1130"/>
+    <additionalProperties xmi:id="_9vhGJQ2cEe-soJXE1cqGgg" key="import_date" value="2024-05-09T07:42:06.771+0700"/>
+  </TalendProperties:Property>
+  <TalendProperties:ItemState xmi:id="_gK7zQQEtEe-SAsAe8DVeog" path="MySQL/system"/>
+  <TalendProperties:SQLPatternItem xmi:id="_gK7zQgEtEe-SAsAe8DVeog" property="_gK7zQAEtEe-SAsAe8DVeog" state="_gK7zQQEtEe-SAsAe8DVeog" system="true" eltName="MySQL">
+    <content href="MySQLFilterColumns_0.1.item#/"/>
+  </TalendProperties:SQLPatternItem>
+</xmi:XMI>

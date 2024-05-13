@@ -1,0 +1,16 @@
+#this is context properties
+#Thu May 09 07:56:34 ICT 2024
+NSP_DB_Host=
+NSP_DB_Port=
+NSP_DB_Schema=
+NSP_DB_Database=
+NSP_DB_Username=
+NSP_DB_Password=
+SPEX_DB_Host=
+SPEX_DB_Port=
+SPEX_DB_Schema=
+SPEX_DB_Database=
+SPEX_DB_Username=
+SPEX_DB_Password=
+SPEX_TEMP_TABLE=
+NSP_TEMP_TABLE=

@@ -1,0 +1,22 @@
+INDEX VERSION 1.131+D:\FUJITSU\Code\new-sps\Talend\workspace\NSP\.metadata\.plugins\org.eclipse.jdt.core
+3972532574.index
+3187205060.index
+2162260283.index
+2307020412.index
+1104207047.index
+1727377729.index
+1872581189.index
+1733366331.index
+859733799.index
+1195658976.index
+2151839533.index
+4050369693.index
+2677771092.index
+985104706.index
+2191753520.index
+4023634374.index
+3108325310.index
+445296513.index
+1977065293.index
+1696395175.index
+49062682.index
