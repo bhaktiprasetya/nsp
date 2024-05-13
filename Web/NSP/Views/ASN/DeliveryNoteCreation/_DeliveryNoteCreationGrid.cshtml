@@ -35,23 +35,31 @@
     }
 </style>
 <div class="row">
-<div class="col-12 col-sm-6 col-md-6">
-
-</div>
-
-<div class="col-12 col-sm-6 col-md-6 text-right">
-    <div class="form-group-sm">
-
-        <button type="button" id="addASN" class="btn btn-primary btn-std" onclick="javascript:AddNewManifest()" tabindex="6">Add</button>
-
-        @if (DNCData.Count > 0)
-        {
-            <button type="button" id="btnDeleteASN" class="btn btn-danger btn-std" onclick="javascript:doDeleteAllGrid()" tabindex="6">Delete</button>
-            <button type="button" id="btnSubmitASN" class="btn btn-secondary btn-std" onclick="javascript:ConfirmSubmit()" tabindex="6">Submit</button>
-        }
+    <div class="col-12 col-sm-6 col-md-6">
 
     </div>
-</div>
+
+    <div class="col-12 col-sm-6 col-md-6 text-right">
+        <div class="form-group-sm">
+
+            <button type="button" id="addASN" class="btn btn-primary btn-std" onclick="javascript:AddNewManifest()" tabindex="6">Add</button>
+
+            @if (DNCData.Count > 0)
+            {
+                <button type="button" id="btnDeleteASN" class="btn btn-danger btn-std" onclick="javascript:doDeleteAllGrid()" tabindex="6">Delete</button>
+
+
+                <button type="button" id="btnSubmitASN" class="btn btn-secondary btn-std" onclick="javascript:ConfirmSubmit()" tabindex="6">Submit</button>
+            }
+            else
+            {
+                <button type="button" id="btnSubmitdis" class="btn btn-danger btn-std" tabindex="6" disabled >Delete</button>
+
+                <button type="button" id="btnSubmitdis" class="btn btn-secondary btn-std" tabindex="6" disabled >Submit</button>
+            }
+
+        </div>
+    </div>
 </div>
 <div class="row" style="margin-top:10px">
     <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
@@ -344,6 +352,13 @@
         $("#tScrollHead").scrollLeft($("#tScrollBody").scrollLeft());
     });
 
+
+     if (@Json.Encode(DNCData) !== null) {
+
+        var DNCDataCount = @DNCData.Count;
+
+        console.log("DNCData count: " + DNCDataCount);
+    }
 
 
 </script>
