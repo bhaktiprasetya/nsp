@@ -22,8 +22,8 @@ import routines.TalendDataGenerator;
 import routines.TalendStringUtil;
 import routines.TalendString;
 import routines.StringHandling;
-import routines.Relational;
 import routines.TalendDate;
+import routines.Relational;
 import routines.Mathematical;
 import routines.system.*;
 import routines.system.api.*;
@@ -169,39 +169,51 @@ public class Mock_job_for_Guess_schema implements TalendJob {
 
 			}
 
-			if (SPEX_DB_Host != null) {
+			if (IPPCS_DB_Host != null) {
 
-				this.setProperty("SPEX_DB_Host", SPEX_DB_Host.toString());
-
-			}
-
-			if (SPEX_DB_Port != null) {
-
-				this.setProperty("SPEX_DB_Port", SPEX_DB_Port.toString());
+				this.setProperty("IPPCS_DB_Host", IPPCS_DB_Host.toString());
 
 			}
 
-			if (SPEX_DB_Schema != null) {
+			if (IPPCS_DB_Port != null) {
 
-				this.setProperty("SPEX_DB_Schema", SPEX_DB_Schema.toString());
-
-			}
-
-			if (SPEX_DB_Database != null) {
-
-				this.setProperty("SPEX_DB_Database", SPEX_DB_Database.toString());
+				this.setProperty("IPPCS_DB_Port", IPPCS_DB_Port.toString());
 
 			}
 
-			if (SPEX_DB_Username != null) {
+			if (IPPCS_DB_Schema != null) {
 
-				this.setProperty("SPEX_DB_Username", SPEX_DB_Username.toString());
+				this.setProperty("IPPCS_DB_Schema", IPPCS_DB_Schema.toString());
 
 			}
 
-			if (SPEX_DB_Password != null) {
+			if (IPPCS_DB_Database != null) {
 
-				this.setProperty("SPEX_DB_Password", SPEX_DB_Password.toString());
+				this.setProperty("IPPCS_DB_Database", IPPCS_DB_Database.toString());
+
+			}
+
+			if (IPPCS_DB_Username != null) {
+
+				this.setProperty("IPPCS_DB_Username", IPPCS_DB_Username.toString());
+
+			}
+
+			if (IPPCS_DB_Password != null) {
+
+				this.setProperty("IPPCS_DB_Password", IPPCS_DB_Password.toString());
+
+			}
+
+			if (SPEX_TEMP_TABLE != null) {
+
+				this.setProperty("SPEX_TEMP_TABLE", SPEX_TEMP_TABLE.toString());
+
+			}
+
+			if (NSP_TEMP_TABLE != null) {
+
+				this.setProperty("NSP_TEMP_TABLE", NSP_TEMP_TABLE.toString());
 
 			}
 
@@ -243,40 +255,52 @@ public class Mock_job_for_Guess_schema implements TalendJob {
 			return this.NSP_DB_Password;
 		}
 
-		public String SPEX_DB_Host;
+		public String IPPCS_DB_Host;
 
-		public String getSPEX_DB_Host() {
-			return this.SPEX_DB_Host;
+		public String getIPPCS_DB_Host() {
+			return this.IPPCS_DB_Host;
 		}
 
-		public String SPEX_DB_Port;
+		public String IPPCS_DB_Port;
 
-		public String getSPEX_DB_Port() {
-			return this.SPEX_DB_Port;
+		public String getIPPCS_DB_Port() {
+			return this.IPPCS_DB_Port;
 		}
 
-		public String SPEX_DB_Schema;
+		public String IPPCS_DB_Schema;
 
-		public String getSPEX_DB_Schema() {
-			return this.SPEX_DB_Schema;
+		public String getIPPCS_DB_Schema() {
+			return this.IPPCS_DB_Schema;
 		}
 
-		public String SPEX_DB_Database;
+		public String IPPCS_DB_Database;
 
-		public String getSPEX_DB_Database() {
-			return this.SPEX_DB_Database;
+		public String getIPPCS_DB_Database() {
+			return this.IPPCS_DB_Database;
 		}
 
-		public String SPEX_DB_Username;
+		public String IPPCS_DB_Username;
 
-		public String getSPEX_DB_Username() {
-			return this.SPEX_DB_Username;
+		public String getIPPCS_DB_Username() {
+			return this.IPPCS_DB_Username;
 		}
 
-		public String SPEX_DB_Password;
+		public String IPPCS_DB_Password;
 
-		public String getSPEX_DB_Password() {
-			return this.SPEX_DB_Password;
+		public String getIPPCS_DB_Password() {
+			return this.IPPCS_DB_Password;
+		}
+
+		public String SPEX_TEMP_TABLE;
+
+		public String getSPEX_TEMP_TABLE() {
+			return this.SPEX_TEMP_TABLE;
+		}
+
+		public String NSP_TEMP_TABLE;
+
+		public String getNSP_TEMP_TABLE() {
+			return this.NSP_TEMP_TABLE;
 		}
 	}
 
@@ -1018,12 +1042,12 @@ public class Mock_job_for_Guess_schema implements TalendJob {
 // Exception is thrown if db don't support, no need to catch exception here
 				}
 				java.sql.ResultSet rs = stm.executeQuery(
-						"SELECT  PART_NO,  SUPPLIER_CD,  SUPPLIER_PLANT_CD,  DOCK_CD,  SUB_SUPPLIER_CD,  SUB_SUPPLIER_PLANT_CD,  KANBAN_NO,  PART_NAME,  PCK_TYPE,  KANBAN_QTY,  COO,  DG_FLAG,  CREATED_BY,  CREATED_DT,  CHANGED_BY,  CHANGED_DT  	FROM TB_M_PART_MASTER");
+						"SELECT  	P.SUB_MANIFEST_NO,  	P.SUB_MANIFEST_ITEM,  	P.PART_NO,  	P.PART_NAME,  	P.PO_QTY,  	P.QTY_PER_CONTAINER,  	P.ORDER_PLAN_QTY_LOT,  	P.KANBAN_NO,  	P.PART_BARCODE,  	P.RECEIVE_PLANT_NAME,  	P.SUPPLIER_INFO1,  	P.SUPPLIER_INFO2,  	P.SUPPLIER_INFO3,  	P.IMPORTIR_INFO,  	P.IMPORTIR_INFO2,  	P.IMPORTIR_INFO3,  	P.IMPORTIR_INFO4,  	P.MOD_DST_CD,  	P.PLN_PCK_DT,  	P.CREATED_BY,  	P.CREATED_DT,  	P.CHANGED_BY,  	P.CHANGED_DT,  	'0' AS STATUS,  	M.SUPPLIER_PLANT,  	M.SUPPLIER_NAME,  	M.RCV_PLANT_CD,  	M.DOCK_CD  FROM TB_R_DAILY_ORDER_MANIFEST M JOIN TB_R_DAILY_ORDER_PART P ON M.MANIFEST_NO = P.MANIFEST_NO  WHERE M.STATUS = '2' AND M.SEND_GR_COMPLETE = 'N' AND M.SEND_GR_COMPLETE_DT IS NULL");
 				java.sql.ResultSetMetaData rsmd = rs.getMetaData();
 				int numbOfColumn = rsmd.getColumnCount();
 
 				String fileName = (new java.io.File(
-						"D:/Programs/TOS_BD-20200219_1130-V7.3.1/temp/TempGuessSchemaDelimitedFile.csv"))
+						"C:/Users/1554/Downloads/TOS_BD-20200219_1130-V7.3.1/TOS_BD-20200219_1130-V7.3.1/temp/TempGuessSchemaDelimitedFile.csv"))
 								.getAbsolutePath().replace("\\", "/");
 				com.talend.csv.CSVWriter csvWriter = new com.talend.csv.CSVWriter(new java.io.BufferedWriter(
 						new java.io.OutputStreamWriter(new java.io.FileOutputStream(fileName, false), "GBK")));
@@ -1292,18 +1316,22 @@ public class Mock_job_for_Guess_schema implements TalendJob {
 					context.NSP_DB_Username = (String) context.getProperty("NSP_DB_Username");
 					context.setContextType("NSP_DB_Password", "id_String");
 					context.NSP_DB_Password = (String) context.getProperty("NSP_DB_Password");
-					context.setContextType("SPEX_DB_Host", "id_String");
-					context.SPEX_DB_Host = (String) context.getProperty("SPEX_DB_Host");
-					context.setContextType("SPEX_DB_Port", "id_String");
-					context.SPEX_DB_Port = (String) context.getProperty("SPEX_DB_Port");
-					context.setContextType("SPEX_DB_Schema", "id_String");
-					context.SPEX_DB_Schema = (String) context.getProperty("SPEX_DB_Schema");
-					context.setContextType("SPEX_DB_Database", "id_String");
-					context.SPEX_DB_Database = (String) context.getProperty("SPEX_DB_Database");
-					context.setContextType("SPEX_DB_Username", "id_String");
-					context.SPEX_DB_Username = (String) context.getProperty("SPEX_DB_Username");
-					context.setContextType("SPEX_DB_Password", "id_String");
-					context.SPEX_DB_Password = (String) context.getProperty("SPEX_DB_Password");
+					context.setContextType("IPPCS_DB_Host", "id_String");
+					context.IPPCS_DB_Host = (String) context.getProperty("IPPCS_DB_Host");
+					context.setContextType("IPPCS_DB_Port", "id_String");
+					context.IPPCS_DB_Port = (String) context.getProperty("IPPCS_DB_Port");
+					context.setContextType("IPPCS_DB_Schema", "id_String");
+					context.IPPCS_DB_Schema = (String) context.getProperty("IPPCS_DB_Schema");
+					context.setContextType("IPPCS_DB_Database", "id_String");
+					context.IPPCS_DB_Database = (String) context.getProperty("IPPCS_DB_Database");
+					context.setContextType("IPPCS_DB_Username", "id_String");
+					context.IPPCS_DB_Username = (String) context.getProperty("IPPCS_DB_Username");
+					context.setContextType("IPPCS_DB_Password", "id_String");
+					context.IPPCS_DB_Password = (String) context.getProperty("IPPCS_DB_Password");
+					context.setContextType("SPEX_TEMP_TABLE", "id_String");
+					context.SPEX_TEMP_TABLE = (String) context.getProperty("SPEX_TEMP_TABLE");
+					context.setContextType("NSP_TEMP_TABLE", "id_String");
+					context.NSP_TEMP_TABLE = (String) context.getProperty("NSP_TEMP_TABLE");
 				}
 
 				public void processAllContext() {
@@ -1337,23 +1365,29 @@ public class Mock_job_for_Guess_schema implements TalendJob {
 			if (parentContextMap.containsKey("NSP_DB_Password")) {
 				context.NSP_DB_Password = (String) parentContextMap.get("NSP_DB_Password");
 			}
-			if (parentContextMap.containsKey("SPEX_DB_Host")) {
-				context.SPEX_DB_Host = (String) parentContextMap.get("SPEX_DB_Host");
+			if (parentContextMap.containsKey("IPPCS_DB_Host")) {
+				context.IPPCS_DB_Host = (String) parentContextMap.get("IPPCS_DB_Host");
 			}
-			if (parentContextMap.containsKey("SPEX_DB_Port")) {
-				context.SPEX_DB_Port = (String) parentContextMap.get("SPEX_DB_Port");
+			if (parentContextMap.containsKey("IPPCS_DB_Port")) {
+				context.IPPCS_DB_Port = (String) parentContextMap.get("IPPCS_DB_Port");
 			}
-			if (parentContextMap.containsKey("SPEX_DB_Schema")) {
-				context.SPEX_DB_Schema = (String) parentContextMap.get("SPEX_DB_Schema");
+			if (parentContextMap.containsKey("IPPCS_DB_Schema")) {
+				context.IPPCS_DB_Schema = (String) parentContextMap.get("IPPCS_DB_Schema");
 			}
-			if (parentContextMap.containsKey("SPEX_DB_Database")) {
-				context.SPEX_DB_Database = (String) parentContextMap.get("SPEX_DB_Database");
+			if (parentContextMap.containsKey("IPPCS_DB_Database")) {
+				context.IPPCS_DB_Database = (String) parentContextMap.get("IPPCS_DB_Database");
 			}
-			if (parentContextMap.containsKey("SPEX_DB_Username")) {
-				context.SPEX_DB_Username = (String) parentContextMap.get("SPEX_DB_Username");
+			if (parentContextMap.containsKey("IPPCS_DB_Username")) {
+				context.IPPCS_DB_Username = (String) parentContextMap.get("IPPCS_DB_Username");
 			}
-			if (parentContextMap.containsKey("SPEX_DB_Password")) {
-				context.SPEX_DB_Password = (String) parentContextMap.get("SPEX_DB_Password");
+			if (parentContextMap.containsKey("IPPCS_DB_Password")) {
+				context.IPPCS_DB_Password = (String) parentContextMap.get("IPPCS_DB_Password");
+			}
+			if (parentContextMap.containsKey("SPEX_TEMP_TABLE")) {
+				context.SPEX_TEMP_TABLE = (String) parentContextMap.get("SPEX_TEMP_TABLE");
+			}
+			if (parentContextMap.containsKey("NSP_TEMP_TABLE")) {
+				context.NSP_TEMP_TABLE = (String) parentContextMap.get("NSP_TEMP_TABLE");
 			}
 		}
 
@@ -1588,6 +1622,6 @@ public class Mock_job_for_Guess_schema implements TalendJob {
 	ResumeUtil resumeUtil = null;
 }
 /************************************************************************************************
- * 48111 characters generated by Talend Open Studio for Big Data on the April
- * 29, 2024 10:09:20 AM ICT
+ * 49817 characters generated by Talend Open Studio for Big Data on the May 9,
+ * 2024 3:19:06 PM ICT
  ************************************************************************************************/

@@ -25,9 +25,9 @@
 
 
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Supplier</label>
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Supplier</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
                             <option />
                         </select>
@@ -35,9 +35,9 @@
                 </div>
 
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">ASN No</label>
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">ASN No</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
                         <input type="text" class="form-control _search" id="txtASNNo" data-name="ASN_NO" tabindex="2" maxlength="15" />
 
                     </div>
@@ -45,20 +45,20 @@
             </div>
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Dock Code</label>
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Dock Code</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
-                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbDockCd" data-name="DOCK_CD" data-dropdown-id="DOCK_CD" tabindex="3">
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
+                        @*<select class="form-control  chosen-select _search" style="width: 100%;" id="cmbDockCd" data-name="DOCK_CD" data-dropdown-id="DOCK_CD" tabindex="3">
                             <option />
-                        </select>
-
+                        </select>*@
+                        <input type="text" class="form-control _search" id="cmbDockCd" data-name="DOCK_CD" tabindex="3" maxlength="2" />
                     </div>
                 </div>
 
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">ETD*</label>
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">ETD*</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
                         <input type="text" class="form-control date-range-picker _search" id="txtETD" data-name="ETD" tabindex="4" />
 
                     </div>
@@ -68,17 +68,17 @@
             </div>
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Created Date*</label>
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Created Date*</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
                         <input type="text" class="form-control date-range-picker _search" id="txtCreatedDt" data-name="_CREATED_DT" tabindex="5" />
 
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Route Rit</label>
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
-                        <input type="text" class="form-control _search" id="txtRouteRate" data-name="ROUTE_RATE" tabindex="6" maxlength="16" />
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Route Rit</label>
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
+                        <input type="text" class="form-control _search" id="txtRouteRate" data-name="ROUTE_RATE" tabindex="6" maxlength="7" />
 
                         @* <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbRouteRate" data-name="ROUTE_RATE" data-dropdown-id="ROUTE_RATE" tabindex="6">
             <option />
@@ -89,28 +89,28 @@
             </div>
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row _header">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Status</label>
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Status</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbStatus" data-name="STATUS" data-dropdown-id="ORDER_STATUS" tabindex="7">
                             <option />
                         </select>
                     </div>
                 </div>
 
-                <div class="form-group row _detail">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Ref</label>
+                <div class="form-group row _header">
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Ref</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
                         <input type="text" class="form-control _search" id="txtRefNo" data-name="REF_NO" tabindex="8" maxlength="16" />
 
                     </div>
                 </div>
 
                 <div class="form-group row _detail">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Sub Manifest No</label>
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Sub Manifest No</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
                         <input type="text" class="form-control _search" id="txtSubManifestNo" data-name="SUB_MANIFEST_NO" tabindex="9" maxlength="20" />
 
                     </div>
