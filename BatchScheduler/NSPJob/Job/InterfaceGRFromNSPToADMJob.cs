@@ -7,7 +7,6 @@ using System.Data;
 using Oracle.ManagedDataAccess.Client;
 using Dapper;
 using NSPJob.Models.InterfaceDeliveryNoteASNtoSurrounding;
-using NSPJob.Models.InterfaceOrderFromSurrToADM;
 using System.Text;
 using System.Transactions;
 using System.Data.Common;
@@ -22,7 +21,7 @@ using Microsoft.VisualBasic;
 
 namespace NSPJob.Job
 {
-    public class InterfaceOrderFromSurrToADMJob : IRecurringJob
+    public class InterfaceGRFromNSPToADMJob : IRecurringJob
     {
         private readonly IConfiguration _configuration;
         private string rscConnString;
@@ -30,7 +29,7 @@ namespace NSPJob.Job
         private string UserId = "Scheduler";
         private string FunctionId = "GR02";
         private string ModuleId = "GR";
-        private string ProcessName = "Interface Order from Surrounding to ADM";
+        private string ProcessName = "Interface GR from NSP to ADM";
         private string JobType = "";
         public int ErrorFlag = 0;
         private string ErrorMessage = "";
@@ -38,7 +37,7 @@ namespace NSPJob.Job
 
         static string Dir = AppDomain.CurrentDomain.BaseDirectory  + @"\Sql\";
 
-        public InterfaceOrderFromSurrToADMJob(IConfiguration configuration)
+        public InterfaceGRFromNSPToADMJob(IConfiguration configuration)
         {
             _configuration = configuration;
             rscConnString = _configuration.GetConnectionString("nsp");
