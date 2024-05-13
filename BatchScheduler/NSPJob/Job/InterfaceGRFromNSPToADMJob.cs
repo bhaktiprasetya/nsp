@@ -149,7 +149,7 @@ namespace NSPJob.Job
 
         private long DoProcessTxt(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName)
         {
-            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"get data NSP to TB_S_ORDER_TO_ADM" }, "Get Data NSP", UserId);
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"get data NSP to TB_S_GR_TO_ADM" }, "Get Data NSP", UserId);
 
             IDbCommand command = sqlConnection.CreateCommand();
 
