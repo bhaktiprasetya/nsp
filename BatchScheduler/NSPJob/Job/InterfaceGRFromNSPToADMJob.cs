@@ -89,7 +89,7 @@ namespace NSPJob.Job
 
                 string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetMasterInterface.sql"));
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
-                var fileName = mInterface.FILE_ID.Substring(0, Math.Min(mInterface.FILE_ID.Length, 8)) + DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
+                var fileName = mInterface.FILE_ID +"."+ DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
 
                 sqlTransaction = sqlConnection.BeginTransaction();
 
