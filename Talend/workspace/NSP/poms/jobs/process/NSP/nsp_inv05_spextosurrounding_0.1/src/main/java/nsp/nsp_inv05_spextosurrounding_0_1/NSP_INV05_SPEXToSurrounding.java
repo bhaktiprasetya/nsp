@@ -462,7 +462,21 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 
 		end_Hash.put(errorComponent, System.currentTimeMillis());
 
-		status = "failure";
+		try {
+
+			if (this.execStat) {
+				runStat.updateStatOnConnection("OnComponentError3", 0, "error");
+			}
+
+			errorCode = null;
+			tDBRollback_3Process(globalMap);
+			if (!"failure".equals(status)) {
+				status = "end";
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 
 		tDBInput_1_onSubJobError(exception, errorComponent, globalMap);
 	}
@@ -543,6 +557,16 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 		status = "failure";
 
 		tDBRollback_1_onSubJobError(exception, errorComponent, globalMap);
+	}
+
+	public void tDBRollback_3_error(Exception exception, String errorComponent,
+			final java.util.Map<String, Object> globalMap) throws TalendException {
+
+		end_Hash.put(errorComponent, System.currentTimeMillis());
+
+		status = "failure";
+
+		tDBRollback_3_onSubJobError(exception, errorComponent, globalMap);
 	}
 
 	public void tPostjob_1_error(Exception exception, String errorComponent,
@@ -669,6 +693,14 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 
 	}
 
+	public void tDBRollback_3_onSubJobError(Exception exception, String errorComponent,
+			final java.util.Map<String, Object> globalMap) throws TalendException {
+
+		resumeUtil.addLog("SYSTEM_LOG", "NODE:" + errorComponent, "", Thread.currentThread().getId() + "", "FATAL", "",
+				exception.getMessage(), ResumeUtil.getExceptionStackTrace(exception), "");
+
+	}
+
 	public void tPostjob_1_onSubJobError(Exception exception, String errorComponent,
 			final java.util.Map<String, Object> globalMap) throws TalendException {
 
@@ -769,11 +801,11 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 
 				query_tDBRow_1 = "DROP TABLE IF EXISTS " + context.SPEX_TEMP_TABLE + ";\nCREATE TABLE   "
 						+ context.SPEX_TEMP_TABLE
-						+ "(	\n	[DELIVERY_NOTE_NO] [VARCHAR] (15)  ,\n	[SHIPPING_INVOICE_NO] [VARCHAR] (15)  ,\n	[SHIPPING_INVOICE_DT] [DATETIME] "
-						+ " ,\n	[GROSS_WEIGHT_BY_INVOICE] [NUMERIC]  ,\n	[NET_WEIGHT_BY_INVOICE] [NUMERIC]  ,\n	[GROSS_VOLUME_BY_INVOICE] [NUMERIC]"
-						+ "  ,\n	[NO_OF_PACKAGES] [NUMERIC]  ,\n	[ESTIMATED_TIME_OF_DEPARTURE] [DATETIME]  ,\n	[SHIPPING_CASE_NO] [VARCHAR](8)   ,"
-						+ "\n	[TTL_SHIPPING_INVOICE_AMT] [NUMERIC]  ,\n	[SHIPPING_INVOICE_TAX_AMT] [NUMERIC],\n	CREATED_DT DATETIME\n	,CREATED_BY [V"
-						+ "ARCHAR](8)\n	,CHANGED_DT DATETIME\n	,CHANGED_BY [VARCHAR](8))\n";
+						+ "(	\n	[DELIVERY_NOTE_NO] [VARCHAR] (15)  ,\n	[SHIPPING_INVOICE_NO] [VARCHAR] (15)  ,\n	[SHIPPING_INVOICE_DT] [date]  ,\n"
+						+ "	[GROSS_WEIGHT_BY_INVOICE] [NUMERIC]  ,\n	[NET_WEIGHT_BY_INVOICE] [NUMERIC]  ,\n	[GROSS_VOLUME_BY_INVOICE] [NUMERIC]  ,"
+						+ "\n	[NO_OF_PACKAGES] [NUMERIC]  ,\n	[ESTIMATED_TIME_OF_DEPARTURE] [datetime]  ,\n	[SHIPPING_CASE_NO] [VARCHAR](8)   ,\n	[T"
+						+ "TL_SHIPPING_INVOICE_AMT] [NUMERIC]  ,\n	[SHIPPING_INVOICE_TAX_AMT] [NUMERIC],\n	CREATE_DT [datetime]  \n	,CREATE_BY [VAR"
+						+ "CHAR](8)\n	,UPDATE_DT [datetime]  \n	,UPDATE_BY [VARCHAR](8))\n";
 				whetherReject_tDBRow_1 = false;
 				globalMap.put("tDBRow_1_QUERY", query_tDBRow_1);
 				try {
@@ -931,17 +963,16 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 
 				currentComponent = "tDBRow_2";
 
-				query_tDBRow_2 = "\nWITH CTE(INVOICE_NO, CASE_NO,S_FOB_AMOUNT) \nAS(\nSELECT INVOICE_NO, CASE_NO, SUM(FOB_AMOUNT) S_FOB_AMOUNT FROM SPEX."
-						+ "TB_T_INVOICE_OUT_LINE\nGROUP BY INVOICE_NO, CASE_NO\n)\nINSERT INTO  "
-						+ context.SPEX_TEMP_TABLE
+				query_tDBRow_2 = "\nINSERT INTO  " + context.SPEX_TEMP_TABLE
 						+ "(\n	DELIVERY_NOTE_NO\n	,SHIPPING_INVOICE_NO\n	,SHIPPING_INVOICE_DT\n	,GROSS_WEIGHT_BY_INVOICE\n	,NET_WEIGHT_BY_INVOICE"
 						+ "\n	,GROSS_VOLUME_BY_INVOICE\n	,NO_OF_PACKAGES\n	,ESTIMATED_TIME_OF_DEPARTURE\n	,SHIPPING_CASE_NO\n	,TTL_SHIPPING_INVOICE_"
-						+ "AMT\n	,SHIPPING_INVOICE_TAX_AMT\n	,CREATED_DT\n	,CREATED_BY\n	,CHANGED_DT\n	,CHANGED_BY\n	)\nSELECT\n C.DELIVERY_NOTE\n,"
-						+ "A.INVOICE_NO\n,A.INVOICE_DT\n,A.GROSS_WEIGHT\n,A.NET_WEIGHT\n,A.MEASUREMENT\n,A.TOTAL_CASE\n,A.ETD\n,B.CASE_NO\n,D.S_FOB"
-						+ "_AMOUNT\n,0\n,GETDATE()\n,'SYSTEM'\n,GETDATE()\n,'SYSTEM'\nfrom SPEX.TB_R_INVOICE_HEADER A\nJOIN SPEX.TB_R_INVOICE_DETAI"
-						+ "L B ON A.INVOICE_NO = B.INVOICE_NO\nAND A.INVOICE_DT = B.INVOICE_DT\nJOIN SPEX.TB_R_READYCARGO_PART C ON A.INVOICE_NO = "
-						+ "C.INVOICE_NO\nAND A.INVOICE_DT = B.INVOICE_DT\nAND A.VANNING_NO = A.VANNING_NO\nJOIN CTE d ON D.INVOICE_NO = A.INVOICE_N"
-						+ "O\n";
+						+ "AMT\n	,SHIPPING_INVOICE_TAX_AMT\n	,CREATE_DT\n	,CREATE_BY\n	,UPDATE_DT\n	,UPDATE_BY\n	)\nSELECT\n C.DELIVERY_NOTE\n,A.IN"
+						+ "VOICE_NO\n,A.INVOICE_DT\n,A.GROSS_WEIGHT\n,A.NET_WEIGHT\n,A.MEASUREMENT\n,A.TOTAL_CASE\n,A.ETD\n,B.CASE_NO\n,SUM(A.FOB_A"
+						+ "MOUNT) S_FOB_AMOUNT\n,0\n,GETDATE()\n,'SYSTEM'\n,GETDATE()\n,'SYSTEM'\nfrom SPEX.TB_R_INVOICE_HEADER A\nJOIN SPEX.TB_R_I"
+						+ "NVOICE_DETAIL B ON A.INVOICE_NO = B.INVOICE_NO\nAND A.INVOICE_DT = B.INVOICE_DT\nJOIN SPEX.TB_R_READYCARGO_PART C ON A.I"
+						+ "NVOICE_NO = C.INVOICE_NO\nAND A.INVOICE_DT = B.INVOICE_DT\nAND A.VANNING_NO = A.VANNING_NO\nWHERE C.DELIVERY_NOTE IS NOT"
+						+ " NULL AND (A.SEND_INVOICE_TOSURR_FLAG <> 'Y' OR A.SEND_INVOICE_TOSURR_FLAG IS NULL)\nGROUP BY A.INVOICE_NO, A.INVOICE_DT"
+						+ ", C.DELIVERY_NOTE, A.GROSS_WEIGHT, A.NET_WEIGHT,A.MEASUREMENT, A.TOTAL_CASE, A.ETD, B.CASE_NO";
 				whetherReject_tDBRow_2 = false;
 				globalMap.put("tDBRow_2_QUERY", query_tDBRow_2);
 				try {
@@ -999,7 +1030,7 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 				end_Hash.put("tDBRow_2", System.currentTimeMillis());
 
 				if (execStat) {
-					runStat.updateStatOnConnection("OnComponentOk7", 0, "ok");
+					runStat.updateStatOnConnection("OnComponentOk13", 0, "ok");
 				}
 				tDBInput_1Process(globalMap);
 
@@ -1053,100 +1084,94 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 		final static byte[] commonByteArrayLock_NSP_NSP_INV05_SPEXToSurrounding = new byte[0];
 		static byte[] commonByteArray_NSP_NSP_INV05_SPEXToSurrounding = new byte[0];
 
-		public String PART_NO;
+		public String DELIVERY_NOTE_NO;
 
-		public String getPART_NO() {
-			return this.PART_NO;
+		public String getDELIVERY_NOTE_NO() {
+			return this.DELIVERY_NOTE_NO;
 		}
 
-		public String SUPPLIER_CD;
+		public String SHIPPING_INVOICE_NO;
 
-		public String getSUPPLIER_CD() {
-			return this.SUPPLIER_CD;
+		public String getSHIPPING_INVOICE_NO() {
+			return this.SHIPPING_INVOICE_NO;
 		}
 
-		public String SUPPLIER_PLANT_CD;
+		public java.util.Date SHIPPING_INVOICE_DT;
 
-		public String getSUPPLIER_PLANT_CD() {
-			return this.SUPPLIER_PLANT_CD;
+		public java.util.Date getSHIPPING_INVOICE_DT() {
+			return this.SHIPPING_INVOICE_DT;
 		}
 
-		public String DOCK_CD;
+		public BigDecimal GROSS_WEIGHT_BY_INVOICE;
 
-		public String getDOCK_CD() {
-			return this.DOCK_CD;
+		public BigDecimal getGROSS_WEIGHT_BY_INVOICE() {
+			return this.GROSS_WEIGHT_BY_INVOICE;
 		}
 
-		public String SUB_SUPPLIER_CD;
+		public BigDecimal NET_WEIGHT_BY_INVOICE;
 
-		public String getSUB_SUPPLIER_CD() {
-			return this.SUB_SUPPLIER_CD;
+		public BigDecimal getNET_WEIGHT_BY_INVOICE() {
+			return this.NET_WEIGHT_BY_INVOICE;
 		}
 
-		public String SUB_SUPPLIER_PLANT_CD;
+		public BigDecimal GROSS_VOLUME_BY_INVOICE;
 
-		public String getSUB_SUPPLIER_PLANT_CD() {
-			return this.SUB_SUPPLIER_PLANT_CD;
+		public BigDecimal getGROSS_VOLUME_BY_INVOICE() {
+			return this.GROSS_VOLUME_BY_INVOICE;
 		}
 
-		public String KANBAN_NO;
+		public Integer NO_OF_PACKAGES;
 
-		public String getKANBAN_NO() {
-			return this.KANBAN_NO;
+		public Integer getNO_OF_PACKAGES() {
+			return this.NO_OF_PACKAGES;
 		}
 
-		public String PART_NAME;
+		public java.util.Date ESTIMATED_TIME_OF_DEPARTURE;
 
-		public String getPART_NAME() {
-			return this.PART_NAME;
+		public java.util.Date getESTIMATED_TIME_OF_DEPARTURE() {
+			return this.ESTIMATED_TIME_OF_DEPARTURE;
 		}
 
-		public String PCK_TYPE;
+		public String SHIPPING_CASE_NO;
 
-		public String getPCK_TYPE() {
-			return this.PCK_TYPE;
+		public String getSHIPPING_CASE_NO() {
+			return this.SHIPPING_CASE_NO;
 		}
 
-		public BigDecimal KANBAN_QTY;
+		public BigDecimal TTL_SHIPPING_INVOICE_AMT;
 
-		public BigDecimal getKANBAN_QTY() {
-			return this.KANBAN_QTY;
+		public BigDecimal getTTL_SHIPPING_INVOICE_AMT() {
+			return this.TTL_SHIPPING_INVOICE_AMT;
 		}
 
-		public String COO;
+		public BigDecimal SHIPPING_INVOICE_TAX_AMT;
 
-		public String getCOO() {
-			return this.COO;
+		public BigDecimal getSHIPPING_INVOICE_TAX_AMT() {
+			return this.SHIPPING_INVOICE_TAX_AMT;
 		}
 
-		public String DG_FLAG;
+		public java.util.Date CREATE_DT;
 
-		public String getDG_FLAG() {
-			return this.DG_FLAG;
+		public java.util.Date getCREATE_DT() {
+			return this.CREATE_DT;
 		}
 
-		public String CREATED_BY;
+		public String CREATE_BY;
 
-		public String getCREATED_BY() {
-			return this.CREATED_BY;
+		public String getCREATE_BY() {
+			return this.CREATE_BY;
 		}
 
-		public java.util.Date CREATED_DT;
+		public java.util.Date UPDATE_DT;
 
-		public java.util.Date getCREATED_DT() {
-			return this.CREATED_DT;
+		public java.util.Date getUPDATE_DT() {
+			return this.UPDATE_DT;
 		}
 
-		public String CHANGED_BY;
+		public String UPDATE_BY;
 
-		public String getCHANGED_BY() {
-			return this.CHANGED_BY;
-		}
-
-		public java.util.Date CHANGED_DT;
-
-		public java.util.Date getCHANGED_DT() {
-			return this.CHANGED_DT;
+		public String getUPDATE_BY() {
+			return this.UPDATE_BY;
 		}
 
 		private String readString(ObjectInputStream dis) throws IOException {
@@ -1200,6 +1225,27 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 			}
 		}
 
+		private Integer readInteger(ObjectInputStream dis) throws IOException {
+			Integer intReturn;
+			int length = 0;
+			length = dis.readByte();
+			if (length == -1) {
+				intReturn = null;
+			} else {
+				intReturn = dis.readInt();
+			}
+			return intReturn;
+		}
+
+		private void writeInteger(Integer intNum, ObjectOutputStream dos) throws IOException {
+			if (intNum == null) {
+				dos.writeByte(-1);
+			} else {
+				dos.writeByte(0);
+				dos.writeInt(intNum);
+			}
+		}
+
 		public void readData(ObjectInputStream dis) {
 
 			synchronized (commonByteArrayLock_NSP_NSP_INV05_SPEXToSurrounding) {
@@ -1208,37 +1254,35 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 
 					int length = 0;
 
-					this.PART_NO = readString(dis);
+					this.DELIVERY_NOTE_NO = readString(dis);
 
-					this.SUPPLIER_CD = readString(dis);
+					this.SHIPPING_INVOICE_NO = readString(dis);
 
-					this.SUPPLIER_PLANT_CD = readString(dis);
+					this.SHIPPING_INVOICE_DT = readDate(dis);
 
-					this.DOCK_CD = readString(dis);
+					this.GROSS_WEIGHT_BY_INVOICE = (BigDecimal) dis.readObject();
 
-					this.SUB_SUPPLIER_CD = readString(dis);
+					this.NET_WEIGHT_BY_INVOICE = (BigDecimal) dis.readObject();
 
-					this.SUB_SUPPLIER_PLANT_CD = readString(dis);
+					this.GROSS_VOLUME_BY_INVOICE = (BigDecimal) dis.readObject();
 
-					this.KANBAN_NO = readString(dis);
+					this.NO_OF_PACKAGES = readInteger(dis);
 
-					this.PART_NAME = readString(dis);
+					this.ESTIMATED_TIME_OF_DEPARTURE = readDate(dis);
 
-					this.PCK_TYPE = readString(dis);
+					this.SHIPPING_CASE_NO = readString(dis);
 
-					this.KANBAN_QTY = (BigDecimal) dis.readObject();
+					this.TTL_SHIPPING_INVOICE_AMT = (BigDecimal) dis.readObject();
 
-					this.COO = readString(dis);
+					this.SHIPPING_INVOICE_TAX_AMT = (BigDecimal) dis.readObject();
 
-					this.DG_FLAG = readString(dis);
+					this.CREATE_DT = readDate(dis);
 
-					this.CREATED_BY = readString(dis);
+					this.CREATE_BY = readString(dis);
 
-					this.CREATED_DT = readDate(dis);
+					this.UPDATE_DT = readDate(dis);
 
-					this.CHANGED_BY = readString(dis);
-
-					this.CHANGED_DT = readDate(dis);
+					this.UPDATE_BY = readString(dis);
 
 				} catch (IOException e) {
 					throw new RuntimeException(e);
@@ -1257,67 +1301,63 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 
 				// String
 
-				writeString(this.PART_NO, dos);
+				writeString(this.DELIVERY_NOTE_NO, dos);
 
 				// String
 
-				writeString(this.SUPPLIER_CD, dos);
+				writeString(this.SHIPPING_INVOICE_NO, dos);
 
-				// String
+				// java.util.Date
 
-				writeString(this.SUPPLIER_PLANT_CD, dos);
-
-				// String
-
-				writeString(this.DOCK_CD, dos);
-
-				// String
-
-				writeString(this.SUB_SUPPLIER_CD, dos);
-
-				// String
-
-				writeString(this.SUB_SUPPLIER_PLANT_CD, dos);
-
-				// String
-
-				writeString(this.KANBAN_NO, dos);
-
-				// String
-
-				writeString(this.PART_NAME, dos);
-
-				// String
-
-				writeString(this.PCK_TYPE, dos);
+				writeDate(this.SHIPPING_INVOICE_DT, dos);
 
 				// BigDecimal
 
-				dos.writeObject(this.KANBAN_QTY);
+				dos.writeObject(this.GROSS_WEIGHT_BY_INVOICE);
 
-				// String
+				// BigDecimal
 
-				writeString(this.COO, dos);
+				dos.writeObject(this.NET_WEIGHT_BY_INVOICE);
 
-				// String
+				// BigDecimal
 
-				writeString(this.DG_FLAG, dos);
+				dos.writeObject(this.GROSS_VOLUME_BY_INVOICE);
 
-				// String
+				// Integer
 
-				writeString(this.CREATED_BY, dos);
-
-				// java.util.Date
-
-				writeDate(this.CREATED_DT, dos);
-
-				// String
-
-				writeString(this.CHANGED_BY, dos);
+				writeInteger(this.NO_OF_PACKAGES, dos);
 
 				// java.util.Date
 
-				writeDate(this.CHANGED_DT, dos);
+				writeDate(this.ESTIMATED_TIME_OF_DEPARTURE, dos);
+
+				// String
+
+				writeString(this.SHIPPING_CASE_NO, dos);
+
+				// BigDecimal
+
+				dos.writeObject(this.TTL_SHIPPING_INVOICE_AMT);
+
+				// BigDecimal
+
+				dos.writeObject(this.SHIPPING_INVOICE_TAX_AMT);
+
+				// java.util.Date
+
+				writeDate(this.CREATE_DT, dos);
+
+				// String
+
+				writeString(this.CREATE_BY, dos);
+
+				// java.util.Date
+
+				writeDate(this.UPDATE_DT, dos);
+
+				// String
+
+				writeString(this.UPDATE_BY, dos);
 
 			} catch (IOException e) {
 				throw new RuntimeException(e);
@@ -1330,22 +1370,21 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 			StringBuilder sb = new StringBuilder();
 			sb.append(super.toString());
 			sb.append("[");
-			sb.append("PART_NO=" + PART_NO);
-			sb.append(",SUPPLIER_CD=" + SUPPLIER_CD);
-			sb.append(",SUPPLIER_PLANT_CD=" + SUPPLIER_PLANT_CD);
-			sb.append(",DOCK_CD=" + DOCK_CD);
-			sb.append(",SUB_SUPPLIER_CD=" + SUB_SUPPLIER_CD);
-			sb.append(",SUB_SUPPLIER_PLANT_CD=" + SUB_SUPPLIER_PLANT_CD);
-			sb.append(",KANBAN_NO=" + KANBAN_NO);
-			sb.append(",PART_NAME=" + PART_NAME);
-			sb.append(",PCK_TYPE=" + PCK_TYPE);
-			sb.append(",KANBAN_QTY=" + String.valueOf(KANBAN_QTY));
-			sb.append(",COO=" + COO);
-			sb.append(",DG_FLAG=" + DG_FLAG);
-			sb.append(",CREATED_BY=" + CREATED_BY);
-			sb.append(",CREATED_DT=" + String.valueOf(CREATED_DT));
-			sb.append(",CHANGED_BY=" + CHANGED_BY);
-			sb.append(",CHANGED_DT=" + String.valueOf(CHANGED_DT));
+			sb.append("DELIVERY_NOTE_NO=" + DELIVERY_NOTE_NO);
+			sb.append(",SHIPPING_INVOICE_NO=" + SHIPPING_INVOICE_NO);
+			sb.append(",SHIPPING_INVOICE_DT=" + String.valueOf(SHIPPING_INVOICE_DT));
+			sb.append(",GROSS_WEIGHT_BY_INVOICE=" + String.valueOf(GROSS_WEIGHT_BY_INVOICE));
+			sb.append(",NET_WEIGHT_BY_INVOICE=" + String.valueOf(NET_WEIGHT_BY_INVOICE));
+			sb.append(",GROSS_VOLUME_BY_INVOICE=" + String.valueOf(GROSS_VOLUME_BY_INVOICE));
+			sb.append(",NO_OF_PACKAGES=" + String.valueOf(NO_OF_PACKAGES));
+			sb.append(",ESTIMATED_TIME_OF_DEPARTURE=" + String.valueOf(ESTIMATED_TIME_OF_DEPARTURE));
+			sb.append(",SHIPPING_CASE_NO=" + SHIPPING_CASE_NO);
+			sb.append(",TTL_SHIPPING_INVOICE_AMT=" + String.valueOf(TTL_SHIPPING_INVOICE_AMT));
+			sb.append(",SHIPPING_INVOICE_TAX_AMT=" + String.valueOf(SHIPPING_INVOICE_TAX_AMT));
+			sb.append(",CREATE_DT=" + String.valueOf(CREATE_DT));
+			sb.append(",CREATE_BY=" + CREATE_BY);
+			sb.append(",UPDATE_DT=" + String.valueOf(UPDATE_DT));
+			sb.append(",UPDATE_BY=" + UPDATE_BY);
 			sb.append("]");
 
 			return sb.toString();
@@ -1452,7 +1491,7 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 					tableName_tDBOutput_1 = dbschema_tDBOutput_1 + "." + ("TB_R_G09_LOCAL_INVOICE");
 				}
 				String insert_tDBOutput_1 = "INSERT INTO " + tableName_tDBOutput_1
-						+ " (PART_NO,SUPPLIER_CD,SUPPLIER_PLANT_CD,DOCK_CD,SUB_SUPPLIER_CD,SUB_SUPPLIER_PLANT_CD,KANBAN_NO,PART_NAME,PCK_TYPE,KANBAN_QTY,COO,DG_FLAG,CREATED_BY,CREATED_DT,CHANGED_BY,CHANGED_DT) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+						+ " (DELIVERY_NOTE_NO,SHIPPING_INVOICE_NO,SHIPPING_INVOICE_DT,GROSS_WEIGHT_BY_INVOICE,NET_WEIGHT_BY_INVOICE,GROSS_VOLUME_BY_INVOICE,NO_OF_PACKAGES,ESTIMATED_TIME_OF_DEPARTURE,SHIPPING_CASE_NO,TTL_SHIPPING_INVOICE_AMT,SHIPPING_INVOICE_TAX_AMT,CREATE_DT,CREATE_BY,UPDATE_DT,UPDATE_BY) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
 				java.sql.PreparedStatement pstmt_tDBOutput_1 = conn_tDBOutput_1.prepareStatement(insert_tDBOutput_1);
 				resourceMap.put("pstmt_tDBOutput_1", pstmt_tDBOutput_1);
@@ -1487,9 +1526,9 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 
 				java.sql.Statement stmt_tDBInput_1 = conn_tDBInput_1.createStatement();
 
-				String dbquery_tDBInput_1 = "\nSELECT\nDELIVERY_NOTE_NO\n,SHIPPING_INVOICE_NO\n,SHIPPING_INVOICE_DT\n,GROSS_WEIGHT_BY_INVOICE\n,NET_WEIGHT_BY_INVOIC"
-						+ "E\n,GROSS_VOLUME_BY_INVOICE\n,NO_OF_PACKAGES\n,ESTIMATED_TIME_OF_DEPARTURE\n,SHIPPING_CASE_NO\n,TTL_SHIPPING_INVOICE_AMT"
-						+ "\n,SHIPPING_INVOICE_TAX_AMT\n,CREATED_DT\n,CREATED_BY\n,CHANGED_DT\n,CHANGED_BY  FROM "
+				String dbquery_tDBInput_1 = "	SELECT \n     DELIVERY_NOTE_NO\n	,SHIPPING_INVOICE_NO\n	,SHIPPING_INVOICE_DT\n	,GROSS_WEIGHT_BY_INVOICE\n	,NET_WEIGHT_"
+						+ "BY_INVOICE\n	,GROSS_VOLUME_BY_INVOICE\n	,NO_OF_PACKAGES\n	,ESTIMATED_TIME_OF_DEPARTURE\n	,SHIPPING_CASE_NO\n	,TTL_SHIPPI"
+						+ "NG_INVOICE_AMT\n    ,SHIPPING_INVOICE_TAX_AMT \n   ,CREATE_DT\n   ,CREATE_BY\n   ,UPDATE_DT\n   ,UPDATE_BY FROM "
 						+ context.SPEX_TEMP_TABLE;
 
 				globalMap.put("tDBInput_1_QUERY", dbquery_tDBInput_1);
@@ -1506,235 +1545,167 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 						nb_line_tDBInput_1++;
 
 						if (colQtyInRs_tDBInput_1 < 1) {
-							row1.PART_NO = null;
+							row1.DELIVERY_NOTE_NO = null;
 						} else {
 
 							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(1);
 							if (tmpContent_tDBInput_1 != null) {
 								if (talendToDBList_tDBInput_1.contains(
 										rsmd_tDBInput_1.getColumnTypeName(1).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.PART_NO = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
+									row1.DELIVERY_NOTE_NO = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
 								} else {
-									row1.PART_NO = tmpContent_tDBInput_1;
+									row1.DELIVERY_NOTE_NO = tmpContent_tDBInput_1;
 								}
 							} else {
-								row1.PART_NO = null;
+								row1.DELIVERY_NOTE_NO = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 2) {
-							row1.SUPPLIER_CD = null;
+							row1.SHIPPING_INVOICE_NO = null;
 						} else {
 
 							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(2);
 							if (tmpContent_tDBInput_1 != null) {
 								if (talendToDBList_tDBInput_1.contains(
 										rsmd_tDBInput_1.getColumnTypeName(2).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.SUPPLIER_CD = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
+									row1.SHIPPING_INVOICE_NO = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
 								} else {
-									row1.SUPPLIER_CD = tmpContent_tDBInput_1;
+									row1.SHIPPING_INVOICE_NO = tmpContent_tDBInput_1;
 								}
 							} else {
-								row1.SUPPLIER_CD = null;
+								row1.SHIPPING_INVOICE_NO = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 3) {
-							row1.SUPPLIER_PLANT_CD = null;
+							row1.SHIPPING_INVOICE_DT = null;
 						} else {
 
-							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(3);
-							if (tmpContent_tDBInput_1 != null) {
-								if (talendToDBList_tDBInput_1.contains(
-										rsmd_tDBInput_1.getColumnTypeName(3).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.SUPPLIER_PLANT_CD = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
-								} else {
-									row1.SUPPLIER_PLANT_CD = tmpContent_tDBInput_1;
-								}
-							} else {
-								row1.SUPPLIER_PLANT_CD = null;
-							}
+							row1.SHIPPING_INVOICE_DT = mssqlGTU_tDBInput_1.getDate(rsmd_tDBInput_1, rs_tDBInput_1, 3);
+
 						}
 						if (colQtyInRs_tDBInput_1 < 4) {
-							row1.DOCK_CD = null;
+							row1.GROSS_WEIGHT_BY_INVOICE = null;
 						} else {
 
-							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(4);
-							if (tmpContent_tDBInput_1 != null) {
-								if (talendToDBList_tDBInput_1.contains(
-										rsmd_tDBInput_1.getColumnTypeName(4).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.DOCK_CD = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
-								} else {
-									row1.DOCK_CD = tmpContent_tDBInput_1;
-								}
-							} else {
-								row1.DOCK_CD = null;
+							row1.GROSS_WEIGHT_BY_INVOICE = rs_tDBInput_1.getBigDecimal(4);
+							if (rs_tDBInput_1.wasNull()) {
+								row1.GROSS_WEIGHT_BY_INVOICE = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 5) {
-							row1.SUB_SUPPLIER_CD = null;
+							row1.NET_WEIGHT_BY_INVOICE = null;
 						} else {
 
-							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(5);
-							if (tmpContent_tDBInput_1 != null) {
-								if (talendToDBList_tDBInput_1.contains(
-										rsmd_tDBInput_1.getColumnTypeName(5).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.SUB_SUPPLIER_CD = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
-								} else {
-									row1.SUB_SUPPLIER_CD = tmpContent_tDBInput_1;
-								}
-							} else {
-								row1.SUB_SUPPLIER_CD = null;
+							row1.NET_WEIGHT_BY_INVOICE = rs_tDBInput_1.getBigDecimal(5);
+							if (rs_tDBInput_1.wasNull()) {
+								row1.NET_WEIGHT_BY_INVOICE = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 6) {
-							row1.SUB_SUPPLIER_PLANT_CD = null;
+							row1.GROSS_VOLUME_BY_INVOICE = null;
 						} else {
 
-							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(6);
-							if (tmpContent_tDBInput_1 != null) {
-								if (talendToDBList_tDBInput_1.contains(
-										rsmd_tDBInput_1.getColumnTypeName(6).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.SUB_SUPPLIER_PLANT_CD = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
-								} else {
-									row1.SUB_SUPPLIER_PLANT_CD = tmpContent_tDBInput_1;
-								}
-							} else {
-								row1.SUB_SUPPLIER_PLANT_CD = null;
+							row1.GROSS_VOLUME_BY_INVOICE = rs_tDBInput_1.getBigDecimal(6);
+							if (rs_tDBInput_1.wasNull()) {
+								row1.GROSS_VOLUME_BY_INVOICE = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 7) {
-							row1.KANBAN_NO = null;
+							row1.NO_OF_PACKAGES = null;
 						} else {
 
-							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(7);
-							if (tmpContent_tDBInput_1 != null) {
-								if (talendToDBList_tDBInput_1.contains(
-										rsmd_tDBInput_1.getColumnTypeName(7).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.KANBAN_NO = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
-								} else {
-									row1.KANBAN_NO = tmpContent_tDBInput_1;
-								}
-							} else {
-								row1.KANBAN_NO = null;
+							row1.NO_OF_PACKAGES = rs_tDBInput_1.getInt(7);
+							if (rs_tDBInput_1.wasNull()) {
+								row1.NO_OF_PACKAGES = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 8) {
-							row1.PART_NAME = null;
+							row1.ESTIMATED_TIME_OF_DEPARTURE = null;
 						} else {
 
-							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(8);
-							if (tmpContent_tDBInput_1 != null) {
-								if (talendToDBList_tDBInput_1.contains(
-										rsmd_tDBInput_1.getColumnTypeName(8).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.PART_NAME = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
-								} else {
-									row1.PART_NAME = tmpContent_tDBInput_1;
-								}
-							} else {
-								row1.PART_NAME = null;
-							}
+							row1.ESTIMATED_TIME_OF_DEPARTURE = mssqlGTU_tDBInput_1.getDate(rsmd_tDBInput_1,
+									rs_tDBInput_1, 8);
+
 						}
 						if (colQtyInRs_tDBInput_1 < 9) {
-							row1.PCK_TYPE = null;
+							row1.SHIPPING_CASE_NO = null;
 						} else {
 
 							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(9);
 							if (tmpContent_tDBInput_1 != null) {
 								if (talendToDBList_tDBInput_1.contains(
 										rsmd_tDBInput_1.getColumnTypeName(9).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.PCK_TYPE = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
+									row1.SHIPPING_CASE_NO = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
 								} else {
-									row1.PCK_TYPE = tmpContent_tDBInput_1;
+									row1.SHIPPING_CASE_NO = tmpContent_tDBInput_1;
 								}
 							} else {
-								row1.PCK_TYPE = null;
+								row1.SHIPPING_CASE_NO = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 10) {
-							row1.KANBAN_QTY = null;
+							row1.TTL_SHIPPING_INVOICE_AMT = null;
 						} else {
 
-							row1.KANBAN_QTY = rs_tDBInput_1.getBigDecimal(10);
+							row1.TTL_SHIPPING_INVOICE_AMT = rs_tDBInput_1.getBigDecimal(10);
 							if (rs_tDBInput_1.wasNull()) {
-								row1.KANBAN_QTY = null;
+								row1.TTL_SHIPPING_INVOICE_AMT = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 11) {
-							row1.COO = null;
+							row1.SHIPPING_INVOICE_TAX_AMT = null;
 						} else {
 
-							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(11);
-							if (tmpContent_tDBInput_1 != null) {
-								if (talendToDBList_tDBInput_1.contains(
-										rsmd_tDBInput_1.getColumnTypeName(11).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.COO = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
-								} else {
-									row1.COO = tmpContent_tDBInput_1;
-								}
-							} else {
-								row1.COO = null;
+							row1.SHIPPING_INVOICE_TAX_AMT = rs_tDBInput_1.getBigDecimal(11);
+							if (rs_tDBInput_1.wasNull()) {
+								row1.SHIPPING_INVOICE_TAX_AMT = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 12) {
-							row1.DG_FLAG = null;
+							row1.CREATE_DT = null;
 						} else {
 
-							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(12);
-							if (tmpContent_tDBInput_1 != null) {
-								if (talendToDBList_tDBInput_1.contains(
-										rsmd_tDBInput_1.getColumnTypeName(12).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.DG_FLAG = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
-								} else {
-									row1.DG_FLAG = tmpContent_tDBInput_1;
-								}
-							} else {
-								row1.DG_FLAG = null;
-							}
+							row1.CREATE_DT = mssqlGTU_tDBInput_1.getDate(rsmd_tDBInput_1, rs_tDBInput_1, 12);
+
 						}
 						if (colQtyInRs_tDBInput_1 < 13) {
-							row1.CREATED_BY = null;
+							row1.CREATE_BY = null;
 						} else {
 
 							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(13);
 							if (tmpContent_tDBInput_1 != null) {
 								if (talendToDBList_tDBInput_1.contains(
 										rsmd_tDBInput_1.getColumnTypeName(13).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.CREATED_BY = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
+									row1.CREATE_BY = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
 								} else {
-									row1.CREATED_BY = tmpContent_tDBInput_1;
+									row1.CREATE_BY = tmpContent_tDBInput_1;
 								}
 							} else {
-								row1.CREATED_BY = null;
+								row1.CREATE_BY = null;
 							}
 						}
 						if (colQtyInRs_tDBInput_1 < 14) {
-							row1.CREATED_DT = null;
+							row1.UPDATE_DT = null;
 						} else {
 
-							row1.CREATED_DT = mssqlGTU_tDBInput_1.getDate(rsmd_tDBInput_1, rs_tDBInput_1, 14);
+							row1.UPDATE_DT = mssqlGTU_tDBInput_1.getDate(rsmd_tDBInput_1, rs_tDBInput_1, 14);
 
 						}
 						if (colQtyInRs_tDBInput_1 < 15) {
-							row1.CHANGED_BY = null;
+							row1.UPDATE_BY = null;
 						} else {
 
 							tmpContent_tDBInput_1 = rs_tDBInput_1.getString(15);
 							if (tmpContent_tDBInput_1 != null) {
 								if (talendToDBList_tDBInput_1.contains(
 										rsmd_tDBInput_1.getColumnTypeName(15).toUpperCase(java.util.Locale.ENGLISH))) {
-									row1.CHANGED_BY = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
+									row1.UPDATE_BY = FormatterUtils.formatUnwithE(tmpContent_tDBInput_1);
 								} else {
-									row1.CHANGED_BY = tmpContent_tDBInput_1;
+									row1.UPDATE_BY = tmpContent_tDBInput_1;
 								}
 							} else {
-								row1.CHANGED_BY = null;
+								row1.UPDATE_BY = null;
 							}
-						}
-						if (colQtyInRs_tDBInput_1 < 16) {
-							row1.CHANGED_DT = null;
-						} else {
-
-							row1.CHANGED_DT = mssqlGTU_tDBInput_1.getDate(rsmd_tDBInput_1, rs_tDBInput_1, 16);
-
 						}
 
 						/**
@@ -1774,98 +1745,79 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 						}
 
 						whetherReject_tDBOutput_1 = false;
-						if (row1.PART_NO == null) {
+						if (row1.DELIVERY_NOTE_NO == null) {
 							pstmt_tDBOutput_1.setNull(1, java.sql.Types.VARCHAR);
 						} else {
-							pstmt_tDBOutput_1.setString(1, row1.PART_NO);
+							pstmt_tDBOutput_1.setString(1, row1.DELIVERY_NOTE_NO);
 						}
 
-						if (row1.SUPPLIER_CD == null) {
+						if (row1.SHIPPING_INVOICE_NO == null) {
 							pstmt_tDBOutput_1.setNull(2, java.sql.Types.VARCHAR);
 						} else {
-							pstmt_tDBOutput_1.setString(2, row1.SUPPLIER_CD);
+							pstmt_tDBOutput_1.setString(2, row1.SHIPPING_INVOICE_NO);
 						}
 
-						if (row1.SUPPLIER_PLANT_CD == null) {
-							pstmt_tDBOutput_1.setNull(3, java.sql.Types.VARCHAR);
+						if (row1.SHIPPING_INVOICE_DT != null) {
+							pstmt_tDBOutput_1.setObject(3, new java.sql.Timestamp(row1.SHIPPING_INVOICE_DT.getTime()),
+									java.sql.Types.DATE);
 						} else {
-							pstmt_tDBOutput_1.setString(3, row1.SUPPLIER_PLANT_CD);
+							pstmt_tDBOutput_1.setNull(3, java.sql.Types.DATE);
 						}
 
-						if (row1.DOCK_CD == null) {
-							pstmt_tDBOutput_1.setNull(4, java.sql.Types.VARCHAR);
+						pstmt_tDBOutput_1.setBigDecimal(4, row1.GROSS_WEIGHT_BY_INVOICE);
+
+						pstmt_tDBOutput_1.setBigDecimal(5, row1.NET_WEIGHT_BY_INVOICE);
+
+						pstmt_tDBOutput_1.setBigDecimal(6, row1.GROSS_VOLUME_BY_INVOICE);
+
+						if (row1.NO_OF_PACKAGES == null) {
+							pstmt_tDBOutput_1.setNull(7, java.sql.Types.INTEGER);
 						} else {
-							pstmt_tDBOutput_1.setString(4, row1.DOCK_CD);
+							pstmt_tDBOutput_1.setInt(7, row1.NO_OF_PACKAGES);
 						}
 
-						if (row1.SUB_SUPPLIER_CD == null) {
-							pstmt_tDBOutput_1.setNull(5, java.sql.Types.VARCHAR);
+						if (row1.ESTIMATED_TIME_OF_DEPARTURE != null) {
+							pstmt_tDBOutput_1.setObject(8,
+									new java.sql.Timestamp(row1.ESTIMATED_TIME_OF_DEPARTURE.getTime()),
+									java.sql.Types.DATE);
 						} else {
-							pstmt_tDBOutput_1.setString(5, row1.SUB_SUPPLIER_CD);
+							pstmt_tDBOutput_1.setNull(8, java.sql.Types.DATE);
 						}
 
-						if (row1.SUB_SUPPLIER_PLANT_CD == null) {
-							pstmt_tDBOutput_1.setNull(6, java.sql.Types.VARCHAR);
-						} else {
-							pstmt_tDBOutput_1.setString(6, row1.SUB_SUPPLIER_PLANT_CD);
-						}
-
-						if (row1.KANBAN_NO == null) {
-							pstmt_tDBOutput_1.setNull(7, java.sql.Types.VARCHAR);
-						} else {
-							pstmt_tDBOutput_1.setString(7, row1.KANBAN_NO);
-						}
-
-						if (row1.PART_NAME == null) {
-							pstmt_tDBOutput_1.setNull(8, java.sql.Types.VARCHAR);
-						} else {
-							pstmt_tDBOutput_1.setString(8, row1.PART_NAME);
-						}
-
-						if (row1.PCK_TYPE == null) {
+						if (row1.SHIPPING_CASE_NO == null) {
 							pstmt_tDBOutput_1.setNull(9, java.sql.Types.VARCHAR);
 						} else {
-							pstmt_tDBOutput_1.setString(9, row1.PCK_TYPE);
+							pstmt_tDBOutput_1.setString(9, row1.SHIPPING_CASE_NO);
 						}
 
-						pstmt_tDBOutput_1.setBigDecimal(10, row1.KANBAN_QTY);
+						pstmt_tDBOutput_1.setBigDecimal(10, row1.TTL_SHIPPING_INVOICE_AMT);
 
-						if (row1.COO == null) {
-							pstmt_tDBOutput_1.setNull(11, java.sql.Types.VARCHAR);
+						pstmt_tDBOutput_1.setBigDecimal(11, row1.SHIPPING_INVOICE_TAX_AMT);
+
+						if (row1.CREATE_DT != null) {
+							pstmt_tDBOutput_1.setObject(12, new java.sql.Timestamp(row1.CREATE_DT.getTime()),
+									java.sql.Types.DATE);
 						} else {
-							pstmt_tDBOutput_1.setString(11, row1.COO);
+							pstmt_tDBOutput_1.setNull(12, java.sql.Types.DATE);
 						}
 
-						if (row1.DG_FLAG == null) {
-							pstmt_tDBOutput_1.setNull(12, java.sql.Types.VARCHAR);
-						} else {
-							pstmt_tDBOutput_1.setString(12, row1.DG_FLAG);
-						}
-
-						if (row1.CREATED_BY == null) {
+						if (row1.CREATE_BY == null) {
 							pstmt_tDBOutput_1.setNull(13, java.sql.Types.VARCHAR);
 						} else {
-							pstmt_tDBOutput_1.setString(13, row1.CREATED_BY);
+							pstmt_tDBOutput_1.setString(13, row1.CREATE_BY);
 						}
 
-						if (row1.CREATED_DT != null) {
-							pstmt_tDBOutput_1.setObject(14, new java.sql.Timestamp(row1.CREATED_DT.getTime()),
+						if (row1.UPDATE_DT != null) {
+							pstmt_tDBOutput_1.setObject(14, new java.sql.Timestamp(row1.UPDATE_DT.getTime()),
 									java.sql.Types.DATE);
 						} else {
 							pstmt_tDBOutput_1.setNull(14, java.sql.Types.DATE);
 						}
 
-						if (row1.CHANGED_BY == null) {
+						if (row1.UPDATE_BY == null) {
 							pstmt_tDBOutput_1.setNull(15, java.sql.Types.VARCHAR);
 						} else {
-							pstmt_tDBOutput_1.setString(15, row1.CHANGED_BY);
-						}
-
-						if (row1.CHANGED_DT != null) {
-							pstmt_tDBOutput_1.setObject(16, new java.sql.Timestamp(row1.CHANGED_DT.getTime()),
-									java.sql.Types.DATE);
-						} else {
-							pstmt_tDBOutput_1.setNull(16, java.sql.Types.DATE);
+							pstmt_tDBOutput_1.setString(15, row1.UPDATE_BY);
 						}
 
 						try {
@@ -2084,10 +2036,8 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 
 				currentComponent = "tDBRow_5";
 
-				query_tDBRow_5 = "UPDATE A\nSET A.SEND_TO_SPEX_DT = GETDATE()\n	,A.SEND_TO_SPEX_FLAG = 'Y'\nFROM TB_M_PART_MASTER A,  "
-						+ context.SURR_TEMP_TABLE
-						+ " B\nWHERE A.PART_NO = B.PART_NO\n	AND A.SUPPLIER_CD = B.SUPPLIER_CD\n	AND A.SUPPLIER_PLANT_CD = B.SUPPLIER_PLANT_CD\n	A"
-						+ "ND A.DOCK_CD = B.DOCK_CD\n	AND A.VALID_FROM = B.VALID_FROM";
+				query_tDBRow_5 = "UPDATE A\nSET A.SEND_INVOICE_TOSURR_DT = GETDATE()\n	,A.SEND_INVOICE_TOSURR_FLAG = 'Y'\nFROM SPEX.TB_R_INVOICE_HEADER A"
+						+ ",  " + context.SPEX_TEMP_TABLE + " B\nWHERE A.INVOICE_NO = B.SHIPPING_INVOICE_NO\n";
 				whetherReject_tDBRow_5 = false;
 				globalMap.put("tDBRow_5_QUERY", query_tDBRow_5);
 				try {
@@ -2237,6 +2187,7 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 				currentComponent = "tDBCommit_1";
 
 				java.sql.Connection conn_tDBCommit_1 = (java.sql.Connection) globalMap.get("conn_tDBConnection_2");
+
 				if (conn_tDBCommit_1 != null && !conn_tDBCommit_1.isClosed()) {
 
 					try {
@@ -2650,6 +2601,7 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 				currentComponent = "tDBRollback_1";
 
 				java.sql.Connection conn_tDBRollback_1 = (java.sql.Connection) globalMap.get("conn_tDBConnection_2");
+
 				if (conn_tDBRollback_1 != null && !conn_tDBRollback_1.isClosed()) {
 
 					try {
@@ -2742,6 +2694,142 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 		}
 
 		globalMap.put("tDBRollback_1_SUBPROCESS_STATE", 1);
+	}
+
+	public void tDBRollback_3Process(final java.util.Map<String, Object> globalMap) throws TalendException {
+		globalMap.put("tDBRollback_3_SUBPROCESS_STATE", 0);
+
+		final boolean execStat = this.execStat;
+
+		String iterateId = "";
+
+		String currentComponent = "";
+		java.util.Map<String, Object> resourceMap = new java.util.HashMap<String, Object>();
+
+		try {
+			// TDI-39566 avoid throwing an useless Exception
+			boolean resumeIt = true;
+			if (globalResumeTicket == false && resumeEntryMethodName != null) {
+				String currentMethodName = new java.lang.Exception().getStackTrace()[0].getMethodName();
+				resumeIt = resumeEntryMethodName.equals(currentMethodName);
+			}
+			if (resumeIt || globalResumeTicket) { // start the resume
+				globalResumeTicket = true;
+
+				/**
+				 * [tDBRollback_3 begin ] start
+				 */
+
+				ok_Hash.put("tDBRollback_3", false);
+				start_Hash.put("tDBRollback_3", System.currentTimeMillis());
+
+				currentComponent = "tDBRollback_3";
+
+				int tos_count_tDBRollback_3 = 0;
+
+				/**
+				 * [tDBRollback_3 begin ] stop
+				 */
+
+				/**
+				 * [tDBRollback_3 main ] start
+				 */
+
+				currentComponent = "tDBRollback_3";
+
+				java.sql.Connection conn_tDBRollback_3 = (java.sql.Connection) globalMap.get("conn_tDBConnection_1");
+				if (conn_tDBRollback_3 != null && !conn_tDBRollback_3.isClosed()) {
+
+					try {
+
+						conn_tDBRollback_3.rollback();
+
+					} finally {
+
+						conn_tDBRollback_3.close();
+
+						if ("com.mysql.cj.jdbc.Driver".equals((String) globalMap.get("driverClass_tDBConnection_1"))
+								&& routines.system.BundleUtils.inOSGi()) {
+							Class.forName("com.mysql.cj.jdbc.AbandonedConnectionCleanupThread")
+									.getMethod("checkedShutdown").invoke(null, (Object[]) null);
+						}
+
+					}
+
+				}
+
+				tos_count_tDBRollback_3++;
+
+				/**
+				 * [tDBRollback_3 main ] stop
+				 */
+
+				/**
+				 * [tDBRollback_3 process_data_begin ] start
+				 */
+
+				currentComponent = "tDBRollback_3";
+
+				/**
+				 * [tDBRollback_3 process_data_begin ] stop
+				 */
+
+				/**
+				 * [tDBRollback_3 process_data_end ] start
+				 */
+
+				currentComponent = "tDBRollback_3";
+
+				/**
+				 * [tDBRollback_3 process_data_end ] stop
+				 */
+
+				/**
+				 * [tDBRollback_3 end ] start
+				 */
+
+				currentComponent = "tDBRollback_3";
+
+				ok_Hash.put("tDBRollback_3", true);
+				end_Hash.put("tDBRollback_3", System.currentTimeMillis());
+
+				/**
+				 * [tDBRollback_3 end ] stop
+				 */
+			} // end the resume
+
+		} catch (java.lang.Exception e) {
+
+			TalendException te = new TalendException(e, currentComponent, globalMap);
+
+			throw te;
+		} catch (java.lang.Error error) {
+
+			runStat.stopThreadStat();
+
+			throw error;
+		} finally {
+
+			try {
+
+				/**
+				 * [tDBRollback_3 finally ] start
+				 */
+
+				currentComponent = "tDBRollback_3";
+
+				/**
+				 * [tDBRollback_3 finally ] stop
+				 */
+			} catch (java.lang.Exception e) {
+				// ignore
+			} catch (java.lang.Error error) {
+				// ignore
+			}
+			resourceMap = null;
+		}
+
+		globalMap.put("tDBRollback_3_SUBPROCESS_STATE", 1);
 	}
 
 	public void tPostjob_1Process(final java.util.Map<String, Object> globalMap) throws TalendException {
@@ -4014,6 +4102,6 @@ public class NSP_INV05_SPEXToSurrounding implements TalendJob {
 	ResumeUtil resumeUtil = null;
 }
 /************************************************************************************************
- * 117471 characters generated by Talend Open Studio for Big Data on the May 10,
- * 2024 4:53:33 PM ICT
+ * 119789 characters generated by Talend Open Studio for Big Data on the May 14,
+ * 2024 3:16:35 PM ICT
  ************************************************************************************************/

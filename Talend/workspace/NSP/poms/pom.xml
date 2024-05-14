@@ -2,7 +2,7 @@
 <project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>org.example.nsp</groupId>
+  <groupId>org.example.tnsp</groupId>
   <artifactId>code.Master</artifactId>
   <version>7.3.1</version>
   <packaging>pom</packaging>
@@ -10,9 +10,10 @@
   <url>http://www.talend.org/</url>
   <modules>
     <module>code/routines</module>
-    <module>jobs/process/NSP/nsp_pm02_nsppartlisttospex_0.1</module>
-    <module>jobs/process/demo/onboardingdemojob_0.1</module>
     <module>jobs/process/NSP/nsp_gr03_nsptoippcs_0.1</module>
+    <module>jobs/process/NSP/nsp_rc02_surroundingtospex_0.1</module>
+    <module>jobs/process/NSP/nsp_pm02_nsppartlisttospex_0.1</module>
+    <module>jobs/process/NSP/nsp_inv05_spextosurrounding_0.1</module>
   </modules>
   <properties>
     <talend.project.name>NSP</talend.project.name>
