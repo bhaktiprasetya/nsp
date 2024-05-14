@@ -8,7 +8,7 @@
     List<TimelineDriver> DataGrid = (ViewData["Grid"] as List<TimelineDriver>) ?? new List<TimelineDriver>();
 }
 
-<div class="row">
+@*<div class="row">
     <div class="col-12 col-sm-6 col-md-6">
 
     </div>
@@ -18,8 +18,8 @@
 
         </div>
     </div>
-</div>
-<div class="row" style="margin-top:10px">
+</div>*@
+<div class="row tigi igri" id="timeline-grid-1" >
     <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
         <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
             <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
@@ -71,7 +71,6 @@
                                 <td class="text-center gro gcoDTM">@item.ARRVDATETIME</td>
                                 <td class="text-center gro gcoDTM">@item.DPTDATETIME</td>
                                 <td class="text-center gro gcoSEQ">@item.LOGPARTNERCD</td>
-
                                
                             </tr>
                             i++;
@@ -80,7 +79,7 @@
                     else
                     {
                         <tr class="removed text-center">
-                            <td colspan="20"> MNSPSTD006E : No Data Found</td>
+                            <td colspan="11"> MNSPSTD006E : No Data Found</td>
                         </tr>
                     }
                 </tbody>
