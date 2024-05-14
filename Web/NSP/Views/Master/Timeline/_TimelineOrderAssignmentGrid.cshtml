@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @using NSP.Models.Master.Timeline
 @using NSP.Controllers;
 @using NSP.Common; 
@@ -8,7 +8,7 @@
     List<TimelineOrderAssignment> DataGrid = ViewData["Grid"] as List<TimelineOrderAssignment> ?? new List<TimelineOrderAssignment>();
 }
 
-<div class="row">
+@*<div class="row">
     <div class="col-12 col-sm-6 col-md-6">
 
     </div>
@@ -18,8 +18,8 @@
 
         </div>
     </div>
-</div>
-<div class="row" style="margin-top:10px">
+</div>*@
+<div class="row tigi igri" id="timeline-grid-0">
     <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
         <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
             <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
@@ -89,7 +89,7 @@
                     else
                     {
                         <tr class="removed text-center">
-                            <td colspan="20"> MNSPSTD006E : No Data Found</td>
+                            <td colspan="17"> MNSPSTD006E : No Data Found</td>
                         </tr>
                     }
                 </tbody>
