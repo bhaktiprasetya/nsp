@@ -1,0 +1,137 @@
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+@section HeadScript {
+<style type="text/css">
+
+    input[type=radio] {
+        transform: scale(1.3);
+    }
+
+    .tigi {
+        margin-top: 10px;
+    }
+
+    .igri {
+        /*display: none;*/
+      /*  opacity: 0;*/
+    }
+
+    #rbDataType0:checked ~ #timeline-grid-0,
+    #rbDataType1:checked ~ #timeline-grid-1 {
+        /*display: block;*/
+        /*opacity: 1;*/
+    }
+
+    .gro {
+        word-wrap: break-word;
+    }
+
+    .gco {
+        display: table-cell;
+        border-bottom: 0px;
+        border-top: 0px;
+    }
+    .gcoTL {
+        width: 8em;
+    }
+    .gcORTE {
+        width: 10em;
+    }
+    .gcoRIT {
+        width: 10em;
+    }
+    .gcoDT {
+        width: 9em;
+    }
+    .gcoDTM {
+        width: 10em;
+    }
+    .gcoDOCK {
+        width: 8em;
+    }
+    .gcoSUPP {
+       width: 8em;
+    }
+    .gcoSEQ  {
+        width: 5em;
+    }
+
+
+</style>
+}
+
+@Html.Partial("_TimelineSearch")
+
+<div id="datagrid">
+    @Html.Partial("_TimelineOrderAssignmentGrid")
+    @Html.Partial("_TimelineDriverGrid")
+</div>
+
+
+@section BodyScript {
+<script type="text/javascript">
+
+
+function doSearch(v) {
+
+}
+
+function doDownload() {
+}
+
+function doClear() {
+    }
+
+function doTemplate() {
+}
+
+function doBrowse() {
+        $('#fileInput').click();
+}
+
+function doUpload() {
+    $.messagepanel.close();
+    var status = false;
+    var isValid = false;
+    var allowedExtension = ['xlsx'];
+    var fileExtension = document.getElementById('fileInput').value.split('.').pop().toLowerCase();
+    for (var index in allowedExtension) {
+        if (fileExtension === allowedExtension[index]) {
+            isValid = true;
+        }
+    }
+    status = isValid;
+    if (status) {
+        //$.messagebox.show("Upload", $.ICS.getMessage(MSLSSTD007C),  "INF", "CONFIRM", "doUploadProcess()","");
+        $.messagebox.show(
+            "Upload Data",
+            "MNSPSTD007C: Are you sure you want to upload the file?",
+            "INF",
+            "CONFIRM",
+            "doUploadProcess()",
+            ""
+        );
+    }
+
+}
+
+function dataTypeOnChange() {
+    let datatype = document.querySelector('#searchForm input[name=DATA_TYPE]:checked')?.value;
+    let datatypemap = { '0': '1', '1': '0' };
+    let id = '#timeline-grid-';
+    $(id.concat(datatype)).show();
+    $(id.concat(datatypemap[datatype])).hide();
+}
+
+$(() => {
+    $.crud.doInitElement();
+    $.crud.doInit();
+    document.getElementById('rbDataType0').click();
+});
+</script>
+
+}

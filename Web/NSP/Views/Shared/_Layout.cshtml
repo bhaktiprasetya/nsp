@@ -2,21 +2,7 @@
 @using Toyota.Common.Utilities
 @using NSP.Controllers
 @using NSP.Models.Common
-@{
-    MenuList menuList = Html.Toyota().Page.AuthorizedMenu;
-    //MenuList menuList = Html.Toyota().Page.Menu;
-    User user = Html.Toyota().Page.User;
-    string URL = "";
-    if (user != null && user.Company.Id == "1000" && user.Username !="vision.admin")
-    {
-        URL = "http://hrportal.toyota.co.id/Content/images/" + user.RegistrationNumber + ".jpg";
-    }
-    else
-    {
-        URL = "~/Content/Bootstrap4/images/avatars/profile-pic.jpg";
-    }
 
-}
 
 @functions
 {

@@ -1,0 +1,114 @@
+@using NSP.Models.Common
+@using NSP.Models.Master.Timeline
+@using NSP.Controllers;
+@using NSP.Common; 
+
+@{
+    PagingModel pg = (ViewData["Paging"] as PagingModel) ?? new PagingModel(0, 1, 10);
+    List<TimelineOrderAssignment> DataGrid = ViewData["Grid"] as List<TimelineOrderAssignment> ?? new List<TimelineOrderAssignment>();
+}
+
+@*<div class="row">
+    <div class="col-12 col-sm-6 col-md-6">
+
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 text-right">
+        <div class="form-group-sm">
+
+        </div>
+    </div>
+</div>*@
+<div class="row tigi igri" id="timeline-grid-0">
+    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
+        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+                   data-mobile-responsive="true">
+                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
+                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
+                        <th class="grid-checkbox-col gco">
+                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
+                        </th>
+                        <th class="text-center control-label gco gcoTL">TL type</th>
+                        <th class="text-center control-label gco gcoRTE">Route</th>
+                        <th class="text-center control-label gco gcoRIT">Rit</th>
+                        <th class="text-center control-label gco gcoDT">Route Date</th>
+                        <th class="text-center control-label gco gcoDOCK">Rcv Dock Cd</th>
+                        <th class="text-center control-label gco gcoSUPP">Supplier Cd</th>
+                        <th class="text-center control-label gco gcoSUPP">Supp Plant</th>
+                        <th class="text-center control-label gco gcoDOCK">Supp Dock</th>
+                        <th class="text-center control-label gco gcoDTM">Unload Start DTM </th>
+                        <th class="text-center control-label gco gcoDTM">Unload End DTM </th>
+                        <th class="text-center control-label gco gcoDTM">Unload Start Date </th>
+                        <th class="text-center control-label gco gcoDTM">Unload Start Time</th>
+                        <th class="text-center control-label gco gcoDTM">Unload End Date </th>
+                        <th class="text-center control-label gco gcoDTM">Unload End Time</th>
+                        <th class="text-center control-label gco gcoDT">Ord DateTime</th>
+                        <th class="text-center control-label gco gcoDT">Ord Date</th>
+                        <th class="text-center control-label gco gcoSEQ">Ord Seq</th>
+                        <th class="text-center control-label gco gcoSEQ">Plane</th>
+                    </tr>
+                </thead>
+                <tbody class="col-3 col-sm-3">
+
+                    <tr id="hiddenrow" class="d-none"></tr>
+                    <tr id="hiddenrow" class="d-none"></tr>
+                    <tr id="hiddenrow" class="d-none"></tr>
+
+                    @if (DataGrid.Count > 0)
+                    {
+                        int i = 0;
+                        foreach (var item in DataGrid)
+                        {
+                            <tr class="removed isrow" id="row-@item.PK">
+                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
+                                           data-PK="@item.PK"
+                                           onclick="doCheck(this)" />
+                                </td>
+                                <td class="text-center gro gcoTL">@item.TL_TYPE</td>
+                                <td class="text-center gro gcoRTE">@item.RTEGRPCD</td>
+                                <td class="text-cente gro gcoRIT">@item.RUNSEQ</td>
+                                <td class="text-cente gro gcoDT">@item.RTEDATE</td>
+                                <td class="text-cente gro gcoDOCK">@item.RCVCOMPDOCKCD</td>
+                                <td class="text-cente gro gcoSUPP">@item.SUPPCD</td>
+                                <td class="text-cente gro gcoSUPP ">@item.SUPPPLANTCD</td>
+                                <td class="text-cente gro gcoDOCK">@item.SUPPDOCKCD</td>
+                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.DHNDSTRTIME2.Value).ToString(Constant.FormatDateTime);</td>
+                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.DHNDENDTIME2.Value).ToString(Constant.FormatDateTime);</td>
+                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.UNLOADSTRDATE.Value).ToString(Constant.FormatDateTime);</td>
+                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.UNLOADSTRTIME.Value).ToString(Constant.FormatDateTime);</td>
+                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.UNLOADENDDATE.Value).ToString(Constant.FormatDateTime);</td>
+                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.UNLOADENDTIME.Value).ToString(Constant.FormatDateTime);</td>
+                                <td class="text-cente gro gcoSEQ">@item.ORDSEQ</td>
+                                <td class="text-cente gro gcoSEQ">@item.PLANE</td>
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr class="removed text-center">
+                            <td colspan="17"> MNSPSTD006E : No Data Found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+        <div>
+            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+                <tfoot>
+                    <tr>
+                        <td colspan="8">
+                            @Html.Partial("_UIPaging", pg)
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+    </div>
+
+</div>

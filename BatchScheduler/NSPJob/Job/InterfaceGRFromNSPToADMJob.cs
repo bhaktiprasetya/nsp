@@ -89,7 +89,7 @@ namespace NSPJob.Job
 
                 string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetMasterInterface.sql"));
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
-                var fileName = mInterface.FILE_ID.Substring(0, Math.Min(mInterface.FILE_ID.Length, 8)) + DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
+                var fileName = mInterface.FILE_ID +"."+ DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
 
                 sqlTransaction = sqlConnection.BeginTransaction();
 
@@ -305,19 +305,23 @@ namespace NSPJob.Job
                 // Ensure the destination folder exists
                 if (!client.DirectoryExists(mInterface.PATH_SUCCES_FTP))
                 {
-                    client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
-                }
-
-                // Upload the file to the FTP server
-                client.UploadFile(tempFilePath, mInterface.PATH_SUCCES_FTP + fileName);
-
-                if (client.FileExists(mInterface.PATH_SUCCES_FTP + fileName))
-                {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully move file to archive folder" }, "Send file via ftp", userId);
+                    //client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
+                    ErrorFlag++;
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error path : "+ mInterface.FTP + mInterface.PATH_SUCCES_FTP +" not found"}, "Send file via ftp", UserId);
                 }
                 else {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
-                    ErrorFlag++;
+                    // Upload the file to the FTP server
+
+                    client.UploadFile(tempFilePath, mInterface.PATH_SUCCES_FTP + fileName);
+
+                    if (client.FileExists(mInterface.PATH_SUCCES_FTP + fileName))
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully move file to archive folder" }, "Send file via ftp", userId);
+                    }
+                    else
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                    }
                 }
 
                 // Delete the temporary file

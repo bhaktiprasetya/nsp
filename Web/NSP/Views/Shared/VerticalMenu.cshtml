@@ -2,11 +2,15 @@
 @using Toyota.Common.Credential
 
 @{
-    //MenuList menuList = Html.Toyota().Page.Menu;
     MenuList menuList = Html.Toyota().Page.AuthorizedMenu;
     User user = Html.Toyota().Page.User;
-    string URL = "";
-    if (user != null && user.Company.Id == "1000" && user.Username != "vision.admin")
+
+    string URL = "", ALT = "", UNM = "{usernamme}";
+    if (user != null) {
+        UNM = user.Name;
+    }
+    ALT = string.Concat(UNM, "'s Photo");
+    if (user != null && user.Company.Id == "1000" && !user.Username.EndsWith(".admin"))
     {
         URL = "http://hrportal.toyota.co.id/Content/images/" + user.RegistrationNumber + ".jpg";
     }
@@ -14,6 +18,7 @@
     {
         URL = "~/Content/Bootstrap4/images/avatars/anonymous.jpg";
     }
+    URL = Url.Content(URL);
 }
 
 @functions {
@@ -88,10 +93,10 @@
         <!-- Sidebar user panel (optional) -->
         <div class="user-panel mt-2 pb-1 mb-2 d-flex">
             <div class="image">
-                <img src="@Url.Content(@URL)" class="img-circle elevation-2" alt="@(user.Name)'s Photo">
+                <img src="@(URL)" class="img-circle elevation-2" alt="@(ALT)">
             </div>
             <div class="info">
-                <a href="#" class="d-block">Welcome, @user.Name</a>
+                <a href="#" class="d-block">Welcome, @(UNM)</a>
             </div>
         </div>
 
