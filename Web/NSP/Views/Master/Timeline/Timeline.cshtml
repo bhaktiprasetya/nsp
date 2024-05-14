@@ -1,4 +1,4 @@
-﻿
+
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
@@ -19,7 +19,7 @@
         /*display: none;*/
       /*  opacity: 0;*/
     }
-    
+
     #rbDataType0:checked ~ #timeline-grid-0,
     #rbDataType1:checked ~ #timeline-grid-1 {
         /*display: block;*/
@@ -30,7 +30,7 @@
         word-wrap: break-word;
     }
 
-    .gco {        
+    .gco {
         display: table-cell;
         border-bottom: 0px;
         border-top: 0px;
@@ -48,7 +48,7 @@
         width: 9em;
     }
     .gcoDTM {
-        width: 10em; 
+        width: 10em;
     }
     .gcoDOCK {
         width: 8em;
@@ -122,17 +122,15 @@ function doUpload() {
 function dataTypeOnChange() {
     let datatype = document.querySelector('#searchForm input[name=DATA_TYPE]:checked')?.value;
     let datatypemap = { '0': '1', '1': '0' };
-    console.log('data_type:', datatype, ' map:', datatypemap[datatype]);
-    if (datatypemap[datatype] == undefined) return 0;
-    console.log("show ", datatype, ' hide ', datatypemap[datatype]);
-    $('#timeline-grid-'.concat(datatype)).show();
-    $('#timeline-grid-'.concat(datatypemap[datatype])).hide();
-} 
+    let id = '#timeline-grid-';
+    $(id.concat(datatype)).show();
+    $(id.concat(datatypemap[datatype])).hide();
+}
 
 $(() => {
     $.crud.doInitElement();
     $.crud.doInit();
-    document.getElementById('#rbDataType0').click();
+    document.getElementById('rbDataType0').click();
 });
 </script>
 
