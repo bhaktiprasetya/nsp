@@ -1,4 +1,5 @@
 ﻿
+
 CREATE PROCEDURE [dbo].[SP_GR02_SEND_ORDER_TO_ADM_BATCH_PROCESS]
 	@ri_n_process_id		bigint
 	--@ri_v_function_id		varchar(10),
@@ -71,7 +72,7 @@ BEGIN
 		,MATERIAL_DESC = ''
 		,UNLOADING_DT = P.DELIVERY_DT_ACTUAL
 		,BINING_DT = NULL
-		,UNLOADING_QTY = 0
+		,UNLOADING_QTY = P.DELIVERY_QTY_ACTUAL
 		,BINING_QTY = 0
 		,[YEAR] = YEAR(p.DELIVERY_DT_ACTUAL)
 		,[MONTH] = MONTH(p.DELIVERY_DT_ACTUAL)
@@ -87,7 +88,7 @@ BEGIN
 		FROM TB_R_DAILY_ORDER_MANIFEST M
 		INNER JOIN TB_R_DAILY_ORDER_PART P
 			ON M.[STATUS] = 2 
-			AND M.SEND_GR_ADM_FLAG = 'N' 
+			AND (M.SEND_GR_ADM_FLAG = 'N' or M.SEND_GR_ADM_FLAG = '' or M.SEND_GR_ADM_FLAG is null)  
 			AND M.SEND_GR_ADM_DT IS NULL 
 			AND M.PO_NO = P.PO_NO
 			AND M.MANIFEST_NO = P.MANIFEST_NO
@@ -139,13 +140,13 @@ BEGIN
 		--EXEC [Sp_Common_GetMessage] 'MSPXPR003INF', @l_v_log_mesg OUTPUT, @ri_n_err OUTPUT, @l_n_row_count
 		--EXEC [Sp_Common_LogWriteDetail] @ri_n_process_id,@ri_v_user_id, 'INF', 'MSPXPR003INF' , @l_v_log_mesg, @ri_n_err OUTPUT;
 
-		--DELETE FROM TB_S_ORDER_TO_ADM WHERE ISNULL(SEND_ADM_STS, '') = 'Y'
+		--DELETE FROM TB_S_GR_TO_ADM WHERE ISNULL(SEND_ADM_STS, '') = 'Y'
 		--SELECT @l_n_row_count = @@ROWCOUNT
 
 		--EXEC [Sp_Common_GetMessage] 'MSPXPR004INF', @l_v_log_mesg OUTPUT,@l_v_log_type OUTPUT ,@ri_n_err OUTPUT, @l_n_row_count
 		--EXEC [Sp_Common_LogWriteDetail] @ri_n_process_id,@ri_v_user_id, 'INF', 'MSPXPR003INF' , @l_v_log_mesg, @ri_n_err OUTPUT;
 
-		--MERGE TB_S_ORDER_TO_ADM AS b --DESTINATION
+		--MERGE TB_S_GR_TO_ADM AS b --DESTINATION
 		--USING (SELECT DISTINCT 
 		--			PO_TAM
 		--		FROM #temp) AS a --SOURCE
@@ -157,9 +158,9 @@ BEGIN
 		--EXEC [Sp_Common_GetMessage] 'MSPXPR005INF', @l_v_log_mesg OUTPUT, @ri_n_err OUTPUT, @l_n_row_count
 		--EXEC [Sp_Common_LogWriteDetail] @ri_n_process_id,@ri_v_user_id, 'INF', 'MSPXPR003INF' , @l_v_log_mesg, @ri_n_err OUTPUT;
 		
-		DELETE FROM TB_S_ORDER_TO_ADM 
-		PRINT 'INSERT TB_S_ORDER_TO_ADM'
-		INSERT INTO TB_S_ORDER_TO_ADM (
+		DELETE FROM TB_S_GR_TO_ADM 
+		PRINT 'INSERT TB_S_GR_TO_ADM'
+		INSERT INTO TB_S_GR_TO_ADM (
 			[RCV_NO]
            ,[INVOICE_NO]
            ,[CASE_NO]
@@ -217,7 +218,7 @@ BEGIN
 			t.BINING_DT,
 			t.BINING_QTY
 		INTO #temp_loop
-		FROM TB_S_ORDER_TO_ADM t
+		FROM TB_S_GR_TO_ADM t
 		
 		SELECT @l_n_max_loop = MAX([NO]) FROM #temp_loop
 		WHILE(@l_n_index_loop <= @l_n_max_loop)
@@ -279,14 +280,14 @@ BEGIN
 			
 			--IF(@l_n_error_loop > 0)
 			--BEGIN
-			--	UPDATE TB_S_ORDER_TO_ADM
+			--	UPDATE TB_S_GR_TO_ADM
 			--		SET VALIDATION_STS = 'NG'
 			--	WHERE ISNULL(PO_TAM, '')  = ISNULL(@l_v_po_tam, '')
 			--		  AND ISNULL(PART_NO, '') = ISNULL(@l_v_part_no, '')
 			--END
 			--ELSE
 			--BEGIN
-				UPDATE TB_S_ORDER_TO_ADM
+				UPDATE TB_S_GR_TO_ADM
 					SET VALIDATION_STS = 'OK'
 				WHERE ISNULL(PO_TAM, '')  = ISNULL(@l_v_po_tam, '')
 					  AND ISNULL(PART_NO, '') = ISNULL(@l_v_part_no, '')
@@ -295,19 +296,19 @@ BEGIN
 			SET @l_n_index_loop = @l_n_index_loop + 1
 		END
 	
-		UPDATE TB_S_ORDER_TO_ADM
+		UPDATE TB_S_GR_TO_ADM
 			SET VALIDATION_STS = 'NG'
-		WHERE PO_TAM IN (SELECT PO_TAM FROM TB_S_ORDER_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'NG')
+		WHERE PO_TAM IN (SELECT PO_TAM FROM TB_S_GR_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'NG')
 
-		SELECT @l_n_row_count = COUNT(1) FROM TB_S_ORDER_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'NG'
+		SELECT @l_n_row_count = COUNT(1) FROM TB_S_GR_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'NG'
 		--EXEC [Sp_Common_GetMessage] 'MSPXPR007INF', @l_v_log_mesg OUTPUT, @ri_n_err OUTPUT, @l_n_row_count, 'NG'
 		--EXEC [Sp_Common_LogWriteDetail] @l_v_log_mesg, @ri_v_user_id, @l_v_log_position, @ri_n_process_id OUTPUT, 'MSPXPR007INF', 'INF', @ri_v_module_id, @ri_v_function_id, @l_n_process_status;
 
-		SELECT @l_n_row_count = COUNT(1) FROM TB_S_ORDER_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'OK'
+		SELECT @l_n_row_count = COUNT(1) FROM TB_S_GR_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'OK'
 		--EXEC [Sp_Common_GetMessage] 'MSPXPR007INF', @l_v_log_mesg OUTPUT, @ri_n_err OUTPUT, @l_n_row_count, 'OK'
 		--EXEC [Sp_Common_LogWriteDetail] @l_v_log_mesg, @ri_v_user_id, @l_v_log_position, @ri_n_process_id OUTPUT, 'MSPXPR007INF', 'INF', @ri_v_module_id, @ri_v_function_id, @l_n_process_status;
 
-		IF(EXISTS(SELECT 'x' FROM TB_S_ORDER_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'OK' AND ISNULL(SEND_ADM_STS, '') = 'N'))
+		IF(EXISTS(SELECT 'x' FROM TB_S_GR_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'OK' AND ISNULL(SEND_ADM_STS, '') = 'N'))
 		BEGIN
 			--EXEC [Sp_Common_GetMessage] 'MSPXPR008INF', @l_v_log_mesg OUTPUT, @ri_n_err OUTPUT
 			--EXEC [Sp_Common_LogWriteDetail] @l_v_log_mesg, @ri_v_user_id, @l_v_log_position, @ri_n_process_id OUTPUT, 'MSPXPR008INF', 'INF', @ri_v_module_id, @ri_v_function_id, @l_n_process_status;
@@ -316,7 +317,7 @@ BEGIN
 			--SELECT @l_v_file_name = @l_v_file_id
 			SELECT @l_v_substr_file_name = CASE WHEN LEN(@l_v_file_name) > 8 THEN LEFT(@l_v_file_name, 8) ELSE @l_v_file_name END
 			PRINT 'FILENAME2 : ' + @l_v_substr_file_name
-			SELECT @l_n_row_count = COUNT(1) FROM TB_S_ORDER_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'OK' AND ISNULL(SEND_ADM_STS, '') = 'N'
+			SELECT @l_n_row_count = COUNT(1) FROM TB_S_GR_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'OK' AND ISNULL(SEND_ADM_STS, '') = 'N'
 			PRINT 'ROWCOUNT : ' + CAST(@l_n_row_count AS VARCHAR(MAX))
 			SELECT @l_v_file_date = CONVERT(VARCHAR(10), GETDATE(), 112) + REPLACE(CONVERT(VARCHAR(10), GETDATE(), 108), ':', '')
 			PRINT 'FILEDATE : ' + CAST( @l_v_file_date AS VARCHAR(MAX))
@@ -346,7 +347,7 @@ BEGIN
 					ISNULL(CONVERT(VARCHAR(MAX), BINING_DT), '') + CHAR(9) +
 					ISNULL(CONVERT(VARCHAR(MAX), UNLOADING_QTY), '') + CHAR(9) +
 					ISNULL(CONVERT(VARCHAR(MAX), BINING_QTY), '') + REPLICATE(CHAR(9), 14) [DATA]
-				FROM TB_S_ORDER_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'OK' AND ISNULL(SEND_ADM_STS, '') = 'N'
+				FROM TB_S_GR_TO_ADM WHERE ISNULL(VALIDATION_STS, '') = 'OK' AND ISNULL(SEND_ADM_STS, '') = 'N'
 				--UNION
 				--SELECT 3 STAGE, '#' + 'T' + '#' + @l_n_row_count + '#' DATA
 			)TBL
@@ -358,13 +359,13 @@ BEGIN
 		
 			-- IF(@ri_n_err = 0)
 			-- BEGIN
-				-- UPDATE TB_S_ORDER_TO_ADM 
+				-- UPDATE TB_S_GR_TO_ADM 
 				-- SET SEND_ADM_STS = 'Y', CHANGED_BY = @ri_v_user_id, CHANGED_DT = GETDATE()
 				-- WHERE ISNULL(VALIDATION_STS, '') = 'OK' AND ISNULL(SEND_ADM_STS, '') = 'N'
 				-- SELECT @l_n_send_record = @@ROWCOUNT
 
 				-- SELECT @l_n_po_adm_success = COUNT(DISTINCT PO_TAM) 
-				-- FROM TB_S_ORDER_TO_ADM WHERE SEND_ADM_STS = 'Y'
+				-- FROM TB_S_GR_TO_ADM WHERE SEND_ADM_STS = 'Y'
 
 				-- EXEC [Sp_Common_GetMessage] 'MSPXPR014INF', @l_v_log_mesg OUTPUT, @ri_n_err OUTPUT, @l_n_send_record, @l_n_po_adm_success
 				-- EXEC [Sp_Common_LogWriteDetail] @l_v_log_mesg, @ri_v_user_id, @l_v_log_position, @ri_n_process_id OUTPUT, 'MSPXPR014INF', 'INF', @ri_v_module_id, @ri_v_function_id, @l_n_process_status;
@@ -372,7 +373,7 @@ BEGIN
 				-- UPDATE TB_R_DAILY_ORDER_MANIFEST
 				-- SET SEND_GR_ADM_FLAG = 'Y', CHANGED_BY = @ri_v_user_id, CHANGED_DT = GETDATE()
 				-- WHERE MANIFEST_NO IN (
-					-- SELECT DISTINCT PO_TMMIN FROM TB_S_ORDER_TO_ADM WHERE SEND_ADM_STS = 'Y'
+					-- SELECT DISTINCT PO_TMMIN FROM TB_S_GR_TO_ADM WHERE SEND_ADM_STS = 'Y'
 				-- )
 				-- SELECT @l_n_row_count = @@ROWCOUNT
 			

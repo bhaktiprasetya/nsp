@@ -119,10 +119,10 @@
     <Build Include="dbo\Stored Procedures\Sp_ASN03_SubmitASN.sql" />
     <Build Include="dbo\Stored Procedures\SP_GR01_UpdateGRStatus.sql" />
     <Build Include="dbo\Tables\TB_T_ORDER_TO_ADM_INTERFACE.sql" />
-    <Build Include="dbo\Tables\TB_S_ORDER_TO_ADM.sql" />
     <Build Include="dbo\Tables\TB_M_RECEIVENO.sql" />
     <Build Include="dbo\Tables\TB_M_INTERFACE_FILE.sql" />
     <Build Include="dbo\Stored Procedures\SP_GR02_SEND_ORDER_TO_ADM_BATCH_PROCESS.sql" />
     <Build Include="dbo\Stored Procedures\SP_GR02_SEND_ORDER_TO_ADM_BATCH_GENERATE_CTF.sql" />
+    <Build Include="dbo\Tables\TB_S_GR_TO_ADM.sql" />
   </ItemGroup>
 </Project>

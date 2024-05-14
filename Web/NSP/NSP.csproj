@@ -284,6 +284,7 @@
     <Compile Include="Controllers\Common\SystemMasterMaintenanceController.cs" />
     <Compile Include="Controllers\DefaultController.cs" />
     <Compile Include="Controllers\LoginValidateController.cs" />
+    <Compile Include="Controllers\Master\TimelineController.cs" />
     <Compile Include="Controllers\Ordering\ServicePartOrderController.cs" />
     <Compile Include="Controllers\OtpController.cs" />
     <Compile Include="Controllers\Common\BaseController.cs" />
@@ -332,6 +333,11 @@
     <Compile Include="Models\Common\SystemMasterMaintenance\SystemMasterMaintenance.cs" />
     <Compile Include="Models\Common\SystemMasterMaintenance\SystemMasterMaintenanceRepository.cs" />
     <Compile Include="Models\Common\SystemMasterRepository.cs" />
+    <Compile Include="Models\Master\Timeline\TimelineData.cs" />
+    <Compile Include="Models\Master\Timeline\TimelineDriver.cs" />
+    <Compile Include="Models\Master\Timeline\TimelineOrderAssignment.cs" />
+    <Compile Include="Models\Master\Timeline\TimelineRepository.cs" />
+    <Compile Include="Models\Master\Timeline\TimelineSearch.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrder.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrderRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -416,6 +422,8 @@
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Delete.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
+    <Content Include="SQL\Master\Timeline\SearchDriver.sql" />
+    <Content Include="SQL\Master\Timeline\SearchOrderAssignment.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\CountDetail.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\CountHeader.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchDetailCheck.sql" />
@@ -462,6 +470,10 @@
     <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreationSubmanifest.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestSearch.cshtml" />
     <Content Include="Templates\Upload\ASN\Submanifest %28ASN%29 Template.xlsx" />
+    <Content Include="Views\Master\Timeline\Timeline.cshtml" />
+    <Content Include="Views\Master\Timeline\_TimelineOrderAssignmentGrid.cshtml" />
+    <Content Include="Views\Master\Timeline\_TimelineDriverGrid.cshtml" />
+    <Content Include="Views\Master\Timeline\_TimelineSearch.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />

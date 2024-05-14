@@ -43,10 +43,10 @@
 				<role Id="NSP-ADMIN"/>
 			</authorization>
 		</menu-item>
-		<!--<menu-item Id="ReportPainterRetrieval" Enabled="True" Visible="True" Url="Common/ReportPainterRetrieval" Text="Report Painter Retrieval" Description="Report Painter Retrieval" Glyph="file">
-		
-		</menu-item>-->
+    <menu-item Id="Timeline" Enabled="True" Visible="True" Url="Master/Timeline" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="clock">
+    </menu-item>
 
-	</menu-item>
+
+  </menu-item>
 
 </menu>

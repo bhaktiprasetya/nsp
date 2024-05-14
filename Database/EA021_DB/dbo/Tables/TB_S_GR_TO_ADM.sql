@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[TB_S_ORDER_TO_ADM] (
+﻿CREATE TABLE [dbo].[TB_S_GR_TO_ADM] (
     [RCV_NO]         VARCHAR (11)  NULL,
     [INVOICE_NO]     VARCHAR (10)  NULL,
     [CASE_NO]        INT           NULL,
