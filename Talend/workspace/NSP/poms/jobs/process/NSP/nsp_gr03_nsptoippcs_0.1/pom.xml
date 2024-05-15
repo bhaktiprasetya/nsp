@@ -11,18 +11,18 @@
   <groupId>org.example.tnsp.job</groupId>
   <artifactId>NSP_GR03_NSPToIPPCS</artifactId>
   <version>0.1.0</version>
-  <name>TNSP NSP_GR03_NSPToIPPCS-0.1.0 (0.1,Job Designs)</name>
+  <name>NSP NSP_GR03_NSPToIPPCS-0.1.0 (0.1,Job Designs)</name>
   <properties>
     <output.resources.dir>${talend.job.name}/src/main/resources</output.resources.dir>
     <talend.job.applyContextToChildren>false</talend.job.applyContextToChildren>
     <current.test.resources.dir>${basedir}/src/test/resources</current.test.resources.dir>
     <current.int-resources.dir>${basedir}/src/main/resources</current.int-resources.dir>
     <talend.job.version>0.1</talend.job.version>
-    <talend.project.name.lowercase>tnsp</talend.project.name.lowercase>
-    <talend.job.path>tnsp</talend.job.path>
+    <talend.project.name.lowercase>nsp</talend.project.name.lowercase>
+    <talend.job.path>nsp</talend.job.path>
     <project.distribution-management.repository.id>${project.distributionManagement.repository.id}</project.distribution-management.repository.id>
     <maven.build.timestamp.format>yyyy-MM-dd HHmmssSSS</maven.build.timestamp.format>
-    <talend.project.name>TNSP</talend.project.name>
+    <talend.project.name>NSP</talend.project.name>
     <talend.product.version>7.3.1.20200219_1130</talend.product.version>
     <talend.job.finalName>nsp_gr03_nsptoippcs_0_1</talend.job.finalName>
     <talend.pigudf.groupid>org.example.tnsp.pigudf</talend.pigudf.groupid>
