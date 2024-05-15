@@ -67,7 +67,7 @@
         "show" : true,
         "field" : "DIRECTORY",
         "name" : "FILE_PATH",
-        "value" : "\"D:/01_Work/TMMIN/GTopas/SourceCode/New-SPS/Talend/workspace/.metadata\"",
+        "value" : "\"D:/FUJITSU/Code/new-sps/Talend/workspace/.metadata\"",
         "contextMode" : false
       }, {
         "show" : true,
@@ -180,7 +180,7 @@
         "show" : true,
         "field" : "PASSWORD",
         "name" : "PASS",
-        "value" : "enc:system.encryption.key.v1:DRlndcoOT9Ueklyguz7BNTBibOElEsDZAyBO4Eua",
+        "value" : "enc:system.encryption.key.v1:yn4cKh+NtlsVB9Wc+oqakPCvZ7aaBtiJJaJUeVPI",
         "contextMode" : false
       }, {
         "show" : true,
@@ -388,7 +388,7 @@
         "show" : true,
         "field" : "PASSWORD",
         "name" : "PASS_IMPLICIT_CONTEXT",
-        "value" : "enc:system.encryption.key.v1:xoKZgMvV5EkP8t87zWkp8F4VohxoKEcBg3DhYdeJ",
+        "value" : "enc:system.encryption.key.v1:b/my/wZKoKq+ix98dCceub+Kv+dxlIoGl4/e+b19",
         "contextMode" : false
       }, {
         "show" : true,
