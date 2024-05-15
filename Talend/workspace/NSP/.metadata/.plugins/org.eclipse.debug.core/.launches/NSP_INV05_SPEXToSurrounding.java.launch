@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<launchConfiguration type="org.eclipse.jdt.launching.localJavaApplication">
+<listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_PATHS">
+<listEntry value="/NSP_NSP_INV05_SPEXTOSURROUNDING_0.1/src/main/java/nsp/nsp_inv05_spextosurrounding_0_1/NSP_INV05_SPEXToSurrounding.java"/>
+</listAttribute>
+<listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_TYPES">
+<listEntry value="1"/>
+</listAttribute>
+<stringAttribute key="org.eclipse.jdt.launching.MAIN_TYPE" value="nsp.nsp_inv05_spextosurrounding_0_1.NSP_INV05_SPEXToSurrounding"/>
+<stringAttribute key="org.eclipse.jdt.launching.PROGRAM_ARGUMENTS" value="--context=DEV --stat_port=3403 --trace_port=4665"/>
+<stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="NSP_NSP_INV05_SPEXTOSURROUNDING_0.1"/>
+<booleanAttribute key="org.eclipse.jdt.launching.STOP_IN_MAIN" value="true"/>
+<stringAttribute key="org.eclipse.jdt.launching.VM_ARGUMENTS" value="-Dencryption.keys.file=/C:/Talend/TOS_BD-20200219_1130-V7.3.1/configuration/studio.keys"/>
+</launchConfiguration>
