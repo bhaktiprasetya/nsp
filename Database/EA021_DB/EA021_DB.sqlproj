@@ -130,5 +130,9 @@
     <Build Include="dbo\Stored Procedures\SP_OD02_SEND_ORDER_PART_TO_ADM_BATCH_PROCESS.sql" />
     <Build Include="dbo\Stored Procedures\SP_OD02_SEND_ORDER_PART_NSP_TO_ADM_BATCH_GENERATE_CTF.sql" />
     <Build Include="dbo\Stored Procedures\Sp_OD02_GetDataOrderNSPToADM.sql" />
+    <Build Include="dbo\Tables\TB_T_H0124_PROCUREMENT_CONTROL.sql" />
+    <Build Include="dbo\Tables\TB_T_DAILY_ORDER_PART.sql" />
+    <Build Include="dbo\Tables\TB_T_DAILY_ORDER_MANIFEST_TALENT.sql" />
+    <Build Include="dbo\Tables\TB_T_DAILY_ORDER_MANIFEST.sql" />
   </ItemGroup>
 </Project>
