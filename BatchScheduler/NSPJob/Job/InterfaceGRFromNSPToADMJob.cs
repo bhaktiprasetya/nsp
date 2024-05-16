@@ -329,7 +329,7 @@ namespace NSPJob.Job
                 {
                     //client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
                     ErrorFlag++;
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error path : "+ mInterface.FTP + mInterface.PATH_SUCCES_FTP +" not found"}, "Send file via ftp", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
                 }
                 else {
                     // Upload the file to the FTP server
