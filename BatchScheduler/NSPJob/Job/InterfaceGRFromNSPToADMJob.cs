@@ -157,6 +157,7 @@ namespace NSPJob.Job
         {
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"get data NSP to TB_S_GR_TO_ADM" }, "Get Data NSP", UserId);
 
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Length Validation" }, "Get Data NSP", UserId);
             if (dataLengthValidation.Any())
             {
                 ErrorFlag++;
