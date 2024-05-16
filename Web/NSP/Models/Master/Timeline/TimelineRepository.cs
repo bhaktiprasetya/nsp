@@ -46,20 +46,17 @@ namespace NSP.Models.Master.Timeline
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
             IList<TimelineOrderAssignment> Result;
+            
             try
             {
-                dynamic args = new
-                {
-                    param.RowStart,
-                    param.RowEnd,
-
-                    param.SUPPLIER_CD, 
-                    param.ROUTE_CD, 
-                    param.DATE_FROM, 
-                    param.DATE_TO 
-                };
-
-                Result = db.Fetch<TimelineOrderAssignment>("Master/Timeline/SearchOrderAssignent", args);
+                Result = db.Fetch<TimelineOrderAssignment>("Master/Timeline/SearchOrderAssignment",
+                    new { 
+                        page=param.CurrentPage, 
+                        param.RowsPerPage, 
+                        SUP=param.SUPPLIER_CD??"", 
+                        RTE=param.ROUTE_CD??"",
+                        DFR=param.DATE_FROM??"", 
+                        DTO=param.DATE_TO??""} );
             }
             finally
             {
@@ -75,18 +72,15 @@ namespace NSP.Models.Master.Timeline
             IList<TimelineDriver> Result;
             try
             {
-                dynamic args = new
+                Result = db.Fetch<TimelineDriver>("Master/Timeline/SearchDriver", new
                 {
-                    param.RowStart,
-                    param.RowEnd,
-
-                    param.SUPPLIER_CD,
-                    param.ROUTE_CD,
-                    param.DATE_FROM,
-                    param.DATE_TO
-                };
-
-                Result = db.Fetch<TimelineDriver>("Master/Timeline/SearchDriver", args);
+                    page = param.CurrentPage,
+                    param.RowsPerPage,
+                    SUP = param.SUPPLIER_CD ?? "",
+                    RTE = param.ROUTE_CD ?? "",
+                    DFR = param.DATE_FROM??"",
+                    DTO = param.DATE_TO??""
+                });
             }
             finally
             {

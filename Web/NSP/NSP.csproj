@@ -274,6 +274,7 @@
     <Compile Include="Common\Validation\RegexAtt.cs" />
     <Compile Include="Common\Validation\StringDateFormat.cs" />
     <Compile Include="Common\Validation\StringDateLessThan.cs" />
+    <Compile Include="Common\Validation\ValidateRefererRoutePrefixAttribute.cs" />
     <Compile Include="Common\Validation\ValidateSpecialCharacter.cs" />
     <Compile Include="Common\Validation\ValidateExtraPayloadAttribute.cs" />
     <Compile Include="Controllers\ASN\CaseLabelPrintingController.cs" />
