@@ -151,7 +151,6 @@
         }
         status = isValid;
         if (status) {
-            
             $.messagebox.show(
                 "Upload Data",
                 "MNSPSTD007C: Are you sure you want to upload the file?",
@@ -173,29 +172,39 @@
          for (var i = 0; i < l_file; i++) {
              var file = document.getElementById("fileInput").files[i];
              formData.append("FileUpload", file);
-        }
-        formData.__RequestVerificationToken = doGetToken();
-         
+         }
+        formData.append("DATA_TYPE",  $('input[type=radio][name=DATA_TYPE]:checked').val());
+
          $.disable_enable_button.enable();
-         
-         $.ajax({
-             type: "POST",
-             url: base_url,
-             data: formData,
-             contentType: false,
-             processData: false,
-             success: function (resultMessage) {
-                 $.disable_enable_button.enable();
-                 $.messagepanel.showContent(resultMessage);
-                 $('#fileInput').val('');                 
-             },
-             error: function (resultMessage) {
-                 $.disable_enable_button.enable();
-                 $.messagepanel.showContent(resultMessage.responseText);
-                 $('#fileInput').val('');
-             }
-         })
-    }
+
+         $.post({
+            url: base_url
+            , data: formData
+            , contentType: false
+            , dataType: "html"
+            , processData: false
+            , headers: {"__RequestVerificationToken": doGetToken() }
+            , success: function (resultMessage) {
+                $.disable_enable_button.enable();
+                $.messagepanel.showContent(resultMessage);
+                $('#fileInput').val('');
+            }
+            , error: function (resultMessage) {
+                $.disable_enable_button.enable();
+                $.messagepanel.showContent(resultMessage.responseText);
+                $('#fileInput').val('');
+            }
+         });
+     }
+
+        function fileInputOnChange() {
+            var fileInput = document.getElementById('fileInput');
+            var lblFileName = document.getElementById('lblFileName');
+            if (fileInput.files.length > 0) {
+                var selectedFile = fileInput.files[0];
+                lblFileName.value = selectedFile.name;
+            }
+        }
 
     function OnComplete() {
     }
