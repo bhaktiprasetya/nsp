@@ -1,4 +1,5 @@
-﻿using NSP.Common;
+﻿using NPOI.SS.UserModel;
+using NSP.Common;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
 using NSP.Controllers.Common;
@@ -12,27 +13,45 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.ServiceModel.Channels;
 using System.Web;
+using System.Web.Hosting;
 using System.Web.Mvc;
 using System.Windows.Forms;
 using Telerik.Reporting;
 using Telerik.Reporting.Processing;
 using Toyota.Common;
 using Toyota.Common.Credential;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
+using Toyota.Common.Download;
 
 namespace NSP.Controllers.Master
 {
-    [RoutePrefix("Master/TimeLine")]
+    [RoutePrefix("Master/Timeline")]
     [Route("{action=index}")]
     public class TimelineController : BaseController
     {
-        public const String _baseUri = "/Master/Timeline/";
-        public const String _Search = _baseUri + "Search";
-        public const String _Clear = _baseUri + "Clear";
-        public const String _SaveAdd = _baseUri + "SaveAdd";
-        public const String _SaveEdit = _baseUri + "SaveEdit";
-        public const String _Save = _baseUri + "Save";
-        public const String _Delete = _baseUri + "Delete";
+        public const string _baseUri = "/Master/Timeline/";
+        public const string _Search = _baseUri + "Search";
+        public const string _Upload = _baseUri + "Upload";
+        public const string _Template = _baseUri + "Template";
+        public const string _Download = _baseUri + "Download";
+        public const string _DownloadCheck = _baseUri + "DownloadCheck";
+        public DownloadConfig dcOA
+        {
+            get
+            {
+                DownloadConfig r = new DownloadConfig();
+                return r;
+            }
+        }
 
+        public DownloadConfig dcDD
+        {
+            get
+            {
+                DownloadConfig r = new DownloadConfig();
+                return r;
+            }
+        }
         protected override void Startup()
         {
             Settings.Title = "Service Part Timeline Inquiry";
@@ -45,56 +64,142 @@ namespace NSP.Controllers.Master
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
-        [ValidateAntiForgeryToken]
-        [ValidateExtraPayload]        
+        [ValidateRefererRoutePrefix] 
         public ActionResult Search(TimelineSearch param)
         {
-            var rout = ((RoutePrefixAttribute)Attribute.GetCustomAttribute(this.GetType(), typeof(RoutePrefixAttribute))).Prefix;
-            bool isValidReferer =  Request.Headers["Referer"].Contains(rout);
-            if (!isValidReferer) throw new RefererException();
-
+            if (!ModelState.IsValid) return ShowErrorMessages();
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
-            if (ModelState.IsValid)
+            
+            
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username;
+            string Company = currentUser.Company.Id;
+
+            if (!UserName.Contains("admin") && Company != "1000")
             {
-                User currentUser = Lookup.Get<User>();
-                string UserName = currentUser.Username;
-                string Company = currentUser.Company.Id;
+                param.COMPANY_CD = Company;
+            }
+            int dataType = 0;
+            int.TryParse(param.DATA_TYPE, out dataType);
 
-                if (!UserName.Contains("admin") && Company != "1000")
-                {
-                    param.COMPANY_CD = Company;
-                }
-                int dataType = 0;
-                int.TryParse(param.DATA_TYPE, out dataType);
-
-
-                param.RowStart = ((param.page - 1) * param.pageSize) +1;
-                param.RowEnd = param.page * param.pageSize;
-
-                TimelineData Result = TimelineRepository.Instance.Search(param); 
-
-                if (dataType == 0)
-                {
-                    ViewData["Grid"] = Result.OrderAssignment; 
-                    ViewData["Paging"] = new PagingModel(0, param.page, param.pageSize);
-                    return PartialView("_TimelineOrderAssignmentGrid");
-                }
-                else
-                {
-                    ViewData["Grid"] = Result.Driver;
-                    ViewData["Paging"] = new PagingModel(0, param.page, param.pageSize);
-                    return PartialView("_TimelineDriverGrid");
-                }
+            TimelineData Result = TimelineRepository.Instance.Search(param);
+            ViewData["Paging"] = new PagingModel(
+                (Result.OrderAssignment.Any())
+                ? Result.OrderAssignment.First().RowsCount
+                : (Result.Driver.Any()) 
+                  ? Result.Driver.First().RowsCount
+                  : 0
+                , param.CurrentPage, param.RowsPerPage);
+            
+            if (dataType == 0)
+            {
+                ViewData["Grid"] = Result.OrderAssignment; 
+                
+                return PartialView("_TimelineOrderAssignmentGrid");
             }
             else
             {
-                return ShowErrorMessages();
+                ViewData["Grid"] = Result.Driver;
+                return PartialView("_TimelineDriverGrid");
             }
         }
 
-        public ActionResult Clear()
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateRefererRoutePrefix]
+        public ActionResult Download(TimelineSearch param)
         {
-            return View();
+            byte[] ba = new byte[2] { 0x0d, 0x0a };
+            return File(ba, System.Net.Mime.MediaTypeNames.Application.Octet, "test.txt");
+        }
+        
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateRefererRoutePrefix]
+        public ActionResult Upload()
+        {
+            // var type = Request.
+            string fileName;
+            SystemMaster SysMaster = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
+            if (SysMaster == null)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
+            }
+
+            if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
+            {
+                // Directory.CreateDirectory(SysMaster.SYSTEM_VALUE);
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
+            }
+
+            string UploadFolder = SysMaster.SYSTEM_VALUE;
+
+            var file = Request.Files[0];
+
+            fileName = Path.GetFileName(file.FileName);
+            var newFileName = Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+            if (fileName.ToString().ToUpper().Contains(".XLSX").Equals(false))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPASN005E"));
+            }
+
+            var path = Path.Combine(UploadFolder, newFileName + ".xlsx");
+
+            file.SaveAs(path);
+
+            return RegisterODB("ASN04", LookupRepository.Instance.GetFunctionName("ASN04"), "SubManifestUpload", path);
+        }
+
+        [ValidateRefererRoutePrefix]
+        [ValidateJsonAntiForgeryToken]
+        public ActionResult Template(string type)
+        {
+            String templateName = "Submanifest (ASN) Template.xlsx";
+            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/ASN"), templateName);
+            if (!System.IO.File.Exists(fullName))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { "[" + fullName + "]" }));
+
+            }
+            byte[] fileBytes = GetFile(fullName);
+            return File(
+                fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
+        }
+
+        [ValidateRefererRoutePrefix]
+        [ValidateJsonAntiForgeryToken]
+        public ActionResult DownloadCheck(TimelineSearch param)
+        {
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username;
+            string Company = currentUser.Company.Id;
+            string COMPANY_CD = "";
+
+            if (!UserName.Contains("admin") && Company != "1000")
+            {
+                COMPANY_CD = Company;
+            }
+
+            StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor((int.Parse(param.DATA_TYPE) == 0) ? dcOA: dcDD);
+            dynamic args = new
+            {
+                DATA = param
+            };
+            IWorkbook wb = download.Download("Download/Master/Timeline/OrderAssignment.xlsx", "Master/Timeline/Downloadcheck", false, param);
+            return CreateResponse(wb, string.Format("Timeline_OrderAssignment{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+        }
+
+        private ActionResult CreateResponse(IWorkbook wb, string output)
+        {
+            using (var exportData = new MemoryStream())
+            {
+                wb.Write(exportData);
+                //string saveAsFileName = string.Format("ServicePartOrder_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now);
+                byte[] bytes = exportData.ToArray();
+                wb.Close();
+                Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", output);
+            }
         }
     }
 }

@@ -3,12 +3,12 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>org.example.nsp</groupId>
+    <groupId>org.example.tnsp</groupId>
     <artifactId>code.Master</artifactId>
     <version>7.3.1</version>
     <relativePath>../../../../</relativePath>
   </parent>
-  <groupId>org.example.nsp.job</groupId>
+  <groupId>org.example.tnsp.job</groupId>
   <artifactId>NSP_GR03_NSPToIPPCS</artifactId>
   <version>0.1.0</version>
   <name>NSP NSP_GR03_NSPToIPPCS-0.1.0 (0.1,Job Designs)</name>
@@ -25,8 +25,8 @@
     <talend.project.name>NSP</talend.project.name>
     <talend.product.version>7.3.1.20200219_1130</talend.product.version>
     <talend.job.finalName>nsp_gr03_nsptoippcs_0_1</talend.job.finalName>
-    <talend.pigudf.groupid>org.example.nsp.pigudf</talend.pigudf.groupid>
-    <talend.routine.groupid>org.example.nsp.code</talend.routine.groupid>
+    <talend.pigudf.groupid>org.example.tnsp.pigudf</talend.pigudf.groupid>
+    <talend.routine.groupid>org.example.tnsp.code</talend.routine.groupid>
     <current.bundle.resources.dir>${basedir}/src/main/bundle-resources</current.bundle.resources.dir>
     <talend.job.jvmargs>-Xms256M -Xmx1024M -Dfile.encoding=UTF-8 </talend.job.jvmargs>
     <talend.job.stat>true</talend.job.stat>
@@ -83,7 +83,7 @@
       <version>1.4</version>
     </dependency>
     <dependency>
-      <groupId>org.example.nsp.code</groupId>
+      <groupId>org.example.tnsp.code</groupId>
       <artifactId>routines</artifactId>
       <version>7.3.1</version>
     </dependency>

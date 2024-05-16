@@ -2,11 +2,14 @@
 using NSP.Commons.Models;
 using System.ComponentModel;
 using System;
+
 namespace NSP.Models.Master.Timeline
 {
     public class TimelineDriver : BaseModel
     {
+        [Description("Hidden field for UI")]
         public string PK { get; set; } 
+
         [DisplayName("TL Type")]
         public string TL_TYPE { get; set; }
         [DisplayName("Supplier Code")]
@@ -27,5 +30,8 @@ namespace NSP.Models.Master.Timeline
         public DateTime? DPTDATETIME { get; set; }
         [DisplayName("LP Code")]
         public string LOGPARTNERCD { get; set; }
+
+        [Description("hidden field for page Count determination")]
+        public int RowsCount { get; set; }
     }
 }
