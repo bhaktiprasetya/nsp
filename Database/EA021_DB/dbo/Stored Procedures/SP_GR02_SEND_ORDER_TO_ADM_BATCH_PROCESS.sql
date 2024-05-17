@@ -1,5 +1,4 @@
 ﻿
-
 CREATE PROCEDURE [dbo].[SP_GR02_SEND_ORDER_TO_ADM_BATCH_PROCESS]
 	@ri_n_process_id		bigint
 	--@ri_v_function_id		varchar(10),
@@ -42,7 +41,7 @@ BEGIN
 		@l_n_po_adm_success		int = 0,
 		@ri_n_err				int = 0,
 		@ri_n_is_empty			int = 0,
-		@ri_v_function_id		varchar(10) = 'GR01' ,
+		@ri_v_function_id		varchar(10) = 'GR02' ,
 		@ri_v_module_id			varchar(10) = 'GR',
 		@ri_v_user_id			varchar(20) = 'SYSTEM'
 	BEGIN TRY
@@ -87,7 +86,7 @@ BEGIN
 		INTO ##TB_T_ORDER_TO_ADM
 		FROM TB_R_DAILY_ORDER_MANIFEST M
 		INNER JOIN TB_R_DAILY_ORDER_PART P
-			ON M.[STATUS] = 2 
+			ON M.[STATUS] >= 2 
 			AND (M.SEND_GR_ADM_FLAG = 'N' or M.SEND_GR_ADM_FLAG = '' or M.SEND_GR_ADM_FLAG is null)  
 			AND M.SEND_GR_ADM_DT IS NULL 
 			AND M.PO_NO = P.PO_NO

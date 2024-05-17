@@ -6,20 +6,12 @@
 @{
     PagingModel pg = (ViewData["Paging"] as PagingModel) ?? new PagingModel(0, 1, 10);
     List<TimelineOrderAssignment> DataGrid = ViewData["Grid"] as List<TimelineOrderAssignment> ?? new List<TimelineOrderAssignment>();
+
+    
 }
 
-@*<div class="row">
-    <div class="col-12 col-sm-6 col-md-6">
 
-    </div>
-
-    <div class="col-12 col-sm-6 col-md-6 text-right">
-        <div class="form-group-sm">
-
-        </div>
-    </div>
-</div>*@
-<div class="row tigi igri" id="timeline-grid-0">
+<div class="row tigi" id="timeline-grid-0">
     <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
         <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
             <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
@@ -61,27 +53,27 @@
                         foreach (var item in DataGrid)
                         {
                             <tr class="removed isrow" id="row-@item.PK">
-                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                <td class="text-center grid-checkbox-col gro gcoSEQ">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
                                            data-PK="@item.PK"
                                            onclick="doCheck(this)" />
                                 </td>
                                 <td class="text-center gro gcoTL">@item.TL_TYPE</td>
                                 <td class="text-center gro gcoRTE">@item.RTEGRPCD</td>
-                                <td class="text-cente gro gcoRIT">@item.RUNSEQ</td>
-                                <td class="text-cente gro gcoDT">@item.RTEDATE</td>
-                                <td class="text-cente gro gcoDOCK">@item.RCVCOMPDOCKCD</td>
-                                <td class="text-cente gro gcoSUPP">@item.SUPPCD</td>
-                                <td class="text-cente gro gcoSUPP ">@item.SUPPPLANTCD</td>
-                                <td class="text-cente gro gcoDOCK">@item.SUPPDOCKCD</td>
-                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.DHNDSTRTIME2.Value).ToString(Constant.FormatDateTime);</td>
-                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.DHNDENDTIME2.Value).ToString(Constant.FormatDateTime);</td>
-                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.UNLOADSTRDATE.Value).ToString(Constant.FormatDateTime);</td>
-                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.UNLOADSTRTIME.Value).ToString(Constant.FormatDateTime);</td>
-                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.UNLOADENDDATE.Value).ToString(Constant.FormatDateTime);</td>
-                                <td class="text-cente gro gcoDTM">@Convert.ToDateTime(item.UNLOADENDTIME.Value).ToString(Constant.FormatDateTime);</td>
-                                <td class="text-cente gro gcoSEQ">@item.ORDSEQ</td>
-                                <td class="text-cente gro gcoSEQ">@item.PLANE</td>
+                                <td class="text-center gro gcoRIT">@item.RUNSEQ</td>
+                                <td class="text-center gro gcoDT">@item.RTEDATE</td>
+                                <td class="text-center gro gcoDOCK">@item.RCVCOMPDOCKCD</td>
+                                <td class="text-center gro gcoSUPP">@item.SUPPCD</td>
+                                <td class="text-center gro gcoSUPP">@item.SUPPPLANTCD</td>
+                                <td class="text-center gro gcoDOCK">@item.SUPPDOCKCD</td>
+                                <td class="text-center gro gcoDTM">@item.DHNDSTRTIME2</td>
+                                <td class="text-center gro gcoDTM">@item.DHNDENDTIME2</td>
+                                <td class="text-center gro gcoDTM">@item.UNLOADSTRDATE</td>
+                                <td class="text-center gro gcoDTM">@item.UNLOADSTRTIME</td>
+                                <td class="text-center gro gcoDTM">@item.UNLOADENDDATE</td>
+                                <td class="text-center gro gcoDTM">@item.UNLOADENDTIME</td>
+                                <td class="text-center gro gcoSEQ">@item.ORDSEQ</td>
+                                <td class="text-center gro gcoSEQ">@item.PLANE</td>
                             </tr>
                             i++;
                         }
@@ -89,7 +81,7 @@
                     else
                     {
                         <tr class="removed text-center">
-                            <td colspan="17"> MNSPSTD006E : No Data Found</td>
+                            <td colspan="19"> MNSPSTD006E : No Data Found</td>
                         </tr>
                     }
                 </tbody>
