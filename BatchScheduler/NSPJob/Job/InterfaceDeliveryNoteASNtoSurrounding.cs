@@ -8,6 +8,7 @@ using Oracle.ManagedDataAccess.Client;
 using Dapper;
 using NSPJob.Models.InterfaceDeliveryNoteASNtoSurrounding;
 using System.Diagnostics;
+using System.Transactions;
 
 namespace NSPJob.Job
 {
@@ -71,6 +72,9 @@ namespace NSPJob.Job
                 OracleConnection Connection = null;
                 OracleTransaction Transaction = null;
 
+                SqlConnection Connection2 = null;
+                SqlTransaction Transaction2 = null;
+
                 try
                 {
                     processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
@@ -81,7 +85,11 @@ namespace NSPJob.Job
                     Connection = new OracleConnection(_configuration.GetConnectionString("DPV"));
                     Connection.Open();
 
+                    Connection2 = new SqlConnection(_configuration.GetConnectionString("NSP"));
+                    Connection2.Open();
+
                     Transaction = Connection.BeginTransaction();
+                    Transaction2 = Connection2.BeginTransaction();
 
                     List<DVPtable> ListDVP = GetDVPData();
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Get ASN from NSP" }, "Get ASN", UserId);
@@ -90,14 +98,15 @@ namespace NSPJob.Job
                     {
                         for (int i = 0; i < ListDVP.Count(); i++)
                         {
-                            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {i} records to Table in DVP" }, "Insert ASN", UserId);
-                            InsertDVP(ListDVP[i], Connection);
-                            //UpdateSendFlag(ListDVP[i]);
+                            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {i + 1} records to Table in DVP" }, "Insert ASN", UserId);
+                            InsertDVP(ListDVP[i], Connection, Connection2, context, processId, i, Transaction2, Transaction);
                         }
                     }
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_R_SUPPLIER_ASN in DVP" }, "Insert ASN", UserId);
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_R_SUPPLIER_ASN in DVP" }, "Insert ASN", UserId);
 
                     Transaction.Commit();
+                    Transaction2.Commit();
                 }
                 catch (Exception ex)
                 {
@@ -108,6 +117,12 @@ namespace NSPJob.Job
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback ASN", UserId);
                         Transaction.Rollback();
                     }
+
+                    if (Transaction2 != null)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback ASN", UserId);
+                        Transaction2.Rollback();
+                    }
                 }
                 finally
                 {
@@ -115,6 +130,12 @@ namespace NSPJob.Job
                     {
                         Connection.Close();
                         Connection.Dispose();
+                    }
+
+                    if (Connection2 != null)
+                    {
+                        Connection2.Close();
+                        Connection2.Dispose();
                     }
                 }
 
@@ -154,7 +175,7 @@ namespace NSPJob.Job
             }
         }
 
-        public string InsertDVP(DVPtable param, OracleConnection Connection)
+        public string InsertDVP(DVPtable param, OracleConnection Connection, SqlConnection Connection2, PerformContext context, int processId, int i, SqlTransaction Transaction2, OracleTransaction Transaction = null)
         {
             string ErrorMessage = "";
             try
@@ -191,43 +212,48 @@ namespace NSPJob.Job
                     DEALER_CD = param.DEALER_CD,
                     DIST_COLUMN = param.DIST_COLUMN,
                     DELIVERY_PART_NO = param.DELIVERY_PART_NO
-                });
+                }, Transaction);
+
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Mandatory Checking {i + 1} records to Table in DVP" }, "Insert ASN", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Length and Data Type Validation {i + 1} records to Table in DVP" }, "Insert ASN", UserId);
+                UpdateSendFlag(param, Connection2, context, processId, i, Transaction2);
             }
+
             catch (Exception ex)
             {
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { ex.Message }, "Error ASN", UserId);
                 ErrorMessage = ex.Message;
             }
 
             return ErrorMessage;
         }
 
-        //public string UpdateSendFlag(DVPtable param)
-        //{
-        //    string ErrorMessage = "";
+        public string UpdateSendFlag(DVPtable param, SqlConnection Connection2, PerformContext context, int processId, int i, SqlTransaction Transaction2 = null)
+        {
+            string ErrorMessage = "";
 
-        //    SqlConnection connection = new SqlConnection(_configuration.GetConnectionString("NSP"));
-        //    connection.Open();
+            try
+            {
+                string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceDeliveryNoteASNtoSurrounding/UpdateASN.sql"));
 
-        //    try
-        //    {
-        //        string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceDeliveryNoteASNtoSurrounding/UpdateASN.sql"));
+                string res = Connection2.ExecuteScalar<string>(sql, new
+                {
+                    SUPPLIER_CD = param.SUPPLIER_CD,
+                    FACTORY_CD = param.FACTORY_CD,
+                    PO_DT = param.PO_DT,
+                    SUPPLIER_INVOICE_NO = param.SUPPLIER_INVOICE_NO
+                }, Transaction2);
 
-        //        string res = connection.ExecuteScalar<string>(sql, new
-        //        {
-        //            SUPPLIER_CD = param.SUPPLIER_CD,
-        //            FACTORY_CD = param.FACTORY_CD,
-        //            PO_DT = param.PO_DT,
-        //            SUPPLIER_INVOICE_NO = param.SUPPLIER_INVOICE_NO
-        //        });
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ErrorMessage = ex.Message;
-        //    }
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Update Send Flag {i + 1} records to Table in DVP" }, "Insert ASN", UserId);
+            }
+            catch (Exception ex)
+            {
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { ex.Message }, "Error ASN", UserId);
+                ErrorMessage = ex.Message;
+            }
 
-        //    connection.Close();
-        //    return ErrorMessage;
-        //}
+            return ErrorMessage;
+        }
 
     }
 }
