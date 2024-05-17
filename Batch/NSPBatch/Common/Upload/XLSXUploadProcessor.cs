@@ -1,5 +1,6 @@
 ﻿using Common.STD.Util;
 using log4net;
+using Newtonsoft.Json;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -81,7 +82,7 @@ namespace NSPBatch.Common.Upload
             SqlConnection conn = CSTDDBUtil.GetNonPooledConnection;
             conn.Open();
             SqlTransaction trans = conn.BeginTransaction();
-
+            Hashtable parm = new Hashtable(); 
 
             StringBuilder Query = new StringBuilder("INSERT INTO ").Append(config.TableNm).Append(" (");
             foreach (UploadConfigD column in config.ConfigDetail)
@@ -100,6 +101,8 @@ namespace NSPBatch.Common.Upload
             Query.Append("@PROCESS_ID, @ERR_FLAG, @SEQ_NO, @CREATED_BY, @CREATED_DT").Append(") ");
             i = 0;
             int j = 0;
+            string sql = Query.ToString();
+
             try
             {
                 int indexReadRow = this.config.StartRow - 1;
@@ -288,7 +291,8 @@ namespace NSPBatch.Common.Upload
                         param["@SEQ_NO"] = seqNo;
                         param["@CREATED_BY"] = userId;
                         param["@CREATED_DT"] = DateTime.Now;
-                        CSTDDBUtil.ExecuteUpdate(conn, trans, Query.ToString(), param);
+                        parm = param; 
+                        CSTDDBUtil.ExecuteUpdate(conn, trans, sql, param);
 
                     }
 
@@ -306,9 +310,9 @@ namespace NSPBatch.Common.Upload
                 trans.Rollback();
                 ErrorMessage = e.Message;
                 Console.WriteLine(
-                    e.Message + "\n" +
-                    "Row : " + i + "\n" +
-                    "Col : " + j);
+                    e.Message + "\r\n" +
+                    $"Row, Col : {i}, {j} \r\n {sql}\r\n" +                    
+                    JsonConvert.SerializeObject(parm));
                 throw;
             }
             finally
