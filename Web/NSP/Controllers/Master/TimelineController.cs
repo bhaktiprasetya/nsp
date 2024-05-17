@@ -116,20 +116,20 @@ namespace NSP.Controllers.Master
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateRefererRoutePrefix]
-        public ActionResult Upload()
+        public ActionResult Upload(int DATA_TYPE=0)
         {
-            // var type = Request.
             string fileName;
             SystemMaster SysMaster = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
             if (SysMaster == null)
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
+                    , new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
             }
 
             if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
             {
-                // Directory.CreateDirectory(SysMaster.SYSTEM_VALUE);
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
+                    , new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
             }
 
             string UploadFolder = SysMaster.SYSTEM_VALUE;
@@ -137,17 +137,17 @@ namespace NSP.Controllers.Master
             var file = Request.Files[0];
 
             fileName = Path.GetFileName(file.FileName);
-            var newFileName = Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
-            if (fileName.ToString().ToUpper().Contains(".XLSX").Equals(false))
+            var ext = Path.GetExtension(fileName).ToLower(); 
+            if (string.Compare(ext, ".xlsx", StringComparison.InvariantCultureIgnoreCase) != 0)
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPASN005E"));
             }
 
-            var path = Path.Combine(UploadFolder, newFileName + ".xlsx");
+            var path = Path.Combine(UploadFolder, Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + ".xlsx");
 
             file.SaveAs(path);
-
-            return RegisterODB("ASN04", LookupRepository.Instance.GetFunctionName("ASN04"), "SubManifestUpload", path);
+            var fn = (DATA_TYPE == 0 ? "TM02" : "TM01");
+            return RegisterODB(fn, LookupRepository.Instance.GetFunctionName(fn), fn, path);
         }
 
         [ValidateRefererRoutePrefix]

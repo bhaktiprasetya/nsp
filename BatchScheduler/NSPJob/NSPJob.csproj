@@ -29,6 +29,9 @@
     </None>	
     <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\InsertDVP.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>	
+    <None Update="Sql\InterfaceGRFromNSPToADM\GetLengthValidation.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
 	<None Update="Sql\InterfaceMasterSupplierFromSurroundingToNSPJob\CreateMasterSupplierTempTable.sql">
 		<CopyToOutputDirectory>Always</CopyToOutputDirectory>

@@ -85,17 +85,23 @@ namespace NSPJob.Job
                 sqlConnection.Open();
 
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface Order from Surrounding to ADM" }, "Start Log", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface GR from NSP to ADM" }, "Start Log", UserId);
 
                 string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetMasterInterface.sql"));
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
-                var fileName = mInterface.FILE_ID +"."+ DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
+                var fileName = mInterface.FILE_ID +"."+ DateTime.Now.ToString("yyyyMMddHHmmss");
 
                 sqlTransaction = sqlConnection.BeginTransaction();
 
                 Log.Info(context, "Process Id : " + processId.ToString());
 
-                long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName);
+                string sqlValidation = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetLengthValidation.sql"));
+                var p = new DynamicParameters();
+                p.Add("@PROCESS_ID", processId);
+                p.Add("@USER_ID", UserId);
+                IEnumerable<dynamic> dataLegthValidation = sqlConnection.Query<dynamic>(sqlValidation, p, sqlTransaction);
+
+                long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, dataLegthValidation);
                 DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
 
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Update Success Send Flag" }, "Update Success Send Flag", UserId);
@@ -147,9 +153,19 @@ namespace NSPJob.Job
             }
         }
 
-        private long DoProcessTxt(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName)
+        private long DoProcessTxt(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName, IEnumerable<dynamic> dataLengthValidation)
         {
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"get data NSP to TB_S_GR_TO_ADM" }, "Get Data NSP", UserId);
+
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Length Validation" }, "Get Data NSP", UserId);
+            if (dataLengthValidation.Any())
+            {
+                ErrorFlag++;
+                foreach (var item in dataLengthValidation) {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD020E", new String[] { item.LOCATION,item.FIELD,item.LENGTH }, "Get Data NSP", UserId);
+                }
+            }
+
 
             IDbCommand command = sqlConnection.CreateCommand();
 
@@ -169,26 +185,32 @@ namespace NSPJob.Job
             {
                 StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
-
-                if (reader.Read()) 
+                if (ErrorFlag == 0)
                 {
-                    reader.Close();
-
-                    using (IDataReader readerAgain = command.ExecuteReader())
+                    if (reader.Read())
                     {
-                        while (readerAgain.Read())
+                        reader.Close();
+
+                        using (IDataReader readerAgain = command.ExecuteReader())
                         {
-                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
-                            writer.WriteLine(data);
+                            while (readerAgain.Read())
+                            {
+                                string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
+                                writer.WriteLine(data);
+                            }
                         }
+
+                        writer.Flush();
+                        fileLength = memoryStreamTxt.Length;
                     }
-                   
-                    writer.Flush();
-                    fileLength = memoryStreamTxt.Length;
+                    else
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error data not found" }, "Generate .txt", UserId);
+                        ErrorFlag++;
+                    }
                 }
                 else {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error data not found" }, "Generate .txt", UserId);
-                    ErrorFlag++;
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error generate .txt" }, "Generate .txt", UserId);
                 }
             }
 
@@ -307,7 +329,7 @@ namespace NSPJob.Job
                 {
                     //client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
                     ErrorFlag++;
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error path : "+ mInterface.FTP + mInterface.PATH_SUCCES_FTP +" not found"}, "Send file via ftp", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
                 }
                 else {
                     // Upload the file to the FTP server
