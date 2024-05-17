@@ -33,7 +33,6 @@
     <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\UpdateASN.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    </None>	
     <None Update="Sql\InterfaceGRFromNSPToADM\GetLengthValidation.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
