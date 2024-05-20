@@ -1,0 +1,35 @@
+if OBJECT_ID('TB_R_ORDER_ASSIGNMENT') is not null return
+CREATE TABLE TB_R_ORDER_ASSIGNMENT(
+    RTEGRPCD varchar(4) NOT NULL,
+    RUNSEQ varchar(10) NOT NULL,
+    RTEDATE datetime NOT NULL,
+    RCVCOMPDOCKCD varchar(10) NOT NULL,
+    SUPPCD varchar(15) NOT NULL,
+    SUPPPLANTCD varchar(10) NOT NULL,
+    SUPPDOCKCD varchar(10),
+    DHNDSTRTIME2 datetime,
+    DHNDENDTIME2 datetime,
+    UNLOADSTRDATE varchar(12),
+    UNLOADSTRTIME varchar(10),
+    UNLOADENDDATE varchar(12),
+    UNLOADENDTIME varchar(10),
+    DORDDATE datetime,
+    ORDDATE varchar(12) NOT NULL,
+    ORDSEQ varchar(2) NOT NULL,
+    PLANE int,
+    TL_TYPE VARCHAR(2) NULL,
+    CREATED_BY varchar(20),
+    CREATED_DT datetime,
+    CHANGED_BY varchar(20),
+    CHANGED_DT datetime,
+ CONSTRAINT TB_R_ORDER_ASSIGNMENT_pk PRIMARY KEY
+(
+    RTEGRPCD ,
+    RUNSEQ ,
+    RTEDATE ,
+    RCVCOMPDOCKCD ,
+    SUPPCD ,
+    SUPPPLANTCD ,
+    ORDDATE ,
+    ORDSEQ
+))

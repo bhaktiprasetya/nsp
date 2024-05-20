@@ -96,9 +96,8 @@ namespace NSP.Controllers.ASN
 
 
             byte[] fileBytes = GetFile(fullName);
-            return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013I", new object[] { "Successfully Download File!!" }));
-            //return File(
-                //fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
+            return File(
+                fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
 
         }
 
@@ -302,8 +301,8 @@ namespace NSP.Controllers.ASN
         public ActionResult SaveEditASN(DeliveryNoteCreation obj)
         {
 
-            if (ModelState.IsValid)
-            {
+            //if (ModelState.IsValid)
+            //{
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
@@ -324,12 +323,12 @@ namespace NSP.Controllers.ASN
                 {
                     return ShowErrorMessages(result);
                 }
-            }
-            else
-            {
-                return ShowErrorMessages();
+            //}
+            //else
+            //{
+            //    return ShowErrorMessages();
 
-            }
+            //}
         }
 
         [HttpPost]

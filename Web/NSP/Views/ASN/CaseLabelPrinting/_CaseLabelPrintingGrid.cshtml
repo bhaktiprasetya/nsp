@@ -27,15 +27,16 @@
 
     <div class="col-12 col-sm-6 col-md-6 text-right">
         <div class="form-group-sm">
-            
 
-        @if (fileName != null)
+
+            @if (fileName != null)
 
             {
-                <button data-rel="tooltip" title="Download files" id="btnDownload" class="btn btn-std btn-warning" onclick="location.href='@Url.Action("Download", "CaseLabelPrinting", new { fileName = fileName})';return false;">
+                <button id="btnDownload" title="Download files" type="button" class="btn btn-default btn-std" onclick="location.href='@Url.Action("Download", "CaseLabelPrinting", new { fileName = fileName})';return false;" tabindex="7">Download</button>
+                @*<button data-rel="tooltip" title="Download files" id="btnDownload" class="btn btn-std btn-warning" onclick="location.href='@Url.Action("Download", "CaseLabelPrinting", new { fileName = fileName})';return false;">
                     <i class="fas fa-download "></i>
-                </button>
-            } 
+                </button>*@
+            }
 
         </div>
     </div>

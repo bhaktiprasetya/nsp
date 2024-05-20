@@ -82,9 +82,11 @@
             options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.ASN.DeliveryNoteCreationController._DownloadTemplate, "", null)'
 
             $.download.doDownload(
-                options);
-
+                options)
+            $.messagepanel.show("MNSPSTD013INF: Successfully Download File!!");
+                    
             $.disable_enable_button.enable();
+           
         }
 
         function browse() {
@@ -98,6 +100,10 @@
             if (fileInput.files.length > 0) {
                 var selectedFile = fileInput.files[0];
                 lblFileName.value = selectedFile.name;
+                $("#uploadASN").removeClass("btn-disable");
+            } else {
+                $("#uploadASN").addClass("btn-disable");
+                $("#lblFileName").val("");
             }
         });
 

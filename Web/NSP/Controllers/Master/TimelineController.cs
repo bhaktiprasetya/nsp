@@ -22,6 +22,7 @@ using Toyota.Common;
 using Toyota.Common.Credential;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using Toyota.Common.Download;
+using NSP.Common.Helpers;
 
 namespace NSP.Controllers.Master
 {
@@ -105,14 +106,47 @@ namespace NSP.Controllers.Master
         }
 
         [HttpPost]
-        [ValidateJsonAntiForgeryToken]
         [ValidateRefererRoutePrefix]
         public ActionResult Download(TimelineSearch param)
         {
-            byte[] ba = new byte[2] { 0x0d, 0x0a };
-            return File(ba, System.Net.Mime.MediaTypeNames.Application.Octet, "test.txt");
+            string[] finama = new string[2] { "TM02D", "TM01D" };
+            string[] qry = new string[2] { "OrderAssignment", "Driver" }; 
+            int dataType = 0;
+            int.TryParse(param.DATA_TYPE, out dataType);
+            if ((dataType > 1)  || (dataType < 0)) {
+                return ShowErrorMessages("Data type not selected properly");
+            }
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username;
+            string Company = currentUser.Company.Id;
+            if (!UserName.Contains("admin") && Company != "1000")
+            {
+                param.COMPANY_CD = Company;
+            }
+
+            DownloadConfig dc = null;
+            if (dataType == 0)
+            {
+                dc = (new TimelineOrderAssignment()).GetType().AsDownloadConfig();
+            }
+            else 
+            {
+                dc = (new TimelineDriver()).GetType().AsDownloadConfig();
+            } 
+            return base.Download(dc
+                , "Download/Master/" + finama[dataType] + ".xlsx"
+                , "Master/Timeline/Get" + qry[dataType]
+                , true, new
+                {
+                    page = param.CurrentPage,
+                    param.RowsPerPage,
+                    SUP = param.SUPPLIER_CD ?? "",
+                    RTE = param.ROUTE_CD ?? "",
+                    DFR = param.DATE_FROM ?? "",
+                    DTO = param.DATE_TO ?? ""
+                }); 
         }
-        
+
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateRefererRoutePrefix]
@@ -151,19 +185,23 @@ namespace NSP.Controllers.Master
         }
 
         [ValidateRefererRoutePrefix]
-        [ValidateJsonAntiForgeryToken]
-        public ActionResult Template(string type)
+        public ActionResult Template(string DATA_TYPE="0")
         {
-            String templateName = "Submanifest (ASN) Template.xlsx";
-            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/ASN"), templateName);
+            string[] unm = new string[] { "TM02", "TM01" };
+            int dt = 0;
+            int.TryParse(DATA_TYPE, out dt);
+            string templateName = ".xlsx";
+            if (dt >= 0 && dt < unm.Length)
+            {
+                templateName = string.Concat(unm[dt], (templateName));
+            }
+            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/Master"), templateName);
             if (!System.IO.File.Exists(fullName))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { "[" + fullName + "]" }));
-
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullName  }));
             }
             byte[] fileBytes = GetFile(fullName);
-            return File(
-                fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
+            return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
         }
 
         [ValidateRefererRoutePrefix]
@@ -173,33 +211,39 @@ namespace NSP.Controllers.Master
             User currentUser = Lookup.Get<User>();
             string UserName = currentUser.Username;
             string Company = currentUser.Company.Id;
-            string COMPANY_CD = "";
-
+            string[] finama = new string[2] { "TM02D", "TM01D" };
+            string[] qry = new string[2] { "OrderAssignment", "Driver" };
+            int dataType = 0;
+            int.TryParse(param.DATA_TYPE, out dataType);
+            if ((dataType > 1) || (dataType < 0))
+            {
+                return ShowErrorMessages("Data type not selected properly");
+            }
             if (!UserName.Contains("admin") && Company != "1000")
             {
-                COMPANY_CD = Company;
+                param.COMPANY_CD = Company;
             }
-
-            StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor((int.Parse(param.DATA_TYPE) == 0) ? dcOA: dcDD);
-            dynamic args = new
+            DownloadConfig dc = null;
+            if (dataType == 0)
             {
-                DATA = param
-            };
-            IWorkbook wb = download.Download("Download/Master/Timeline/OrderAssignment.xlsx", "Master/Timeline/Downloadcheck", false, param);
-            return CreateResponse(wb, string.Format("Timeline_OrderAssignment{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
-        }
-
-        private ActionResult CreateResponse(IWorkbook wb, string output)
-        {
-            using (var exportData = new MemoryStream())
-            {
-                wb.Write(exportData);
-                //string saveAsFileName = string.Format("ServicePartOrder_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now);
-                byte[] bytes = exportData.ToArray();
-                wb.Close();
-                Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
-                return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", output);
+                dc = (new TimelineOrderAssignment()).GetType().AsDownloadConfig();
             }
+            else
+            {
+                dc = (new TimelineDriver()).GetType().AsDownloadConfig();
+            }
+            return base.Download(dc
+                , "Download/Master/" + finama[dataType] + ".xlsx"
+                , "Master/Timeline/get" + qry[dataType]
+                , true, new
+                {
+                    page = param.CurrentPage,
+                    param.RowsPerPage,
+                    SUP = param.SUPPLIER_CD ?? "",
+                    RTE = param.ROUTE_CD ?? "",
+                    DFR = param.DATE_FROM ?? "",
+                    DTO = param.DATE_TO ?? ""
+                });
         }
     }
 }

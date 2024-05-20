@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Globalization;
+using System.Text;
+using System.Web;
+using Newtonsoft.Json;
 
 namespace NSPBatch.Common
 {
@@ -58,6 +61,30 @@ namespace NSPBatch.Common
                 return o;
             }
             return null;
+        }
+
+        public static string Error(this Exception ex, string fun, object param = null)
+        {
+            StringBuilder b = new StringBuilder("");
+
+            b.Append($"{fun}\t");
+
+            string st = null;
+
+            int i = 0;
+            while (ex != null && (i++ < 7))
+            {
+                b.Append($"\t[{ex.GetType().Name}] {ex.Message}");
+                if (st == null) st = ex.StackTrace;
+
+                ex = ex.InnerException;
+                b.AppendLine("");
+            }
+            if (param != null)
+            {
+                b.AppendLine($"\t{JsonConvert.ToString(param)}\r\n");                
+            }
+            return b.ToString();            
         }
     }
 }
