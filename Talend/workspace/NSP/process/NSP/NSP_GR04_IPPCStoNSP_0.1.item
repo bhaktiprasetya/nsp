@@ -89,7 +89,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:akqLKdrdozqEhRnqsV6ZRNv2Y2l9m/qZU/uOnpGo" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:hE8x+zJclO1ZERywEzNa7ZHYQwM4r08yDJ1QVXH4" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -124,7 +124,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:s5QvuE1cmPIzqu9EgiB5KhVFw0IJB29ejjMo28Mx" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:sc/YCCdavWZWFbXyLEPHcef8G9xCoNASo9IlOcWM" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -170,7 +170,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.NSP_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.NSP_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.NSP_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:5SmHdLrUvk/KBvZY2JwDRt8NZIGfmEiDJu7PtWHSuj+fdLx+IAdabrSg85sY4Sohpdfl"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:LDHdWk1OxwZemL05mf/olVYTGpYfjamk9gHorCBsRpEblm7N0xWh6VGeK+0U9WmXhSG6"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -193,7 +193,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.IPPCS_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.IPPCS_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.IPPCS_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:zvV5GMJ/GSnKkJU02OpTubp1wDtibYG3fHNs1u6F4WUA1RfjRUc7HLHlJjUPepQG0EZJjO8="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:3eHRjy3gDUYPMUSTCTffXl4nnrbMPOaeTmGmXKczYJCE+e6Pn53n9CjMcmfU17N9PJEMhTU="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -230,7 +230,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:eWBN8buY2kfZMvHRDhYxExIxlq3BOAIPc0ZJdQK5" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:IiqSK4ImbQF1rrowidFsHhPTmp5ouvBgojJN/4za" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -269,7 +269,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:bGnrUJxmzZsyaAYNJ5MBavfOgnF93h4RvDkWjOYN" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:+SPBdZPdQj+KMUYiNcsAb+PiKTf3ZxOpRg/34dRJ" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_DAILY_ORDER_MANIFEST_TALENT&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -333,13 +333,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:dJDDzmI+85DV3py5X3aYsqhu3rOKZQ8wegP8QHBG" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:vswQ88udTlycsxcgcsg7lriBV1zSbLYUvfmHAE7M" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;UPDATE A&#xD;&#xA;SET A.CHANGED_DT = GETDATE(),&#xD;&#xA;A.CHANGED_BY = 'system',&#xD;&#xA;A.STATUS = '4'&#xD;&#xA;FROM TB_R_DAILY_ORDER_MANIFEST A, TB_T_DAILY_ORDER_MANIFEST_TALENT B&#xD;&#xA;WHERE (B.STATUS = '4' OR B.STATUS = '6' OR B.STATUS = '7') AND A.SUB_MANIFEST_NO = B.SUB_MANIFEST_NO&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;UPDATE A&#xD;&#xA;SET A.CHANGED_DT = GETDATE(),&#xD;&#xA;&#x9;&#x9;A.CHANGED_BY = 'SYSTEM',&#xD;&#xA;&#x9;&#x9;A.STATUS = B.STATUS&#xD;&#xA;FROM TB_R_DAILY_ORDER_MANIFEST A&#xD;&#xA;JOIN TB_T_DAILY_ORDER_MANIFEST_TALENT B ON A.SUB_MANIFEST_NO = B.SUB_MANIFEST_NO&#xD;&#xA;WHERE B.STATUS = '4' OR B.STATUS = '6' OR B.STATUS = '7' OR B.STATUS = '5'&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -427,7 +427,7 @@
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBOutput_1" offsetLabelX="0" offsetLabelY="0" source="tDBOutput_1" target="tDBRow_2">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk8" show="false"/>
   </connection>
-  <connection connectorName="COMPONENT_ERROR" label="OnComponentError" lineStyle="5" metaname="tDBOutput_1" offsetLabelX="0" offsetLabelY="0" outputId="1" source="tDBOutput_1" target="tDBRollback_4">
+  <connection connectorName="COMPONENT_ERROR" label="OnComponentError" lineStyle="5" metaname="tDBOutput_1" offsetLabelX="50" offsetLabelY="-50" outputId="1" source="tDBOutput_1" target="tDBRollback_4">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentError3" show="false"/>
   </connection>
   <connection connectorName="COMPONENT_ERROR" label="OnComponentError" lineStyle="5" metaname="tDBOutput_1" offsetLabelX="0" offsetLabelY="0" outputId="2" source="tDBOutput_1" target="tDBRollback_3">
