@@ -50,8 +50,6 @@ namespace NSP.Controllers.Master
         }
 
         [HttpPost]
-        [ValidateJsonAntiForgeryToken]
-        [ValidateRefererRoutePrefix] 
         public ActionResult Search(TimelineSearch param)
         {
             if (!ModelState.IsValid) return ShowErrorMessages();
@@ -92,7 +90,6 @@ namespace NSP.Controllers.Master
         }
 
         [HttpPost]
-        [ValidateRefererRoutePrefix]
         public ActionResult Download(TimelineSearch param)
         {
             string[] finama = new string[2] { "OrderAssignment", "Driver" };
@@ -161,8 +158,6 @@ namespace NSP.Controllers.Master
 
 
         [HttpPost]
-        [ValidateJsonAntiForgeryToken]
-        [ValidateRefererRoutePrefix]
         public ActionResult Upload(int DATA_TYPE=0)
         {
             string fileName;
@@ -197,7 +192,6 @@ namespace NSP.Controllers.Master
             return RegisterODB(fn, LookupRepository.Instance.GetFunctionName(fn), fn, path);
         }
 
-        [ValidateRefererRoutePrefix]
         public ActionResult Template(string DATA_TYPE="0")
         {
             string[] unm = new string[] { "TM02", "TM01" };
@@ -217,8 +211,6 @@ namespace NSP.Controllers.Master
             return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
         }
 
-        [ValidateRefererRoutePrefix]
-        [ValidateJsonAntiForgeryToken]
         public ActionResult DownloadCheck(TimelineSearch param)
         {
             User currentUser = Lookup.Get<User>();
