@@ -1,0 +1,2 @@
+﻿SELECT COUNT (1) 
+from TB_M_SUB_SUPPLIER

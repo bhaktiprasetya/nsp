@@ -100,22 +100,23 @@ namespace NSP.Models.Master.SubSupplierMaintenance
 
         }
 
-
         public int Count(SubSupplierMaintenanceSearch param)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
-            int result;
+            int Result;
             try
             {
-                
-                    result = 0;
-                
+                Result = db.SingleOrDefault<int>("Master/SubSupplierMaintenance/SubSupplierCount", new
+                {
+                    param.SUB_SUPPLIER_CD
+                });
+
             }
             finally
             {
                 db.Close();
             }
-            return result;
+            return Result;
         }
 
         public void UpdateLastSeq(SubSupplierMaintenanceSearch param, string UserId)
