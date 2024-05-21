@@ -23,6 +23,8 @@ using Toyota.Common.Credential;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using Toyota.Common.Download;
 using NSP.Common.Helpers;
+using TDKUtility;
+using System.Web.Services.Description;
 
 namespace NSP.Controllers.Master
 {
@@ -36,23 +38,7 @@ namespace NSP.Controllers.Master
         public const string _Template = _baseUri + "Template";
         public const string _Download = _baseUri + "Download";
         public const string _DownloadCheck = _baseUri + "DownloadCheck";
-        public DownloadConfig dcOA
-        {
-            get
-            {
-                DownloadConfig r = new DownloadConfig();
-                return r;
-            }
-        }
-
-        public DownloadConfig dcDD
-        {
-            get
-            {
-                DownloadConfig r = new DownloadConfig();
-                return r;
-            }
-        }
+        
         protected override void Startup()
         {
             Settings.Title = "Service Part Timeline Inquiry";
@@ -109,7 +95,7 @@ namespace NSP.Controllers.Master
         [ValidateRefererRoutePrefix]
         public ActionResult Download(TimelineSearch param)
         {
-            string[] finama = new string[2] { "TM02D", "TM01D" };
+            string[] finama = new string[2] { "OrderAssignment", "Driver" };
             string[] qry = new string[2] { "OrderAssignment", "Driver" }; 
             int dataType = 0;
             int.TryParse(param.DATA_TYPE, out dataType);
@@ -127,14 +113,16 @@ namespace NSP.Controllers.Master
             DownloadConfig dc = null;
             if (dataType == 0)
             {
-                dc = (new TimelineOrderAssignment()).GetType().AsDownloadConfig();
+                dc = (new TimelineOrderAssignment()).GetType().AsDownloadConfig(2);
             }
             else 
             {
-                dc = (new TimelineDriver()).GetType().AsDownloadConfig();
+                dc = (new TimelineDriver()).GetType().AsDownloadConfig(2);
             } 
-            return base.Download(dc
-                , "Download/Master/" + finama[dataType] + ".xlsx"
+            return               
+                this.Download(dc
+                // , finama[dataType] 
+                , "Download/Master/Timeline/" + finama[dataType] + ".xlsx"
                 , "Master/Timeline/Get" + qry[dataType]
                 , true, new
                 {
@@ -146,6 +134,31 @@ namespace NSP.Controllers.Master
                     DTO = param.DATE_TO ?? ""
                 }); 
         }
+
+        private ActionResult Download(DownloadConfig d, string templateFile, string sql, bool removePaging, params object[] args)
+        {
+            try
+            {
+                StreamingXlsxDownloadProcessor x = new StreamingXlsxDownloadProcessor(d);
+                IWorkbook wb = x.Download(templateFile, sql, removePaging, args);
+                string oFn = Path.GetFileNameWithoutExtension(templateFile) + DateTime.Now.ToString("_yyyyMMdd-HHmmss") + ".xlsx";
+                using (var exportData = new MemoryStream())
+                {
+                    wb.Write(exportData);
+                    byte[] bytes = exportData.ToArray();
+                    wb.Close();
+                    Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                    return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", oFn);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex.Message
+                     + "\r\n" + ex.StackTrace);
+                return ShowErrorMessages(ex.Message);
+            }
+        }
+
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
@@ -233,7 +246,7 @@ namespace NSP.Controllers.Master
                 dc = (new TimelineDriver()).GetType().AsDownloadConfig();
             }
             return base.Download(dc
-                , "Download/Master/" + finama[dataType] + ".xlsx"
+                , finama[dataType] 
                 , "Master/Timeline/get" + qry[dataType]
                 , true, new
                 {

@@ -94,16 +94,20 @@ namespace NSPJob.Job
                     List<DVPtable> ListDVP = GetDVPData();
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Get ASN from NSP" }, "Get ASN", UserId);
 
-                    if (ListDVP.Count > 0)
+                    if (ListDVP.Count() == 0)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Data not found" }, "Error ASN", UserId);
+                    }
+                    else if (ListDVP.Count > 0)
                     {
                         for (int i = 0; i < ListDVP.Count(); i++)
                         {
                             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {i + 1} records to Table in DVP" }, "Insert ASN", UserId);
                             InsertDVP(ListDVP[i], Connection, Connection2, context, processId, i, Transaction2, Transaction);
                         }
-                    }
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_R_SUPPLIER_ASN in DVP" }, "Insert ASN", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_R_SUPPLIER_ASN in DVP" }, "Insert ASN", UserId);
+                    }
 
                     Transaction.Commit();
                     Transaction2.Commit();
