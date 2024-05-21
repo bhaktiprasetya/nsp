@@ -481,8 +481,8 @@
     <Content Include="Views\Master\Timeline\_TimelineSearch.cshtml" />
     <Content Include="Templates\Upload\Master\TM01.xlsx" />
     <Content Include="Templates\Upload\Master\TM02.xlsx" />
-    <Content Include="Templates\Download\Master\TimeLine\TM01D.xlsx" />
-    <Content Include="Templates\Download\Master\TimeLine\TM02D.xlsx" />
+    <Content Include="Templates\Download\Master\TimeLine\Driver.xlsx" />
+    <Content Include="Templates\Download\Master\TimeLine\OrderAssignment.xlsx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />
