@@ -424,6 +424,7 @@
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Delete.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
+    <Content Include="SQL\Master\SubSupplierMaintenance\SubSupplierCount .sql" />
     <Content Include="SQL\Master\Timeline\GetDriver.sql" />
     <Content Include="SQL\Master\Timeline\GetOrderAssignment.sql" />
     <Content Include="SQL\Master\Timeline\SearchDriver.sql" />
@@ -480,8 +481,8 @@
     <Content Include="Views\Master\Timeline\_TimelineSearch.cshtml" />
     <Content Include="Templates\Upload\Master\TM01.xlsx" />
     <Content Include="Templates\Upload\Master\TM02.xlsx" />
-    <Content Include="Templates\Download\Master\TimeLine\TM01D.xlsx" />
-    <Content Include="Templates\Download\Master\TimeLine\TM02D.xlsx" />
+    <Content Include="Templates\Download\Master\TimeLine\Driver.xlsx" />
+    <Content Include="Templates\Download\Master\TimeLine\OrderAssignment.xlsx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />
