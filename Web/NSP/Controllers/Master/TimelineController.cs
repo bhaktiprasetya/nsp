@@ -186,8 +186,15 @@ namespace NSP.Controllers.Master
             }
 
             var path = Path.Combine(UploadFolder, Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + ".xlsx");
-
-            file.SaveAs(path);
+            try
+            {
+                file.SaveAs(path);
+            }
+            catch (Exception ex)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
+                    , new object[] { $"failed saving excel to '{path}' {ex.Message}"}));
+            }
             var fn = (DATA_TYPE == 0 ? "TM02" : "TM01");
             return RegisterODB(fn, LookupRepository.Instance.GetFunctionName(fn), fn, path);
         }
