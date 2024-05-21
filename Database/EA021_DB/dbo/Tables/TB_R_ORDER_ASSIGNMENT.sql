@@ -15,7 +15,7 @@ CREATE TABLE TB_R_ORDER_ASSIGNMENT(
     UNLOADENDTIME datetime,
     DORDDATE datetime,
     ORDDATE datetime NOT NULL,
-    ORDSEQ ubt NOT NULL,
+    ORDSEQ int NOT NULL,
     PLANE int,
     TL_TYPE VARCHAR(2) NULL,
     CREATED_BY varchar(20),
