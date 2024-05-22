@@ -87,7 +87,7 @@ namespace NSPJob.Job
 
                 string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderPartFromNSPToADM/GetMasterInterface.sql"));
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
-                var fileName = mInterface.FILE_ID.Substring(0, Math.Min(mInterface.FILE_ID.Length, 8)) + DateTime.Now.ToString("yyyyMMddHHmmss") + "_D";
+                var fileName = mInterface.FILE_ID+"."+DateTime.Now.ToString("yyyyMMddHHmmss");
 
                 sqlTransaction = sqlConnection.BeginTransaction();
 
@@ -123,6 +123,8 @@ namespace NSPJob.Job
                 if (sqlTransaction != null)
                 {
                     sqlTransaction.Rollback();
+
+                    isJobSuccess = false;
                 }
             }
             finally
@@ -139,46 +141,34 @@ namespace NSPJob.Job
         {
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"get data NSP to TB_S_ORDER_PART_TO_ADM" }, "Get Data NSP", UserId);
 
-            IDbCommand command = sqlConnection.CreateCommand();
-
-            command.Transaction = sqlTransaction;
-
-            command.CommandText = "SP_OD02_SEND_ORDER_PART_TO_ADM_BATCH_PROCESS";
-            command.CommandType = CommandType.StoredProcedure;
-
-            IDbDataParameter parameter = command.CreateParameter();
-            parameter.ParameterName = "@PROCESS_ID";
-            parameter.Value = processId;
-            command.Parameters.Add(parameter);
-
             var fileLength = (long)0;
             MemoryStream memoryStreamTxt = new MemoryStream();
-            using (IDataReader reader = command.ExecuteReader())
+            var p = new DynamicParameters();
+            p.Add("@PROCESS_ID", processId);
+
+            var reader = sqlConnection.ExecuteReader("SP_OD02_SEND_ORDER_PART_TO_ADM_BATCH_PROCESS", p, sqlTransaction, null, CommandType.StoredProcedure);
+
+            StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
+
+            string data = string.Empty;
+
+            while (reader.Read())
             {
-                StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
 
-                if (reader.Read())
-                {
-                    reader.Close();
+                data = reader.GetString(reader.GetOrdinal("DATA"));
+                writer.WriteLine(data);
+            }
 
-                    using (IDataReader readerAgain = command.ExecuteReader())
-                    {
-                        while (readerAgain.Read())
-                        {
-                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
-                            writer.WriteLine(data);
-                        }
-                    }
+            writer.Flush();
+            fileLength = memoryStreamTxt.Length;
 
-                    writer.Flush();
-                    fileLength = memoryStreamTxt.Length;
-                }
-                else
-                {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .txt", UserId);
-                    ErrorFlag++;
-                }
+            reader.Close();
+
+            if (data == string.Empty)
+            {
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .txt", UserId);
+                ErrorFlag++;
             }
 
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"send file .txt via ftp" }, "Send file via ftp", UserId);
@@ -197,57 +187,38 @@ namespace NSPJob.Job
             return fileLength;
         }
 
+       
+
         private void DoProcessCTF(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName, long fileLength)
         {
-            IDbCommand command2 = sqlConnection.CreateCommand();
-
-            command2.Transaction = sqlTransaction;
-            command2.CommandText = "SP_OD02_SEND_ORDER_PART_NSP_TO_ADM_BATCH_GENERATE_CTF";
-            command2.CommandType = CommandType.StoredProcedure;
-
-            IDbDataParameter parameter1 = command2.CreateParameter();
-            parameter1.ParameterName = "@ri_n_process_id";
-            parameter1.Value = processId;
-            command2.Parameters.Add(parameter1);
-
-            IDbDataParameter parameter2 = command2.CreateParameter();
-            parameter2.ParameterName = "@ri_v_user_id";
-            parameter2.Value = "SYSTEM";
-            command2.Parameters.Add(parameter2);
-
-            IDbDataParameter parameter3 = command2.CreateParameter();
-            parameter3.ParameterName = "@l_v_file_size";
-            parameter3.Value = fileLength;
-            command2.Parameters.Add(parameter3);
             MemoryStream memoryStreamCtf = new MemoryStream();
-            using (IDataReader reader = command2.ExecuteReader())
+            var p = new DynamicParameters();
+            p.Add("@ri_n_process_id", processId);
+            p.Add("@@ri_v_user_id", "SYSTEM");
+            p.Add("@l_v_file_size", fileLength);
+
+            var reader = sqlConnection.ExecuteReader("SP_OD02_SEND_ORDER_PART_NSP_TO_ADM_BATCH_GENERATE_CTF", p, sqlTransaction, null, CommandType.StoredProcedure);
+            string data = string.Empty;
+            StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
+
+            while (reader.Read())
             {
-                StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .CTF save to memory" }, "Generate .CTF", UserId);
-                if (reader.Read())
-                {
-                    reader.Close();
 
-                    using (IDataReader readerAgain = command2.ExecuteReader())
-                    {
-                        while (readerAgain.Read())
-                        {
-                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
-                            writer.WriteLine(data);
-                        }
-                    }
+                data = reader.GetString(reader.GetOrdinal("DATA"));
+                writer.WriteLine(data);
+            }
 
-                    writer.Flush();
-                }
-                else
-                {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .CFT", UserId);
-                    ErrorFlag++;
-                }
+            writer.Flush();
+
+            reader.Close();
+
+            if (data == string.Empty)
+            {
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .CTF", UserId);
+                ErrorFlag++;
             }
 
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Send file .CTF via ftp" }, "Send file via ftp", UserId);
-
 
             if (ErrorFlag == 0)
             {
