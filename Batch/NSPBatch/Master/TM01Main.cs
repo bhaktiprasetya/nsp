@@ -37,11 +37,12 @@ namespace NSPBatch.Master
             try
             {
                 con = CSTDDBUtil.GetNonPooledConnection;
-                CSTDDBLogUtil.UpdateLogHeader(con, null, processId, CSTDDBLogUtil.InProgress, "RUN TM01");
+                processSts = CSTDDBLogUtil.InProgress; 
+                
                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { reportBatchName }, "do", userId);
                 if (reportParameters.Length < 4)
                 {
-                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "incomplete Report Paramter", string.Join("  ", reportParameters) }, "init", userId);
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "incomplete Report Paramter ["+ string.Join("  ", reportParameters) + "]" }, "init", userId);
                 }
                 string filePath = reportParameters[3];
                 CSTDMapper.Instance().Delete("TM01.Delete", dto);
@@ -66,7 +67,6 @@ namespace NSPBatch.Master
             }
             finally
             {
-                CSTDDBLogUtil.UpdateLogHeader(con, null, processId, processSts, "fin TM01");
                 con?.Close();
             }
             return result;

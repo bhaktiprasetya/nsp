@@ -37,11 +37,11 @@ namespace NSPBatch.Master
             try
             {
                 con = CSTDDBUtil.GetNonPooledConnection;
-                CSTDDBLogUtil.UpdateLogHeader(con, null, processId, CSTDDBLogUtil.InProgress, "RUN TM02");
+                
                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { reportBatchName }, "do", userId);
                 if (reportParameters.Length< 4) 
                 {
-                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "incomplete Report Paramter", string.Join("  ", reportParameters) }, "init", userId);
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "incomplete Report Paramter ["+ string.Join("  ", reportParameters)+"]" }, "init", userId);
                 }
 
                 string filePath = reportParameters[3];
@@ -57,6 +57,7 @@ namespace NSPBatch.Master
                 
                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MCSTSTD039I", new String[] { reportBatchName }, "done", userId);
                 processSts = CSTDDBLogUtil.FinishSuccessfully;
+                
             }
             catch (Exception e)
             {
@@ -67,7 +68,6 @@ namespace NSPBatch.Master
             }
             finally
             {
-                CSTDDBLogUtil.UpdateLogHeader(con, null, processId, processSts, "fin TM02");
                 con?.Close();
             }
             return result;
