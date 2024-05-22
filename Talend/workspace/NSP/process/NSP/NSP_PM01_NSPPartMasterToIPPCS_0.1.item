@@ -42,7 +42,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:PuPMevPAQaW+dSGPaM0Nm7iqkfodrYqZ5hksPA/5" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:f2v2ltPxnku8ut0G/YFPFtwuaij6wy36JffYe9tH" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -77,7 +77,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:5SVQrvg9R+oEHwzgGKd3rABNVBjHHHgveMQXMkso" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:UJNWJUaQSBHDeWOB08fWwz3HLNaEwBRf9vQPQaTH" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -120,7 +120,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;EA021_DB&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;nsp_user&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:JLTPBHOIq8XCv6uUamAymt1913cLFQ9DS0sXgvtokTGq+OSwawM="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Nye50Es07cE1dAve44+s5B9nr7f2SxgH3AKgxrupv8us0j8on4o="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -137,13 +137,13 @@
   <node componentName="tMSSqlConnection" componentVersion="0.102" offsetLabelX="18" offsetLabelY="1" posX="640" posY="96">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBConnection_2" show="false"/>
     <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS"/>
-    <elementParameter field="TEXT" name="HOST" value="&quot;203.0.113.183&quot;"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;localhost&quot;"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;50148&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;IPPCS_DB&quot;"/>
-    <elementParameter field="TEXT" name="USER" value="&quot;ippcs_user&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:UkD6v5g3wBndqtMfFTI14jPYimZdNG2llGlpsOawcYwTnyztnIg="/>
+    <elementParameter field="TEXT" name="USER" value="&quot;sa&quot;"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Y8jI8CTjyEVknpIXmTIdS137W4Fuo+JV25FztRhr8rZnscuLPR8="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -168,13 +168,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:IsKmc6KAzsNIC7IJhXJXc7o//7qE6Se+xo+oTJcp" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:0tt/xX4IBzb0FsiTfsherYxTKPtxzNFTY+cK5I/p" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS PART_MASTER_TEMP_TABLE&#xD;&#xA;CREATE TABLE PART_MASTER_TEMP_TABLE (&#x9;&#xD;&#xA;&#x9;[PART_NO] [varchar](15) NOT NULL,&#xD;&#xA;&#x9;[PART_NAME] [varchar](40) NOT NULL,&#xD;&#xA;&#x9;[COO] [varchar](25) NOT NULL,&#xD;&#xA;&#x9;[SUPPLIER_CD] [varchar](4) NOT NULL,&#xD;&#xA;&#x9;[SUPPLIER_PLANT_CD] [varchar](1) NOT NULL,&#xD;&#xA;&#x9;[SUB_SUPPLIER_CD] [varchar](4) NOT NULL,&#xD;&#xA;&#x9;[SUB_SUPPLIER_PLANT_CD] [varchar](1) NULL,&#xD;&#xA;&#x9;[PCK_TYPE] [varchar](19) NULL,&#xD;&#xA;&#x9;[KANBAN_QTY] [numeric](18, 0) NULL,&#xD;&#xA;&#x9;[KANBAN_NO] [varchar](5) NULL,&#xD;&#xA;&#x9;[DOCK_CD] [varchar](2) NULL,&#xD;&#xA;&#x9;[DG_FLAG] [varchar](1) NULL,&#xD;&#xA;&#x9;[SYNC_DATE] [datetime] NULL,&#xD;&#xA;&#x9;[VALID_FROM] [datetime] NULL,&#xD;&#xA;&#x9;[VALID_TO] [datetime] NULL,&#xD;&#xA;&#x9;[LOCATION_GROUP_CD] [varchar](2) NULL,&#xD;&#xA;&#x9;[PALLETIZE_CD] [varchar](2) NULL,&#xD;&#xA;&#x9;[CREATED_DT] [datetime] NULL,&#xD;&#xA;&#x9;[CREATED_BY] [varchar](20) NULL,&#xD;&#xA;&#x9;[CHANGED_DT] [datetime] NULL,&#xD;&#xA;&#x9;[CHANGED_BY] [varchar](20) NULL,&#xD;&#xA;&#x9;[MAINTAIN_STS] [varchar](2) NULL,&#xD;&#xA;&#x9;[SEND_DT] [datetime] NULL,&#xD;&#xA;&#x9;[SEND_BY] [varchar](20) NULL )&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS PART_MASTER_TEMP_TABLE&#xD;&#xA;CREATE TABLE PART_MASTER_TEMP_TABLE (&#x9;&#xD;&#xA;&#x9;[PART_NO] [varchar](15) NOT NULL,&#xD;&#xA;&#x9;[PART_NAME] [varchar](40) NOT NULL,&#xD;&#xA;&#x9;[COO] [varchar](25) NOT NULL,&#xD;&#xA;&#x9;[SUPPLIER_CD] [varchar](4) NOT NULL,&#xD;&#xA;&#x9;[SUPPLIER_PLANT_CD] [varchar](1) NOT NULL,&#xD;&#xA;&#x9;[SUB_SUPPLIER_CD] [varchar](4) NOT NULL,&#xD;&#xA;&#x9;[SUB_SUPPLIER_PLANT_CD] [varchar](1) NULL,&#xD;&#xA;&#x9;[PCK_TYPE] [varchar](19) NULL,&#xD;&#xA;&#x9;[KANBAN_QTY] int NULL,&#xD;&#xA;&#x9;[KANBAN_NO] [varchar](5) NULL,&#xD;&#xA;&#x9;[DOCK_CD] [varchar](2) NULL,&#xD;&#xA;&#x9;[DG_FLAG] [varchar](1) NULL,&#xD;&#xA;&#x9;[SYNC_DATE] [datetime] NULL,&#xD;&#xA;&#x9;[VALID_FROM] [datetime] NULL,&#xD;&#xA;&#x9;[VALID_TO] [datetime] NULL,&#xD;&#xA;&#x9;[LOCATION_GROUP_CD] [varchar](2) NULL,&#xD;&#xA;&#x9;[PALLETIZE_CD] [varchar](2) NULL,&#xD;&#xA;&#x9;[CREATED_DT] [datetime] NULL,&#xD;&#xA;&#x9;[CREATED_BY] [varchar](20) NULL,&#xD;&#xA;&#x9;[CHANGED_DT] [datetime] NULL,&#xD;&#xA;&#x9;[CHANGED_BY] [varchar](20) NULL,&#xD;&#xA;&#x9;[MAINTAIN_STS] [varchar](2) NULL,&#xD;&#xA;&#x9;[SEND_DT] [datetime] NULL,&#xD;&#xA;&#x9;[SEND_BY] [varchar](20) NULL )&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -212,15 +212,7 @@
     <elementParameter field="TEXT" name="LABEL" value="IPPCS Connection"/>
     <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
   </node>
-  <node componentName="tMSSqlRollback" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="608" posY="320">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRollback_1" show="false"/>
-    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
-    <elementParameter field="CHECK" name="CLOSE" value="true"/>
-    <elementParameter field="TEXT" name="LABEL" value="Rollback NSP"/>
-    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
-    <metadata connector="FLOW" name="tDBRollback_1"/>
-  </node>
-  <node componentName="tMSSqlRollback" componentVersion="0.102" offsetLabelX="50" offsetLabelY="0" posX="832" posY="448">
+  <node componentName="tMSSqlRollback" componentVersion="0.102" offsetLabelX="50" offsetLabelY="0" posX="768" posY="512">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRollback_2" show="false"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
     <elementParameter field="CHECK" name="CLOSE" value="true"/>
@@ -239,7 +231,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:rd3Qj0BpzEShOfVkEdk8A0zUDIikSIGHJIXFMH8H" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:UvUbBeycX+YZsV/nzEIh5pPSwfo0+xlUKXeKOy3m" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -266,7 +258,7 @@
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
-  <node componentName="tMSSqlInput" componentVersion="0.102" offsetLabelX="2" offsetLabelY="-51" posX="96" posY="576">
+  <node componentName="tMSSqlInput" componentVersion="0.102" offsetLabelX="2" offsetLabelY="-51" posX="96" posY="608">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_2" show="false"/>
     <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
@@ -277,13 +269,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ezy9eeie10VTiih68E96YyYc9XUVVemMhjpwmtUq" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Y02PC+31HtOqYdR3w5hxnzXdNnPSN1LwCCDfSHe/" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT&#xD;&#xA;PART_NO&#xD;&#xA;&#x9;,PART_NAME&#xD;&#xA;&#x9;,COO&#xD;&#xA;&#x9;,SUPPLIER_CD&#xD;&#xA;&#x9;,SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,PCK_TYPE&#xD;&#xA;&#x9;,KANBAN_QTY&#xD;&#xA;&#x9;,KANBAN_NO&#xD;&#xA;&#x9;,DOCK_CD&#xD;&#xA;&#x9;,DG_FLAG&#xD;&#xA;&#x9;,SYNC_DATE&#xD;&#xA;&#x9;,VALID_FROM&#xD;&#xA;&#x9;,VALID_TO&#xD;&#xA;&#x9;,LOCATION_GROUP_CD&#xD;&#xA;&#x9;,PALLETIZE_CD&#xD;&#xA;&#x9;,CREATED_DT&#xD;&#xA;&#x9;,CREATED_BY&#xD;&#xA;&#x9;,CHANGED_DT&#xD;&#xA;&#x9;,CHANGED_BY&#xD;&#xA;&#x9;,MAINTAIN_STS&#xD;&#xA;&#x9;FROM  PART_MASTER_TEMP_TABLE&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT&#xD;&#xA;&#x9; PART_NO&#xD;&#xA;&#x9;,SUPPLIER_CD&#xD;&#xA;&#x9;,SUPPLIER_PLANT_CD AS SUPPLIER_PLANT&#xD;&#xA;&#x9;,DOCK_CD&#xD;&#xA;&#x9;,KANBAN_NO&#xD;&#xA;&#x9;,PART_NAME&#xD;&#xA;&#x9;,PCK_TYPE&#xD;&#xA;&#x9;,KANBAN_QTY&#xD;&#xA;&#x9;,CREATED_BY&#xD;&#xA;&#x9;,CREATED_DT&#xD;&#xA;&#x9;,CHANGED_BY&#xD;&#xA;&#x9;,CREATED_DT&#xD;&#xA;&#x9;,MAINTAIN_STS&#xD;&#xA;&#x9;FROM  PART_MASTER_TEMP_TABLE&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -295,47 +287,47 @@
     <elementParameter field="TABLE" name="TRIM_COLUMN">
       <elementValue elementRef="SCHEMA_COLUMN" value="PART_NO"/>
       <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PART_NAME"/>
-      <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="SUPPLIER_CD"/>
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="SUPPLIER_PLANT"/>
       <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SUB_SUPPLIER_CD"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="DOCK_CD"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="KANBAN_NO"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PART_NAME"/>
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PCK_TYPE"/>
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="KANBAN_QTY"/>
       <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="KANBAN_NO"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_BY"/>
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_DT"/>
       <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_BY"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_BY"/>
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_DT"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_BY"/>
       <elementValue elementRef="TRIM" value="false"/>
     </elementParameter>
     <elementParameter field="TEXT" name="LABEL" value="Select Temp"/>
     <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" name="tDBInput_2">
       <column comment="" key="false" length="-1" name="PART_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PART_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="SUPPLIER_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUPPLIER_PLANT" nullable="true" originalDbColumnName="SUPPLIER_PLANT_CD" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUB_SUPPLIER_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PCK_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="KANBAN_QTY" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SUPPLIER_PLANT" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DOCK_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="KANBAN_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PART_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PCK_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="KANBAN_QTY" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CREATED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
-  <node componentName="tMSSqlOutput" componentVersion="0.102" offsetLabelX="-8" offsetLabelY="-8" posX="288" posY="576">
+  <node componentName="tMSSqlOutput" componentVersion="0.102" offsetLabelX="-8" offsetLabelY="-8" posX="288" posY="608">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBOutput_1" show="false"/>
     <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
@@ -346,8 +338,8 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:GrQlSrCCG63PtnnkEo8zg0KPhOhNlNIOTN/SQKl8" show="false"/>
-    <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:8ohB3k2kaeh7RxWpcl1tkShTDAGoTxMZCgaB77z0" show="false"/>
+    <elementParameter field="DBTABLE" name="TABLE" value="&quot;PART_INFO_TEMP_TABLE&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="CLOSED_LIST" name="DATA_ACTION" value="INSERT"/>
@@ -375,11 +367,6 @@
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PART_NAME"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="SUPPLIER_CD"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
@@ -390,7 +377,17 @@
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SUB_SUPPLIER_CD"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="DOCK_CD"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="KANBAN_NO"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PART_NAME"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
@@ -405,7 +402,7 @@
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="KANBAN_NO"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_BY"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
@@ -415,17 +412,12 @@
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_BY"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_BY"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_DT"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_BY"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
@@ -440,36 +432,36 @@
     <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" name="tDBOutput_1">
       <column comment="" key="false" length="-1" name="PART_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PART_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="SUPPLIER_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUPPLIER_PLANT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUB_SUPPLIER_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PCK_TYPE" nullable="true" originalDbColumnName="PACK_TYPE" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="KANBAN_QTY" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SUPPLIER_PLANT" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DOCK_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="KANBAN_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PART_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PCK_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="KANBAN_QTY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CREATED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <metadata connector="REJECT" name="REJECT">
       <column comment="" key="false" length="-1" name="PART_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PART_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="SUPPLIER_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUPPLIER_PLANT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUB_SUPPLIER_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PCK_TYPE" nullable="true" originalDbColumnName="PACK_TYPE" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="KANBAN_QTY" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SUPPLIER_PLANT" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DOCK_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="KANBAN_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PART_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PCK_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="KANBAN_QTY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CREATED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
-  <node componentName="tMSSqlRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="352" posY="768">
+  <node componentName="tMSSqlRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="448" posY="736">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_3" show="false"/>
     <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
@@ -480,7 +472,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:nQWXLApWkENVQcjgD3GW0EzglQ9ftP0QAB28KYVa" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:hmyFnoFvLXmflaZqt1+rjFsyHwy31qRUwXvKH6EE" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -507,7 +499,7 @@
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
-  <node componentName="tMSSqlRollback" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="608" posY="672">
+  <node componentName="tMSSqlRollback" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="768" posY="384">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRollback_3" show="false"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
     <elementParameter field="CHECK" name="CLOSE" value="true"/>
@@ -526,13 +518,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:LhVnSJ0l+Dw2e1rFcP+Pna/5k29nXJp/m9k2jAyZ" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:1wppJCMLDthidqgZdZpYMWjIQOgu49bRsdSBWGFT" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;MERGE INTO TB_M_PART_INFO AS A&#xD;&#xA;USING (SELECT * FROM  PART_INFO_TEMP_TABLE) AS B&#xD;&#xA;&#x9;ON (&#xD;&#xA;&#x9;&#x9;&#x9;A.PART_NO = B.PART_NO&#xD;&#xA;&#x9;&#x9;&#x9;AND A.SUPPLIER_CD = B.SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;AND A.SUPPLIER_PLANT = B.SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;&#x9;&#x9;AND A.KANBAN_NO = B.KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;AND A.PCK_TYPE = B.PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;AND A.KANBAN_QTY = B.KANBAN_QTY&#xD;&#xA;&#x9;&#x9;&#x9;)&#xD;&#xA;WHEN MATCHED&#xD;&#xA;&#x9;THEN&#xD;&#xA;&#x9;&#x9;UPDATE&#xD;&#xA;&#x9;&#x9;SET A.DOCK_NO = B.DOCK_CD&#xD;&#xA;&#x9;&#x9;&#x9;,A.KANBAN_NO = B.KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;,A.KANBAN_QTY = B.KANBAN_QTY&#xD;&#xA;&#x9;&#x9;&#x9;,A.PART_NAME = B.PART_NAME&#xD;&#xA;&#x9;&#x9;&#x9;,A.PCK_TYPE = B.PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;,A.CHANGED_BY = B.CHANGED_BY&#xD;&#xA;&#x9;&#x9;&#x9;,A.CHANGED_DT = B.CHANGED_DT&#xD;&#xA;WHEN NOT MATCHED&#xD;&#xA;&#x9;THEN&#xD;&#xA;&#x9;&#x9;INSERT (&#xD;&#xA;&#x9;&#x9;&#x9;PART_NO&#xD;&#xA;&#x9;&#x9;&#x9;,SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;,SUPPLIER_PLANT&#xD;&#xA;&#x9;&#x9;&#x9;,DOCK_NO&#xD;&#xA;&#x9;&#x9;&#x9;,KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;,KANBAN_QTY&#xD;&#xA;&#x9;&#x9;&#x9;,PART_NAME&#xD;&#xA;&#x9;&#x9;&#x9;,PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;,CHANGED_BY&#xD;&#xA;&#x9;&#x9;&#x9;,CHANGED_DT&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;VALUES (&#xD;&#xA;&#x9;&#x9;&#x9;B.PART_NO&#xD;&#xA;&#x9;&#x9;&#x9;,B.SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;,B.SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;&#x9;&#x9;,B.DOCK_CD&#xD;&#xA;&#x9;&#x9;&#x9;,B.KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;,B.KANBAN_QTY&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;,B.PART_NAME&#xD;&#xA;&#x9;&#x9;&#x9;,B.PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;,B.CREATED_BY&#xD;&#xA;&#x9;&#x9;&#x9;,B.CREATED_DT&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;);&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;MERGE INTO TB_M_PART_INFO AS A&#xD;&#xA;USING (SELECT * FROM  PART_INFO_TEMP_TABLE) AS B&#xD;&#xA;&#x9;ON (&#xD;&#xA;&#x9;&#x9;&#x9;A.PART_NO = B.PART_NO&#xD;&#xA;&#x9;&#x9;&#x9;AND A.SUPPLIER_CD = B.SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;AND A.SUPPLIER_PLANT = B.SUPPLIER_PLANT&#xD;&#xA;&#x9;&#x9;&#x9;AND A.DOCK_CD = B.DOCK_CD&#xD;&#xA;&#x9;&#x9;&#x9;)&#xD;&#xA;WHEN MATCHED&#xD;&#xA;&#x9;THEN&#xD;&#xA;&#x9;&#x9;UPDATE&#xD;&#xA;&#x9;&#x9;SET &#xD;&#xA;&#x9;&#x9;&#x9; A.PCK_TYPE = B.PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;,A.KANBAN_QTY = B.KANBAN_QTY&#xD;&#xA;&#x9;&#x9;    ,A.KANBAN_NO = B.KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;,A.PART_NAME = B.PART_NAME&#xD;&#xA;&#x9;&#x9;&#x9;,A.CHANGED_BY = B.CHANGED_BY&#xD;&#xA;&#x9;&#x9;&#x9;,A.CHANGED_DT = B.CHANGED_DT&#xD;&#xA;WHEN NOT MATCHED&#xD;&#xA;&#x9;THEN&#xD;&#xA;&#x9;&#x9;INSERT (&#xD;&#xA;&#x9;&#x9;&#x9;PART_NO&#xD;&#xA;&#x9;&#x9;&#x9;,SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;,SUPPLIER_PLANT&#xD;&#xA;&#x9;&#x9;&#x9;,DOCK_CD&#xD;&#xA;&#x9;&#x9;&#x9;,KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;,KANBAN_QTY&#xD;&#xA;&#x9;&#x9;&#x9;,PART_NAME&#xD;&#xA;&#x9;&#x9;&#x9;,PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;,CREATED_BY&#xD;&#xA;&#x9;&#x9;&#x9;,CREATED_DT&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;VALUES (&#xD;&#xA;&#x9;&#x9;&#x9;B.PART_NO&#xD;&#xA;&#x9;&#x9;&#x9;,B.SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;,B.SUPPLIER_PLANT&#xD;&#xA;&#x9;&#x9;&#x9;,B.DOCK_CD&#xD;&#xA;&#x9;&#x9;&#x9;,B.KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;,B.KANBAN_QTY&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;,B.PART_NAME&#xD;&#xA;&#x9;&#x9;&#x9;,B.PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;,'SYSTEM'&#xD;&#xA;&#x9;&#x9;&#x9;,GETDATE()&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;);&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -553,7 +545,7 @@
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
-  <node componentName="tMSSqlCommit" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="704" posY="576">
+  <node componentName="tMSSqlCommit" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="-96" posY="736">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBCommit_1" show="false"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
     <elementParameter field="CHECK" name="CLOSE" value="true"/>
@@ -561,7 +553,7 @@
     <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" name="tDBCommit_1"/>
   </node>
-  <node componentName="tMSSqlCommit" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="608" posY="800">
+  <node componentName="tMSSqlCommit" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="96" posY="736">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBCommit_2" show="false"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
     <elementParameter field="CHECK" name="CLOSE" value="true"/>
@@ -580,13 +572,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:UMwY3/LVbL9Dwkon8I73eQJlSCkFeQgWRnubwtOV" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:pmWOuNN2nrbMCQabxBlmWSSwAswMTmKO/5yofqic" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS PART_INFO_TEMP_TABLE&#xD;&#xA;CREATE TABLE PART_INFO_TEMP_TABLE (&#x9;&#xD;&#xA;&#x9;[PART_NO] [varchar](15) NOT NULL,&#xD;&#xA;&#x9;[PART_NAME] [varchar](40) NOT NULL,&#xD;&#xA;&#x9;[COO] [varchar](25) NOT NULL,&#xD;&#xA;&#x9;[SUPPLIER_CD] [varchar](4) NOT NULL,&#xD;&#xA;&#x9;[SUPPLIER_PLANT_CD] [varchar](1) NOT NULL,&#xD;&#xA;&#x9;[SUB_SUPPLIER_CD] [varchar](4) NOT NULL,&#xD;&#xA;&#x9;[SUB_SUPPLIER_PLANT_CD] [varchar](1) NULL,&#xD;&#xA;&#x9;[PCK_TYPE] [varchar](19) NULL,&#xD;&#xA;&#x9;[KANBAN_QTY] [numeric](18, 0) NULL,&#xD;&#xA;&#x9;[KANBAN_NO] [varchar](5) NULL,&#xD;&#xA;&#x9;[DOCK_CD] [varchar](2) NULL,&#xD;&#xA;&#x9;[DG_FLAG] [varchar](1) NULL,&#xD;&#xA;&#x9;[SYNC_DATE] [datetime] NULL,&#xD;&#xA;&#x9;[VALID_FROM] [datetime] NULL,&#xD;&#xA;&#x9;[VALID_TO] [datetime] NULL,&#xD;&#xA;&#x9;[LOCATION_GROUP_CD] [varchar](2) NULL,&#xD;&#xA;&#x9;[PALLETIZE_CD] [varchar](2) NULL,&#xD;&#xA;&#x9;[CREATED_DT] [datetime] NULL,&#xD;&#xA;&#x9;[CREATED_BY] [varchar](20) NULL,&#xD;&#xA;&#x9;[CHANGED_DT] [datetime] NULL,&#xD;&#xA;&#x9;[CHANGED_BY] [varchar](20) NULL,&#xD;&#xA;&#x9;[MAINTAIN_STS] [varchar](2) NULL,&#xD;&#xA;&#x9;[SEND_DT] [datetime] NULL,&#xD;&#xA;&#x9;[SEND_BY] [varchar](20) NULL )&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS PART_INFO_TEMP_TABLE&#xD;&#xA;CREATE TABLE PART_INFO_TEMP_TABLE (&#x9;&#xD;&#xA;&#x9;[PART_NO] [varchar](15) NOT NULL,&#xD;&#xA;&#x9;[SUPPLIER_CD] [varchar](4) NOT NULL,&#xD;&#xA;&#x9;[SUPPLIER_PLANT] [char](1) NOT NULL,&#xD;&#xA;&#x9;[DOCK_CD] [varchar](2) NOT NULL,&#xD;&#xA;&#x9;[KANBAN_NO] [varchar](5) NULL,&#xD;&#xA;&#x9;[PART_NAME] [varchar](40) NULL,&#xD;&#xA;&#x9;[PCK_TYPE] [varchar](18) NULL,&#xD;&#xA;&#x9;[KANBAN_QTY] [int] NULL,&#xD;&#xA;&#x9;[SAFETY_PCS] [int] NULL,&#xD;&#xA;&#x9;[PRMCFC] [varchar](4) NULL,&#xD;&#xA;&#x9;[PRMMS] [int] NULL,&#xD;&#xA;&#x9;[PRMXS] [int] NULL,&#xD;&#xA;&#x9;[PRMCD] [varchar](5) NULL,&#xD;&#xA;&#x9;[LINE_LEAD_TIME] [int] NULL,&#xD;&#xA;&#x9;[CREATED_BY] [varchar](20) NOT NULL,&#xD;&#xA;&#x9;[CREATED_DT] [datetime] NOT NULL,&#xD;&#xA;&#x9;[CHANGED_BY] [varchar](20) NULL,&#xD;&#xA;&#x9;[CHANGED_DT] [datetime] NULL,&#xD;&#xA;&#x9;[START_DT] [datetime] NULL,&#xD;&#xA;&#x9;[END_DT] [datetime] NULL )&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -607,6 +599,52 @@
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
+  <node componentName="tMSSqlRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="992" posY="384">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_6" show="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:4NOQmaOq4JUdaAi1FMRF1S6luD04m01bsjAA9o02" show="false"/>
+    <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
+    <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;UPDATE A&#xD;&#xA;SET SEND_TO_IPPCS_DT= GETDATE(),&#xD;&#xA;SEND_TO_IPPCS_FLAG = 'N'&#xD;&#xA;FROM TB_M_PART_MASTER A,  PART_MASTER_TEMP_TABLE  B&#xD;&#xA;WHERE A.PART_NO = B.PART_NO&#xD;&#xA;&#x9;AND A.SUPPLIER_CD = B.SUPPLIER_CD&#xD;&#xA;&#x9;AND A.SUPPLIER_PLANT_CD = B.SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;AND A.DOCK_CD = B.DOCK_CD&#xD;&#xA;&#x9;AND A.VALID_FROM = B.VALID_FROM&quot;"/>
+    <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
+    <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false"/>
+    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="PROPAGATE_RECORD_SET" value="false"/>
+    <elementParameter field="COLUMN_LIST" name="RECORD_SET_COLUMN" value="" show="false"/>
+    <elementParameter field="CHECK" name="USE_PREPAREDSTATEMENT" value="false"/>
+    <elementParameter field="TABLE" name="SET_PREPAREDSTATEMENT_PARAMETERS" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
+    <elementParameter field="TEXT" name="COMMIT_EVERY" value="10000" show="false"/>
+    <elementParameter field="TEXT" name="LABEL" value="Update Flag N"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <metadata connector="FLOW" name="tDBRow_6"/>
+    <metadata connector="REJECT" name="REJECT">
+      <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMSSqlCommit" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="992" posY="544">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBCommit_3" show="false"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="CHECK" name="CLOSE" value="true"/>
+    <elementParameter field="TEXT" name="LABEL" value="Commit NSP"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <metadata connector="FLOW" name="tDBCommit_3"/>
+  </node>
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tPostjob_1" offsetLabelX="0" offsetLabelY="0" source="tPostjob_1" target="tDBClose_1">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk3" show="false"/>
   </connection>
@@ -622,11 +660,14 @@
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBClose_1" offsetLabelX="0" offsetLabelY="0" source="tDBClose_1" target="tDBClose_2">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk4" show="false"/>
   </connection>
-  <connection connectorName="COMPONENT_ERROR" label="OnComponentError" lineStyle="5" metaname="tDBRow_2" offsetLabelX="0" offsetLabelY="0" source="tDBRow_2" target="tDBRollback_1">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentError1" show="false"/>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRollback_2" offsetLabelX="0" offsetLabelY="0" source="tDBRollback_2" target="tDBRollback_3">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk14" show="false"/>
   </connection>
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_2" offsetLabelX="0" offsetLabelY="0" source="tDBRow_2" target="tDBRow_4">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk6" show="false"/>
+  </connection>
+  <connection connectorName="COMPONENT_ERROR" label="OnComponentError" lineStyle="5" metaname="tDBRow_2" offsetLabelX="0" offsetLabelY="0" source="tDBRow_2" target="tDBRollback_3">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentError1" show="false"/>
   </connection>
   <connection connectorName="FLOW" label="row1" lineStyle="0" metaname="tDBInput_2" offsetLabelX="0" offsetLabelY="0" source="tDBInput_2" target="tDBOutput_1">
     <elementParameter field="TABLE" name="TRACES_CONNECTION_FILTER" show="false">
@@ -679,23 +720,26 @@
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBOutput_1" offsetLabelX="0" offsetLabelY="0" source="tDBOutput_1" target="tDBRow_5">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk7" show="false"/>
   </connection>
-  <connection connectorName="COMPONENT_ERROR" label="OnComponentError" lineStyle="5" metaname="tDBRow_3" offsetLabelX="0" offsetLabelY="0" source="tDBRow_3" target="tDBRollback_3">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentError3" show="false"/>
-  </connection>
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_3" offsetLabelX="0" offsetLabelY="0" source="tDBRow_3" target="tDBCommit_2">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk9" show="false"/>
+  </connection>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRollback_3" offsetLabelX="0" offsetLabelY="0" source="tDBRollback_3" target="tDBRow_6">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk15" show="false"/>
   </connection>
   <connection connectorName="COMPONENT_ERROR" label="OnComponentError" lineStyle="5" metaname="tDBRow_5" offsetLabelX="0" offsetLabelY="0" source="tDBRow_5" target="tDBRollback_2">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentError2" show="false"/>
   </connection>
-  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_5" offsetLabelX="0" offsetLabelY="0" outputId="1" source="tDBRow_5" target="tDBRow_3">
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_5" offsetLabelX="0" offsetLabelY="0" source="tDBRow_5" target="tDBRow_3">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk8" show="false"/>
   </connection>
-  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_5" offsetLabelX="0" offsetLabelY="0" outputId="2" source="tDBRow_5" target="tDBCommit_1">
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBCommit_2" offsetLabelX="0" offsetLabelY="0" source="tDBCommit_2" target="tDBCommit_1">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk10" show="false"/>
   </connection>
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_4" offsetLabelX="0" offsetLabelY="0" source="tDBRow_4" target="tDBInput_2">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk13" show="false"/>
+  </connection>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_6" offsetLabelX="0" offsetLabelY="0" source="tDBRow_6" target="tDBCommit_3">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk16" show="false"/>
   </connection>
   <subjob>
     <elementParameter field="CHECK" name="SHOW_SUBJOB_TITLE" value="true" show="false"/>
@@ -731,11 +775,6 @@
   </subjob>
   <subjob>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBClose_2" show="false"/>
-    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
-    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
-  </subjob>
-  <subjob>
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRollback_1" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
   </subjob>
@@ -781,6 +820,16 @@
   </subjob>
   <subjob>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_4" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_6" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBCommit_3" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
   </subjob>
