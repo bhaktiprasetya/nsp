@@ -15,55 +15,61 @@ using System.Threading.Tasks;
 using System.IO;
 using static NPOI.HSSF.Util.HSSFColor;
 using NSPBatch.Common;
+using NPOI.SS.Formula.Functions;
 
 namespace NSPBatch.Master
 {
     public class TM02Main : CSTDBaseReport
     {
+        private static readonly ILog log = LogManager.GetLogger(typeof(TM01Main));
+
         public override Dictionary<string, object> ExecuteReport(string processId, string functionId, string userId, string[] reportParameters, string userLocation)
         {
             SqlConnection con = null;
 
             Dictionary<String, Object> result = new Dictionary<string, object>();
             IList<string> lo = new List<string>();
-            String reportBatchName = "Upload Driver Data";
-            String processSts = "";
+            String reportBatchName = "Upload Order Assignment";
+            String processSts = "1";
             TM02DTO dto = new TM02DTO();
             dto.ProcessId = Int32.Parse(processId);
             dto.UserId = userId;
             try
             {
                 con = CSTDDBUtil.GetNonPooledConnection;
-                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { reportBatchName }, "Start log", userId);
+                
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { reportBatchName }, "do", userId);
+                if (reportParameters.Length< 4) 
+                {
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "incomplete Report Paramter ["+ string.Join("  ", reportParameters)+"]" }, "init", userId);
+                }
 
                 string filePath = reportParameters[3];
                 CSTDMapper.Instance().Delete("TM02.Delete",dto);
                 using (FileStream fs = File.Open(filePath, FileMode.Open))
                 {
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I"
-                        , new String[] { "Read data and insert into temporary table" }, "Read data and insert into temporary table", userId);
+                        , new String[] { "Read data, insert to TB_T_ORDER_ASSIGNMENT" }, "Read data and insert into temporary table", userId);
                     XlsxUploadProcessor xlsx = new XlsxUploadProcessor("TM02", processId, userId);
                     xlsx.Upload(fs);
                 }
                 lo = CSTDMapper.Instance().QueryForList<string>("TM02.Upload", dto);
-                Console.WriteLine("Return: {0}", string.Join("\r\n", lo));
-
+                
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MCSTSTD039I", new String[] { reportBatchName }, "done", userId);
+                processSts = CSTDDBLogUtil.FinishSuccessfully;
+                
             }
             catch (Exception e)
             {
-                processSts = "2";
-                string pesan = e.Error("TM01Upload", string.Join("\r\n", lo));
-                Console.WriteLine(pesan);
-                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { pesan }, "", userId);
+                processSts = CSTDDBLogUtil.FinishSystemError;
+                string pesan = e.Error("TM02Upload", string.Join("\r\n", lo));
+                log.Error(pesan, e);
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { pesan }, "err", userId);
             }
             finally
             {
-                if (con != null)
-                {
-                    con.Close();
-                }
+                con?.Close();
             }
-            Console.WriteLine(string.Join("\r\n", lo));
             return result;
         }
     }
