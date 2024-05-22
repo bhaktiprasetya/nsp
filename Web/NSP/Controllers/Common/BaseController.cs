@@ -93,17 +93,19 @@ namespace NSP.Controllers.Common
             string ModuleId = FunctionId.Substring(0, 2);
             string controllerName = this.ControllerContext.RouteData.Values["controller"].ToString();
             int processId = LogMonitoringRepository.Instance.StartLog(FunctionId, ModuleId, GetCurrentUsername());
-
+            if (string.IsNullOrEmpty(FunctionName) && string.IsNullOrEmpty(BatchName))
+            {
+                controllerName = FunctionId;
+            }
             string messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText, "Batch Queue Registration");
             ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, controllerName, GetCurrentUsername(), processId.ToString(), parameter);
             messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
 
-
             var messages = MessageRepository.Instance.GetMessage("MNSPSTD008I");
             var message = messages.ToArray()[0];
-            messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" onclick=\"javascript:$.RSC.doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
+            messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" onclick=\"javascript:$.crud.doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
 
             messageText = String.Format(messageText, new object[] { FunctionName, processId });
             return ShowInfoMessages(messageText);

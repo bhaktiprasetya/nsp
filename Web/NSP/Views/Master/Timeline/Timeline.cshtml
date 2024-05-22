@@ -214,11 +214,13 @@
                 $.disable_enable_button.enable();
                 $.messagepanel.showContent(resultMessage);
                 $('#fileInput').val('');
+                document.getElementById("lblFileName").value = "";
             }
             , error: function (resultMessage) {
                 $.disable_enable_button.enable();
                 $.messagepanel.showContent(resultMessage.responseText);
                 $('#fileInput').val('');
+                document.getElementById("lblFileName").value = "";
             }
          });
      }
@@ -229,6 +231,8 @@
             if (fileInput.files.length > 0) {
                 var selectedFile = fileInput.files[0];
                 lblFileName.value = selectedFile.name;
+            } else {
+                lblFileName.value = '';
             }
         }
 
@@ -242,6 +246,9 @@
         $(id.concat(datatype)).show();
         $(id.concat(datatypemap[datatype])).hide();
     }
+
+        function doOpenLogDetail() {
+        }
 
 $(() => {
     $.crud.doInitElement();

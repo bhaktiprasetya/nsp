@@ -196,7 +196,7 @@ namespace NSP.Controllers.Master
                     , new object[] { $"failed saving excel to '{path}' {ex.Message}"}));
             }
             var fn = (DATA_TYPE == 0 ? "TM02" : "TM01");
-            return RegisterODB(fn, LookupRepository.Instance.GetFunctionName(fn), fn, path);
+            return RegisterODB(fn, null, null, path);
         }
 
         public ActionResult Template(string DATA_TYPE="0")
