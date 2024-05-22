@@ -1,6 +1,5 @@
 ﻿using Common.STD.Util;
 using log4net;
-using Newtonsoft.Json;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -311,8 +310,9 @@ namespace NSPBatch.Common.Upload
                 ErrorMessage = e.Message;
                 Console.WriteLine(
                     e.Message + "\r\n" +
-                    $"Row, Col : {i}, {j} \r\n {sql}\r\n" +                    
-                    JsonConvert.SerializeObject(parm));
+                    $"Row, Col : {i}, {j} \r\n {sql}\r\n" +
+                    Helper.Stringify(parm)                     
+                    );
                 throw;
             }
             finally
