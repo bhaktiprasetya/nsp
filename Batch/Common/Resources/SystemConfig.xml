@@ -1,26 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <root>
   <!--FID-->
-
-  
-  <add key="FID_db_server" value="203.0.113.184" />
-  <add key="FID_db_catalog" value="EA021_DB" />
-  <add key="FID_db_user" value="nsp_user" />
-  <add key="FID_db_password" value="fid123!!" />
-  <add key="FID_bfw_db_server" value="203.0.113.184" />
-  <add key="FID_bfw_db_catalog" value="EA021_ODB" />
-  <add key="FID_bfw_db_user" value="nsp_odb_user" />
-  <add key="FID_bfw_db_password" value="fid123!!" />
-
-  <add key="db_server" value="localhost" />
+ 
+  <add key="db_server" value="203.0.113.184" />
   <add key="db_catalog" value="EA021_DB" />
   <add key="db_user" value="nsp_user" />
   <add key="db_password" value="fid123!!" />
-  <add key="bfw_db_server" value="localhost" />
+  <add key="bfw_db_server" value="203.0.113.184" />
   <add key="bfw_db_catalog" value="EA021_ODB" />
   <add key="bfw_db_user" value="nsp_odb_user" />
   <add key="bfw_db_password" value="fid123!!" />
-  
 
   <add key="ftp_server" value="10.165.8.68" />
   <add key="ftp_user" value="iami" />
