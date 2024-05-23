@@ -40,7 +40,7 @@ select
 , roa.UNLOADENDDATE
 , roa.UNLOADENDTIME
 , roa.DORDDATE
-, roa.ORDDATE
+, try_convert(datetime, roa.ORDDATE) ORDDATE
 , roa.ORDSEQ
 , roa.PLANE
 from TB_R_ORDER_ASSIGNMENT roa

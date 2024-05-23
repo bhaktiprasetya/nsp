@@ -26,7 +26,7 @@
                     <label class="col-3 col-sm-3 col-md-3 ">Upload</label>
                     <div class="input-group  col-9 col-sm-9 col-md-9">
                         <input type="text" class="form-control _search" id="lblFileName" data-name="file" tabindex="8" maxlength="10" readonly />
-                        <input type="file" class="form-control-file d-none" id="fileInput" tabindex="9" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain">
+                        <input type="file" class="form-control-file d-none" id="fileInput" tabindex="9" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain" onchange="fileInputOnChange()">
                     </div>
                 </div>
 
@@ -63,7 +63,7 @@
                 <div class="form-group row">
                     <label class="col-4 col-sm-4 col-md-4 control-label ">Route</label>
                     <div class="input-group  col-8 col-sm-8 col-md-8">
-                        <input type="text" class="form-control _search" id="txtRoute" data-name="ROUTE_CD" tabindex="6" maxlength="16" />
+                        <input type="text" class="form-control _search" id="txtRoute" data-name="ROUTE_CD" tabindex="6" maxlength="4" />
                     </div>
                 </div>
 
@@ -71,7 +71,7 @@
                     <label class="col-3 col-sm-3 col-md-3 text-right mandat" for="txtDateFrom">Date From</label>
 
                     <div class="input-group col-4 col-sm-4 col-md-4" style="cursor: pointer;">
-                        <input class="form-control date-picker _search mandatory" id="txtDateFrom" type="text" data-date-format="dd.mm.yyyy" data-name="DATE_FROM"/>
+                        <input class="form-control date-picker _search mandatory" id="txtDateFrom" type="text" data-date-format="dd.mm.yyyy" data-name="DATE_FROM" aria-label="Date From"/>
                         <div class="input-group-append" style="max-height: 24.8px;">
                             <span class="input-group-text">
                                 <i class="far fa-calendar-alt"></i>
@@ -82,7 +82,7 @@
                     <label class="col-1 col-sm-1 col-md-1 text-right mandat" for="txtDateTo">To</label>
 
                     <div class="input-group col-4 col-sm-4 col-md-4" style="cursor: pointer;">
-                        <input class="form-control date-picker _search mandatory" id="txtDateTo" type="text" data-date-format="dd.mm.yyyy" data-name="DATE_TO" />
+                        <input class="form-control date-picker _search mandatory" id="txtDateTo" type="text" data-date-format="dd.mm.yyyy" data-name="DATE_TO"  aria-label="Date To"/>
                         <div class="input-group-append" style="max-height: 24.8px;">
                             <span class="input-group-text">
                                 <i class="far fa-calendar-alt"></i>
@@ -98,7 +98,7 @@
                     <div class="form-group form-group-sm">
                         <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="doSearch(1)" tabindex="6">Search</button>
                         <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="doClear()" tabindex="7">Clear</button>
-                        <button id="btnUnduh" type="button" class="btn btn-default btn-std" onclick="doDownload()" tabindex="8">Download</button>
+                        <button id="btnDownload" type="button" class="btn btn-default btn-std" onclick="doDownload()" tabindex="8">Download</button>
                     </div>
                 </div>
             </div>

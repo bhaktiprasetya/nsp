@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="Master"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <alias>
+    <typeAlias alias="TM01DTO" type="NSPBatch.Master.TM01DTO"/>
+    <typeAlias alias="TM02DTO" type="NSPBatch.Master.TM02DTO"/>
+  </alias>
+
+  <statements>
+    <delete id="TM01.Delete" parameterClass="System.String">
+      DELETE FROM TB_T_DRIVER_DATA WHERE process_id =try_convert(bigint, #ProcessId#)
+    </delete>
+
+    <delete id="TM02.Delete" parameterClass="System.String">
+       DELETE FROM TB_T_ORDER_ASSIGNMENT  WHERE PROCESS_ID = try_convert(bigint, #ProcessId#)
+    </delete>
+    
+    <select id="TM01.Upload" parameterClass="TM01DTO">
+      exec tm01_Upload #ProcessId#, #UserId#
+    </select>
+
+    <select id="TM02.Upload" parameterClass="TM02DTO">
+      exec tm02_Upload #ProcessId#, #UserId#
+    </select>
+
+  </statements>
+</sqlMap>

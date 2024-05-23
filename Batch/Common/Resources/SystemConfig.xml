@@ -1,8 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <root>
   <!--FID-->
-
-  
+ 
   <add key="db_server" value="203.0.113.184" />
   <add key="db_catalog" value="EA021_DB" />
   <add key="db_user" value="nsp_user" />
@@ -11,7 +10,6 @@
   <add key="bfw_db_catalog" value="EA021_ODB" />
   <add key="bfw_db_user" value="nsp_odb_user" />
   <add key="bfw_db_password" value="fid123!!" />
-
 
   <add key="ftp_server" value="10.165.8.68" />
   <add key="ftp_user" value="iami" />

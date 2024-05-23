@@ -98,6 +98,7 @@ namespace NSP.Controllers.ASN
             byte[] fileBytes = GetFile(fullName);
             return File(
                 fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
+
         }
 
         //[HttpPost]
@@ -280,7 +281,7 @@ namespace NSP.Controllers.ASN
                 string result = DeliveryNoteCreationRepository.Instance.SubmitASN(param, UserName);
                 if (result == "SUCCESS")
                 {
-                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Submit data" }));
                 }
                 else
                 {
@@ -300,8 +301,8 @@ namespace NSP.Controllers.ASN
         public ActionResult SaveEditASN(DeliveryNoteCreation obj)
         {
 
-            if (ModelState.IsValid)
-            {
+            //if (ModelState.IsValid)
+            //{
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
@@ -322,12 +323,12 @@ namespace NSP.Controllers.ASN
                 {
                     return ShowErrorMessages(result);
                 }
-            }
-            else
-            {
-                return ShowErrorMessages();
+            //}
+            //else
+            //{
+            //    return ShowErrorMessages();
 
-            }
+            //}
         }
 
         [HttpPost]
@@ -352,7 +353,7 @@ namespace NSP.Controllers.ASN
             try
             {
                 DeliveryNoteCreationRepository.Instance.DeleteAllRow(objs);
-                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Delete data" }));
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013I", new object[] { "Data Successfully Removed" }));
             }
             catch (Exception ex)
             {

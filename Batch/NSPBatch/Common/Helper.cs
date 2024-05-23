@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Globalization;
+using System.Reflection;
+using System.Text;
+using System.Web;
 
 namespace NSPBatch.Common
 {
@@ -53,11 +56,62 @@ namespace NSPBatch.Common
         {
             DateTime o;
             if (DateTime.TryParseExact(s, "yyyyMMdd", CultureInfo.CurrentCulture, DateTimeStyles.None, out o)) return o;
-            if (DateTime.TryParse(s, out o))
+            return DateTime.TryParse(s, out o) ? o : (DateTime?)null;
+        }
+
+        public static string Stringify(object obj)
+        {
+            if (obj == null)
+                return "null";
+
+            Type type = obj.GetType();
+            PropertyInfo[] properties = type.GetProperties();
+
+            StringBuilder sb = new StringBuilder();
+            int i = 0;
+            foreach (PropertyInfo property in properties)
             {
-                return o;
+                object value = null;
+                try
+                {
+                    value = property.GetValue(obj, null);
+                } catch (Exception ex) {
+                    value = "?";
+                }
+                if (i++ > 0)
+                {
+                    sb.Append(", ");
+                }
+                sb.Append(property.Name);
+                sb.Append(": "); 
+                sb.Append(Convert.ToString(value));                
             }
-            return null;
+            return sb.ToString();
+        }
+
+        public static string Error(this Exception ex, string fun, object param = null)
+        {
+            StringBuilder b = new StringBuilder("");
+
+            b.Append($"{fun}\t");
+
+            string st = null;
+
+            int i = 0;
+            while (ex != null && (i++ < 7))
+            {
+                b.Append($"\t[{ex.GetType().Name}] {ex.Message}");
+                if (st == null) st = ex.StackTrace;
+
+                ex = ex.InnerException;
+                b.AppendLine("");
+            }
+            if (param != null)
+            {
+                string paramstr = Stringify(param);
+                b.AppendLine($"\t{paramstr}\r\n");                
+            }
+            return b.ToString();            
         }
     }
 }

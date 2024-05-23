@@ -21,21 +21,21 @@
 </div>*@
 <div class="row tigi" id="timeline-grid-1" >
     <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
-            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+        <div id="tScrollHead01" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+            <table id="grid01" class="table table-bordered w-auto grid-table" style="border: none !important; padding: 0px !important; width: 100% !important;"
                    data-mobile-responsive="true">
                 <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
                     <tr class="text-center" style="border: none !important; padding: 0px !important;">
-                        <th style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col">
-                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
+                        <th class="grid-checkbox-col gco gco-cb">
+                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall01" onclick="doCheckAll(this)" />
                         </th>
-                        <th class="text-center control-label gco gcoTL">TL type</th>
-                        <th class="text-center control-label gco gcoSUPP">Supplier Cd</th>
-                        <th class="text-center control-label gco gcoSUPP">Supp Plant</th>
-                        <th class="text-center control-label gco gcoRTE">Route</th>
+                        <th class="text-center control-label gco gcoRIT">TL type</th>
+                        <th class="text-center control-label gco gcoSEQ">Supplier Cd</th>
+                        <th class="text-center control-label gco gcoSEQ">Supp Plant</th>
+                        <th class="text-center control-label gco gcoSEQ">Route</th>
                         <th class="text-center control-label gco gcoDT">Route Date</th>
                         <th class="text-center control-label gco gcoRIT">Rit</th>
-                        <th class="text-center control-label gco gcoDOCK">Dock</th>
+                        <th class="text-center control-label gco gcoSEQ">Dock</th>
                         <th class="text-center control-label gco gcoDTM">Arrival DTM </th>
                         <th class="text-center control-label gco gcoDTM">Departure DTM </th>
                         <th class="text-center control-label gco gcoSEQ">LP code</th>                        
@@ -44,11 +44,9 @@
                 </thead>
                 <tbody class="col-3 col-sm-3">
 
-                    <tr id="hiddenrow" class="d-none"></tr>
-                    <tr id="hiddenrow" class="d-none"></tr>
-                    <tr id="hiddenrow" class="d-none"></tr>
-
-
+                    <tr id="hiddenrow1" class="d-none"></tr>
+                    <tr id="hiddenrow2" class="d-none"></tr>
+                    <tr id="hiddenrow3" class="d-none"></tr>
 
                     @if (DataGrid.Count > 0)
                     {
@@ -56,18 +54,18 @@
                         foreach (var item in DataGrid)
                         {
                             <tr class="removed isrow" id="row-@item.PK">
-                                <td style="width: 20px" class="text-center grid-checkbox-col">
-                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
+                                <td class="text-center grid-checkbox-col gco-cb gco">
+                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-0@i"
                                            data-Pk="@item.PK"
                                            onclick="doCheck(this)" />
                                 </td>
-                                <td class="text-center gro gcoTL">@item.TL_TYPE</td>
-                                <td class="text-center gro gcoSUPP">@item.LOGPTCD</td>
-                                <td class="text-center gro gcoSUPP">@item.PLANTCD</td>
-                                <td class="text-center gro gcoRTE">@item.RTEGRPCD</td>
+                                <td class="text-center gro gcoRIT">@item.TL_TYPE</td>
+                                <td class="text-center gro gcoSEQ">@item.LOGPTCD</td>
+                                <td class="text-center gro gcoSEQ">@item.PLANTCD</td>
+                                <td class="text-center gro gcoRIT">@item.RTEGRPCD</td>
                                 <td class="text-center gro gcoDT">@item.RTEDATE</td>
-                                <td class="text-center gro gcoRIT">@item.RUNSEQ</td>
-                                <td class="text-center gro gcoDOCK">@item.DOCKCD</td>
+                                <td class="text-center gro gcoSEQ">@item.RUNSEQ</td>
+                                <td class="text-center gro gcoSEQ">@item.DOCKCD</td>
                                 <td class="text-center gro gcoDTM">@item.ARRVDATETIME</td>
                                 <td class="text-center gro gcoDTM">@item.DPTDATETIME</td>
                                 <td class="text-center gro gcoSEQ">@item.LOGPARTNERCD</td>

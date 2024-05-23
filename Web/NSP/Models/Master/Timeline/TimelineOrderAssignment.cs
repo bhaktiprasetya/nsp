@@ -38,11 +38,16 @@ namespace NSP.Models.Master.Timeline
         public DateTime UNLOADENDDATE { get; set; }
         [DisplayName("Unload End Time")]
         public DateTime UNLOADENDTIME { get; set; }
+        [DisplayName("DOrdDate")]
         public DateTime DORDDATE { get; set; }
+        [DisplayName("OrdDate")]
         public string ORDDATE { get; set; }
+        [DisplayName("OrdSeq")]
         public string ORDSEQ { get; set; }
+        [DisplayName("Plane")]
         public int PLANE { get; set; }
 
+        [Description("hidden field for page Count determination")]
         public int  RowsCount { get; set; } 
     }
     

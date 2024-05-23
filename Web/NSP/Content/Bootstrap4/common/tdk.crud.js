@@ -732,6 +732,11 @@
         },
 
         doOpenLogDetail: function (processId, idContainer) {
+            let reqToken = doGetToken();
+
+            let aHeaders = (reqToken) ? { "__RequestVerificationToken": reqToken } : {};
+
+
             $.ajax({
                 type: "POST",
                 url: "/Common/LogMonitoring/OpenDetail",
@@ -741,6 +746,7 @@
                     pageSize: 10,
                 }),
                 contentType: "application/json; charset=utf-8",
+                headers: aHeaders, 
                 success: function (resultMessage) {
                     var maxperpage = $('.page-sizeLogDetail').val() || 10;
                     $(idContainer).html(resultMessage);

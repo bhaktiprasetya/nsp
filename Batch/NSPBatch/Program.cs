@@ -5,14 +5,16 @@ using log4net.Appender;
 using log4net.Config;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
+using System.Threading;
 
 namespace NSPBatch
 {
-    public class Program
+    public static class Program
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(Program));
-
+       
         public static void Main(string[] args)
         {
             try
@@ -22,15 +24,12 @@ namespace NSPBatch
                     string param = "NCS$NCS_FILE$data$8r99$";
                     Console.WriteLine(param.Split('$').Length);
                 }
-                //if (args.Length == 0) args = new String[] { "SubManifestUpload", "nsp.admin", "2", @"D:\FUJITSU\Code\new-sps\Batch\UploadASNCreation.xlsx" };
-                
 
-                string batchId = args[0] ?? "";
-                string userId = args[1] ?? "";
-                //string userLocation = args[2] ?? "";
-                string processId = args[2] ?? "";
-                string userLocation = "";
-
+                string batchId = GetValue(args, 0);
+                string userId = GetValue(args, 1);
+                string processId = GetValue(args, 2);
+                string userLocation = GetValue(args, 3);
+                bool wait= args.AsEnumerable().Any(a=> string.Compare("!", a)==0); 
                 if (!string.IsNullOrEmpty(batchId) && !string.IsNullOrEmpty(userId) && !string.IsNullOrEmpty(processId))
                 {
                     Assembly assembly = typeof(Program).Assembly; // in the same assembly!
@@ -80,6 +79,10 @@ namespace NSPBatch
                     log.Info("ERROR --> Execute Report " + (batchId ?? "") + " FAILED due to report argument is not setup properly!");
                     log.Info("Function ID: " + batchId + ", Process ID: " + processId + ", Requested By: " + userId);
                 }
+                if (wait)
+                {
+                    Avait("DONE");
+                }
             }
             catch (Exception e1)
             {
@@ -100,5 +103,31 @@ namespace NSPBatch
             }
             return returnVal.ToArray();
         }
+        private static string GetValue(string[] a, int i)
+        {
+            return (a != null && a.Length > i) ? a[i] : "";
+        }
+
+        private static void Avait(string m)
+        {
+            Console.Write(m);
+
+            var timer = new Timer(Ano, null, 15000, Timeout.Infinite);
+            while (!Console.KeyAvailable)
+            {
+                Console.Write(' ');
+                Thread.Sleep(1000); // Sleep for a short amount of time to reduce CPU usage
+            }
+
+            timer.Dispose(); // Dispose the timer if the key was pressed
+            Console.WriteLine("!");
+        }
+
+        private static void Ano(object state)
+        {
+            Console.WriteLine(".");
+            Environment.Exit(0);
+        }
+    
     }
 }

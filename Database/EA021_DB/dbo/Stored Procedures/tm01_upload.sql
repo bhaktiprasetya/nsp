@@ -1,0 +1,39 @@
+create or alter procedure TM01_Upload(@process_id bigint, @UserId varchar(30)='nsp', @errflag int = 0, @result int=0)
+as begin
+SET NOCOUNT ON;
+declare @mSG VARCHAR(2000), @err int =  0;
+SET @MSG = concat('process_id: ', @process_id, ' userId: ', @userId, ' errflag: ', @errflag, ' result:' , @result);
+-- EXEC Sp_Common_LogWriteDetail @process_id, @UserId, 'TM01_Upload', 'MNSPSTD013I', @msg, @err OUTPUT;
+DECLARE @io table (act varchar(20), dt varchar(50));
+BEGIN TRY
+MERGE INTO TB_R_DRIVER_DATA R
+USING (
+select MAX(TL_TYPE)TL_TYPE,LOGPTCD,PLANTCD,RTEGRPCD,RTEDATE,RUNSEQ,MAX(DOCKCD)DOCKCD,ARRVDATETIME,MAX(DPTDATETIME)DPTDATETIME,MAX(LOGPARTNERCD)LOGPARTNERCD
+from tb_t_driver_data
+WHERE PROCESS_ID = @process_id
+GROUP BY RTEGRPCD,RUNSEQ,RTEDATE,LOGPTCD,PLANTCD,ARRVDATETIME
+) T
+ON  T.RTEGRPCD = R.RTEGRPCD
+AND T.RUNSEQ = R.RUNSEQ
+AND T.RTEDATE = R.RTEDATE
+AND T.LOGPTCD = R.LOGPTCD
+AND T.PLANTCD = R.PLANTCD
+AND T.ARRVDATETIME = R.ARRVDATETIME
+WHEN NOT MATCHED THEN
+INSERT (TL_TYPE,    LOGPTCD,    PLANTCD,   RTEGRPCD,   RTEDATE,   RUNSEQ,   DOCKCD, ARRVDATETIME, DPTDATETIME, LOGPARTNERCD, CREATED_BY, CREATED_DT)
+VALUES (T.TL_TYPE, T.LOGPTCD, T.PLANTCD, T.RTEGRPCD, T.RTEDATE, T.RUNSEQ, T.DOCKCD, T.ARRVDATETIME, T.DPTDATETIME, T.LOGPARTNERCD, @UserId, GETDATE())
+WHEN MATCHED THEN
+UPDATE SET
+LOGPARTNERCD = T.LOGPARTNERCD
+, DPTDATETIME= T.DPTDATETIME
+, CHANGED_BY = @UserId
+, CHANGED_DT = GETDATE()
+output $action, t.runseq into @io(act, dt);
+SELECT @MSG = CONCAT(@MSG, ' updated: ', COUNT(1))
+end try
+begin catch
+	set @MSG = CONCAT(@MSG, ERROR_MESSAGE() , ' @', ERROR_LINE(), ' ', ERROR_PROCEDURE());
+end catch
+EXEC Sp_Common_LogWriteDetail @process_id, @UserId, 'TM01_Upload', 'MNSPSTD013I', @msg, @err OUTPUT;
+select @MSG M from @io;
+end

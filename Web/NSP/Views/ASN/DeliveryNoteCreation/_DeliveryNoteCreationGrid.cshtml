@@ -33,6 +33,12 @@
     .grid-checkbox {
         display: none;
     }
+    .btn-disable {
+        cursor: not-allowed;
+        pointer-events: none;
+        opacity: 0.65;
+        box-shadow: none;
+    }
 </style>
 <div class="row">
     <div class="col-12 col-sm-6 col-md-6">
@@ -53,9 +59,9 @@
             }
             else
             {
-                <button type="button" id="btnSubmitdis" class="btn btn-danger btn-std" tabindex="6" disabled >Delete</button>
+                <button type="button" id="btnDeleteASN" class="btn btn-danger btn-std btn-disable" tabindex="6">Delete</button>
 
-                <button type="button" id="btnSubmitdis" class="btn btn-secondary btn-std" tabindex="6" disabled >Submit</button>
+                <button type="button" id="btnSubmitdis" class="btn btn-secondary btn-std btn-disable" tabindex="6">Submit</button>
             }
 
         </div>
@@ -191,7 +197,7 @@
                         </td>
                         <td style="width: 150px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="cmbRit" data-name="RIT" data-dropdown-id="RIT" data-enabled="EDIT" data-mandatory="EDIT" />
+                                <input type="text" class="form-control _edit mandatory" id="cmbRit" data-name="RIT" data-dropdown-id="RIT" data-enabled="EDIT" data-mandatory="EDIT" maxlength="3"/>
                             </div>
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
@@ -201,12 +207,12 @@
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtRef1" data-name="SUPP_REFF_1" data-enabled="EDIT" data-mandatory="EDIT" />
+                                <input type="text" class="form-control _edit mandatory" id="txtRef1" data-name="SUPP_REFF_1" data-enabled="EDIT" data-mandatory="EDIT" maxlength="50"/>
                             </div>
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtRef2" data-name="SUPP_REFF_2" data-enabled="EDIT" data-mandatory="EDIT" />
+                                <input type="text" class="form-control _edit mandatory" id="txtRef2" data-name="SUPP_REFF_2" data-enabled="EDIT" data-mandatory="EDIT" maxlength="50"/>
                             </div>
                         </td>
 

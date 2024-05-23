@@ -1,0 +1,20 @@
+﻿SELECT 1 FROM (
+select
+  ROW_NUMBER() over(order by (select 1)) seq_no
+, d.TL_TYPE
+, d.LOGPTCD
+, d.PLANTCD
+, d.RTEGRPCD
+, d.RTEDATE
+, d.RUNSEQ
+, d.DOCKCD
+, d.ARRVDATETIME
+, d.DPTDATETIME
+, d.LOGPARTNERCD
+from TB_R_DRIVER_DATA d
+join (select try_convert(datetime, nullif(@DFR,'')) dfr, try_convert(datetime, nullif(@DTO,'')) dto, 
+      try_convert(varchar(15), @SUP) sup, try_convert(varchar(4), @RTE) rte ) x on 1=1
+where ((x.DFR IS NULL AND x.DTO is null) OR  d.RTEDATE BETWEEN x.DFR AND x.DTO)
+ AND (nullif(x.SUP,'') IS NULL OR D.LOGPTCD = x.SUP)
+ AND (nullif(x.RTE,'') IS NULL OR D.RTEGRPCD = x.RTE)
+) A 

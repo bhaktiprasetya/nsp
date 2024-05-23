@@ -54,6 +54,8 @@
                     dropdownRit.attr("id", this.id);
                     dropdownRit.attr("data-name", "RIT");
                     dropdownRit.attr("class", "form-control _edit mandatory");
+                    dropdownRit.attr("maxlength", "3");
+                    dropdownRit.attr("size", "3");
                     dropdownRit.attr("data-mandatory", "EDIT");
 
                     $.dropdown.getRitGrid(dropdownRit);
@@ -80,9 +82,11 @@
             options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.ASN.DeliveryNoteCreationController._DownloadTemplate, "", null)'
 
             $.download.doDownload(
-                options);
-
+                options)
+            $.messagepanel.show("MNSPSTD013INF: Successfully Download File!!");
+                    
             $.disable_enable_button.enable();
+           
         }
 
         function browse() {
@@ -96,6 +100,10 @@
             if (fileInput.files.length > 0) {
                 var selectedFile = fileInput.files[0];
                 lblFileName.value = selectedFile.name;
+                $("#uploadASN").removeClass("btn-disable");
+            } else {
+                $("#uploadASN").addClass("btn-disable");
+                $("#lblFileName").val("");
             }
         });
 
@@ -113,8 +121,8 @@
                 textField.attr("data-name", "DELIVERY_QTY");
                 textField.attr("class", "form-control _edit mandatory");
                 textField.attr("data-mandatory", "EDIT");
-                textField.attr("maxlength", "4");
-                textField.attr("size", "4");
+                textField.attr("maxlength", "8");
+                textField.attr("size", "8");
                 textField.val(this.value);
                 textField.on("input", function (e) {
                     var newValue = e.target.value.replace(/[^1-9]/g, '');
@@ -237,6 +245,7 @@
                     dataType: "json",
                     success: function (data) {
                         $(obj).empty();
+                        $(obj).append($("<option></option>").attr("value", "").text("--Select--"));
                         $.each(data, function (index) {
                             $(obj).append($("<option></option>").attr("value", data[index]['VALUE']).text(data[index]['DESCRIPTION'])
                                 //$(obj).append($("<option></option>").val(data[index]['VALUE']).html(data[index]['DESCRIPTION']);
