@@ -35,4 +35,6 @@ CREATE TABLE TB_R_ORDER_ASSIGNMENT(
     SUPPPLANTCD ,
     ORDDATE ,
     ORDSEQ
-))
+));
+
+create index ix_oa_id on tb_r_order_assignment(oa_id);
