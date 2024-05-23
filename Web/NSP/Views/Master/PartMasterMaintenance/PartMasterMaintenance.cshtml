@@ -1,0 +1,322 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_PartMasterMaintenanceSearch")
+
+@*<div class="text-center" style="margin-bottom: 3px">
+        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+    </div>*@
+<div id="uploadGrid">
+    @Html.Partial("_PartMasterMaintenanceUpload")
+</div>
+<div id="datagrid">
+    @Html.Partial("_PartMasterMaintenanceGrid")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <style type="text/css">
+
+        input[type=radio] {
+            transform: scale(1.3);
+        }
+    </style>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+
+
+
+            $('input[type=radio][name=SearchType]').click(function () {
+
+
+                $('#dynamic-table tbody').empty();
+                $('#dynamic-table tbody').html('<tr class="removed text-center"><td colspan="20"> MNSPSTD006E : No Data Found</td></tr>');
+
+                });
+
+            //$("#rbSearchTypeH").prop("checked", true).trigger("click");;
+
+        })
+        //new
+        function browse() {
+            document.getElementById('fileInput').click();
+            document.getElementById('fileInput').addEventListener('change', function () {
+                var fileInput = document.getElementById('fileInput');
+                var lblFileName = document.getElementById('lblFileName');
+
+                if (fileInput.files.length > 0) {
+                    var selectedFile = fileInput.files[0];
+                    lblFileName.value = selectedFile.name;
+                }
+            });
+
+        }
+
+        function doUpload() {
+            $.messagepanel.close();
+            var status = false;
+            var isValid = false;
+            var allowedExtension = ['xlsx'];
+            var fileExtension = document.getElementById('fileInput').value.split('.').pop().toLowerCase();
+            for (var index in allowedExtension) {
+                if (fileExtension === allowedExtension[index]) {
+                    isValid = true;
+                }
+            }
+            status = isValid;
+            if (status) {
+                //$.messagebox.show("Upload", $.ICS.getMessage(MSLSSTD007C),  "INF", "CONFIRM", "doUploadProcess()","");
+                $.messagebox.show(
+                    "Upload Data",
+                    "MNSPSTD007C: Are you sure you want to upload the file?",
+                    "INF",
+                    "CONFIRM",
+                    "doUploadProcess()",
+                    ""
+                );
+            }
+
+        }
+
+        function doUploadProcess() {
+            var status = 0;
+            var formData = new FormData();
+            var file = $("#fileInput").get(0).files;
+            console.log(file);
+            var l_file = file.length;
+            var base_url = "@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Upload)";
+            for (var i = 0; i < l_file; i++) {
+                var file = document.getElementById("fileInput").files[i];
+                formData.append("FileUpload", file);
+            }
+            //formData.append("type", $('input[name="radioUploadType"]:checked').val());
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage);
+                    //restartUpload();
+                    $('#fileInput').val('');
+                    //$('.custom-file-label').text('Choose file');
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage.responseText);
+                    $('#fileInput').val('');
+                }
+            })
+        }
+
+        function downloadTemplate() {
+            var options = {};
+            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Master.PartMasterMaintenanceController._DownloadTemplate, "", null)'
+
+            $.download.doDownload(
+            options);
+
+            $.disable_enable_button.enable();
+        }
+        //new
+        function doCheck(data) {
+            $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
+            checkedChange();
+        }
+
+        function doCheckAll(data) {
+            $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+            checkedChange();
+        }
+
+        function checkedChange() {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                if ($(row).find(".grid-checkbox-body").prop("checked")) {
+                    $('#btnDelete').removeAttr('disabled');
+                }
+            });
+        }
+
+        function doSearch(page) {
+            $.crud.doSearch("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Search)", page, '', completeCallback);
+        }
+
+        function doDeleteGrid(obj) {
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+             $.crud.doDelete("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Delete)");
+        }
+
+
+        function doCancel() {
+            $.crud.doCancel("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Search)");
+        }
+
+        function doSaveRow() {
+            $("#btnAddRow").hide();
+            $("#btnSaveRow").hide();
+            $("#btnCancel").hide();
+
+            $("#btnClear").show();
+            $("#btnAdd").show();
+            $("#btnSearch").show();
+
+            $("#searchCriteria").show();
+        }
+
+        function completeCallback() {
+            console.log("callback");
+        }
+
+        function doClear() {
+            location.reload();
+        }
+
+        function doEditGrid(obj) {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                $(row).find(".grid-checkbox-body").prop("checked", false);
+            });
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+            $("#actBtnSaveCan").show();
+            doEdit();
+        }
+
+        function doEdit() {
+            $.crud.doEdit();
+        }
+
+        function doAdd() {
+            $(".actBtnEditDelete").hide();
+
+            $.crud.doAdd();
+
+
+            $("#txtReExportCd").each(function () {
+                var textarea = $("<textarea id='textarea'></textarea>");
+                textarea.attr("id", this.id);
+                textarea.attr("data-name", "RE_EXPORT_CD");
+                textarea.attr("class", "form-control _add _edit mandatory");
+                textarea.attr("maxlength", "5000");
+                textarea.attr("rows", 2);
+                textarea.attr("cols", 40);
+                textarea.val(this.value);
+                $(this).replaceWith(textarea);
+            });
+
+            $("#txtPckType").each(function () {
+                var textarea = $("<textarea id='textarea'></textarea>");
+                textarea.attr("id", this.id);
+                textarea.attr("data-name", "PCK_TYPE");
+                textarea.attr("class", "form-control _add _edit mandatory");
+                textarea.attr("maxlength", "5000");
+                textarea.attr("rows", 2);
+                textarea.attr("cols", 40);
+                textarea.val(this.value);
+                $(this).replaceWith(textarea);
+            });
+
+            $("#txtKanbanNo").each(function () {
+                var textarea = $("<textarea id='textarea'></textarea>");
+                textarea.attr("id", this.id);
+                textarea.attr("data-name", "KANBAN_NO");
+                textarea.attr("class", "form-control _add _edit mandatory");
+                textarea.attr("maxlength", "5000");
+                textarea.attr("rows", 2);
+                textarea.attr("cols", 40);
+                textarea.val(this.value);
+                $(this).replaceWith(textarea);
+            });
+
+
+            //$("#txtSupplierCd").each(function () {
+            //    var textareaSystemFile = $("<textarea id='textareaSystemValue'></textarea>");
+            //    textareaSystemFile.attr("id", this.id);
+            //    textareaSystemFile.attr("data-name", "SUPPLIER_CD");
+            //    textareaSystemFile.attr("class", "form-control _add _edit mandatory");
+            //    textareaSystemFile.attr("data-mandatory", "ADD EDIT");
+            //    textareaSystemFile.attr("maxlength", "5000");
+            //    textareaSystemFile.attr("rows", 2);
+            //    textareaSystemFile.attr("cols", 40);
+            //    textareaSystemFile.val(this.value);
+            //    $(this).replaceWith(textareaSystemFile);
+            //});
+        }
+
+        function doSave() {
+            if ($('#form-mode').val() == 'ADD') {
+
+                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveAdd)");
+
+            } else if ($('#form-mode').val() == 'EDIT') {
+                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveEdit)");
+            }
+        }
+
+        function doDownload() {
+            var download_parameter = {};
+            debugger;
+            if ($(".grid-checkbox-body:checked").length == 0) {
+                //$.messagepanel.show("MVISSTD008E:At least one record should be selected for delete operation");
+                var options = {};
+                options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Master.PartMasterMaintenanceController._Download, "", null)'
+                options.searchFormId = 'searchForm';
+                options.gridId = 'tblDetail';
+                options.dataName = '';
+                debugger;
+                $.download.doDownload(
+                    options);
+            } else {
+                var downloadKeys = [];
+                var params = '';
+                $(".grid-checkbox-body").each(function (i, obj) {
+                    if (obj.id != null && obj.id.length > 0 && obj.checked) {
+                        var downloadKey = {};
+                        var data = $(obj).data();
+                        for (var key in data) {
+                            downloadKey[key] = data[key];
+
+                        }
+                        params += data['part_no'] + ';' + data['part_name'] + '|';
+                        downloadKeys.push(downloadKey);
+                    }
+            });
+            download_parameter['Param'] = params;
+            download_parameter['SearchType'] = $('input[type=radio][name=SearchType]:checked').val();
+            $.disable_enable_button.disable();
+            $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Master.PartMasterMaintenanceController._DownloadCheck, "", null)',
+                {
+                    data: download_parameter,
+                    httpMethod: "POST",
+                    successCallback: function (status) {
+                        $.disable_enable_button.enable();
+
+                    },
+                    failCallback: function (status) {
+                        $.disable_enable_button.enable();
+                        $("#messageContainer").empty();
+                        $("#messageContainer").html(status);
+                    }
+                });
+
+        $.disable_enable_button.enable();
+    }
+
+}
+
+    </script>
+}

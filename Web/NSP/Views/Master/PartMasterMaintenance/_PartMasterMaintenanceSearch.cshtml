@@ -1,0 +1,145 @@
+﻿@using NSP.Models.Common;
+@using NSP.Controllers;
+
+<form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
+    <div class="card-body">
+
+        <div id="searchCriteria" class="row">
+
+            <div class="col-12 col-sm-12 col-md-3 col-lg-2">
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-5 control-label ">GT Supp Cd</label>
+
+                    <div class="input-group  col-8 col-sm-8 col-md-7">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbGTSubSupplierMaintenanceGTSuppCd" data-name="GT_SUPPLIER_CD" tabindex="2" data-dropdown-id="GT_SUPPLIER_CD">
+                            <option />
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-5 control-label ">Part No</label>
+
+                    <div class="input-group  col-7 col-sm-3 col-md-7">
+                        <input type="text" class="form-control _search" id="txtPartNo" data-name="PART_NO" tabindex="2" maxlength="15" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Created Date</label>
+
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
+                        <input type="text" class="form-control date-range-picker _search" id="txtCreatedDt" data-name="_CREATED_DT" tabindex="5" />
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-3 col-lg-4">
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-3 control-label ">Supp Cd</label>
+                    <div class="input-group  col-8 col-sm-8 col-md-3">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbGTSubSupplierMaintenanceSuppCd" data-name="SUPPLIER_CD" tabindex="2" data-dropdown-id="SUPPLIER_CD">
+                            <option />
+                        </select>
+                    </div>
+                    <label class="col-4 col-sm-4 col-md-3 control-label ">Sub Supp Cd</label>
+                    <div class="input-group  col-8 col-sm-8 col-md-3">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbGTSubSupplierMaintenanceSubSuppCd" data-name="SUB_SUPPLIER_CD" tabindex="2" data-dropdown-id="SUB_SUPPLIER_CD_PMM">
+                            <option />
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-3 control-label ">Part Name</label>
+
+                    <div class="input-group  col-7 col-sm-7 col-md-9">
+                        <input type="text" class="form-control _search" id="txtPartName" data-name="PART_NAME" tabindex="2" maxlength="15" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-5 col-sm-5 col-md-3 control-label ">Valid From</label>
+
+                    <div class="input-group  col-7 col-sm-7 col-md-3">
+                        <input type="text" class="form-control date-range-picker _search" id="txtValidFromTo" data-name="VALID_FROM" tabindex="5" />
+
+                    </div>
+
+                    <label class="col-5 col-sm-5 col-md-3 control-label ">*Sync Date</label>
+
+                    <div class="input-group  col-7 col-sm-7 col-md-3">
+                        <input type="text" class="form-control date-picker _search" id="txtSyncDt" data-name="SYNC_DATE" tabindex="5" />
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-3 col-lg-2">
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-6 control-label ">Palletize Code</label>
+
+                    <div class="input-group  col-8 col-sm-8 col-md-6">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbGTSubSupplierMaintenancePalletizeCd" data-name="PALLETIZE_CD" tabindex="2" data-dropdown-id="PALLETIZE_CD">
+                            <option />
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-6 control-label ">Loc Code</label>
+
+                    <div class="input-group  col-7 col-sm-3 col-md-6">
+                        <input type="text" class="form-control _search" id="txtLocCd" data-name="LOCATION_GROUP_CD" tabindex="2" maxlength="15" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">*Send Date</label>
+
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
+                        <input type="text" class="form-control date-picker _search" id="txtCreatedDt" data-name="SEND_DATE" tabindex="5" />
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Change By</label>
+
+                    <div class="input-group  col-7 col-sm-3 col-md-8">
+                        <input type="text" class="form-control _search" id="txtChangeBy" data-name="CHANGE_BY" tabindex="2" maxlength="15" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Maintain Sts</label>
+
+                    <div class="input-group  col-8 col-sm-8 col-md-6">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbGTSubSupplierMaintenanceMaintainSts" data-name="MAINTAIN_STS" tabindex="2" data-dropdown-id="MAINTAIN_STS">
+                            <option />
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            @*<div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;">
+
+                </div>*@
+
+            <div class="col-6 col-sm-6 col-md-6 text-left" style="margin-top: 5px;">
+                <div class="form-group-sm">
+                    <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
+                    <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="6">Search</button>
+                    <button id="btnEdit" type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="6">Edit</button>
+                    <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="javascript:doDownload()" tabindex="6">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</form>
+<script type="text/javascript">
+    
+
+</script>
+
+

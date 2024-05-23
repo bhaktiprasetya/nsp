@@ -1,0 +1,414 @@
+﻿using NPOI.POIFS.Crypt.Dsig;
+using NSP.Common;
+using NSP.Common.ExceptionHandler;
+using NSP.Common.Helpers;
+using NSP.Common.Validation;
+using NSP.Controllers.Common;
+using NSP.Models.Master.PartMasterMaintenance;
+using NSP.Models.Common;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.ServiceModel.Channels;
+using System.Web;
+using System.Web.Mvc;
+using System.Windows.Forms;
+using Telerik.Reporting;
+using Telerik.Reporting.Processing;
+using Toyota.Common;
+using Toyota.Common.Credential;
+using System.Web.Hosting;
+using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel;
+using static Org.BouncyCastle.Math.EC.ECCurve;
+using iTextSharp.text.pdf.parser;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
+using Toyota.Common.Download;
+using NSP.Models.Ordering.ServicePartOrder;
+using System.Runtime.Remoting.Contexts;
+using NPOI.SS.Formula.Functions;
+
+namespace NSP.Controllers.Master
+{
+    [RoutePrefix("Master/PartMasterMaintenance")]
+    [Route("{action=index}")]
+    public class PartMasterMaintenanceController : BaseController
+    {
+
+        public const String _PartMasterMaintenance = "/Master/PartMasterMaintenance/";
+        public const String _Search = _PartMasterMaintenance + "Search";
+        public const String _Clear = _PartMasterMaintenance + "Clear";
+        public const String _SaveAdd = _PartMasterMaintenance + "SaveAdd";
+        public const String _SaveEdit = _PartMasterMaintenance + "SaveEdit";
+        public const String _Save = _PartMasterMaintenance + "Save";
+        public const String _Delete = _PartMasterMaintenance + "Delete";
+        public const String _Generate = _PartMasterMaintenance + "Generate";
+        public const String _Download = _PartMasterMaintenance + "Download";
+        public const String _DownloadTemplate = _PartMasterMaintenance + "DownloadTemplate";
+        public const String _DownloadCheck = _PartMasterMaintenance + "DownloadCheck";
+        public const String _Upload = _PartMasterMaintenance + "Upload";
+
+        private DownloadConfig dcSetting = new DownloadConfig();
+        protected override void Startup()
+        {
+            Settings.Title = "Part Master Maintenance";
+            bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
+            if (IsValidReferer == false)
+            {
+                throw new RefererException();
+            }
+        }
+
+        public PartMasterMaintenanceController()
+        {
+            dcSetting.Header.StartRow = 2;
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "PART_NO", ColumnHeader = "Part No" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 2, ColumnDbField = "PART_NAME", ColumnHeader = "Part Name" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 3, ColumnDbField = "COO", ColumnHeader = "COO" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 4, ColumnDbField = "SUPPLIER_CD", ColumnHeader = "Supplier Cd" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "SUPPLIER_PLANT_CD", ColumnHeader = "Sub Supplier Cd" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "SUB_SUPPLIER_PLANT_CD", ColumnHeader = "Sub Supplier Cd" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 6, ColumnDbField = "KANBAN_QTY", ColumnHeader = "Kanban Qty" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 7, ColumnDbField = "KANBAN_NO", ColumnHeader = "Kanban No" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "LOCATION_GROUP_CD", ColumnHeader = "Kanban No" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "PCK_TYPE", ColumnHeader = "Pack Type" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "DG_FLAG", ColumnHeader = "DG Flag" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "SYNC_DATE", ColumnHeader = "Sync Date" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "VALID_FROM", ColumnHeader = "Valid From" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "VALID_TO", ColumnHeader = "Valid To" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "CHANGED_DT", ColumnHeader = "Changed Date" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "MAINTAIN_STS", ColumnHeader = "Maintain Status" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "CHANGED_BY", ColumnHeader = "Changed By" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_IFAST_FLAG", ColumnHeader = "Send To IFAST Flag" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_IFAST_DT", ColumnHeader = "Send To IFAST Date" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_IPPCS_FLAG", ColumnHeader = "Send To IPPCS Flag" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_IPPCS_DT", ColumnHeader = "Send To IPPCS Date" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_SPEX_FLAG", ColumnHeader = "Send To Spex Flag" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_SPEX_DT", ColumnHeader = "Send To Spex Date" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "RE_EXPORT_CD", ColumnHeader = "Re Export Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "CAR_FAMILY_CD", ColumnHeader = "Car Family Code" });
+        }
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        public ActionResult Search(PartMasterMaintenanceSearch param)
+        {
+            int page = param.CurrentPage, pageSize = param.RowsPerPage;
+
+            if (ModelState.IsValid)
+            {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+
+
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
+
+                bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
+                if (IsvalidSupplier == false)
+                {
+                    IList<PartMasterMaintenance> Result = new List<PartMasterMaintenance>();
+                    ViewData["Header"] = Result;
+                    ViewData["Paging"] = new PagingModel(0, page, pageSize);
+                    return PartialView("_PartMasterMaintenanceGrid");
+                }
+                else
+                {
+                    if (param.VALID_FROM != null)
+                    {
+                        string[] ValidDtFrTo = param.VALID_FROM.Split(new[] { "to" }, StringSplitOptions.None)
+                       .Select(value => value.Trim())
+                       .ToArray();
+                        param.VALID_FROM_FR = ValidDtFrTo[0];
+                        param.VALID_FROM_TO = ValidDtFrTo[1];
+                    }
+
+                    if (param.CREATED_DT != null)
+                    {
+                        string[] CreatedDtFtTo = param._CREATED_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                      .Select(value => value.Trim())
+                      .ToArray();
+                        param.CREATED_DT_FR = CreatedDtFtTo[0];
+                        param.CREATED_DT_TO = CreatedDtFtTo[1];
+                    }
+                    
+                    List<PartMasterMaintenance> data = PartMasterMaintenanceRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+
+                    ViewData["Header"] = data;
+                    int count = PartMasterMaintenanceRepository.Instance.Count(param);
+                    ViewData["Paging"] = new PagingModel(count, page, pageSize);
+
+                    ViewData["CommonDate"] = Constant.FormatDate;
+                    ViewData["CommonDateTime"] = Constant.FormatDateTime;
+
+                    return PartialView("_PartMasterMaintenanceGrid");
+                }
+            }
+            else
+            {
+                return ShowErrorMessages();
+
+            }
+        }
+
+        public ActionResult Clear()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        public ActionResult Delete(PartMasterMaintenance[] objs)
+        {
+            try
+            {
+                PartMasterMaintenanceRepository.Instance.Delete(objs);
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Delete data" }));
+            }
+            catch (Exception ex)
+            {
+                return ShowErrorMessages(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        public ActionResult SaveAdd(PartMasterMaintenance obj)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    obj.SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
+
+
+                    string result = PartMasterMaintenanceRepository.Instance.SaveAdd(obj, GetCurrentUsername());
+                    if (result == "SUCCESS")
+                    {
+                        return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+                    }
+                    else
+                    {
+                        return ShowErrorMessages(result);
+                    }
+
+                }
+                catch (Exception ex)
+                {
+
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
+                }
+
+            }
+            else
+            {
+                return ShowErrorMessages();
+            }
+        }
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        public ActionResult SaveEdit(PartMasterMaintenance obj)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    obj.SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
+                    obj.SUPPLIER_CD = obj.SUPPLIER_CD.Trim();
+                    obj.PART_NO = obj.PART_NO.Trim();
+                    obj.DOCK_CD = obj.DOCK_CD.Trim();
+
+
+                    int result = PartMasterMaintenanceRepository.Instance.SaveEdit(obj, GetCurrentUsername());
+                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+
+                }
+                catch (Exception ex)
+                {
+
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
+                }
+
+            }
+            else
+            {
+                return ShowErrorMessages();
+            }
+        }
+
+        public ActionResult DownloadTemplate(string type)
+        {
+            String templateName = "Part Master Maintenance Template.xlsx";
+            string fullName = System.IO.Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/Master"), templateName);
+            if (!System.IO.File.Exists(fullName))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { "[" + fullName + "]" }));
+
+            }
+
+
+            byte[] fileBytes = GetFile(fullName);
+            return File(
+            fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
+        }
+
+        public ActionResult Download(PartMasterMaintenanceSearch param)
+        {
+
+            try
+            {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
+                string GT_SUPPLIER_CD = "";
+                string GT_SUPPLIER_PLANT_CD = "";
+                string SUPPLIER_CD = "";
+                string SUPPLIER_PLANT_CD = "";
+                string SUB_SUPPLIER_CD = "";
+                string SUB_SUPPLIER_PLANT_CD = "";
+
+                if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
+                {
+                    GT_SUPPLIER_CD = param.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                    GT_SUPPLIER_PLANT_CD = param.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
+                }
+
+                if (param.SUPPLIER_CD != null && param.SUPPLIER_CD != "")
+                {
+                    SUPPLIER_CD = param.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                    SUPPLIER_PLANT_CD = param.SUPPLIER_CD.Substring(5).Replace("-", "");
+                }
+
+                if (param.SUB_SUPPLIER_CD != null && param.SUB_SUPPLIER_CD != "")
+                {
+                    SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                    SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
+                }
+
+
+
+                dynamic args = new
+                {
+                    CREATED_DT_FROM = param.CREATED_DT_FR,
+                    CREATED_DT_TO = param.CREATED_DT_TO,
+                    VALID_DT_FROM = param.VALID_FROM_FR,
+                    VALID_DT_TO = param.VALID_FROM_TO,
+                    PALLETIZE_CD = param.PALLETIZE_CD,
+                    MAINTAIN_STS = param.MAINTAIN_STS,
+                    LOCATION_GRP_CD = "%" + param.LOCATION_GROUP_CD + "%",
+                    PART_NAME = "%" + param.PART_NAME + "%",
+                    PART_NO = "%" + param.PART_NO + "%",
+                    SUPPLIER_CD = SUPPLIER_CD,
+                    SUPPLIER_PLANT_CD = SUPPLIER_PLANT_CD,
+                    SUB_SUPPLIER_CD = SUB_SUPPLIER_CD,
+                    SUB_SUPPLIER_PLANT_CD = SUB_SUPPLIER_PLANT_CD,
+                    GT_SUPPLIER_CD = GT_SUPPLIER_CD,
+                    GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
+                    CHANGED_BY = "%" + param.CHANGE_BY + "%",
+                    SEND_DT = param.SEND_DATE,
+                    SYNC_DT = param.SYNC_DATE
+                };
+
+                StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcSetting);
+                
+                IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownload_Template.xlsx", "Master/PartMasterMaintenance/Search", true, args);
+                return CreateResponse(wb, string.Format("PartMasterMaintenanceDownload_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+                
+            }
+            catch (Exception ex)
+            {
+
+                return ShowErrorMessages(ex.Message);
+            }
+        }
+
+        public ActionResult DownloadCheck(string Param, string SearchType)
+        {
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username;
+            string Company = currentUser.Company.Id;
+            string COMPANY_CD = "";
+
+            if (!UserName.Contains("admin") && Company != "1000")
+            {
+                COMPANY_CD = Company;
+            }
+
+            
+            StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcSetting);
+            dynamic args = new
+            {
+                DATA = Param
+            };
+            IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownload_Template.xlsx", "Master/PartMasterMaintenance/SearchHeaderCheck", false, args);
+            return CreateResponse(wb, string.Format("PartMasterMaintenance_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+            
+        }
+
+        private ActionResult CreateResponse(IWorkbook wb, string output)
+        {
+            using (var exportData = new MemoryStream())
+            {
+                wb.Write(exportData);
+                //string saveAsFileName = string.Format("ServicePartOrder_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now);
+                byte[] bytes = exportData.ToArray();
+                wb.Close();
+                Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", output);
+            }
+        }
+
+        public ActionResult Upload()
+        {
+            // var type = Request.
+            string fileName;
+            SystemMaster SysMaster = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
+            if (SysMaster == null)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
+            }
+
+            if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
+            {
+                // Directory.CreateDirectory(SysMaster.SYSTEM_VALUE);
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
+            }
+
+            string UploadFolder = SysMaster.SYSTEM_VALUE;
+
+            var file = Request.Files[0];
+
+            fileName = System.IO.Path.GetFileName(file.FileName);
+            var newFileName = System.IO.Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+            if (fileName.ToString().ToUpper().Contains(".XLSX").Equals(false))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPASN005E"));
+            }
+
+            var path = System.IO.Path.Combine(UploadFolder, newFileName + ".xlsx");
+
+            file.SaveAs(path);
+
+            return RegisterODB("MD04", LookupRepository.Instance.GetFunctionName("MD04"), "PartMasterMaintenanceUpload", path);
+        }
+    }
+
+    
+}

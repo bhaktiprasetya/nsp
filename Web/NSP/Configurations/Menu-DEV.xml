@@ -43,6 +43,11 @@
 				<role Id="NSP-ADMIN"/>
 			</authorization>
 		</menu-item>
+		<menu-item Id="PartMasterMaintenance" Enabled="True" Visible="True" Url="Master/PartMasterMaintenance" Text="Part Master Maintenance" Description="Part Master Maintenance" Glyph="file">
+			<authorization>
+				<role Id="NSP-ADMIN"/>
+			</authorization>
+		</menu-item>
     <menu-item Id="Timeline" Enabled="True" Visible="True" Url="Master/Timeline" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="clock">
     </menu-item>
 
