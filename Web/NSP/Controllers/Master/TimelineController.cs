@@ -1,30 +1,16 @@
 ﻿using NPOI.SS.UserModel;
-using NSP.Common;
 using NSP.Common.ExceptionHandler;
-using NSP.Common.Validation;
+using NSP.Common.Helpers;
 using NSP.Controllers.Common;
 using NSP.Models.Common;
 using NSP.Models.Master.Timeline;
 using System;
-using System.Collections.Generic;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using System.Security.Cryptography;
-using System.ServiceModel.Channels;
-using System.Web;
 using System.Web.Hosting;
 using System.Web.Mvc;
-using System.Windows.Forms;
-using Telerik.Reporting;
-using Telerik.Reporting.Processing;
-using Toyota.Common;
 using Toyota.Common.Credential;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using Toyota.Common.Download;
-using NSP.Common.Helpers;
-using TDKUtility;
-using System.Web.Services.Description;
 
 namespace NSP.Controllers.Master
 {
@@ -89,7 +75,7 @@ namespace NSP.Controllers.Master
             }
         }
 
-        [HttpPost]
+        [HttpPost]        
         public ActionResult Download(TimelineSearch param)
         {
             string[] finama = new string[2] { "OrderAssignment", "Driver" };
@@ -118,7 +104,6 @@ namespace NSP.Controllers.Master
             } 
             return               
                 this.Download(dc
-                // , finama[dataType] 
                 , "Download/Master/Timeline/" + finama[dataType] + ".xlsx"
                 , "Master/Timeline/Get" + qry[dataType]
                 , true, new
@@ -131,7 +116,7 @@ namespace NSP.Controllers.Master
                     DTO = param.DATE_TO ?? ""
                 }); 
         }
-
+        
         private ActionResult Download(DownloadConfig d, string templateFile, string sql, bool removePaging, params object[] args)
         {
             try
@@ -199,6 +184,7 @@ namespace NSP.Controllers.Master
             return RegisterODB(fn, null, null, path);
         }
 
+        
         public ActionResult Template(string DATA_TYPE="0")
         {
             string[] unm = new string[] { "TM02", "TM01" };
