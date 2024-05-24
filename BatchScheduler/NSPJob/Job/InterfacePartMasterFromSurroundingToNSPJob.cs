@@ -67,7 +67,8 @@ namespace NSPJob.Job
             {
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 Log.Info(context, "Process Id : " + processId.ToString());
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get PROCUREMENT CONTROL from Surrounding" }, "Get PROCUREMENT CONTROL", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Start Log" }, "Start Log", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Procurement Control from Surrounding" }, "Get Procurement Control", UserId);
 
                 string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetProcurementControl.sql"));
                 string[] columns = "PART_NO,GT_SUPPLIER_CD,GT_SUPPLIER_PLANT_CD,KANBAN_QTY,VALID_FROM,VALID_TO,PART_NAME,COUNTRY_ORIGIN_CD,LOCATION_NO,SEND_FLAG_MASTER,DG_FLAG,PALLETIZE_CD,RECEIVING_AREA_CD,CAR_FAMILY_CD".Split(",");
@@ -93,50 +94,29 @@ namespace NSPJob.Job
                     sqlTransaction = sqlConnection.BeginTransaction();
                     IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_PROCUREMENT_CONTROL", columns);
 
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Get Procurement Control from Surrounding" }, "Get Procurement Control", UserId);
+
                     foreach (DataTable tbl in dts)
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get Procurement Control", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Insert Procurement Control", UserId);
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_PROCUREMENT_CONTROL", columnMap);
                     }
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Get Procurement Control", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Insert Procurement Control", UserId);
 
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/InsertProcurementControl.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+
                     sqlTransaction.Commit();
-                }
-                catch (Exception e)
-                {
-                    ErrorFlag = 2;
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
 
-                    if (sqlTransaction != null)
-                    {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Get Procurement Control", UserId);
-                        sqlTransaction.Rollback();
-                    }
-
-                    isJobSuccess = false;
-                }
-                finally
-                {
-                    if (sqlConnection != null)
-                    {
-                        sqlConnection.Close();
-                        sqlConnection.Dispose();
-                    }
-                }
-
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Update/Insert TB_M_PART_MASTER" }, "Update/Insert TB_M_PART_MASTER", UserId);
-
-                try
-                {
-                    sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
-                    sqlConnection.Open();
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Insert Procurement Control", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Update/Insert TB_M_PART_MASTER" }, "Update/Insert TB_M_PART_MASTER", UserId);
 
                     sqlTransaction = sqlConnection.BeginTransaction();
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/UpdateOrInsertPartMaster.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update/Insert TB_M_PART_MASTER in NSP" }, "Update/Insert Part Master", UserId);
+
                     sqlTransaction.Commit();
                 }
                 catch (Exception e)
@@ -146,7 +126,7 @@ namespace NSPJob.Job
 
                     if (sqlTransaction != null)
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Update/Insert TB_M_PART_MASTER", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback Procurement Control", UserId);
                         sqlTransaction.Rollback();
                     }
 
