@@ -66,8 +66,8 @@ namespace NSP.Models.Master.PartMasterMaintenance
                 {
                     RowStart = rowStart,
                     RowEnd = rowEnd,
-                    CREATED_DT_FROM = param.CREATED_DT_FR,
-                    CREATED_DT_TO = param.CREATED_DT_TO,
+                    CHANGED_DT_FROM = param.CHANGED_DT_FR,
+                    CHANGED_DT_TO = param.CHANGED_DT_TO,
                     VALID_DT_FROM = param.VALID_FROM_FR,
                     VALID_DT_TO = param.VALID_FROM_TO,
                     PALLETIZE_CD = param.PALLETIZE_CD,
@@ -179,8 +179,8 @@ namespace NSP.Models.Master.PartMasterMaintenance
                 result = db.SingleOrDefault<int>("Master/PartMasterMaintenance/CountSearch",
                    new
                    {
-                       CREATED_DT_FROM = param.CREATED_DT_FR,
-                       CREATED_DT_TO = param.CREATED_DT_TO,
+                       CREATED_DT_FROM = param.CHANGED_DT_FR,
+                       CREATED_DT_TO = param.CHANGED_DT_TO,
                        VALID_DT_FROM = param.VALID_FROM_FR,
                        VALID_DT_TO = param.VALID_FROM_TO,
                        PALLETIZE_CD = param.PALLETIZE_CD,

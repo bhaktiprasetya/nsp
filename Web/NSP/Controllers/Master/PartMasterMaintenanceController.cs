@@ -135,11 +135,11 @@ namespace NSP.Controllers.Master
 
                     if (param.CREATED_DT != null)
                     {
-                        string[] CreatedDtFtTo = param._CREATED_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                        string[] CreatedDtFtTo = param._CHANGED_DT.Split(new[] { "to" }, StringSplitOptions.None)
                       .Select(value => value.Trim())
                       .ToArray();
-                        param.CREATED_DT_FR = CreatedDtFtTo[0];
-                        param.CREATED_DT_TO = CreatedDtFtTo[1];
+                        param.CHANGED_DT_FR = CreatedDtFtTo[0];
+                        param.CHANGED_DT_TO = CreatedDtFtTo[1];
                     }
                     
                     List<PartMasterMaintenance> data = PartMasterMaintenanceRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
@@ -306,8 +306,8 @@ namespace NSP.Controllers.Master
 
                 dynamic args = new
                 {
-                    CREATED_DT_FROM = param.CREATED_DT_FR,
-                    CREATED_DT_TO = param.CREATED_DT_TO,
+                    CHANGED_DT_FROM = param.CHANGED_DT_FR,
+                    CHANGED_DT_TO = param.CHANGED_DT_TO,
                     VALID_DT_FROM = param.VALID_FROM_FR,
                     VALID_DT_TO = param.VALID_FROM_TO,
                     PALLETIZE_CD = param.PALLETIZE_CD,

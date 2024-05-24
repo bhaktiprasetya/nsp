@@ -60,9 +60,9 @@ namespace NSP.Models.Master.PartMasterMaintenance
         public string SUB_SUPPLIER_CD { get; set; }
         public string PART_NO { get; set; }
         public string PART_NAME { get; set; }
-        public string _CREATED_DT { get; set; }
-        public string CREATED_DT_FR { get; set; }
-        public string CREATED_DT_TO { get; set; }
+        public string _CHANGED_DT { get; set; }
+        public string CHANGED_DT_FR { get; set; }
+        public string CHANGED_DT_TO { get; set; }
         public string VALID_FROM { get; set; }
         public string VALID_FROM_FR { get; set; }
         public string VALID_FROM_TO { get; set; }
