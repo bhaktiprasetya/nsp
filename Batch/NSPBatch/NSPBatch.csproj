@@ -156,6 +156,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SubManifestUpload\SubManifestUploadDTO.cs" />
     <Compile Include="SubManifestUpload\SubManifestUploadMain.cs" />
+	  <Compile Include="PartMasterMaintenanceUpload\PartMasterMaintenanceUploadDTO.cs" />
+	  <Compile Include="PartMasterMaintenanceUpload\PartMasterMaintenanceUploadMain.cs" />
     <Compile Include="Util\CSTDPrinterUtil.cs" />
     <Compile Include="Util\CSTDXls2Pdf.cs">
       <SubType>Code</SubType>
@@ -184,6 +186,9 @@
     <Content Include="Resources\SqlMapping\Master.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+	  <Content Include="Resources\SqlMapping\PartMasterMaintenanceUpload\PartMasterMaintenanceUpload.xml">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
     <Content Include="Resources\SqlMapping\STDCOMMONL.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <SubType>Designer</SubType>
