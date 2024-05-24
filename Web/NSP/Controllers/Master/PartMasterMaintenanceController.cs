@@ -51,6 +51,7 @@ namespace NSP.Controllers.Master
         public const String _DownloadTemplate = _PartMasterMaintenance + "DownloadTemplate";
         public const String _DownloadCheck = _PartMasterMaintenance + "DownloadCheck";
         public const String _Upload = _PartMasterMaintenance + "Upload";
+        public const String _Submit = _PartMasterMaintenance + "Submit";
 
         private DownloadConfig dcSetting = new DownloadConfig();
         protected override void Startup()
@@ -407,6 +408,73 @@ namespace NSP.Controllers.Master
             file.SaveAs(path);
 
             return RegisterODB("MD04", LookupRepository.Instance.GetFunctionName("MD04"), "PartMasterMaintenanceUpload", path);
+        }
+
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        public ActionResult Submit(PartMasterMaintenanceSearch param)
+        {
+            int page = param.CurrentPage, pageSize = param.RowsPerPage;
+
+            if (ModelState.IsValid)
+            {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+
+
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
+
+                bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
+                if (IsvalidSupplier == false)
+                {
+                    IList<PartMasterMaintenance> Result = new List<PartMasterMaintenance>();
+                    ViewData["Header"] = Result;
+                    ViewData["Paging"] = new PagingModel(0, page, pageSize);
+                    return PartialView("_PartMasterMaintenanceGrid");
+                }
+                else
+                {
+                    if (param.VALID_FROM != null)
+                    {
+                        string[] ValidDtFrTo = param.VALID_FROM.Split(new[] { "to" }, StringSplitOptions.None)
+                       .Select(value => value.Trim())
+                       .ToArray();
+                        param.VALID_FROM_FR = ValidDtFrTo[0];
+                        param.VALID_FROM_TO = ValidDtFrTo[1];
+                    }
+
+                    if (param.CREATED_DT != null)
+                    {
+                        string[] CreatedDtFtTo = param._CHANGED_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                      .Select(value => value.Trim())
+                      .ToArray();
+                        param.CHANGED_DT_FR = CreatedDtFtTo[0];
+                        param.CHANGED_DT_TO = CreatedDtFtTo[1];
+                    }
+
+                    List<PartMasterMaintenance> data = PartMasterMaintenanceRepository.Instance.Submit(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+
+                    ViewData["Header"] = data;
+                    int count = PartMasterMaintenanceRepository.Instance.Count(param);
+                    ViewData["Paging"] = new PagingModel(count, page, pageSize);
+
+                    ViewData["CommonDate"] = Constant.FormatDate;
+                    ViewData["CommonDateTime"] = Constant.FormatDateTime;
+
+                    return PartialView("_PartMasterMaintenanceGrid");
+                }
+            }
+            else
+            {
+                return ShowErrorMessages();
+
+            }
         }
     }
 

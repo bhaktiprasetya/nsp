@@ -167,6 +167,11 @@
             $.crud.doSearch("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Search)", page, '', completeCallback);
         }
 
+        function doSubmit(page) {
+            debugger;
+            $.crud.doSearch("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Submit)", page, '', completeCallback);
+        }
+
         function doDeleteGrid(obj) {
             $("#" + $(obj).attr("cb")).prop("checked", true);
              $.crud.doDelete("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Delete)");
