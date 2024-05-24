@@ -35,17 +35,17 @@ namespace NSP.Controllers.Master
             }
         }
 
+
         [HttpPost]
         public ActionResult Search(TimelineSearch param)
         {
             if (!ModelState.IsValid) return ShowErrorMessages();
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
             
-            
             User currentUser = Lookup.Get<User>();
             string UserName = currentUser.Username;
             string Company = currentUser.Company.Id;
-
+           
             if (!UserName.Contains("admin") && Company != "1000")
             {
                 param.COMPANY_CD = Company;
@@ -54,13 +54,22 @@ namespace NSP.Controllers.Master
             int.TryParse(param.DATA_TYPE, out dataType);
 
             TimelineData Result = TimelineRepository.Instance.Search(param);
-            ViewData["Paging"] = new PagingModel(
-                (Result.OrderAssignment.Any())
-                ? Result.OrderAssignment.First().RowsCount
-                : (Result.Driver.Any()) 
-                  ? Result.Driver.First().RowsCount
-                  : 0
-                , param.CurrentPage, param.RowsPerPage);
+
+            int counts = 0;
+            if (dataType == 0 && Result.OrderAssignment.Any())
+            {
+                counts = Result.OrderAssignment[0].RowsCount;
+            }
+            else if (dataType == 1 && Result.Driver.Any())
+            {
+                counts = Result.Driver[0].RowsCount;
+            }
+            else
+            {
+                counts = 0;
+            }
+
+             ViewData["Paging"] = new PagingModel(counts, param.CurrentPage, param.RowsPerPage);
             
             if (dataType == 0)
             {
@@ -75,7 +84,7 @@ namespace NSP.Controllers.Master
             }
         }
 
-        [HttpPost]        
+        [HttpPost]
         public ActionResult Download(TimelineSearch param)
         {
             string[] finama = new string[2] { "OrderAssignment", "Driver" };
@@ -108,14 +117,16 @@ namespace NSP.Controllers.Master
                 , "Master/Timeline/Get" + qry[dataType]
                 , true, new
                 {
-                    page = param.CurrentPage,
-                    param.RowsPerPage,
+                    page = param.CurrentPage,                    
+                    param.RowsPerPage,                    
                     SUP = param.SUPPLIER_CD ?? "",
                     RTE = param.ROUTE_CD ?? "",
                     DFR = param.DATE_FROM ?? "",
-                    DTO = param.DATE_TO ?? ""
+                    DTO = param.DATE_TO ?? "",
+                    param.IDLIST
                 }); 
         }
+
         
         private ActionResult Download(DownloadConfig d, string templateFile, string sql, bool removePaging, params object[] args)
         {
@@ -150,13 +161,13 @@ namespace NSP.Controllers.Master
             if (SysMaster == null)
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
-                    , new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
+                    , "System Master is not found with [COMMON,UPLOAD_DIR]" ));
             }
 
             if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
-                    , new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
+                    , SysMaster.SYSTEM_VALUE + " file does not exist"));
             }
 
             string UploadFolder = SysMaster.SYSTEM_VALUE;
@@ -178,13 +189,12 @@ namespace NSP.Controllers.Master
             catch (Exception ex)
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
-                    , new object[] { $"failed saving excel to '{path}' {ex.Message}"}));
+                    ,  $"failed saving excel to '{path}' {ex.Message}"));
             }
             var fn = (DATA_TYPE == 0 ? "TM02" : "TM01");
             return RegisterODB(fn, null, null, path);
         }
 
-        
         public ActionResult Template(string DATA_TYPE="0")
         {
             string[] unm = new string[] { "TM02", "TM01" };

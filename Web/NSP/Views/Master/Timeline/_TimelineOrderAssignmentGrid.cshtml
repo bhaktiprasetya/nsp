@@ -49,10 +49,10 @@
                         int i = 0;
                         foreach (var item in DataGrid)
                         {
+                            var cbid = "cb1" + i.ToString("00000");
                             <tr class="removed isrow" id="row-@item.PK">
                                 <td class="text-center grid-checkbox-col gro gco-cb">
-                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-1@i"
-                                           data-PK="@item.PK"
+                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@item.PK" id="@cbid"
                                            onclick="doCheck(this)" />
                                 </td>
                                 <td class="text-center gro gcoSEQ">@item.TL_TYPE</td>

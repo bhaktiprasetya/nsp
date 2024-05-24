@@ -21,7 +21,7 @@ JOIN (
     ) P ON 1=1
 WHERE (P.SUPP IS NULL OR P.SUPP = roa.SUPPCD)
  AND (P.RTE IS NULL OR P.RTE = roa.RTEGRPCD)
- and ((P.DFR IS NULL AND P.DTO IS NULL) OR  roa.rtedate between P.DFR AND P.DTO)
+ and ((P.DFR IS NULL AND P.DTO IS NULL) OR  roa.UNLOADSTRDATE between P.DFR AND P.DTO)
  
 select
   ROW_NUMBER() over(order by (select 1)) seq_no
@@ -43,6 +43,7 @@ select
 , try_convert(datetime, roa.ORDDATE) ORDDATE
 , roa.ORDSEQ
 , roa.PLANE
+, CONVERT(VARCHAR(12), roa.OA_ID) PK
 from TB_R_ORDER_ASSIGNMENT roa
 JOIN (
    SELECT
@@ -53,7 +54,7 @@ JOIN (
     ) P ON 1=1
 WHERE (P.SUPP IS NULL OR P.SUPP = roa.SUPPCD)
  AND (P.RTE IS NULL OR P.RTE = roa.RTEGRPCD)
- and ((P.DFR IS NULL AND P.DTO IS NULL) OR  roa.rtedate between P.DFR AND P.DTO)
+ and ((P.DFR IS NULL AND P.DTO IS NULL) OR  roa.UNLOADSTRDATE between P.DFR AND P.DTO)
   ORDER BY roa.rtedate
   OFFSET @@SEQFR ROWS
  FETCH NEXT @@lim ROWS ONLY
