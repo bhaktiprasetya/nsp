@@ -134,5 +134,7 @@
     <Build Include="dbo\Tables\TB_T_DAILY_ORDER_PART.sql" />
     <Build Include="dbo\Tables\TB_T_DAILY_ORDER_MANIFEST_TALENT.sql" />
     <Build Include="dbo\Tables\TB_T_DAILY_ORDER_MANIFEST.sql" />
+    <Build Include="dbo\Tables\TB_T_H0252_PRELIMINARY_CAL.sql" />
+    <Build Include="dbo\Tables\TB_M_H0131_CALENDAR.sql" />
   </ItemGroup>
 </Project>

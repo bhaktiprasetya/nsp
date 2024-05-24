@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="PartMasterMaintenanceUpload"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<alias>
+		<typeAlias alias="PartMasterMaintenanceUploadDTO" type="NSPBatch.PartMasterMaintenanceUpload.PartMasterMaintenanceUploadDTO"/>
+	</alias>
+
+	<statements>
+		<delete id="PartMasterMaintenanceUpload.DeleteTemp" parameterClass="System.String">
+			DELETE FROM TB_T_PART_UPLOAD
+		</delete>
+
+		<select id="PartMasterMaintenanceUpload.Upload" parameterClass="PartMasterMaintenanceUploadDTO">
+			
+		</select>
+	</statements>
+</sqlMap>

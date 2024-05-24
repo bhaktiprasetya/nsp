@@ -68,7 +68,7 @@ namespace NSPJob.Job
             try
             {
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
-
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface Order From Surr To NSP" }, "Start Log", UserId);
                 Log.Info(context, "Process Id : " + processId.ToString());
 
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get PO Domestic from Surrounding" }, "Get PO Domestic", UserId);
@@ -98,7 +98,7 @@ namespace NSPJob.Job
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get PO Domestic", UserId);
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_PO_DOMESTIC", columnMap);
                     }
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_T_B03_PO_DOMESTIC in NSP" }, "Get PO Domestic", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Delete Insert to TB_T_B03_PO_DOMESTIC in NSP" }, "Get PO Domestic", UserId);
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/InsertPODomestic.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
 
@@ -157,7 +157,7 @@ namespace NSPJob.Job
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get Kanban File", UserId);
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_KANBAN_FILE", columnMap);
                     }
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_T_B16_KANBAN_FILE in NSP" }, "Get Kanban File", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Delete Insert to TB_T_B16_KANBAN_FILE in NSP" }, "Get Kanban File", UserId);
 
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/InsertKanbanFile.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);

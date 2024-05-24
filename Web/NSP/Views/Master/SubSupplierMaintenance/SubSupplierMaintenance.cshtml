@@ -72,7 +72,7 @@
         }
 
         function doSearch(page) {
-            $.crud.doSearch("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._Search)", page, '', completeCallback);
+            $.crud.doSearch("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._Search)", page, '', '');
         }
 
         function doDeleteGrid(obj) {
@@ -161,7 +161,8 @@
 
         function doAdd() {
             $(".actBtnEditDelete").hide();
-
+            $('select[id="cmbGTSubSupplierMaintenance"]').val('');
+            //$.crud.doSearch();
             $.crud.doAdd();
 
 

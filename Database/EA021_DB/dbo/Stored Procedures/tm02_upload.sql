@@ -42,7 +42,7 @@ begin try
  ,CHANGED_BY = @userid
  ,CHANGED_DT = getdate()
 output $action, t.runseq into @io(act, dt);
-SELECT @MSG = CONCAT(@MSG, 'updated: ', COUNT(1))
+SELECT @MSG = CONCAT(@MSG, ' updated: ', COUNT(1))
 FROM @IO;
 end try
 begin catch

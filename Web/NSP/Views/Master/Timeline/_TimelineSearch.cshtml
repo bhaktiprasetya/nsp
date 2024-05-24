@@ -48,59 +48,50 @@
             </div>
         </div>
 
-            <div id="searchCriteria" class="row">
-                <div class="col-12 col-sm-12 col-md-3 col-lg-4">
-                    <div class="form-group row">
-                        <label class="col-4 col-sm-4 col-md-4 control-label ">Supplier Code</label>
-                        <div class="input-group  col-8 col-sm-8col-md-8 ">
-                            <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
-                                <option />
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
+        <div id="searchCriteria" class="row">
+            <div class="col-12 col-sm-12 col-md-3 col-lg-4">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Route</label>
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
-                        <input type="text" class="form-control _search" id="txtRoute" data-name="ROUTE_CD" tabindex="6" maxlength="16" />
-                    </div>
-                </div>
-
-                <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 text-right mandat" for="txtDateFrom">Date From</label>
-
-                    <div class="input-group col-4 col-sm-4 col-md-4" style="cursor: pointer;">
-                        <input class="form-control date-picker _search mandatory" id="txtDateFrom" type="text" data-date-format="dd.mm.yyyy" data-name="DATE_FROM"/>
-                        <div class="input-group-append" style="max-height: 24.8px;">
-                            <span class="input-group-text">
-                                <i class="far fa-calendar-alt"></i>
-                            </span>
-                        </div>
-                    </div>
-
-                    <label class="col-1 col-sm-1 col-md-1 text-right mandat" for="txtDateTo">To</label>
-
-                    <div class="input-group col-4 col-sm-4 col-md-4" style="cursor: pointer;">
-                        <input class="form-control date-picker _search mandatory" id="txtDateTo" type="text" data-date-format="dd.mm.yyyy" data-name="DATE_TO" />
-                        <div class="input-group-append" style="max-height: 24.8px;">
-                            <span class="input-group-text">
-                                <i class="far fa-calendar-alt"></i>
-                            </span>
-                        </div>
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Supplier Code</label>
+                    <div class="input-group  col-8 col-sm-8col-md-8 ">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
+                            <option />
+                        </select>
                     </div>
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-4 col-sm-4 col-md-4">&nbsp;</div>
-                <div class="col-8 col-sm-6 col-md-8 text-right" style="margin-top: 5px;">
-                    <div class="form-group form-group-sm">
-                        <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="doSearch(1)" tabindex="6">Search</button>
-                        <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="doClear()" tabindex="7">Clear</button>
-                        <button id="btnUnduh" type="button" class="btn btn-default btn-std" onclick="doDownload()" tabindex="8">Download</button>
+            <div class="form-group row">
+                <label class="col-4 col-sm-4 col-md-4 control-label ">Route</label>
+                <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <input type="text" class="form-control _search" id="txtRoute" data-name="ROUTE_CD" tabindex="6" maxlength="4" />
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label class="col-3 col-sm-3 col-md-3text-right  control-label" for="txtDateFrom">Date *</label>
+
+                <div class="input-group col-9 col-sm-9 col-md-9" style="cursor: pointer;">
+                    <input class="form-control  date-range-picker _search mandatory" id="txtDate" type="text" data-date-format="dd.mm.yyyy" data-name="DT" aria-label="Date" />
+                    <div class="input-group-append" style="max-height: 24.8px;">
+                        <span class="input-group-text">
+                            <i class="far fa-calendar-alt"></i>
+                        </span>
                     </div>
+                </div>
+
+            </div>
+            <input type="hidden" class="_search" name="IDLIST" data-name="IDLIST" id="hiddenIDlist"/>
+        </div>
+
+        <div class="row">
+            <div class="col-4 col-sm-4 col-md-4">&nbsp;</div>
+            <div class="col-8 col-sm-6 col-md-8 text-right" style="margin-top: 5px;">
+                <div class="form-group form-group-sm">
+                    <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="doSearch(1)" tabindex="6">Search</button>
+                    <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="doClear()" tabindex="7">Clear</button>
+                    <button id="btnDownload" type="button" class="btn btn-default btn-std" onclick="doDownload()" tabindex="8">Download</button>
                 </div>
             </div>
         </div>
+    </div>
 </form>

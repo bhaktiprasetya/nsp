@@ -6,29 +6,26 @@
 @{
     PagingModel pg = (ViewData["Paging"] as PagingModel) ?? new PagingModel(0, 1, 10);
     List<TimelineOrderAssignment> DataGrid = ViewData["Grid"] as List<TimelineOrderAssignment> ?? new List<TimelineOrderAssignment>();
-
-    
 }
-
 
 <div class="row tigi" id="timeline-grid-0">
     <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
-            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+        <div id="tScrollHead01" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+            <table id="grid02" class="table table-bordered w-auto grid-table" style="border: none !important; padding: 0px !important; width: 100% !important;"
                    data-mobile-responsive="true">
                 <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
                     <tr class="text-center" style="border: none !important; padding: 0px !important;">
-                        <th class="grid-checkbox-col gco">
-                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
+                        <th class="grid-checkbox-col gco gco-cb">
+                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall02" onclick="doCheckAll(this)" />
                         </th>
-                        <th class="text-center control-label gco gcoTL">TL type</th>
-                        <th class="text-center control-label gco gcoRTE">Route</th>
+                        <th class="text-center control-label gco gcoSEQ">TL type</th>
+                        <th class="text-center control-label gco gcoRIT">Route</th>
                         <th class="text-center control-label gco gcoRIT">Rit</th>
                         <th class="text-center control-label gco gcoDT">Route Date</th>
-                        <th class="text-center control-label gco gcoDOCK">Rcv Dock Cd</th>
-                        <th class="text-center control-label gco gcoSUPP">Supplier Cd</th>
-                        <th class="text-center control-label gco gcoSUPP">Supp Plant</th>
-                        <th class="text-center control-label gco gcoDOCK">Supp Dock</th>
+                        <th class="text-center control-label gco gcoSEQ">Rcv Dock Cd</th>
+                        <th class="text-center control-label gco gcoSEQ">Supplier Cd</th>
+                        <th class="text-center control-label gco gcoSEQ">Supp Plant</th>
+                        <th class="text-center control-label gco gcoSEQ">Supp Dock</th>
                         <th class="text-center control-label gco gcoDTM">Unload Start DTM </th>
                         <th class="text-center control-label gco gcoDTM">Unload End DTM </th>
                         <th class="text-center control-label gco gcoDTM">Unload Start Date </th>
@@ -43,35 +40,37 @@
                 </thead>
                 <tbody class="col-3 col-sm-3">
 
-                    <tr id="hiddenrow" class="d-none"></tr>
-                    <tr id="hiddenrow" class="d-none"></tr>
-                    <tr id="hiddenrow" class="d-none"></tr>
+                    <tr id="hiddenrow1" class="d-none"></tr>
+                    <tr id="hiddenrow2" class="d-none"></tr>
+                    <tr id="hiddenrow3" class="d-none"></tr>
 
                     @if (DataGrid.Count > 0)
                     {
                         int i = 0;
                         foreach (var item in DataGrid)
                         {
+                            var cbid = "cb1" + i.ToString("00000");
                             <tr class="removed isrow" id="row-@item.PK">
-                                <td class="text-center grid-checkbox-col gro gcoSEQ">
-                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
-                                           data-PK="@item.PK"
+                                <td class="text-center grid-checkbox-col gro gco-cb">
+                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@item.PK" id="@cbid"
                                            onclick="doCheck(this)" />
                                 </td>
-                                <td class="text-center gro gcoTL">@item.TL_TYPE</td>
-                                <td class="text-center gro gcoRTE">@item.RTEGRPCD</td>
+                                <td class="text-center gro gcoSEQ">@item.TL_TYPE</td>
+                                <td class="text-center gro gcoRIT">@item.RTEGRPCD</td>
                                 <td class="text-center gro gcoRIT">@item.RUNSEQ</td>
                                 <td class="text-center gro gcoDT">@item.RTEDATE</td>
-                                <td class="text-center gro gcoDOCK">@item.RCVCOMPDOCKCD</td>
-                                <td class="text-center gro gcoSUPP">@item.SUPPCD</td>
-                                <td class="text-center gro gcoSUPP">@item.SUPPPLANTCD</td>
-                                <td class="text-center gro gcoDOCK">@item.SUPPDOCKCD</td>
+                                <td class="text-center gro gcoSEQ">@item.RCVCOMPDOCKCD</td>
+                                <td class="text-center gro gcoSEQ">@item.SUPPCD</td>
+                                <td class="text-center gro gcoSEQ">@item.SUPPPLANTCD</td>
+                                <td class="text-center gro gcoSEQ">@item.SUPPDOCKCD</td>
                                 <td class="text-center gro gcoDTM">@item.DHNDSTRTIME2</td>
                                 <td class="text-center gro gcoDTM">@item.DHNDENDTIME2</td>
                                 <td class="text-center gro gcoDTM">@item.UNLOADSTRDATE</td>
                                 <td class="text-center gro gcoDTM">@item.UNLOADSTRTIME</td>
                                 <td class="text-center gro gcoDTM">@item.UNLOADENDDATE</td>
                                 <td class="text-center gro gcoDTM">@item.UNLOADENDTIME</td>
+                                <td class="text-center gro gcoDTM">@item.DORDDATE</td>
+                                <td class="text-center gro gcoDTM">@item.ORDDATE</td>
                                 <td class="text-center gro gcoSEQ">@item.ORDSEQ</td>
                                 <td class="text-center gro gcoSEQ">@item.PLANE</td>
                             </tr>

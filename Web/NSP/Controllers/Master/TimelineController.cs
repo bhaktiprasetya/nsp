@@ -1,28 +1,16 @@
 ﻿using NPOI.SS.UserModel;
-using NSP.Common;
 using NSP.Common.ExceptionHandler;
-using NSP.Common.Validation;
+using NSP.Common.Helpers;
 using NSP.Controllers.Common;
 using NSP.Models.Common;
 using NSP.Models.Master.Timeline;
 using System;
-using System.Collections.Generic;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using System.Security.Cryptography;
-using System.ServiceModel.Channels;
-using System.Web;
 using System.Web.Hosting;
 using System.Web.Mvc;
-using System.Windows.Forms;
-using Telerik.Reporting;
-using Telerik.Reporting.Processing;
-using Toyota.Common;
 using Toyota.Common.Credential;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using Toyota.Common.Download;
-using NSP.Common.Helpers;
 
 namespace NSP.Controllers.Master
 {
@@ -36,23 +24,7 @@ namespace NSP.Controllers.Master
         public const string _Template = _baseUri + "Template";
         public const string _Download = _baseUri + "Download";
         public const string _DownloadCheck = _baseUri + "DownloadCheck";
-        public DownloadConfig dcOA
-        {
-            get
-            {
-                DownloadConfig r = new DownloadConfig();
-                return r;
-            }
-        }
-
-        public DownloadConfig dcDD
-        {
-            get
-            {
-                DownloadConfig r = new DownloadConfig();
-                return r;
-            }
-        }
+        
         protected override void Startup()
         {
             Settings.Title = "Service Part Timeline Inquiry";
@@ -63,19 +35,17 @@ namespace NSP.Controllers.Master
             }
         }
 
+
         [HttpPost]
-        [ValidateJsonAntiForgeryToken]
-        [ValidateRefererRoutePrefix] 
         public ActionResult Search(TimelineSearch param)
         {
             if (!ModelState.IsValid) return ShowErrorMessages();
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
             
-            
             User currentUser = Lookup.Get<User>();
             string UserName = currentUser.Username;
             string Company = currentUser.Company.Id;
-
+           
             if (!UserName.Contains("admin") && Company != "1000")
             {
                 param.COMPANY_CD = Company;
@@ -84,13 +54,22 @@ namespace NSP.Controllers.Master
             int.TryParse(param.DATA_TYPE, out dataType);
 
             TimelineData Result = TimelineRepository.Instance.Search(param);
-            ViewData["Paging"] = new PagingModel(
-                (Result.OrderAssignment.Any())
-                ? Result.OrderAssignment.First().RowsCount
-                : (Result.Driver.Any()) 
-                  ? Result.Driver.First().RowsCount
-                  : 0
-                , param.CurrentPage, param.RowsPerPage);
+
+            int counts = 0;
+            if (dataType == 0 && Result.OrderAssignment.Any())
+            {
+                counts = Result.OrderAssignment[0].RowsCount;
+            }
+            else if (dataType == 1 && Result.Driver.Any())
+            {
+                counts = Result.Driver[0].RowsCount;
+            }
+            else
+            {
+                counts = 0;
+            }
+
+             ViewData["Paging"] = new PagingModel(counts, param.CurrentPage, param.RowsPerPage);
             
             if (dataType == 0)
             {
@@ -106,10 +85,9 @@ namespace NSP.Controllers.Master
         }
 
         [HttpPost]
-        [ValidateRefererRoutePrefix]
         public ActionResult Download(TimelineSearch param)
         {
-            string[] finama = new string[2] { "TM02D", "TM01D" };
+            string[] finama = new string[2] { "OrderAssignment", "Driver" };
             string[] qry = new string[2] { "OrderAssignment", "Driver" }; 
             int dataType = 0;
             int.TryParse(param.DATA_TYPE, out dataType);
@@ -127,29 +105,55 @@ namespace NSP.Controllers.Master
             DownloadConfig dc = null;
             if (dataType == 0)
             {
-                dc = (new TimelineOrderAssignment()).GetType().AsDownloadConfig();
+                dc = (new TimelineOrderAssignment()).GetType().AsDownloadConfig(2);
             }
             else 
             {
-                dc = (new TimelineDriver()).GetType().AsDownloadConfig();
+                dc = (new TimelineDriver()).GetType().AsDownloadConfig(2);
             } 
-            return base.Download(dc
-                , "Download/Master/" + finama[dataType] + ".xlsx"
+            return               
+                this.Download(dc
+                , "Download/Master/Timeline/" + finama[dataType] + ".xlsx"
                 , "Master/Timeline/Get" + qry[dataType]
                 , true, new
                 {
-                    page = param.CurrentPage,
-                    param.RowsPerPage,
+                    page = param.CurrentPage,                    
+                    param.RowsPerPage,                    
                     SUP = param.SUPPLIER_CD ?? "",
                     RTE = param.ROUTE_CD ?? "",
                     DFR = param.DATE_FROM ?? "",
-                    DTO = param.DATE_TO ?? ""
+                    DTO = param.DATE_TO ?? "",
+                    param.IDLIST
                 }); 
         }
 
+        
+        private ActionResult Download(DownloadConfig d, string templateFile, string sql, bool removePaging, params object[] args)
+        {
+            try
+            {
+                StreamingXlsxDownloadProcessor x = new StreamingXlsxDownloadProcessor(d);
+                IWorkbook wb = x.Download(templateFile, sql, removePaging, args);
+                string oFn = Path.GetFileNameWithoutExtension(templateFile) + DateTime.Now.ToString("_yyyyMMdd-HHmmss") + ".xlsx";
+                using (var exportData = new MemoryStream())
+                {
+                    wb.Write(exportData);
+                    byte[] bytes = exportData.ToArray();
+                    wb.Close();
+                    Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                    return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", oFn);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex.Message
+                     + "\r\n" + ex.StackTrace);
+                return ShowErrorMessages(ex.Message);
+            }
+        }
+
+
         [HttpPost]
-        [ValidateJsonAntiForgeryToken]
-        [ValidateRefererRoutePrefix]
         public ActionResult Upload(int DATA_TYPE=0)
         {
             string fileName;
@@ -157,13 +161,13 @@ namespace NSP.Controllers.Master
             if (SysMaster == null)
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
-                    , new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
+                    , "System Master is not found with [COMMON,UPLOAD_DIR]" ));
             }
 
             if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
-                    , new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
+                    , SysMaster.SYSTEM_VALUE + " file does not exist"));
             }
 
             string UploadFolder = SysMaster.SYSTEM_VALUE;
@@ -178,13 +182,19 @@ namespace NSP.Controllers.Master
             }
 
             var path = Path.Combine(UploadFolder, Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + ".xlsx");
-
-            file.SaveAs(path);
+            try
+            {
+                file.SaveAs(path);
+            }
+            catch (Exception ex)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
+                    ,  $"failed saving excel to '{path}' {ex.Message}"));
+            }
             var fn = (DATA_TYPE == 0 ? "TM02" : "TM01");
-            return RegisterODB(fn, LookupRepository.Instance.GetFunctionName(fn), fn, path);
+            return RegisterODB(fn, null, null, path);
         }
 
-        [ValidateRefererRoutePrefix]
         public ActionResult Template(string DATA_TYPE="0")
         {
             string[] unm = new string[] { "TM02", "TM01" };
@@ -204,8 +214,6 @@ namespace NSP.Controllers.Master
             return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
         }
 
-        [ValidateRefererRoutePrefix]
-        [ValidateJsonAntiForgeryToken]
         public ActionResult DownloadCheck(TimelineSearch param)
         {
             User currentUser = Lookup.Get<User>();
@@ -233,7 +241,7 @@ namespace NSP.Controllers.Master
                 dc = (new TimelineDriver()).GetType().AsDownloadConfig();
             }
             return base.Download(dc
-                , "Download/Master/" + finama[dataType] + ".xlsx"
+                , finama[dataType] 
                 , "Master/Timeline/get" + qry[dataType]
                 , true, new
                 {
