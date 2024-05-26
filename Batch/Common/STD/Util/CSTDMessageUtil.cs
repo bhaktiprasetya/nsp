@@ -179,7 +179,6 @@ namespace Common.STD.Util
                     IsConnOpen = false;
                     con.Open();
                 }
-                //DataTable dt = CSTDDBUtil.ExecuteQuery(con, "SELECT A.MESSAGE_TEXT FROM TB_M_MESSAGE A WHERE A.MESSAGE_ID = @msgId", new Hashtable() { { "@msgId", msgId } });
                 DataTable dt = CSTDDBUtil.ExecuteQuery(con, "SELECT A.MSG_TEXT MESSAGE_TEXT FROM TB_M_MESSAGE A WHERE A.MSG_ID = @msgId", new Hashtable() { { "@msgId", msgId } });
                 if (dt != null && dt.Rows.Count > 0)
                 {

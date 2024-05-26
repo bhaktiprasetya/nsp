@@ -31,16 +31,6 @@ namespace Common.STD.Util
 
         public static string CreateLogHeader(SqlConnection con, SqlTransaction sqlTrans, String processId, String functionId, String userId)
         {
-            //processId = GetProcessId(con);
-            /** Added Process ID which retrieve from NEXT VALUE of SEQUENCE dbo.SEQ_PROCESS **/
-            //String insertQuery = "INSERT INTO TB_R_LOG_H(PROCESS_ID, START_DT,MODULE_ID, FUNCTION_ID, PROCESS_STATUS, USER_ID, READ_FLAG, REMARK)" +
-            //    " VALUES(" + CSTDBaseDAO.LeadingSQLParameter + "processId, " +
-            //    "CURRENT_TIMESTAMP, (SELECT module_id FROM TB_M_FUNCTION a WHERE a.FUNCTION_ID = '" + functionId + "'), " +                            
-            //                CSTDBaseDAO.LeadingSQLParameter + "functionId, " +
-            //                CSTDBaseDAO.LeadingSQLParameter + "processSts, " +
-            //                CSTDBaseDAO.LeadingSQLParameter + "userId," +
-            //                CSTDBaseDAO.LeadingSQLParameter + "readFlag," +
-            //                CSTDBaseDAO.LeadingSQLParameter + "remark); ";
             String insertQuery = "INSERT INTO TB_R_LOG_H(PROCESS_ID, START_DT,MODULE_ID, FUNCTION_ID, PROCESS_STS, USER_ID, READ_FLAG, REMARK)" +
                 " VALUES(" + CSTDBaseDAO.LeadingSQLParameter + "processId, " +
                 "CURRENT_TIMESTAMP, (SELECT module_id FROM TB_M_FUNCTION a WHERE a.FUNCTION_ID = '" + functionId + "'), " +
@@ -257,13 +247,6 @@ namespace Common.STD.Util
         {
             String msgType = msgId.Substring(msgId.Length - 1);
 
-            //String insertQuery = "insert into tb_r_log_d(process_id, seq_no, MESSAGE_ID, MESSAGE_TYPE, ERROR_LOC, ERROR_MESSAGE, error_dt)" +
-            //    " values(" + CSTDBaseDAO.LeadingSQLParameter + "processId, (select isnull(count(1),0)+1 from tb_r_log_d a where a.process_id = " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "processId), " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "msgId, " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "msgType, " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "logLocation, " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "message, CURRENT_TIMESTAMP)";
             String insertQuery = "insert into tb_r_log_d(process_id, seq_no, MSG_ID, MSG_TYPE, LOC, MSG_TEXT, err_dt)" +
                 " values(" + CSTDBaseDAO.LeadingSQLParameter + "processId, (select isnull(count(1),0)+1 from tb_r_log_d a where a.process_id = " +
                 CSTDBaseDAO.LeadingSQLParameter + "processId), " +
@@ -290,13 +273,6 @@ namespace Common.STD.Util
         {
             String msgType = msgId.Substring(msgId.Length - 1);
 
-            //String insertQuery = "insert into tb_r_log_d(process_id, seq_no, MESSAGE_ID, MESSAGE_TYPE, ERROR_LOC, ERROR_MESSAGE, error_dt)" +
-            //    " values(" + CSTDBaseDAO.LeadingSQLParameter + "processId, (select isnull(count(1),0)+1 from tb_r_log_d a where a.process_id = " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "processId), " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "msgId, " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "msgType, " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "logLocation, " +
-            //    CSTDBaseDAO.LeadingSQLParameter + "message, CURRENT_TIMESTAMP)";
             String insertQuery = "insert into tb_r_log_d(process_id, seq_no, MSG_ID, MSG_TYPE, LOC, USER_ID, MSG_TEXT, err_dt)" +
                 " values(" + CSTDBaseDAO.LeadingSQLParameter + "processId, (select isnull(count(1),0)+1 from tb_r_log_d a where a.process_id = " +
                 CSTDBaseDAO.LeadingSQLParameter + "processId), " +
@@ -479,7 +455,6 @@ namespace Common.STD.Util
                     conStateOpen = true;
                 }
                 CreateLogHeader(con, null, processId, functionId, userId);
-                //CreateLogDetail(con, processId, "MVPRSTD001I", new String[] { batchName }, logLocation);
 
             }
             catch (Exception e)
@@ -546,20 +521,7 @@ namespace Common.STD.Util
 
                 switch (processStatus)
                 {
-                    /*--edit riani (20230802)
-                    case "0":
-                        msgId = "MCEDSTD008I";
-                        break;
-                    case "1":
-                        msgId = "MCEDSTD009I";
-                        break;
-                    case "2":
-                        msgId = "MCEDSTD009I";
-                        break;
-                    case "3":
-                        msgId = "MCEDSTD009I";
-                        break;
-                    */
+                   
                     case "0":
                         msgId = "MNSPSTD039I";
                         break;
@@ -582,7 +544,9 @@ namespace Common.STD.Util
                 UpdateLogHeader(con, null, processId, processStatus, remarks);
             }
             catch (Exception e)
-            { }
+            { 
+            
+            }
             finally
             {
                 if (conStateOpen)
@@ -664,8 +628,6 @@ namespace Common.STD.Util
                     case "2":
                         msgId = "MCEDSTD009I";
                         break;
-                        //case "3": msgId = "MNFS00038I";
-                        //    break;
                 }
 
                 CreateLogDetail(con, processId, msgId, new String[] { batchName }, "End Process");

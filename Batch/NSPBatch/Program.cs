@@ -21,7 +21,7 @@ namespace NSPBatch
             {
                 if (args.Length == 0)
                 {
-                    string param = "NCS$NCS_FILE$data$8r99$";
+                    string param = "NCS$NCS_FILE$data$8r99$";                    
                     Console.WriteLine(param.Split('$').Length);
                 }
 
@@ -108,11 +108,11 @@ namespace NSPBatch
             return (a != null && a.Length > i) ? a[i] : "";
         }
 
-        private static void Avait(string m)
+        private static void Avait(string m, int delayMillisecond=15000)
         {
             Console.Write(m);
 
-            var timer = new Timer(Ano, null, 15000, Timeout.Infinite);
+            var timer = new Timer(Ano, null, delayMillisecond, Timeout.Infinite);
             while (!Console.KeyAvailable)
             {
                 Console.Write(' ');
