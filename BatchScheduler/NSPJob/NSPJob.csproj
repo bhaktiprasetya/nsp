@@ -90,6 +90,31 @@
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\UpdateOrInsertPartMaster.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\TransferPostingToIFAST\GetMInterface.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\GetStock.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\UpdateFailedFlag.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\UpdateFlag.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\InsertStock.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\GetTransferPosting.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\ValidationProcess.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Temp\TP\" />
   </ItemGroup>
 
 </Project>
