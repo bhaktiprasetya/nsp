@@ -426,9 +426,6 @@ namespace Common.STD.Util
                 CreateLogHeader(con, null, processId, functionId, userId);
                 //CreateLogDetail(con, processId, "MVPRSTD001I", new String[] { batchName }, logLocation);
             }
-            catch (Exception e)
-            {
-            }
             finally
             {
                 if (conStateOpen)
@@ -456,9 +453,6 @@ namespace Common.STD.Util
                 }
                 CreateLogHeader(con, null, processId, functionId, userId);
 
-            }
-            catch (Exception e)
-            {
             }
             finally
             {
@@ -491,9 +485,6 @@ namespace Common.STD.Util
                 processId = GetProcessId(con);
                 CreateLogDetail(con, processId, "MNFS00035I", new String[] { batchName }, logLocation);
 
-            }
-            catch (Exception e)
-            {
             }
             finally
             {
@@ -543,10 +534,6 @@ namespace Common.STD.Util
 
                 UpdateLogHeader(con, null, processId, processStatus, remarks);
             }
-            catch (Exception e)
-            { 
-            
-            }
             finally
             {
                 if (conStateOpen)
@@ -593,8 +580,6 @@ namespace Common.STD.Util
 
                 UpdateLogHeader(con, null, processId, processStatus, remarks);
             }
-            catch (Exception e)
-            { }
             finally
             {
                 if (conStateOpen)
@@ -633,8 +618,6 @@ namespace Common.STD.Util
                 CreateLogDetail(con, processId, msgId, new String[] { batchName }, "End Process");
                 UpdateLogHeader(con, null, processId, processStatus, remarks);
             }
-            catch (Exception e)
-            { }
             finally
             {
                 if (conStateOpen)
@@ -671,7 +654,7 @@ namespace Common.STD.Util
             }
             catch (SqlException e)
             {
-                throw e;
+                throw;
             }
             finally
             {
@@ -702,7 +685,7 @@ namespace Common.STD.Util
                 CreateLogDetail(con, processId, messageId, new String[] { }, logLocation);
 
             }
-            catch (Exception e)
+            catch
             {
                 processId = "";
             }
@@ -735,7 +718,7 @@ namespace Common.STD.Util
                 CreateLogDetail(con, processId, messageId, messageParam, logLocation);
 
             }
-            catch (Exception e)
+            catch 
             {
                 processId = "";
             }
@@ -762,9 +745,6 @@ namespace Common.STD.Util
                         conStateOpen = true;
                     }
                     CreateLogDetailCustomMessage(con, null, processId, msgId, messageParameters, logLocation);
-                }
-                catch (Exception e)
-                {
                 }
                 finally
                 {

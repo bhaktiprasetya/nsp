@@ -75,7 +75,7 @@ namespace NSPBatch.Common
                 try
                 {
                     value = property.GetValue(obj, null);
-                } catch (Exception e) {
+                } catch  {
                     value = "?";
                 }
                 if (i++ > 0)
