@@ -71,7 +71,13 @@ namespace NSPBatch.Common
             int i = 0;
             foreach (PropertyInfo property in properties)
             {
-                object value = property.GetValue(obj, null);
+                object value = null;
+                try
+                {
+                    value = property.GetValue(obj, null);
+                } catch  {
+                    value = "?";
+                }
                 if (i++ > 0)
                 {
                     sb.Append(", ");

@@ -144,10 +144,13 @@
     <Compile Include="Common\BatchTemplateMain.cs" />
     <Compile Include="Common\Helper.cs" />
     <Compile Include="Common\Upload\CSVUploadProcessor.cs" />
+    <Compile Include="Common\Upload\Validaterr.cs" />
+    <Compile Include="Common\Upload\Errinfo.cs" />
     <Compile Include="Common\Upload\IUploadProcessor.cs" />
     <Compile Include="Common\Upload\UploadConfigs.cs" />
     <Compile Include="Common\Upload\UploadMain.cs" />
     <Compile Include="Common\Upload\XLSXUploadProcessor.cs" />
+    <Compile Include="Common\Word.cs" />
     <Compile Include="Master\TM01DTO.cs" />
     <Compile Include="Master\TM01Main.cs" />
     <Compile Include="Master\TM02DTO.cs" />
@@ -156,6 +159,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SubManifestUpload\SubManifestUploadDTO.cs" />
     <Compile Include="SubManifestUpload\SubManifestUploadMain.cs" />
+    <Compile Include="PartMasterMaintenanceUpload\PartMasterMaintenanceUploadDTO.cs" />
+    <Compile Include="PartMasterMaintenanceUpload\PartMasterMaintenanceUploadMain.cs" />
     <Compile Include="Util\CSTDPrinterUtil.cs" />
     <Compile Include="Util\CSTDXls2Pdf.cs">
       <SubType>Code</SubType>
@@ -183,6 +188,9 @@
     </Content>
     <Content Include="Resources\SqlMapping\Master.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\SqlMapping\PartMasterMaintenanceUpload\PartMasterMaintenanceUpload.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\SqlMapping\STDCOMMONL.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

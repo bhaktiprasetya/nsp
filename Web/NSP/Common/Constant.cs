@@ -60,6 +60,7 @@ namespace NSP.Common
 
         public const string FormatDate = "yyyy-MM-dd";
         public const string FormatDateTime = "yyyy-MM-dd HH:mm:ss";
+        public const string FormatTime = "HH:mm"; 
         public const string FormatAmount = "###,##0.00";
 
         public const string MaxTimeOut = "1800";

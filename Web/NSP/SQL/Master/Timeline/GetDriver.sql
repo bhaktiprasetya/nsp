@@ -14,7 +14,10 @@ select
 from TB_R_DRIVER_DATA d
 join (select try_convert(datetime, nullif(@DFR,'')) dfr, try_convert(datetime, nullif(@DTO,'')) dto, 
       try_convert(varchar(15), @SUP) sup, try_convert(varchar(4), @RTE) rte ) x on 1=1
-where ((x.DFR IS NULL AND x.DTO is null) OR  d.RTEDATE BETWEEN x.DFR AND x.DTO)
+left join (select distinct try_convert(bigint, value) id from string_split(@IDLIST, ',') v ) v 
+   on (NULLIF(@IDLIST, '') is null or v.id = d.dd_id )
+where ((x.DFR IS NULL AND x.DTO is null) OR  d.ARRVDATETIME BETWEEN x.DFR AND x.DTO)
  AND (nullif(x.SUP,'') IS NULL OR D.LOGPTCD = x.SUP)
  AND (nullif(x.RTE,'') IS NULL OR D.RTEGRPCD = x.RTE)
+ AND (NULLIF(@IDLIST,'') IS NULL OR v.id IS NOT NULL)
 ) A 

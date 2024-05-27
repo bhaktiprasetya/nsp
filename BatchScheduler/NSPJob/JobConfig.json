@@ -69,6 +69,14 @@
     "queue": "default"
   },
   {
+    "job-name": "Interface Status GR from Surrounding to NSP",
+    "job-type": "NSPJob.Job.InterfaceStatusGRFromSurroundingToNSPJob, NSPJob",
+    "cron-expression": "0 0 0 31 2 0",
+    "timezone": "SE Asia Standard Time",
+    "queue": "default"
+  }
+  },
+  {
     "job-name": "Transfer Posting To IFAST",
     "job-type": "NSPJob.Job.TransferPostingToIFASTJob, NSPJob",
     "cron-expression": "0 0 0 31 2 0",

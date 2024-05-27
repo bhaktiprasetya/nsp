@@ -17,7 +17,7 @@ JOIN (
     , @@DFR DFR
     , @@DTO DTO
     ) P ON 1=1
-where ((p.dfr IS NULL AND p.dto IS NULL) OR  d.RTEDATE BETWEEN p.dfr AND p.dto)
+where ((p.dfr IS NULL AND p.dto IS NULL) OR  d.ARRVDATETIME BETWEEN p.dfr AND p.dto)
  AND (P.SUPP IS NULL OR D.LOGPTCD = P.SUPP)
  AND (P.RTE IS NULL OR D.RTEGRPCD = P.RTE)
 select
@@ -33,6 +33,7 @@ select
 , d.ARRVDATETIME
 , d.DPTDATETIME
 , d.LOGPARTNERCD
+, CONVERT(VARCHAR(12), d.DD_ID) PK
 from TB_R_DRIVER_DATA d
 JOIN (
    SELECT      
@@ -41,7 +42,7 @@ JOIN (
     , @@DFR DFR
     , @@DTO DTO
     ) P ON 1=1
-where ((p.dfr IS NULL AND p.dto IS NULL) OR  d.RTEDATE BETWEEN p.dfr AND p.dto)
+where ((p.dfr IS NULL AND p.dto IS NULL) OR  d.ARRVDATETIME BETWEEN p.dfr AND p.dto)
  AND (P.SUPP IS NULL OR D.LOGPTCD = P.SUPP)
  AND (P.RTE IS NULL OR D.RTEGRPCD = P.RTE)
   ORDER BY d.rtedate

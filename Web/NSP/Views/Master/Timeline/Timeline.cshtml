@@ -5,11 +5,13 @@
 @using NSP.Controllers;
 @using NSP.Models.Common;
 @using NSP.Controllers.Master;
+@using NSP.Common;
+@using NSP.Commons.Helpers;
 
 @section HeadScript {
 
     <style type="text/css">
-
+       
         input[type=radio] {
             transform: scale(1.3);
         }
@@ -19,7 +21,9 @@
         }
 
         .gro {
+            display: table-cell;
             word-wrap: break-word;
+            overflow: hidden;
         }
 
         .gco {
@@ -28,43 +32,40 @@
             border-top: 0px;
         }
 
+        .gco-cb {
+            width: 20px;
+        }
+
         .gcoTL {
-            width: 8em;
+            width: 150px;
         }
 
         .gcORTE {
-            width: 10em;
+            width: 150px;
         }
 
         .gcoRIT {
-            width: 10em;
+            width: 50px;
         }
 
         .gcoDT {
-            width: 9em;
+            width: 120px;
         }
 
         .gcoDTM {
-            width: 10em;
+            width: 120px;
         }
 
         .gcoDOCK {
-            width: 8em;
+            width: 120px;
         }
 
         .gcoSUPP {
-            width: 8em;
+            width: 120px;
         }
 
         .gcoSEQ {
             width: 5em;
-        }
-
-        label.mandat::after {
-            content: " *";
-            color: red;
-            font-size: larger;
-            font-weight: bolder;
         }
     </style>
 }
@@ -92,72 +93,52 @@
     }
 
     function doDownload() {
-        console.log('Download');
-        var download_parameter = {};
-        if ($(".grid-checkbox-body:checked").length == 0) {
-            $.download.doDownload({
-                downloadUrl: '@Html.Toyota().Page.GetActionUrl(TimelineController._Download, "", null)'
-                , searchFormId: 'searchForm'
-                , gridId: 'tblDetail'
-                , dataName: ''
-                , headers: { "__RequestVerificationToken": doGetToken() }
-            });
-        } else {
-            var downloadKeys = [];
-            var params = '';
-            $(".grid-checkbox-body").each(function (i, obj) {
-                if (obj.id != null && obj.id.length > 0 && obj.checked) {
-                    var downloadKey = {};
-                    var data = $(obj).data();
-                    for (var key in data) {
-                        downloadKey[key] = data[key];
-
-                    }
-                    downloadKeys.push(downloadKey);
-                }
-            });
-            download_parameter['Param'] = params;
-            download_parameter['DATA_TYPE'] = $('input[type=radio][name=DATA_TYPE]:checked').val();
-            $.disable_enable_button.disable();
-
-            $.download.doDownload('@Html.Toyota().Page.GetActionUrl(TimelineController._DownloadCheck, "", null)',
-                {
-                    data: download_parameter,
-                    httpMethod: "POST",
-                    successCallback: function (status) {
-                        $.disable_enable_button.enable();
-
-                    },
-                    failCallback: function (status) {
-                        $.disable_enable_button.enable();
-                        $("#messageContainer").empty();
-                        $("#messageContainer").html(status);
-                    }
-                });
-
-            $.disable_enable_button.enable();
+        let data_type = $('input[type=radio][name=DATA_TYPE]:checked').val();
+        let gmap = { '0': '2', '1': '1' };
+        let grid_id = 'grid0'.concat(gmap[data_type] ?? "1");
+        var leParam = {};
+        let msgs = [];
+        $('#searchForm input.mandatory').each((i, e, a) => {
+            if (e.value) { }
+            else {
+                msgs.push("MNSPSTD010E:".concat(e.getAttribute('aria-label'), " should not be empty"))
+            }
+        });
+        if (msgs.length > 0) {
+            $.messagepanel.show(msgs);
+            return
         }
+        $('#searchForm input[type=text]').each(function (i, e, a) { console.log(i, e.getAttribute("data-name"), e.value) });
+        let pk= '';
+        let ids = [];
+        $('#' + grid_id + ' .grid-checkbox-body:checked').each((i, e, a) => { ids.push(e.value); });
+        if (ids.length > 0) {
+            pk = ids.sort().join(",");
+        }
+        $("#searchForm input[name=IDLIST]").val(pk);
+
+        leParam['DATA_TYPE'] = data_type;
+
+        $.download.doDownload({
+            downloadUrl: '@Html.Toyota().Page.GetActionUrl(TimelineController._Download, "", null)',
+            data: leParam,
+            searchFormId: 'searchForm',
+            headers: { "__RequestVerificationToken": doGetToken() },
+        });
+
     }
 
     function doClear() {
-        console.log('clear');
+        $('#searchForm input._search[type=text]').val('');
+        $('#searchForm input._search[type=hidden]').val('');
+        $('#searchForm select._search').val('').trigger('chosen:updated');
     }
 
     function doTemplate() {
         $.download.doDownload({
             downloadUrl: '@Html.Toyota().Page.GetActionUrl(TimelineController._Template, "", null)',
             data: { data_type: $('input[type=radio][name=DATA_TYPE]:checked').val() },
-            httpMethod: "POST",
-            successCallback: function (status) {
-                $.disable_enable_button.enable();
-            },
-            failCallback: function (status) {
-                $.disable_enable_button.enable();
-                $("#messageContainer").empty();
-                $("#messageContainer").html(status);
-            }
          });
-         $.disable_enable_button.enable();
     }
 
     function doBrowse() {
@@ -209,7 +190,7 @@
             , contentType: false
             , dataType: "html"
             , processData: false
-            , Headers: { "__RequestVerificationToken": doGetToken() }
+            , headers: { "__RequestVerificationToken": doGetToken() }
             , success: function (resultMessage) {
                 $.disable_enable_button.enable();
                 $.messagepanel.showContent(resultMessage);
@@ -236,24 +217,50 @@
             }
         }
 
-    function OnComplete() {
+   function OnComplete() {
+       let datatype = document.querySelector('#searchForm input[name=DATA_TYPE]:checked')?.value;
+       let datatypemap = { '0': '1', '1': '0' };     
     }
 
     function dataTypeOnChange() {
         let datatype = document.querySelector('#searchForm input[name=DATA_TYPE]:checked')?.value;
         let datatypemap = { '0': '1', '1': '0' };
         let id = '#timeline-grid-';
+        doClear();
+
         $(id.concat(datatype)).show();
         $(id.concat(datatypemap[datatype])).hide();
     }
 
-        function doOpenLogDetail() {
-        }
+    function doCheck(data) {
+        checkedChange();
+    }
+
+    function doCheckAll(data) {
+        $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+        checkedChange();
+    }
+
+    function checkedChange() {
+        $("table.grid-table tbody .isrow").each(function (i, row) {
+            if ($(row).find(".grid-checkbox-body").prop("checked")) {
+                $('#btnDelete').removeAttr('disabled');
+            }
+        });
+    }
+    @{
+       var leConsts = Util.Constants<Constant>("FormatDate FormatDateTime", "CommonDate CommonDateTime");
+    }
+    var KV = JSON.parse(htmlDecode("@leConsts"));
+    for (var k in KV) {
+        KV[k] = KV[k].replaceAll('y', 'Y').replaceAll('d', 'D');
+    }
 
 $(() => {
     $.crud.doInitElement();
     $.crud.doInit();
     document.getElementById('rbDataType0').click();
+    $.dropdown.getSupplier($("#cmbSupplierCd"));
 });
     </script>
 

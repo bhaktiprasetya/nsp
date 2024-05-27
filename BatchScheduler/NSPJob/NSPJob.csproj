@@ -90,6 +90,18 @@
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\UpdateOrInsertPartMaster.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\CallSPGR01.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\CreateReceivingUpdateTempTable.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\GetReceivingUpdate.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\InsertReceivingUpdate.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\TransferPostingToIFAST\GetMInterface.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

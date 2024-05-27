@@ -22,7 +22,10 @@ select
 from TB_R_ORDER_ASSIGNMENT roa
 join (select try_convert(datetime, nullif(@DFR,'')) dfr, try_convert(datetime, nullif(@DTO,'')) dto, 
       try_convert(varchar(15), nullif(@SUP,'')) sup, try_convert(varchar(4), nullif(@RTE,'')) rte ) x on 1=1
+left join (select distinct try_convert(bigint, value) id from string_split(@IDLIST, ',') v ) v 
+   on (NULLIF(@IDLIST, '') is null or v.id = roa.oa_id )
 WHERE (x.SUP IS NULL OR x.SUP = roa.SUPPCD)
  AND (x.RTE IS NULL OR x.RTE = roa.RTEGRPCD)
- and ((x.DFR IS NULL AND x.DTO IS NULL) OR  roa.rtedate between x.DFR AND x.DTO)
+ and ((x.DFR IS NULL AND x.DTO IS NULL) OR  roa.UNLOADSTRDATE between x.DFR AND x.DTO)
+ AND (NULLIF(@IDLIST,'') IS NULL OR v.id IS NOT NULL)
 ) A 
