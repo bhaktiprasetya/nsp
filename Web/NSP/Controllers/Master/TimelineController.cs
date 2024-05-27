@@ -29,12 +29,11 @@ namespace NSP.Controllers.Master
         {
             Settings.Title = "Service Part Timeline Inquiry";
             bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
-            if (IsValidReferer == false)
+            if (!IsValidReferer)
             {
                 throw new RefererException();
             }
         }
-
 
         [HttpPost]
         public ActionResult Search(TimelineSearch param)

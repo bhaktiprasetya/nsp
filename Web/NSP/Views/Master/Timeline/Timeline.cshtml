@@ -5,6 +5,8 @@
 @using NSP.Controllers;
 @using NSP.Models.Common;
 @using NSP.Controllers.Master;
+@using NSP.Common;
+@using NSP.Commons.Helpers;
 
 @section HeadScript {
 
@@ -65,7 +67,6 @@
         .gcoSEQ {
             width: 5em;
         }
-
     </style>
 }
 
@@ -114,18 +115,17 @@
         if (ids.length > 0) {
             pk = ids.sort().join(",");
         }
-        $("#searchForm input[name=IDLIST]").val(pk); 
-        
-        
+        $("#searchForm input[name=IDLIST]").val(pk);
+
         leParam['DATA_TYPE'] = data_type;
 
         $.download.doDownload({
             downloadUrl: '@Html.Toyota().Page.GetActionUrl(TimelineController._Download, "", null)',
             data: leParam,
             searchFormId: 'searchForm',
-            headers: { "__RequestVerificationToken": doGetToken() },             
+            headers: { "__RequestVerificationToken": doGetToken() },
         });
-        
+
     }
 
     function doClear() {
@@ -217,14 +217,16 @@
             }
         }
 
-    function OnComplete() {
+   function OnComplete() {
+       let datatype = document.querySelector('#searchForm input[name=DATA_TYPE]:checked')?.value;
+       let datatypemap = { '0': '1', '1': '0' };     
     }
 
     function dataTypeOnChange() {
         let datatype = document.querySelector('#searchForm input[name=DATA_TYPE]:checked')?.value;
         let datatypemap = { '0': '1', '1': '0' };
         let id = '#timeline-grid-';
-        doClear(); 
+        doClear();
 
         $(id.concat(datatype)).show();
         $(id.concat(datatypemap[datatype])).hide();
@@ -245,6 +247,13 @@
                 $('#btnDelete').removeAttr('disabled');
             }
         });
+    }
+    @{
+       var leConsts = Util.Constants<Constant>("FormatDate FormatDateTime", "CommonDate CommonDateTime");
+    }
+    var KV = JSON.parse(htmlDecode("@leConsts"));
+    for (var k in KV) {
+        KV[k] = KV[k].replaceAll('y', 'Y').replaceAll('d', 'D');
     }
 
 $(() => {

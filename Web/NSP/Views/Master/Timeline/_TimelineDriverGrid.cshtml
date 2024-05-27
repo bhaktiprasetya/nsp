@@ -2,6 +2,7 @@
 @using NSP.Models.Master.Timeline
 @using NSP.Controllers;
 @using NSP.Common;
+@using u = NSP.Commons.Helpers.Util;
 
 @{
     PagingModel pg = (ViewData["Paging"] as PagingModel) ?? new PagingModel(0, 1, 10);
@@ -65,11 +66,11 @@
                                 <td class="text-center gro gcoSEQ">@item.LOGPTCD</td>
                                 <td class="text-center gro gcoSEQ">@item.PLANTCD</td>
                                 <td class="text-center gro gcoRIT">@item.RTEGRPCD</td>
-                                <td class="text-center gro gcoDT">@item.RTEDATE</td>
+                                <td class="text-center gro gcoDT"> @u.DateFmt(item.RTEDATE.Value, Constant.FormatDate)</td>
                                 <td class="text-center gro gcoSEQ">@item.RUNSEQ</td>
                                 <td class="text-center gro gcoSEQ">@item.DOCKCD</td>
-                                <td class="text-center gro gcoDTM">@item.ARRVDATETIME</td>
-                                <td class="text-center gro gcoDTM">@item.DPTDATETIME</td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.ARRVDATETIME.Value, Constant.FormatDateTime)</td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.DPTDATETIME.Value, Constant.FormatDateTime)</td>
                                 <td class="text-center gro gcoSEQ">@item.LOGPARTNERCD</td>
                                
                             </tr>
