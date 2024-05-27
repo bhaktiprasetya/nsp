@@ -150,6 +150,7 @@
     <Compile Include="Common\Upload\UploadConfigs.cs" />
     <Compile Include="Common\Upload\UploadMain.cs" />
     <Compile Include="Common\Upload\XLSXUploadProcessor.cs" />
+    <Compile Include="Common\Word.cs" />
     <Compile Include="Master\TM01DTO.cs" />
     <Compile Include="Master\TM01Main.cs" />
     <Compile Include="Master\TM02DTO.cs" />
