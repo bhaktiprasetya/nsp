@@ -1,7 +1,7 @@
 SELECT 
         CALENDAR_CD
-        ,[YEAR]
-        ,[MONTH]
+        ,"YEAR"
+        ,"MONTH"
         ,CALENDAR_COMMENT
         ,OPERATION_DT_CD_DAY1
         ,OPERATION_DT_CD_DAY2
