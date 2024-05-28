@@ -139,12 +139,12 @@ namespace NSPJob.Job
                     sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
                     sqlConnection.Open();
 
-                    sqlTransaction = sqlConnection.BeginTransaction();
+                    //sqlTransaction = sqlConnection.BeginTransaction();
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/CallSPGR01.sql"));
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Exec SP_GR01_UpdateGRStatus in NSP" }, "Exec SP_GR01_UpdateGRStatus", UserId);
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
 
-                    sqlTransaction.Commit();
+                    //sqlTransaction.Commit();
                 }
                 catch (Exception e)
                 {
