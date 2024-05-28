@@ -4,7 +4,7 @@
     <contextParameter comment="" name="NSP_DB_Host" prompt="NSP_DB_Host?" promptNeeded="false" type="id_String" value="203.0.113.184"/>
     <contextParameter comment="" name="NSP_DB_Port" prompt="NSP_DB_Port?" promptNeeded="false" type="id_String" value="1433"/>
     <contextParameter comment="" name="NSP_DB_Schema" prompt="NSP_DB_Schema?" promptNeeded="false" type="id_String" value="dbo"/>
-    <contextParameter comment="" name="NSP_DB_Database" prompt="NSP_DB_Database?" promptNeeded="false" type="id_String" value="EA021_DB_DEV"/>
+    <contextParameter comment="" name="NSP_DB_Database" prompt="NSP_DB_Database?" promptNeeded="false" type="id_String" value="EA021_DB"/>
     <contextParameter comment="" name="NSP_DB_Username" prompt="NSP_DB_Username?" promptNeeded="false" type="id_String" value="nsp_user"/>
     <contextParameter comment="" name="NSP_DB_Password" prompt="NSP_DB_Password?" promptNeeded="false" type="id_String" value="fid123!!"/>
     <contextParameter comment="" name="IPPCS_DB_Host" prompt="IPPCS_DB_Host?" promptNeeded="false" type="id_String" value="203.0.113.183"/>
@@ -89,7 +89,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:Fj8LDGOggSOG7j9bHxX0n15ez52IdaRBOdS6dGVq" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:Tac+v7a+oY12owjonvKMVP03WwD/hVqlOW1WMc54" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -124,7 +124,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:0NHZrhwIm859VM4bGC+pN4VHVlKnybBSJ6L7meIA" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:NDYnxMbi7WghCxN0XL5rAbMWVOQmEgSgF9gppaoB" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -170,7 +170,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.NSP_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.NSP_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.NSP_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:88VMdSXglK9oMOxylJaBmoOEwWTd14vLsGleAvQsyl6hxeivwtKkTotAhqdl0wC3zMn1"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:6eGS3PG6tN9jPPSSByLG5CqqWZUuXluhaZazx395jfewgA3no0ls+3b2MSTjv+7YQppt"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -193,7 +193,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.IPPCS_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.IPPCS_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.IPPCS_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Gaho2nMP9dOthKyCZCIR0UpWib2wIMPT1TlHtS6eoil5zxTgyatR5KqvIa41D+6hjapiQdo="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:W/DUS/nic9OCJA2h36bBribjIckv0SVCjeBibLY34ZR5txIm2eCh7rmlOvKcqc6lKJM9wjk="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -230,13 +230,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:bABzvkWqJmHkZcCn2iee2QapS6JDJTBMUMSRIbGP" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:uALl8f+KgsOhKQGuwsgVvyDckRw2hpzhBSAWhLOX" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT DISTINCT&#xD;&#xA;&#x9;M.SUPPLIER_CD,&#xD;&#xA;&#x9;M.SUPPLIER_PLANT,&#xD;&#xA;&#x9;M.PO_NO,&#xD;&#xA;&#x9;M.PO_DT,&#xD;&#xA;&#x9;M.SUB_MANIFEST_NO,&#xD;&#xA;&#x9;M.MANIFEST_NO,&#xD;&#xA;&#x9;M.ORDER_TYPE,&#xD;&#xA;&#x9;M.COMPANY_CD,&#xD;&#xA;&#x9;M.RCV_PLANT_CD,&#xD;&#xA;&#x9;M.DOCK_CD,&#xD;&#xA;&#x9;M.TOTAL_ITEM,&#xD;&#xA;&#x9;M.TOTAL_QTY,&#xD;&#xA;&#x9;M.DELIVERY_DT_ORI,&#xD;&#xA;&#x9;M.DELIVERY_DT_ACTUAL,&#xD;&#xA;&#x9;M.SHIPPING_DT,&#xD;&#xA;&#x9;M.SUPP_REFF_1,&#xD;&#xA;&#x9;M.SUPP_REFF_2,&#xD;&#xA;&#x9;M.SUB_ROUTE_CD,&#xD;&#xA;&#x9;M.SUB_ROUTE_SEQ,&#xD;&#xA;&#x9;M.SUB_ROUTE_DT,&#xD;&#xA;&#x9;M.FST_X_DOC_CD,&#xD;&#xA;&#x9;M.FST_X_PLANT_CD,&#xD;&#xA;&#x9;M.FST_X_SHIPPING_DOCK_CD,&#xD;&#xA;&#x9;M.FST_X_DOCK_ARRIVAL_DT,&#xD;&#xA;&#x9;M.FST_X_DOCK_DEPART_DT,&#xD;&#xA;&#x9;M.FST_X_DOCK_ROUTE_GRP_CD,&#xD;&#xA;&#x9;M.FST_X_DOCK_SEQ_NO,&#xD;&#xA;&#x9;M.FST_X_ROUTE_DT,&#xD;&#xA;&#x9;M.REMARK,&#xD;&#xA;&#x9;M.CREATED_BY,&#xD;&#xA;&#x9;M.CREATED_DT,&#xD;&#xA;&#x9;M.CHANGED_BY,&#xD;&#xA;&#x9;M.CHANGED_DT,&#xD;&#xA;&#x9;'0' AS ERROR_QTY,&#xD;&#xA;&#x9;'0' AS PROBLEM_FLAG,&#xD;&#xA;&#x9;'0' AS ICS_FLAG,&#xD;&#xA;&#x9;'0' AS CANCEL_FLAG,&#xD;&#xA;&#x9;'0' AS DROP_STATUS_FLAG,&#xD;&#xA;&#x9;M.DELIVERY_DT_ACTUAL,&#xD;&#xA;&#x9;'0' AS PAT_PL_FLAG,&#xD;&#xA;&#x9;'0' AS PAT_DP_FLAG,&#xD;&#xA;&#x9;'1' AS FTP_FLAG,&#xD;&#xA;&#x9;'Y' AS SEND_FLAG,&#xD;&#xA;&#x9;'2' AS MANIFEST_RECEIVE_FLAG&#xD;&#xA;FROM TB_R_DAILY_ORDER_MANIFEST M JOIN TB_R_DAILY_ORDER_PART P ON M.MANIFEST_NO = P.MANIFEST_NO AND M.SUB_MANIFEST_NO = P.SUB_MANIFEST_NO AND M.PO_NO = P.PO_NO&#xD;&#xA;WHERE M.STATUS = '2' AND (M.SEND_GR_COMPLETE = 'N' OR M.SEND_GR_COMPLETE IS NULL) AND M.SEND_GR_COMPLETE_DT IS NULL&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT DISTINCT&#xD;&#xA;&#x9;M.SUPPLIER_CD,&#xD;&#xA;&#x9;M.SUPPLIER_PLANT,&#xD;&#xA;&#x9;M.PO_NO,&#xD;&#xA;&#x9;M.PO_DT,&#xD;&#xA;&#x9;M.SUB_MANIFEST_NO,&#xD;&#xA;&#x9;M.MANIFEST_NO,&#xD;&#xA;&#x9;M.ORDER_TYPE,&#xD;&#xA;&#x9;M.COMPANY_CD,&#xD;&#xA;&#x9;M.RCV_PLANT_CD,&#xD;&#xA;&#x9;M.DOCK_CD,&#xD;&#xA;&#x9;M.TOTAL_ITEM,&#xD;&#xA;&#x9;M.TOTAL_QTY,&#xD;&#xA;&#x9;M.DELIVERY_DT_ORI,&#xD;&#xA;&#x9;M.DELIVERY_DT_ACTUAL,&#xD;&#xA;&#x9;M.SHIPPING_DT,&#xD;&#xA;&#x9;M.SUPP_REFF_1,&#xD;&#xA;&#x9;M.SUPP_REFF_2,&#xD;&#xA;&#x9;M.SUB_ROUTE_CD,&#xD;&#xA;&#x9;M.SUB_ROUTE_SEQ,&#xD;&#xA;&#x9;M.SUB_ROUTE_DT,&#xD;&#xA;&#x9;M.FST_X_DOC_CD,&#xD;&#xA;&#x9;M.FST_X_PLANT_CD,&#xD;&#xA;&#x9;M.FST_X_SHIPPING_DOCK_CD,&#xD;&#xA;&#x9;M.FST_X_DOCK_ARRIVAL_DT,&#xD;&#xA;&#x9;M.FST_X_DOCK_DEPART_DT,&#xD;&#xA;&#x9;M.FST_X_DOCK_ROUTE_GRP_CD,&#xD;&#xA;&#x9;M.FST_X_DOCK_SEQ_NO,&#xD;&#xA;&#x9;M.FST_X_ROUTE_DT,&#xD;&#xA;&#x9;M.REMARK AS REMARKS,&#xD;&#xA;&#x9;M.CREATED_BY,&#xD;&#xA;&#x9;M.CREATED_DT,&#xD;&#xA;&#x9;M.CHANGED_BY,&#xD;&#xA;&#x9;M.CHANGED_DT,&#xD;&#xA;&#x9;'0' AS ERROR_QTY,&#xD;&#xA;&#x9;'0' AS PROBLEM_FLAG,&#xD;&#xA;&#x9;'0' AS ICS_FLAG,&#xD;&#xA;&#x9;'0' AS CANCEL_FLAG,&#xD;&#xA;&#x9;'0' AS DROP_STATUS_FLAG,&#xD;&#xA;&#x9;'0' AS PAT_PL_FLAG,&#xD;&#xA;&#x9;'0' AS PAT_DP_FLAG,&#xD;&#xA;&#x9;'1' AS FTP_FLAG,&#xD;&#xA;&#x9;'Y' AS SEND_FLAG,&#xD;&#xA;&#x9;'2' AS MANIFEST_RECEIVE_FLAG&#xD;&#xA;FROM TB_R_DAILY_ORDER_MANIFEST M JOIN TB_R_DAILY_ORDER_PART P ON M.MANIFEST_NO = P.MANIFEST_NO AND M.SUB_MANIFEST_NO = P.SUB_MANIFEST_NO AND M.PO_NO = P.PO_NO&#xD;&#xA;WHERE M.STATUS = '2' AND (M.SEND_GR_COMPLETE = 'N' OR M.SEND_GR_COMPLETE IS NULL) AND M.SEND_GR_COMPLETE_DT IS NULL&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -302,7 +302,7 @@
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="FST_X_ROUTE_DT"/>
       <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="REMARK"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="REMARKS"/>
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_BY"/>
       <elementValue elementRef="TRIM" value="false"/>
@@ -322,8 +322,6 @@
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="DROP_STATUS_FLAG"/>
       <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="DELIVERY_DT_ACTUAL1"/>
-      <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PAT_PL_FLAG"/>
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PAT_DP_FLAG"/>
@@ -340,33 +338,33 @@
     <metadata connector="FLOW" name="tDBInput_1">
       <column comment="" key="false" length="4" name="SUPPLIER_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="SUPPLIER_PLANT" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="20" name="PO_NO" nullable="false" originalDbColumnName="ORDER_NO" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="23" name="PO_DT" nullable="false" originalDbColumnName="ORDER_RELEASE_DT" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="20" name="SUB_MANIFEST_NO" nullable="false" originalDbColumnName="MANIFEST_NO" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="16" name="MANIFEST_NO" nullable="false" originalDbColumnName="REFF_NO" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="PO_NO" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="23" name="PO_DT" nullable="false" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="SUB_MANIFEST_NO" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="16" name="MANIFEST_NO" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="ORDER_TYPE" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="4" name="COMPANY_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="RCV_PLANT_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="2" name="DOCK_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" defaultValue="" key="false" length="18" name="TOTAL_ITEM" nullable="false" pattern="" precision="0" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
       <column comment="" defaultValue="" key="false" length="18" name="TOTAL_QTY" nullable="false" pattern="" precision="0" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="23" name="DELIVERY_DT_ORI" nullable="true" originalDbColumnName="ARRIVAL_PLAN_DT" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="23" name="DELIVERY_DT_ACTUAL" nullable="true" originalDbColumnName="ARRIVAL_ACTUAL_DT" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="23" name="DELIVERY_DT_ORI" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="23" name="DELIVERY_DT_ACTUAL" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="SHIPPING_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="25" name="SUPP_REFF_1" nullable="true" originalDbColumnName="SUPP_REFF_NO_1" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="25" name="SUPP_REFF_2" nullable="true" originalDbColumnName="SUPP_REFF_NO_2" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="25" name="SUPP_REFF_1" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="25" name="SUPP_REFF_2" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="SUB_ROUTE_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="2" name="SUB_ROUTE_SEQ" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="SUB_ROUTE_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="15" name="FST_X_DOC_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="FST_X_PLANT_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="10" name="FST_X_SHIPPING_DOCK_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="10" name="FST_X_SHIPPING_DOCK_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="FST_X_DOCK_ARRIVAL_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="FST_X_DOCK_DEPART_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="FST_X_DOCK_ROUTE_GRP_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="2" name="FST_X_DOCK_SEQ_NO" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="FST_X_ROUTE_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="20" name="REMARK" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="REMARKS" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="20" name="CREATED_BY" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="CREATED_DT" nullable="false" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="20" name="CHANGED_BY" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -376,7 +374,6 @@
       <column comment="" key="false" length="1" name="ICS_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="CANCEL_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="DROP_STATUS_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="23" name="DELIVERY_DT_ACTUAL1" nullable="true" originalDbColumnName="DELIVERY_DT_ACTUAL" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="PAT_PL_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="PAT_DP_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="FTP_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -395,7 +392,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:06lHqwbUBh5jbamyNOW+UvwL+WUMjVbnSt/eXXpM" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:GFvEHAIZpl6E7+Cryl7SQCB8PqLRtDNQYS5X5M57" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_DAILY_ORDER_MANIFEST&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -559,7 +556,7 @@
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="REMARK"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="REMARKS"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
@@ -605,11 +602,6 @@
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="DROP_STATUS_FLAG"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="DELIVERY_DT_ACTUAL1"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
@@ -670,13 +662,13 @@
       <column comment="" key="false" length="23" name="SUB_ROUTE_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="15" name="FST_X_DOC_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="FST_X_PLANT_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="10" name="FST_X_SHIPPING_DOCK_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="10" name="FST_X_SHIPPING_DOCK_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="FST_X_DOCK_ARRIVAL_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="FST_X_DOCK_DEPART_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="FST_X_DOCK_ROUTE_GRP_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="2" name="FST_X_DOCK_SEQ_NO" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="FST_X_ROUTE_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="20" name="REMARK" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="REMARKS" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="20" name="CREATED_BY" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="CREATED_DT" nullable="false" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="20" name="CHANGED_BY" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -686,7 +678,6 @@
       <column comment="" key="false" length="1" name="ICS_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="CANCEL_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="DROP_STATUS_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="23" name="DELIVERY_DT_ACTUAL1" nullable="true" originalDbColumnName="DELIVERY_DT_ACTUAL" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="PAT_PL_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="PAT_DP_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="FTP_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -716,13 +707,13 @@
       <column comment="" key="false" length="23" name="SUB_ROUTE_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="15" name="FST_X_DOC_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="FST_X_PLANT_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="10" name="FST_X_SHIPPING_DOCK_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="10" name="FST_X_SHIPPING_DOCK_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="FST_X_DOCK_ARRIVAL_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="FST_X_DOCK_DEPART_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="FST_X_DOCK_ROUTE_GRP_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="2" name="FST_X_DOCK_SEQ_NO" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="FST_X_ROUTE_DT" nullable="true" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="20" name="REMARK" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="REMARKS" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="20" name="CREATED_BY" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="23" name="CREATED_DT" nullable="false" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="20" name="CHANGED_BY" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -732,7 +723,6 @@
       <column comment="" key="false" length="1" name="ICS_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="CANCEL_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="DROP_STATUS_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="23" name="DELIVERY_DT_ACTUAL1" nullable="true" originalDbColumnName="DELIVERY_DT_ACTUAL" pattern="" precision="3" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="PAT_PL_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="PAT_DP_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="FTP_FLAG" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -777,7 +767,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:wa+WsDdy3GEsYEN9ZphFwnZiBCmWAOD3yN/fcC23" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:l3wwiiFrUSrX9uuwGD/7p9aNZHgnaHImGweL0YzM" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -897,7 +887,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Q0saNqsTJLdfgm0Ba68ikDpKWyvB+2tVMyeT/maR" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:YkxBqGddbpcDAc+gKcJabIk2cuBfd+QL27lVdNEN" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_DAILY_ORDER_PART&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -1150,7 +1140,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:jAJtLWTheOaoYp/VuIScZSa1DDwoR/zQ7Pig3URi" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:YKTHUG5oN2mW4MReYQ/e8NY087fqoqqqqLnOuevy" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
