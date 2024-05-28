@@ -24,6 +24,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Sql\InterfaceCalendarFromSurrToNSPJob\CreateMasterCalendarTempTable.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceCalendarFromSurrToNSPJob\GetMasterCalendarSurr.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceCalendarFromSurrToNSPJob\InsertCalendar.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\GetASN.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>	
