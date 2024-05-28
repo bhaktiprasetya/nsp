@@ -41,7 +41,7 @@ namespace NSP.Models.Master.Timeline
         [DisplayName("DOrdDate")]
         public DateTime DORDDATE { get; set; }
         [DisplayName("OrdDate")]
-        public string ORDDATE { get; set; }
+        public DateTime ORDDATE { get; set; }
         [DisplayName("OrdSeq")]
         public string ORDSEQ { get; set; }
         [DisplayName("Plane")]

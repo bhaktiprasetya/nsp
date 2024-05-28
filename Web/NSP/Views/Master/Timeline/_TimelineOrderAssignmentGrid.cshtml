@@ -2,7 +2,7 @@
 @using NSP.Models.Master.Timeline
 @using NSP.Controllers;
 @using NSP.Common; 
-
+@using u = NSP.Commons.Helpers.Util;
 @{
     PagingModel pg = (ViewData["Paging"] as PagingModel) ?? new PagingModel(0, 1, 10);
     List<TimelineOrderAssignment> DataGrid = ViewData["Grid"] as List<TimelineOrderAssignment> ?? new List<TimelineOrderAssignment>();
@@ -58,19 +58,19 @@
                                 <td class="text-center gro gcoSEQ">@item.TL_TYPE</td>
                                 <td class="text-center gro gcoRIT">@item.RTEGRPCD</td>
                                 <td class="text-center gro gcoRIT">@item.RUNSEQ</td>
-                                <td class="text-center gro gcoDT">@item.RTEDATE</td>
+                                <td class="text-center gro gcoDT">@u.DateFmt(item.RTEDATE, Constant.FormatDate)</td>
                                 <td class="text-center gro gcoSEQ">@item.RCVCOMPDOCKCD</td>
                                 <td class="text-center gro gcoSEQ">@item.SUPPCD</td>
                                 <td class="text-center gro gcoSEQ">@item.SUPPPLANTCD</td>
                                 <td class="text-center gro gcoSEQ">@item.SUPPDOCKCD</td>
-                                <td class="text-center gro gcoDTM">@item.DHNDSTRTIME2</td>
-                                <td class="text-center gro gcoDTM">@item.DHNDENDTIME2</td>
-                                <td class="text-center gro gcoDTM">@item.UNLOADSTRDATE</td>
-                                <td class="text-center gro gcoDTM">@item.UNLOADSTRTIME</td>
-                                <td class="text-center gro gcoDTM">@item.UNLOADENDDATE</td>
-                                <td class="text-center gro gcoDTM">@item.UNLOADENDTIME</td>
-                                <td class="text-center gro gcoDTM">@item.DORDDATE</td>
-                                <td class="text-center gro gcoDTM">@item.ORDDATE</td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.DHNDSTRTIME2, Constant.FormatDateTime)</td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.DHNDENDTIME2, Constant.FormatDateTime) </td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.UNLOADSTRDATE, Constant.FormatDate)</td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.UNLOADSTRTIME, Constant.FormatTime)</td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.UNLOADENDDATE, Constant.FormatDate)</td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.UNLOADENDTIME, Constant.FormatTime) </td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.DORDDATE, Constant.FormatDateTime)</td>
+                                <td class="text-center gro gcoDTM">@u.DateFmt(item.ORDDATE, Constant.FormatDate) </td>
                                 <td class="text-center gro gcoSEQ">@item.ORDSEQ</td>
                                 <td class="text-center gro gcoSEQ">@item.PLANE</td>
                             </tr>
