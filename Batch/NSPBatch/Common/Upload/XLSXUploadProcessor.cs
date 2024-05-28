@@ -33,7 +33,7 @@ namespace NSPBatch.Common.Upload
         private List<Errinfo> errs;
         private string ConfigName; 
         private UploadConfigH config;
-        private String ErrorMessage;
+        private string ErrorMessage;
 
         private string RowColCell(int row, int col)
         {
@@ -49,7 +49,7 @@ namespace NSPBatch.Common.Upload
             this.processId = processId;
         }
 
-        public XlsxUploadProcessor(String configName, string processId, string userId)
+        public XlsxUploadProcessor(string configName, string processId, string userId)
         {
             this.config = UploadConfigs.GetDbUploadConfig(configName);
             this.ConfigName = configName;
@@ -150,12 +150,12 @@ namespace NSPBatch.Common.Upload
                     if (e.err == 0)
                     {
                         CSTDDBLogUtil.CreateLogDetail(kon, null, processId, eko,
-                        new String[] { e.msg }, "Basic Validation", userId);
+                        new string[] { e.msg }, "Basic Validation", userId);
                     }
                     else
                     {
                         CSTDDBLogUtil.CreateLogDetail(kon, null, processId, eko,
-                        new String[] {  nvl(k?.ColumnDesc, k?.ColumnNm), RowColCell(e.row, e.col),
+                        new string[] {  nvl(k?.ColumnDesc, k?.ColumnNm), RowColCell(e.row, e.col),
                            e.msg
                         }, "Basic Validation", userId);
                     }
@@ -237,13 +237,13 @@ namespace NSPBatch.Common.Upload
                             if (columnType.Equals("date"))
                             {
                                 DateTime d;
-                                bool validDate = DateTime.TryParseExact(Data, String.IsNullOrEmpty(column.DataFormat) ? DefDateFormat : column.DataFormat,
+                                bool validDate = DateTime.TryParseExact(Data, string.IsNullOrEmpty(column.DataFormat) ? DefDateFormat : column.DataFormat,
                                     CultureInfo.InvariantCulture,
                                     DateTimeStyles.None, out d);
 
                                 if (validDate)
                                 {
-                                    Data = d.ToString(String.IsNullOrEmpty(column.DataFormat)
+                                    Data = d.ToString(string.IsNullOrEmpty(column.DataFormat)
                                         ? DefDateFormat
                                         : column.DataFormat);
                                 }
@@ -256,7 +256,7 @@ namespace NSPBatch.Common.Upload
                             }
                             else if (columnType.Equals("number"))
                             {
-                                if (String.IsNullOrEmpty(column.DataFormat))
+                                if (string.IsNullOrEmpty(column.DataFormat))
                                 {
                                     Decimal d;
                                     Boolean validNumber = Decimal.TryParse(Data, out d);
@@ -302,7 +302,7 @@ namespace NSPBatch.Common.Upload
                         }
                         else
                         {
-                            Data = String.Empty;
+                            Data = string.Empty;
                             if ((validate & 1) == 1 && column.DataMandatory.Equals("Y", StringComparison.InvariantCultureIgnoreCase))
                             {
                                 errorInRow = true;
@@ -349,7 +349,7 @@ namespace NSPBatch.Common.Upload
 
         }
 
-        private String getCellValue(ICell cell, string format)
+        private string getCellValue(ICell cell, string format)
         {
             string v = "";
             var t = (cell.CellType == CellType.Formula) ? cell.CachedFormulaResultType : cell.CellType;
@@ -364,7 +364,7 @@ namespace NSPBatch.Common.Upload
                 case CellType.Numeric:
                     if (HSSFDateUtil.IsCellDateFormatted(cell))
                     {
-                        v = cell.DateCellValue.ToString(String.IsNullOrEmpty(format) ? DefDateFormat : format);
+                        v = cell.DateCellValue.ToString(string.IsNullOrEmpty(format) ? DefDateFormat : format);
                     }
                     else
                     {
@@ -395,7 +395,7 @@ namespace NSPBatch.Common.Upload
         }
 
         //9999999.99
-        private string GetRegexForNumberFormat(String format)
+        private string GetRegexForNumberFormat(string format)
         {
             if (format.IndexOf('.') > -1)
             {

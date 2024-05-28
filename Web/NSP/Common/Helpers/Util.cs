@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -228,6 +230,73 @@ namespace NSP.Commons.Helpers
                                       : "")
                                   , M.ReflectedType.Name, M.Name
                                   , lin, col);
+        }
+
+        public static Dictionary<string, object> Consts<T>(string memberNames, string alias="")
+        {
+            Type type = typeof(T);
+            var result = new Dictionary<string, object>();
+            char[] splitters = new[] { ' ', ';', '|' };
+            string[] aliases = alias.Split(splitters) ?? new string[] { };
+            string[] members = memberNames.Split(splitters) ?? new string[] { };
+
+            for (int i = 0; i < members.Length; ++i)
+            {
+                string memberName = members[i];
+                string aliasName = (i < aliases.Length) ? aliases[i] : memberName;
+
+                PropertyInfo property = type.GetProperty(memberName, BindingFlags.Static | BindingFlags.Public);
+                if (property != null)
+                {
+                    result[memberName] = property.GetValue(null);
+                }
+                else
+                {
+                    FieldInfo field = type.GetField(memberName, BindingFlags.Static | BindingFlags.Public);
+                    if (field != null)
+                    {
+                        result[aliasName] = field.GetValue(null);
+                    }
+                }
+            }
+            return result;
+        }
+
+        public static string Constants<T>(string memberNames, string alias = "") {
+            var dict = Consts<T>(memberNames, alias); 
+
+            var jsonItems = dict.Select(kvp =>
+            {
+                string key = kvp.Key;
+                string value;
+
+                if (kvp.Value is string)
+                {
+                    value = $"\"{kvp.Value}\"";
+                }
+                else if (kvp.Value is DateTime dateTime)
+                {
+                    value = $"\"{dateTime:yyyy-MM-ddTHH:mm:ss}\"";
+                }
+                else
+                {
+                    value = kvp.Value.ToString();
+                }
+
+                return $"\"{key}\": {value}";
+            });
+
+            string json = "{" + string.Join(", ", jsonItems) + "}";
+            return json;
+        }
+
+        public static string DateFmt(this DateTime dt, string fmt="yyyy-MM-ddTHH:mm:ss")
+        {
+            if (dt != null)
+            {
+                return dt.ToString(fmt);
+            }
+            return "";
         }
 
     }

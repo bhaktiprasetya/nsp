@@ -74,6 +74,27 @@
     "cron-expression": "0 0 0 31 2 0",
     "timezone": "SE Asia Standard Time",
     "queue": "default"
+  },
+  {
+    "job-name": "Interface Master Calendar from Surrounding to NSP",
+    "job-type": "NSPJob.Job.InterfaceCalendarFromSurrToNSPJob, NSPJob",
+    "cron-expression": "0 0 0 31 2 0",
+    "timezone": "SE Asia Standard Time",
+    "queue": "default"
+  },
+  {
+    "job-name": "Transfer Posting To IFAST",
+    "job-type": "NSPJob.Job.TransferPostingToIFASTJob, NSPJob",
+    "cron-expression": "0 0 0 31 2 0",
+    "timezone": "SE Asia Standard Time",
+    "queue": "default"
+  },
+  {
+    "job-name": "Interface Forecast from Surrounding to NSP",
+    "job-type": "NSPJob.Job.InterfaceForecastFromSurroundingToNSPJob, NSPJob",
+    "cron-expression": "0 0 0 31 2 0",
+    "timezone": "SE Asia Standard Time",
+    "queue": "default"
   }
 
 ]

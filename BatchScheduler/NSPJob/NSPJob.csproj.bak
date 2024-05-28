@@ -26,13 +26,32 @@
   <ItemGroup>
     <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\GetASN.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
+    </None>	
     <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\InsertDVP.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>	
+    <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\UpdateASN.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\InterfaceGRFromNSPToADM\GetLengthValidation.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+	<None Update="Sql\InterfaceMasterSupplierFromSurroundingToNSPJob\CreateMasterSupplierTempTable.sql">
+		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+	<None Update="Sql\InterfaceMasterSupplierFromSurroundingToNSPJob\GetMasterSupplierControl.sql">
+		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+	<None Update="Sql\InterfaceMasterSupplierFromSurroundingToNSPJob\UpdateOrInsertMasterSupplier.sql">
+		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+    <None Update="Sql\InterfaceGRFromNSPToADM\UpdateFlagDOM.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>	
     <None Update="Sql\InterfaceOrderFromSurrToNSP\CreateKanbanFileTempTable.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    <None Update="Sql\InterfaceOrderFromSurrToADM\GetMasterInterface.sql">
+	</None>
+    <None Update="Sql\InterfaceGRFromNSPToADM\GetMasterInterface.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Sql\InterfaceOrderFromSurrToNSP\CreateKanbanFileTempTable.sql">
@@ -53,6 +72,12 @@
     <None Update="Sql\InterfaceOrderFromSurrToNSP\InsertPODomestic.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\InterfaceOrderPartFromNSPToADM\GetMasterInterface.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceOrderPartFromNSPToADM\UpdateFlagPRADOM.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\CreateProcurementControlTempTable.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -65,6 +90,44 @@
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\UpdateOrInsertPartMaster.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\CallSPGR01.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\CreateReceivingUpdateTempTable.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\GetReceivingUpdate.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\InsertReceivingUpdate.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+    <None Update="Sql\TransferPostingToIFAST\GetMInterface.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\GetStock.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\UpdateFailedFlag.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\UpdateFlag.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\InsertStock.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\GetTransferPosting.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\TransferPostingToIFAST\ValidationProcess.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Temp\TP\" />
   </ItemGroup>
 
 </Project>
