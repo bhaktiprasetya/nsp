@@ -104,9 +104,8 @@ namespace NSPJob.Job
                         {
                             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {i + 1} records to Table in DVP" }, "Insert ASN", UserId);
                             InsertDVP(ListDVP[i], Connection, Connection2, context, processId, i, Transaction2, Transaction);
+                            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_R_SUPPLIER_ASN in DVP" }, "Insert ASN", UserId);
                         }
-
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_R_SUPPLIER_ASN in DVP" }, "Insert ASN", UserId);
                     }
 
                     Transaction.Commit();
@@ -114,6 +113,7 @@ namespace NSPJob.Job
                 }
                 catch (Exception ex)
                 {
+                    ErrorFlag = 2;
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { ex.Message }, "Error ASN", UserId);
 
                     if (Transaction != null)
