@@ -104,7 +104,7 @@ namespace NSPJob.Job
                     }
 
                     //DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TEMP_TB_M_H0106_SUPPLIER in NSP" }, "Get Supplier Master", UserId);
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Interface Forecast from Surrounding to NSP" }, "Insert Data Forecast and Katashiki From Surrounding", UserId);//1
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Insert Data Forecast and Katashiki to NSP" }, "Insert Data Forecast and Katashiki From Surrounding", UserId);//1
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceForecastFromSurroundingToNSPJob/InsertForecastKatashikiDataToNSP.sql"));//4
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
                     sqlTransaction.Commit();

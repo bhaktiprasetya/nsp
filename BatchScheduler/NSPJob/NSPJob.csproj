@@ -33,6 +33,15 @@
     <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\UpdateASN.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+	  <None Update="Sql\InterfaceForecastFromSurroundingToNSPJob\CreateForecastKatashikiTempTable.sql">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+	  <None Update="Sql\InterfaceForecastFromSurroundingToNSPJob\GetForecastKatashikiData.sql">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+	  <None Update="Sql\InterfaceForecastFromSurroundingToNSPJob\InsertForecastKatashikiDataToNSP.sql">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
     <None Update="Sql\InterfaceGRFromNSPToADM\GetLengthValidation.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -128,5 +137,8 @@
   <ItemGroup>
     <Folder Include="Temp\TP\" />
   </ItemGroup>
+	<ItemGroup>
+		<Folder Include="Sql\InterfaceForecastFromSurroundingToNSPJob\" />
+	</ItemGroup>
 
 </Project>
