@@ -1,6 +1,6 @@
-﻿namespace NSPJob.Models.InterfacecalendarFromSurrToNSP
+﻿namespace NSPJob.Models.InterfaceCalendarFromSurrToNSP
 {
-    public class Mastercalendar
+    public class MasterCalendar
     {
         public string? YEAR { get; set; }
         public string? MONTH { get; set; }

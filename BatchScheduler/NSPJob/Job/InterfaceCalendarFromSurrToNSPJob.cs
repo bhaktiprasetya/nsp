@@ -9,7 +9,7 @@ using Dapper;
 
 namespace NSPJob.Job
 {
-    public class InterfacecalendarFromSurrToNSPJob : IRecurringJob
+    public class InterfaceCalendarFromSurrToNSPJob : IRecurringJob
     {
         private readonly IConfiguration _configuration;
         private string rscConnString;
@@ -17,7 +17,7 @@ namespace NSPJob.Job
         private string UserId = "Scheduler";
         private string FunctionId = "CM01";
         private string ModuleId = "CM";
-        private string ProcessName = "Interface Master calendar from Surrounding to NSP";
+        private string ProcessName = "Interface Master Calendar from Surrounding to NSP";
         private string JobType = "";
         int ErrorFlag = 0;
         private string ErrorMessage = "";
@@ -25,7 +25,7 @@ namespace NSPJob.Job
 
         static string Dir = AppDomain.CurrentDomain.BaseDirectory + @"\Sql\";
 
-        public InterfacecalendarFromSurrToNSPJob(IConfiguration configuration)
+        public InterfaceCalendarFromSurrToNSPJob(IConfiguration configuration)
         {
             _configuration = configuration;
             rscConnString = _configuration.GetConnectionString("NSP");
@@ -67,9 +67,9 @@ namespace NSPJob.Job
             {
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);//1
                 Log.Info(context, "Process Id : " + processId.ToString());
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Master calendar from surrounding" }, "Get Master calendar", UserId);//1
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Master Calendar from surrounding" }, "Get Master Calendar", UserId);//1
 
-                string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacecalendarFromSurrToNSPJob/GetMastercalendarSurr.sql"));
+                string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceCalendarFromSurrToNSPJob/GetMasterCalendarSurr.sql"));
                 string[] columns = "CALENDAR_CD,YEAR,MONTH,CALENDAR_COMMENT,OPERATION_DT_CD_DAY1,OPERATION_DT_CD_DAY2,OPERATION_DT_CD_DAY3,OPERATION_DT_CD_DAY4,OPERATION_DT_CD_DAY5,OPERATION_DT_CD_DAY6,OPERATION_DT_CD_DAY7,OPERATION_DT_CD_DAY8,OPERATION_DT_CD_DAY9,OPERATION_DT_CD_DAY10,OPERATION_DT_CD_DAY11,OPERATION_DT_CD_DAY12,OPERATION_DT_CD_DAY13,OPERATION_DT_CD_DAY14,OPERATION_DT_CD_DAY15,OPERATION_DT_CD_DAY16,OPERATION_DT_CD_DAY17,OPERATION_DT_CD_DAY18,OPERATION_DT_CD_DAY19,OPERATION_DT_CD_DAY20,OPERATION_DT_CD_DAY21,OPERATION_DT_CD_DAY22,OPERATION_DT_CD_DAY23,OPERATION_DT_CD_DAY24,OPERATION_DT_CD_DAY25,OPERATION_DT_CD_DAY26,OPERATION_DT_CD_DAY27,OPERATION_DT_CD_DAY28,OPERATION_DT_CD_DAY29,OPERATION_DT_CD_DAY30,OPERATION_DT_CD_DAY31,CONFIRMATION_COMPLETION_FLAG,REGISTRANT_ID,UPDATE_JOB_ID,UPDATE_OPERATOR_ID,INTF_UPDATE_DT,CREATE_DT,CREATE_BY,UPDATE_DT,UPDATE_BY)".Split(",");
                 IList<KeyValuePair<string, string>> columnMap = new List<KeyValuePair<string, string>>();
 
@@ -85,7 +85,7 @@ namespace NSPJob.Job
                 {
                     sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
                     sqlConnection.Open();
-                    string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacecalendarFromSurrToNSPJob/CreateMastercalendarTempTable.sql"));
+                    string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceCalendarFromSurrToNSPJob/CreateMasterCalendarTempTable.sql"));
 
                     SqlCommand command = new SqlCommand(sql, sqlConnection);
                     command.ExecuteNonQuery();
@@ -95,13 +95,13 @@ namespace NSPJob.Job
 
                     foreach (DataTable tbl in dts)
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get Master calendar", UserId);//3a
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get Master Calendar", UserId);//3a
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "#TEMP_H0131_CALENDAR", columnMap);
                     }
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TEMP_H0131_CALENDAR in NSP" }, "Get Master calendar", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TEMP_H0131_CALENDAR in NSP" }, "Get Master Calendar", UserId);
 
-                    sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacecalendarFromSurrToNSPJob/Insertcalendar.sql"));//4
+                    sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceCalendarFromSurrToNSPJob/InsertCalendar.sql"));//4
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
                     sqlTransaction.Commit();
                 }
