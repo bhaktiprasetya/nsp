@@ -136,5 +136,7 @@
     <Build Include="dbo\Tables\TB_T_DAILY_ORDER_MANIFEST.sql" />
     <Build Include="dbo\Tables\TB_T_H0252_PRELIMINARY_CAL.sql" />
     <Build Include="dbo\Tables\TB_M_H0131_CALENDAR.sql" />
+    <Build Include="dbo\Tables\TB_R_TRANSFER_POSTING.sql" />
+    <Build Include="dbo\Tables\TB_R_STOCK.sql" />
   </ItemGroup>
 </Project>
