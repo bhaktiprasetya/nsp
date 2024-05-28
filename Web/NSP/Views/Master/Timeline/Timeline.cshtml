@@ -129,9 +129,10 @@
     }
 
     function doClear() {
-        $('#searchForm input._search[type=text]').val('');
-        $('#searchForm input._search[type=hidden]').val('');
-        $('#searchForm select._search').val('').trigger('chosen:updated');
+        location.reload();
+        //$('#searchForm input._search[type=text]').val('');
+        //$('#searchForm input._search[type=hidden]').val('');
+        //$('#searchForm select._search').val('').trigger('chosen:updated');
     }
 
     function doTemplate() {
@@ -226,7 +227,7 @@
         let datatype = document.querySelector('#searchForm input[name=DATA_TYPE]:checked')?.value;
         let datatypemap = { '0': '1', '1': '0' };
         let id = '#timeline-grid-';
-        doClear();
+        //doClear();
 
         $(id.concat(datatype)).show();
         $(id.concat(datatypemap[datatype])).hide();
