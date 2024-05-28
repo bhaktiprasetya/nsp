@@ -1,0 +1,50 @@
+SELECT A.MAKER_CD
+           ,A.PART_NO
+           ,A.DEPOT_CD
+           ,A.DT_REQUEST_MONTH
+           ,A.ORIGINAL_POQ
+           ,A.DAILY_POQ
+           ,A.MONTHLY_FORECAST_QTY
+           ,A.DAILY_KANBAN_QTY
+           ,A.DAILY_KANBAN_UPPER_LIMIT_QTY
+           ,A.DAILY_KANBAN_LOWER_LIMIT_QTY
+           ,A.PRELIMINARY_ORD_DEPOT_CD
+           ,A.SUPPLIER_CD
+           ,A.SUPPLIER_NAME
+           ,A.PRELIMINARY_ORD_OUTPUT_CTRL_CD
+           ,A.PRELIMINARY_ORD_OUTPUT_MONTH
+           ,A.FACTORY_CD
+           ,A.PRODUCT_CD
+           ,A.SUPPLIER_PART_NO
+           ,A.BACK_NO
+           ,A.PROCUREMENT_CTRL_CD
+           ,A.DELIVERY_UNIT
+           ,A.N1_PRELIMINARY_ORD_QTY
+           ,A.N2_PRELIMINARY_ORD_QTY
+           ,A.N3_PRELIMINARY_ORD_QTY
+           ,A.N4_PRELIMINARY_ORD_QTY
+           ,A.N5_PRELIMINARY_ORD_QTY
+           ,A.N6_PRELIMINARY_ORD_QTY
+           ,A.IMPORT_CD
+           ,A.PO_CYCLE_CD
+           ,A.KANBAN_CYCLE_STD
+           ,A.STANDARD_STOCK_DAYS
+           ,A.SS_DEMAND_DAYS
+           ,A.SS_DEMAND_QTY
+           ,A.SS_LT_DAYS
+           ,A.SS_LT_QTY
+           ,A.KANBAN_UPPER_LIMIT_RATIO
+           ,A.KANBAN_LOWER_LIMIT_RATIO
+           ,A.HEIJUNKA_LEVELLING_CD
+           ,A.FIXED_KANBAN_QTY
+           ,A.DEPOT_CALENDAR_CD
+           ,A.SUPPLIER_CALENDAR_CD
+           ,A.RECEIVING_CONTAINER_BOX_CD
+           ,A.DELIVERY_LT_STD
+           ,A.PROCUREMENT_DIV_CD
+           ,A.PROCUREMENT_OPERATOR_ID
+           ,B.CAR_FAMILY_CD
+           ,'N' AS SEND_FLAG_TO_NSP
+           FROM TB_R_H0252_PRELIMINARY_CAL A
+           JOIN TB_M_H0134_KATASHIKI B
+             ON A.PART_NO  = B.PART_NO 
