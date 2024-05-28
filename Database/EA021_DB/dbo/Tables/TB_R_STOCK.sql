@@ -1,0 +1,18 @@
+﻿CREATE TABLE [dbo].[TB_R_STOCK] (
+    [TRANSACTION_DT]        DATETIME     NOT NULL,
+    [MAT_NO]                VARCHAR (8)  NOT NULL,
+    [PROD_PURPOSE_CD]       VARCHAR (5)  NOT NULL,
+    [SOURCE_TYPE]           VARCHAR (4)  NOT NULL,
+    [PLANT_CD]              VARCHAR (4)  NOT NULL,
+    [SLOC_CD]               VARCHAR (6)  NOT NULL,
+    [DTN_MAT_NO]            VARCHAR (23) NOT NULL,
+    [DTN_PROD_PURPOSE_CD]   VARCHAR (5)  NOT NULL,
+    [DTN_SOURCE_TYPE]       VARCHAR (4)  NOT NULL,
+    [DTN_PLANT_CD]          VARCHAR (4)  NOT NULL,
+    [DTN_SLOC_CD]           VARCHAR (6)  NOT NULL,
+    [DTN_BATCH_NO]          VARCHAR (10) NOT NULL,
+    [POSTING_QUANTITY]      NUMERIC (9)  NOT NULL,
+    [STATUS_SEND_TP]        VARCHAR (15) NOT NULL,
+    [FLAG_BINNING_SHIPPING] CHAR (1)     NOT NULL
+);
+
