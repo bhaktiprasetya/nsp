@@ -138,5 +138,6 @@
     <Build Include="dbo\Tables\TB_M_H0131_CALENDAR.sql" />
     <Build Include="dbo\Tables\TB_R_TRANSFER_POSTING.sql" />
     <Build Include="dbo\Tables\TB_R_STOCK.sql" />
+    <Build Include="dbo\Tables\TB_T_PART_UPLOAD.sql" />
   </ItemGroup>
 </Project>
