@@ -37,6 +37,7 @@ AND (
 	ISNULL(@DOCK_CD_SRC, '') = ''
 	OR A.DOCK_CD = @DOCK_CD_SRC
 	)
+AND b.REMAIN_QTY > 0 
 --AND (
 --	ISNULL(@COMPANY_CD, '') != ''
 --	OR A.COMPANY_CD = @COMPANY_CD

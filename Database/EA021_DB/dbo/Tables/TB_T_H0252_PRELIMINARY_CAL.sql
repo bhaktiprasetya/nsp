@@ -2,7 +2,6 @@
     [MAKER_CD]                       VARCHAR (1)  NOT NULL,
     [PART_NO]                        VARCHAR (15) NOT NULL,
     [DEPOT_CD]                       VARCHAR (2)  NOT NULL,
-    [DT_REQUEST_MONTH]               DATETIME     NOT NULL,
     [ORIGINAL_POQ]                   NUMERIC (18) NOT NULL,
     [DAILY_POQ]                      NUMERIC (18) NULL,
     [MONTHLY_FORECAST_QTY]           NUMERIC (18) NULL,
@@ -45,6 +44,10 @@
     [PROCUREMENT_DIV_CD]             VARCHAR (5)  NOT NULL,
     [PROCUREMENT_OPERATOR_ID]        VARCHAR (2)  NOT NULL,
     [CAR_FAMILY_CD]                  VARCHAR (10) NULL,
-    [SEND_FLAG_TO_IPPCS]             VARCHAR (1)  NULL
+    [SEND_FLAG_TO_IPPCS]             VARCHAR (1)  NULL,
+    [DT_REQUEST_MONTH]               VARCHAR (6)  NULL,
+    [SEND_FLAG_TO_NSP]               VARCHAR (1)  NULL
 );
+
+
 
