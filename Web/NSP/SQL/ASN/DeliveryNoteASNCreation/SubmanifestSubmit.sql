@@ -1,50 +1,73 @@
-﻿
-DECLARE 
+﻿DECLARE 
 	    @@COUNT INT
 	   ,@@MSG varchar(max)='SUCCESS'
        ,@@COUNTDUPLICATE INT
-	   
-	   
-SET @@COUNT = (SELECT count(*) from [TB_T_ASN] WHERE 
-MANIFEST_NO = @MANIFEST_NO  
-AND MANIFEST_ITEM = @MANIFEST_ITEM
-AND PO_NO = @PO_NO
- )
+       ,@@LOCK INT
+       ,@@PROCESS_ID bigint = COALESCE((SELECT MAX(PROCESS_ID) FROM TB_T_LOCK WHERE PROCESS_ID= '111'),0)+1
 
+BEGIN TRY	   
+SET @@LOCK = (SELECT COUNT(1) FROM TB_T_LOCK WHERE
+FUNCTION_ID = 'ASN03' AND PROCESSED_BY = @USERNAME)
 
-IF @@COUNT > 0 
+IF @@LOCK = 0
 BEGIN
-	--DELETE EXISITING DATA IN TB_T_ASN
-	DELETE FROM TB_T_ASN WHERE MANIFEST_NO = @MANIFEST_NO
-						 AND MANIFEST_ITEM = @MANIFEST_ITEM 
-						 AND PO_NO = @PO_NO
+
+    INSERT INTO TB_T_lOCK(PROCESS_ID, FUNCTION_ID, LOCK_REFF, PROCESSED_BY, START_TIME) VALUES (@@PROCESS_ID,'ASN03', 'SUBMIT DRAFT', @USERNAME, GETDATE() )
+
+    SET @@COUNT = (SELECT count(*) from [TB_T_ASN] WHERE 
+    MANIFEST_NO = @MANIFEST_NO  
+    AND MANIFEST_ITEM = @MANIFEST_ITEM
+    AND PO_NO = @PO_NO
+     )
+
+
+    IF @@COUNT > 0 
+    BEGIN
+	    --DELETE EXISITING DATA IN TB_T_ASN
+	    DELETE FROM TB_T_ASN WHERE MANIFEST_NO = @MANIFEST_NO
+						     AND MANIFEST_ITEM = @MANIFEST_ITEM 
+						     AND PO_NO = @PO_NO
 						 
+    END
+
+
+    INSERT INTO [dbo].[TB_T_ASN]
+               ([MANIFEST_NO]
+               ,[MANIFEST_ITEM]
+               ,[PO_NO]
+               ,[ORDER_TYPE]
+               ,[PART_NO]
+               ,[PART_NAME]
+               ,[REMAIN_QTY]
+               ,[CREATED_BY]
+               ,[CREATED_DT]
+               )
+         VALUES
+               (RTRIM(LTRIM(@MANIFEST_NO))
+               ,RTRIM(LTRIM(@MANIFEST_ITEM))
+               ,RTRIM(LTRIM(@PO_NO))
+               ,RTRIM(LTRIM(@ORDER_TYPE))
+               ,RTRIM(LTRIM(@PART_NO))
+               ,RTRIM(LTRIM(@PART_NAME))
+		       ,RTRIM(LTRIM(@REMAIN_QTY))
+               ,RTRIM(LTRIM(@USERNAME))
+               ,RTRIM(LTRIM(GETDATE()))
+               )
+
+    DELETE FROM TB_T_LOCK WHERE PROCESS_ID = @@PROCESS_ID
+    SELECT @@MSG AS RESULT
 END
 
+ELSE
+    BEGIN
+    SET @@MSG = 'FAILED'
+    SELECT @@MSG AS RESULT
+    END
+END TRY
 
-INSERT INTO [dbo].[TB_T_ASN]
-           ([MANIFEST_NO]
-           ,[MANIFEST_ITEM]
-           ,[PO_NO]
-           ,[ORDER_TYPE]
-           ,[PART_NO]
-           ,[PART_NAME]
-           ,[REMAIN_QTY]
-           ,[CREATED_BY]
-           ,[CREATED_DT]
-           )
-     VALUES
-           (RTRIM(LTRIM(@MANIFEST_NO))
-           ,RTRIM(LTRIM(@MANIFEST_ITEM))
-           ,RTRIM(LTRIM(@PO_NO))
-           ,RTRIM(LTRIM(@ORDER_TYPE))
-           ,RTRIM(LTRIM(@PART_NO))
-           ,RTRIM(LTRIM(@PART_NAME))
-		   ,RTRIM(LTRIM(@REMAIN_QTY))
-           ,RTRIM(LTRIM(@USERNAME))
-           ,RTRIM(LTRIM(GETDATE()))
-           )
+BEGIN CATCH
+    DELETE FROM TB_T_LOCK WHERE PROCESS_ID = @@PROCESS_ID
+    SELECT @@MSG AS RESULT
 
-SELECT @@MSG AS RESULT
-
+END CATCH
 
