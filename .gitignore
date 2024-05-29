@@ -10,3 +10,5 @@
 /Web/NSP/Report/Download
 /Talend/workspace/.metadata
 *.class
+/Database/EA021_DB/EA021_DB.jfm
+/Database/EA021_ODB/EA021_ODB.jfm
