@@ -54,7 +54,8 @@ namespace NSP.Controllers.Master
         public const String _Submit = _PartMasterMaintenance + "Submit";
 
         private DownloadConfig dcSetting = new DownloadConfig();
-        protected override void Startup()
+
+        private void Initialize()
         {
             Settings.Title = "Part Master Maintenance";
             bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
@@ -62,6 +63,10 @@ namespace NSP.Controllers.Master
             {
                 throw new RefererException();
             }
+        }
+        protected override void Startup()
+        {
+            Initialize();
         }
 
         public PartMasterMaintenanceController()
@@ -475,6 +480,20 @@ namespace NSP.Controllers.Master
                 return ShowErrorMessages();
 
             }
+        }
+
+        public ActionResult UploadData()
+        {
+            Initialize();
+            Settings.Title = "Part Master Maintenance/Upload";
+            return View("PartMasterMaintenanceUpload");
+        }
+
+        public ActionResult CancelUploadData()
+        {
+            Initialize();
+            Settings.Title = "Part Master Maintenance";
+            return View("PartMasterMaintenance");
         }
     }
 

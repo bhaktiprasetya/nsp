@@ -499,6 +499,8 @@
     <Content Include="Templates\Upload\Master\TM02.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\Driver.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\OrderAssignment.xlsx" />
+    <Content Include="Views\Master\PartMasterMaintenance\PartMasterMaintenanceUpload.cshtml" />
+    <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceUploadGrid.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />

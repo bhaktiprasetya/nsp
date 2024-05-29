@@ -265,16 +265,29 @@ namespace NSP.Models.Master.PartMasterMaintenance
         {
             int result;
             IDBContext db = DatabaseManager.Instance.GetContext();
-            string SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD;
-            string SUPPLIER_CD = obj.SUPPLIER_CD;
+            string GT_SUPPLIER_CD = "";
+            string GT_SUPPLIER_PLANT_CD = "";
+            string SUPPLIER_CD = "";
+            string SUPPLIER_PLANT_CD = "";
+            string SUB_SUPPLIER_CD = "";
+            string SUB_SUPPLIER_PLANT_CD = "";
 
-            if (!string.IsNullOrEmpty(obj.SUB_SUPPLIER_CD))
+            if (obj.GT_SUPPLIER_CD != null && obj.GT_SUPPLIER_CD != "")
             {
-                SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
+                GT_SUPPLIER_CD = obj.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                GT_SUPPLIER_PLANT_CD = obj.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
             }
-            if (!string.IsNullOrEmpty(obj.SUPPLIER_CD))
+
+            if (obj.SUPPLIER_CD != null && obj.SUPPLIER_CD != "")
             {
-                SUPPLIER_CD = obj.SUPPLIER_CD.Trim();
+                SUPPLIER_CD = obj.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUPPLIER_PLANT_CD = obj.SUPPLIER_CD.Substring(5).Replace("-", "");
+            }
+
+            if (obj.SUB_SUPPLIER_CD != null && obj.SUB_SUPPLIER_CD != "")
+            {
+                SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUB_SUPPLIER_PLANT_CD = obj.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
             }
             try
             {

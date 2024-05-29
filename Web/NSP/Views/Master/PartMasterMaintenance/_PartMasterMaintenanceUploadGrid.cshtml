@@ -1,0 +1,442 @@
+﻿@using NSP.Models.Common
+@using NSP.Models.Master.PartMasterMaintenance
+@using NSP.Controllers;
+
+@{
+
+    PagingModel pg = ViewData["Paging"] != null ? (PagingModel)ViewData["Paging"]
+                                                : new PagingModel(0, 1, 10);
+
+    List<PartMasterMaintenance> DataHeader = (List<PartMasterMaintenance>)ViewData["Header"] != null ? (List<PartMasterMaintenance>)ViewData["Header"] : new List<PartMasterMaintenance>();
+
+    string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "yyyy-MM-dd";
+    string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "yyyy-MM-dd";
+}
+<style>
+    #templaterow {
+        display: none;
+    }
+</style>
+
+<div class="row" style="margin-top:10px">
+    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
+        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+                   data-mobile-responsive="true">
+                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
+                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
+                        <th rowspan="2" style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col">
+                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
+                        </th>
+                        <th rowspan="2" style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Part No</th>
+                        <th rowspan="2"style="width: 180px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Part Name</th>
+                        <th rowspan="2"style="width: 40px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">COO</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">GT Supp Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Main Supp Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sub-Supp Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Re Export Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Car Family Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Valid From</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Valid To</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pack Type</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pcs/ Kanban</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Kanban No</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Loc Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Palletize Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DG Flag</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sync Date</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Maintain Sts</th>
+                        <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">IFAST</th>
+                        <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">IPPCS</th>
+                        <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">SPEX</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change By</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change Date</th>
+                        <th rowspan="2"style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Action</th>
+
+                    </tr>
+                    <tr>
+                        <th>Send Flag</th>
+                        <th>Send Date</th>
+                        <th>Send Flag</th>
+                        <th>Send Date</th>
+                        <th>Send Flag</th>
+                        <th>Send Date</th>
+                    </tr>
+                </thead>
+                <tbody class="col-3 col-sm-3">
+
+                    <tr id="hiddenrow" class="d-none"></tr>
+                    <tr id="hiddenrow" class="d-none"></tr>
+                    <tr id="hiddenrow" class="d-none"></tr>
+
+                    <tr id="templaterow" class="form-group form-group-xs">
+                        <td style="width: 20px" class="text-center grid-checkbox-col">
+                            <input type="checkbox" class="grid-checkbox grid-checkbox-body" onclick="doCheck(this)" />
+                        </td>
+                        <td style="width: 100px" id="row_col_1">
+                            <div class="input-group">
+                                <div class="input-group">
+                                    <input type="text" class="form-control  _add _edit" id="txtPartNo" data-name="PART_NO" maxlength="1" data-enabled="ADD" data-mandatory="ADD" />
+                                </div>
+                            </div>
+                        </td>
+                        <td style="width: 100px" id="row_col_2">
+                            <div class="input-group">
+                                <input type="text" class="form-control  _add _edit" id="txtPartName" data-name="PART_NAME" maxlength="50" data-enabled="ADD" data-mandatory="ADD" />
+                            </div>
+                        </td>
+                        <td style="width: 150px " id="row_col_3">
+                            <div class="input-group">
+                                <input type="text" class="form-control  _add _edit" id="txtCOO" data-name="COO" maxlength="5000" data-enabled="ADD" @*data-mandatory="ADD EDIT"*@ />
+                            </div>
+                        </td>
+                        <td style="width: 150px " id="row_col_4">
+                            <div class="input-group">
+                                <input type="text" class="form-control  _add _edit" id="txtGTSupplierCd" data-name="SUPPLIER_CD" maxlength="5000" data-enabled="ADD"/>
+                            </div>
+                        </td>
+                        <td style="width: 120px" class="text-left" id="row_col_5">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtSupplierCd" data-name="SUPPLIER_CD" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_6">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtSubSupplierCd" data-name="SUB_SUPPLIER_CD" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 120px" class="text-left" id="row_col_7">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtReExportCd" data-name="RE_EXPORT_CD" data-enabled="ADD EDIT" />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtCarFamilyCd" data-name="CAR_FAMILY_CD" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtValidFrom" data-name="VALID_FROM" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtValidTo" data-name="VALID_TO" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtPckType" data-name="PCK_TYPE" data-enabled="ADD EDIT" />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtKanbanQty" data-name="KANBAN_QTY" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtKanbanNo" data-name="KANBAN_NO" data-enabled="ADD EDIT" />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtLocationGroupCd" data-name="LOCATION_GROUP_CD" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtPalletizeCd" data-name="PALLETIZE_CD" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtDockCd" data-name="DOCK_CD" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtDgFlag" data-name="DG_FLAG" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtSyncDt" data-name="SYNC_DATE" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtMaintainSts" data-name="MAINTAIN_STS" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtIfastFlag" data-name="SEND_TO_IFAST_FLAG" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtIfastDt" data-name="SEND_TO_IFAST_DT" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtIppcsFlag" data-name="SEND_TO_IPPCS_FLAG" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtIppcsDt" data-name="SEND_TO_IPPCS_DT" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtSpexFlag" data-name="SEND_TO_SPEX_FLAG" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtSpexDt" data-name="SEND_TO_SPEX_DT" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtChangedBy" data-name="CHANGED_BY" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtChangedDt" data-name="CHANGED_DT" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 100px" class="text-center" id="row_col_1">
+
+                            <button type="button" class="btn btn-primary btn-std " id="btnSave" onclick="javascript: doSave()" data-enabled="ADD EDIT">
+                                <i class="fas fa-save"></i>
+                            </button>
+
+                            <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="ADD EDIT">
+                                <i class="fas fa-window-close"></i>
+                            </button>
+
+                        </td>
+                    </tr>
+
+
+                    @if (DataHeader.Count > 0)
+                    {
+                        int i = 0;
+                        foreach (var item in DataHeader)
+                        {
+                            <tr class="removed isrow" id="row-@item.SUB_SUPPLIER_CD">
+                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
+                                           data-SUB_SUPPLIER_CD="@item.SUB_SUPPLIER_CD"
+                                           onclick="doCheck(this)" />
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.PART_NO
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.PART_NAME
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.COO
+                                </td>
+                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                    @item.SUPPLIER_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SUPPLIER_CD
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
+                                    @item.SUB_SUPPLIER_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.RE_EXPORT_CD
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
+                                    @item.CAR_FAMILY_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @if (item.VALID_FROM != null)
+                                    {
+                                        @Convert.ToDateTime(item.VALID_FROM).ToString("yyyy-MM-dd");
+                                    }
+                                    else
+                                    {
+                                        @item.VALID_FROM;
+                                    }
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @if (item.VALID_TO != null)
+                                    {
+                                        @Convert.ToDateTime(item.VALID_TO).ToString("yyyy-MM-dd");
+                                    }
+                                    else
+                                    {
+                                        @item.VALID_TO;
+                                    }
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.PCK_TYPE
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.KANBAN_QTY
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.KANBAN_NO
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.LOCATION_GROUP_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.PALLETIZE_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.DOCK_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.DG_FLAG
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @if (item.SYNC_DATE != null)
+                                    {
+                                        @Convert.ToDateTime(item.SYNC_DATE).ToString("yyyy-MM-dd");
+                                    }
+                                    else
+                                    {
+                                        @item.SYNC_DATE;
+                                    }
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.MAINTAIN_STS
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SEND_TO_IFAST_FLAG
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @if (item.SEND_TO_IFAST_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.SEND_TO_IFAST_DT).ToString("yyyy-MM-dd");
+                                    }
+                                    else
+                                    {
+                                        @item.SEND_TO_IFAST_DT;
+                                    }
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SEND_TO_IPPCS_FLAG
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @if (item.SEND_TO_IPPCS_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.SEND_TO_IPPCS_DT).ToString("yyyy-MM-dd");
+                                    }
+                                    else
+                                    {
+                                        @item.SEND_TO_IPPCS_DT;
+                                    }
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SEND_TO_SPEX_FLAG
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @if (item.SEND_TO_SPEX_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.SEND_TO_SPEX_DT).ToString("yyyy-MM-dd");
+                                    }
+                                    else
+                                    {
+                                        @item.SEND_TO_SPEX_DT;
+                                    }
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.CHANGED_BY
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @if (item.CHANGED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.CHANGED_DT).ToString("yyyy-MM-dd");
+                                    }
+                                    else
+                                    {
+                                        @item.CHANGED_DT;
+                                    }
+                                </td>
+                                <td style="width: 100px" class="actBtnGrid">
+                                    <div class="actBtnEditDelete text-center">
+
+                                        <button type="button" class="btn btn-primary btn-std" id="btnEditGrid" cb="cb-@i" onclick="javascript: doEditGrid(this)">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </button>
+
+                                        <button type="button" class="btn btn-danger btn-std" id="btnDeleteGrid" cb="cb-@i" onclick="javascript: doDeleteGrid(this)">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+
+                                    </div>
+                                    <div class="actBtnSaveCancel text-center" style="display: none; width: 150px">
+
+                                        <button type="button" class="btn btn-primary btn-std" id="btnSave" onclick="javascript: doSave()" data-enabled="ADD EDIT">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+
+                                        <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="ADD EDIT">
+                                            <i class="fas fa-window-close"></i>
+                                        </button>
+
+                                    </div>
+                                </td>
+
+
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr class="removed text-center">
+                            <td colspan="28"> MNSPSTD006E : No Data Found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+        <div>
+            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+                <tfoot>
+                    <tr>
+                        <td colspan="8">
+                            @Html.Partial("_UIPaging", pg)
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script type="text/javascript">
+  //$("#tScrollBody").scroll(function() {
+  //    $("#tScrollHead").scrollLeft($("#tScrollBody").scrollLeft());
+  //});
+
+
+
+  //$(document).ready(function() {
+  //    //$.crud.doInitElement();
+  //    //$.crud.doInit();
+
+  //})
+
+  
+
+    
+</script>
