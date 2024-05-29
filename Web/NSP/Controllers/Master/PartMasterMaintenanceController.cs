@@ -41,9 +41,11 @@ namespace NSP.Controllers.Master
 
         public const String _PartMasterMaintenance = "/Master/PartMasterMaintenance/";
         public const String _Search = _PartMasterMaintenance + "Search";
+        public const String _SearchUpload = _PartMasterMaintenance + "SearchUpload";
         public const String _Clear = _PartMasterMaintenance + "Clear";
         public const String _SaveAdd = _PartMasterMaintenance + "SaveAdd";
         public const String _SaveEdit = _PartMasterMaintenance + "SaveEdit";
+        public const String _SaveEditUpload = _PartMasterMaintenance + "SaveEditUpload";
         public const String _Save = _PartMasterMaintenance + "Save";
         public const String _Delete = _PartMasterMaintenance + "Delete";
         public const String _Generate = _PartMasterMaintenance + "Generate";
@@ -494,6 +496,86 @@ namespace NSP.Controllers.Master
             Initialize();
             Settings.Title = "Part Master Maintenance";
             return View("PartMasterMaintenance");
+        }
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        public ActionResult SearchUpload(PartMasterMaintenanceSearch param)
+        {
+            int page = param.CurrentPage, pageSize = param.RowsPerPage;
+
+            if (ModelState.IsValid)
+            {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+
+
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
+
+                bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
+                if (IsvalidSupplier == false)
+                {
+                    IList<PartMasterMaintenance> Result = new List<PartMasterMaintenance>();
+                    ViewData["Header"] = Result;
+                    ViewData["Paging"] = new PagingModel(0, page, pageSize);
+                    return PartialView("_PartMasterMaintenanceGrid");
+                }
+                else
+                {
+                    List<PartMasterMaintenanceUpload> data = PartMasterMaintenanceRepository.Instance.SearchUpload(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+
+                    ViewData["Header"] = data;
+                    int count = PartMasterMaintenanceRepository.Instance.Count(param);
+                    ViewData["Paging"] = new PagingModel(count, page, pageSize);
+
+                    ViewData["CommonDate"] = Constant.FormatDate;
+                    ViewData["CommonDateTime"] = Constant.FormatDateTime;
+
+                    return PartialView("_PartMasterMaintenanceUploadGrid");
+                }
+            }
+            else
+            {
+                return ShowErrorMessages();
+
+            }
+        }
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        public ActionResult SaveEditUpload(PartMasterMaintenanceUpload obj)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    obj.SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
+                    obj.SUPPLIER_CD = obj.SUPPLIER_CD.Trim();
+                    obj.PART_NO = obj.PART_NO.Trim();
+                    obj.DOCK_CD = obj.DOCK_CD.Trim();
+
+
+                    int result = PartMasterMaintenanceRepository.Instance.SaveEditUpload(obj, GetCurrentUsername());
+                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+
+                }
+                catch (Exception ex)
+                {
+
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
+                }
+
+            }
+            else
+            {
+                return ShowErrorMessages();
+            }
         }
     }
 

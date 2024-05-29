@@ -36,26 +36,7 @@
         $(document).ready(function () {
             $.crud.doInitElement();
             $.crud.doInit();
-
-            var date = new Date();
-            var year = date.getFullYear();
-            var month = String(date.getMonth() + 1).padStart(2, '0');
-            var day = String(date.getDate()).padStart(2, '0');
-            var datePattern = year + '-' + month + '-' + day
-
-            document.getElementById("txtSendDt").value = datePattern;
-            document.getElementById("txtSyncDt").value = datePattern;
-            document.getElementById("txtValidFromTo").value = datePattern + ' to ' + datePattern;
-            document.getElementById("txtChangedDt").value = datePattern + ' to ' + datePattern;
-
-
-            $('input[type=radio][name=SearchType]').click(function () {
-
-
-                $('#dynamic-table tbody').empty();
-                $('#dynamic-table tbody').html('<tr class="removed text-center"><td colspan="20"> MNSPSTD006E : No Data Found</td></tr>');
-
-                });
+            searchUpload(1);
 
             //$("#rbSearchTypeH").prop("checked", true).trigger("click");;
 
@@ -260,20 +241,10 @@
                 textarea.val(this.value);
                 $(this).replaceWith(textarea);
             });
+        }
 
-
-            //$("#txtSupplierCd").each(function () {
-            //    var textareaSystemFile = $("<textarea id='textareaSystemValue'></textarea>");
-            //    textareaSystemFile.attr("id", this.id);
-            //    textareaSystemFile.attr("data-name", "SUPPLIER_CD");
-            //    textareaSystemFile.attr("class", "form-control _add _edit mandatory");
-            //    textareaSystemFile.attr("data-mandatory", "ADD EDIT");
-            //    textareaSystemFile.attr("maxlength", "5000");
-            //    textareaSystemFile.attr("rows", 2);
-            //    textareaSystemFile.attr("cols", 40);
-            //    textareaSystemFile.val(this.value);
-            //    $(this).replaceWith(textareaSystemFile);
-            //});
+        function searchUpload(page) {
+            $.crud.doSearch("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SearchUpload)", page, '','')
         }
 
         function doSave() {
@@ -282,7 +253,7 @@
                  $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveAdd)");
 
             } else if ($('#form-mode').val() == 'EDIT') {
-                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveEdit)");
+                $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveEditUpload)");
             }
         }
 

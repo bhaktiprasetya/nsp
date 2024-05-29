@@ -12,7 +12,7 @@
 		</delete>
 
 		<select id="PartMasterMaintenanceUpload.Upload" parameterClass="PartMasterMaintenanceUploadDTO">
-			
+			SP_MD03_PartMasterMaintenance_Upload #ProcessId#, #UserId#
 		</select>
 	</statements>
 </sqlMap>

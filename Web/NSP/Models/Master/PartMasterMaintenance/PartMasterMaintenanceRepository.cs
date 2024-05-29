@@ -29,6 +29,31 @@ namespace NSP.Models.Master.PartMasterMaintenance
         }
         #endregion
 
+
+        public IList<PartMasterMaintenanceUpload> SearchUpload(PartMasterMaintenanceSearch param, long rowStart, long rowEnd)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IList<PartMasterMaintenanceUpload> Result;
+            try
+            {
+
+                dynamic args = new
+                {
+                    RowStart = rowStart,
+                    RowEnd = rowEnd,
+                };
+
+                Result = db.Fetch<PartMasterMaintenanceUpload>("Master/PartMasterMaintenance/UploadSearch", args);
+
+                //return new List<PartMasterMaintenance>();
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+
+        }
         public IList<PartMasterMaintenance> Search(PartMasterMaintenanceSearch param, long rowStart, long rowEnd)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
@@ -305,6 +330,58 @@ namespace NSP.Models.Master.PartMasterMaintenance
                     USER_ID = userid
                 };
                 result = db.Execute("Master/PartMasterMaintenance/SaveEdit", args);
+            }
+            finally
+            {
+                db.Close();
+            }
+            return result;
+        }
+
+        public int SaveEditUpload(PartMasterMaintenanceUpload obj, string userid)
+        {
+            int result;
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            string GT_SUPPLIER_CD = "";
+            string GT_SUPPLIER_PLANT_CD = "";
+            string SUPPLIER_CD = "";
+            string SUPPLIER_PLANT_CD = "";
+            string SUB_SUPPLIER_CD = "";
+            string SUB_SUPPLIER_PLANT_CD = "";
+
+            //if (obj.GT_SUPPLIER_CD != null && obj.GT_SUPPLIER_CD != "")
+            //{
+            //    GT_SUPPLIER_CD = obj.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+            //    GT_SUPPLIER_PLANT_CD = obj.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
+            //}
+
+            if (obj.SUPPLIER_CD != null && obj.SUPPLIER_CD != "")
+            {
+                SUPPLIER_CD = obj.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUPPLIER_PLANT_CD = obj.SUPPLIER_CD.Substring(5).Replace("-", "");
+            }
+
+            if (obj.SUB_SUPPLIER_CD != null && obj.SUB_SUPPLIER_CD != "")
+            {
+                SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUB_SUPPLIER_PLANT_CD = obj.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
+            }
+            try
+            {
+                dynamic args = new
+                {
+                    SUB_SUPPLIER_CD,
+                    SUPPLIER_CD,
+                    obj.PART_NO,
+                    obj.DOCK_CD,
+                    obj.SUPPLIER_PLANT_CD,
+                    obj.PCK_TYPE,
+                    obj.KANBAN_NO,
+                    obj.RE_EXPORT_CD,
+                    //obj.SUPPLIER_NAME,
+                    USER_ID = userid
+                };
+                result = db.Execute("Master/PartMasterMaintenance/SaveEditUpload", args);
             }
             finally
             {

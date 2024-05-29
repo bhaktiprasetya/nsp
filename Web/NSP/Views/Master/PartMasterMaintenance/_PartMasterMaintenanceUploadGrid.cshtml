@@ -7,7 +7,7 @@
     PagingModel pg = ViewData["Paging"] != null ? (PagingModel)ViewData["Paging"]
                                                 : new PagingModel(0, 1, 10);
 
-    List<PartMasterMaintenance> DataHeader = (List<PartMasterMaintenance>)ViewData["Header"] != null ? (List<PartMasterMaintenance>)ViewData["Header"] : new List<PartMasterMaintenance>();
+    List<PartMasterMaintenanceUpload> DataHeader = (List<PartMasterMaintenanceUpload>)ViewData["Header"] != null ? (List<PartMasterMaintenanceUpload>)ViewData["Header"] : new List<PartMasterMaintenanceUpload>();
 
     string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "yyyy-MM-dd";
     string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "yyyy-MM-dd";
@@ -246,7 +246,7 @@
                                     @item.COO
                                 </td>
                                 <td class="text-center _header" style="word-wrap: break-word; width: 100px">
-                                    @item.SUPPLIER_CD
+                                    
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.SUPPLIER_CD
