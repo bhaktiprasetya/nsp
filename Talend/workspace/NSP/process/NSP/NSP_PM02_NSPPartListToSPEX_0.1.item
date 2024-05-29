@@ -4,7 +4,7 @@
     <contextParameter comment="" name="NSP_DB_Host" prompt="NSP_DB_Host?" promptNeeded="false" type="id_String" value="203.0.113.184"/>
     <contextParameter comment="" name="NSP_DB_Port" prompt="NSP_DB_Port?" promptNeeded="false" type="id_String" value="1433"/>
     <contextParameter comment="" name="NSP_DB_Schema" prompt="NSP_DB_Schema?" promptNeeded="false" type="id_String" value="dbo"/>
-    <contextParameter comment="" name="NSP_DB_Database" prompt="NSP_DB_Database?" promptNeeded="false" type="id_String" value="EA021_DB_DEV"/>
+    <contextParameter comment="" name="NSP_DB_Database" prompt="NSP_DB_Database?" promptNeeded="false" type="id_String" value="EA021_DB"/>
     <contextParameter comment="" name="NSP_DB_Username" prompt="NSP_DB_Username?" promptNeeded="false" type="id_String" value="nsp_user"/>
     <contextParameter comment="" name="NSP_DB_Password" prompt="NSP_DB_Password?" promptNeeded="false" type="id_String" value="fid123!!"/>
     <contextParameter comment="" name="SPEX_DB_Host" prompt="SPEX_DB_Host?" promptNeeded="false" type="id_String" value="203.0.113.183"/>
@@ -89,7 +89,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:VfL19QFbPy0eWsYoY9ynMENbOTF/hfOLWm3vhtZH" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:tTr/gzW/I3t6OkmIy+llELf//XBb9Z2wB8ILPZxt" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -124,7 +124,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:QlGnh/371mJJb8x3S9j0xXKkEr5Y4GU72V1tGK46" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:2q44AqrYCKtdtOXQfW1uqeNbH8D0yZIEq0hvhzKw" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -170,7 +170,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.NSP_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.NSP_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.NSP_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:lbaq1cOqS0UYv0HHCM3nCGaE+U5/S9jNNk582mGjIGBAFjdhGlnSL7UI3ULLl35EWhy7"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Re5l8FZEHR6+R6sky+Xo0SevQ3Jqs6F9hoS6c0JbcGRmzjJLVJ3iTwlDMFTijriLrLtE"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -193,7 +193,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SPEX_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.SPEX_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.SPEX_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:eDUKSHnx/QEUs12xauMwgJFHilu+x6oba3dLrNDPaz2iuAX4x28iDxrtzKQm2xU0QqN57g=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:fN8hATHYN8T7yVjh0Ay8a/gzJRNRblU3hQoVXMTa7qkjcrgjCFF/tReOjorGUhZSPyWtvQ=="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -230,13 +230,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:N8g20dIqZwlGwHTHmflHXbMN8afpQtIkiIQxe4EI" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:XfhqDkldgxBisc9lsWR9D/DH+1Eip4j1aArmppBH" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS &quot;+ context.NSP_TEMP_TABLE + &quot;;&#xD;&#xA;CREATE TABLE   &quot;+ context.NSP_TEMP_TABLE + &quot;(&#x9;&#xD;&#xA;&#x9;[PART_NO] [VARCHAR] (15)  ,&#xD;&#xA;&#x9;[PART_NAME] [VARCHAR] (100)  ,&#xD;&#xA;&#x9;[COO] [VARCHAR] (25)  ,&#xD;&#xA;&#x9;[SUPPLIER_CD] [VARCHAR] (4)  ,&#xD;&#xA;&#x9;[SUPPLIER_PLANT_CD] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[SUB_SUPPLIER_CD] [VARCHAR] (4)  ,&#xD;&#xA;&#x9;[SUB_SUPPLIER_PLANT_CD] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[PCK_TYPE] [VARCHAR] (18)  ,&#xD;&#xA;&#x9;[KANBAN_QTY] [NUMERIC]   ,&#xD;&#xA;&#x9;[KANBAN_NO] [VARCHAR] (5)  ,&#xD;&#xA;&#x9;[DOCK_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[DG_FLAG] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[SYNC_DATE] [DATETIME]   ,&#xD;&#xA;&#x9;[VALID_FROM] [DATETIME]   ,&#xD;&#xA;&#x9;[VALID_TO] [DATETIME]   ,&#xD;&#xA;&#x9;[LOCATION_GROUP_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[PALLETIZE_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[CREATED_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[CREATED_BY] [VARCHAR] (20)  ,&#xD;&#xA;&#x9;[CHANGED_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[CHANGED_BY] [VARCHAR] (20)  ,&#xD;&#xA;&#x9;[MAINTAIN_STS] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[SEND_TO_IFAST_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[SEND_TO_IFAST_FLAG] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[SEND_TO_SPEX_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[SEND_TO_SPEX_FLAG] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[SEND_TO_IPPCS_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[SEND_TO_IPPCS_FLAG] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[RE_EXPORT_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[CAR_FAMILY_CD] [VARCHAR] (4))&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS &quot;+ context.NSP_TEMP_TABLE + &quot;;&#xD;&#xA;CREATE TABLE   &quot;+ context.NSP_TEMP_TABLE + &quot;(&#x9;&#xD;&#xA;&#x9;[PART_NO] [VARCHAR] (15)  ,&#xD;&#xA;&#x9;[PART_NAME] [VARCHAR] (100)  ,&#xD;&#xA;&#x9;[COO] [VARCHAR] (25)  ,&#xD;&#xA;&#x9;[SUPPLIER_CD] [VARCHAR] (4)  ,&#xD;&#xA;&#x9;[SUPPLIER_PLANT_CD] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[SUB_SUPPLIER_CD] [VARCHAR] (4)  ,&#xD;&#xA;&#x9;[SUB_SUPPLIER_PLANT_CD] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[PCK_TYPE] [VARCHAR] (18)  ,&#xD;&#xA;&#x9;[KANBAN_QTY] [NUMERIC]   ,&#xD;&#xA;&#x9;[KANBAN_NO] [VARCHAR] (5)  ,&#xD;&#xA;&#x9;[DOCK_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[DG_FLAG] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[SYNC_DATE] [DATETIME]   ,&#xD;&#xA;&#x9;[VALID_FROM] [DATETIME]   ,&#xD;&#xA;&#x9;[VALID_TO] [DATETIME]   ,&#xD;&#xA;&#x9;[LOCATION_GROUP_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[PALLETIZE_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[CREATED_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[CREATED_BY] [VARCHAR] (20)  ,&#xD;&#xA;&#x9;[CHANGED_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[CHANGED_BY] [VARCHAR] (20)  ,&#xD;&#xA;&#x9;[MAINTAIN_STS] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[SEND_TO_IFAST_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[SEND_TO_IFAST_FLAG] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[SEND_TO_SPEX_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[SEND_TO_SPEX_FLAG] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[SEND_TO_IPPCS_DT] [DATETIME]   ,&#xD;&#xA;&#x9;[SEND_TO_IPPCS_FLAG] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[RE_EXPORT_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[CAR_FAMILY_CD] [VARCHAR] (4) ,&#xD;&#xA;&#x9;[PROD_PURPOSE] [VARCHAR] (MAX) ,&#xD;&#xA;&#x9;[SOURCE_TYPE] [VARCHAR] (MAX) ,&#xD;&#xA;&#x9;[PLANT] [VARCHAR] (MAX) ,&#xD;&#xA;&#x9;[SLOC] [VARCHAR] (MAX) )&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -268,13 +268,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:1AntBuc1isq9pWWj1dSGCMlQfQNLfclg/wZwK5p+" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:JkN4oTute+4rl7glA/b//SsI95Ifs/v8rV740YfI" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;INSERT INTO  &quot;+ context.NSP_TEMP_TABLE + &quot; (&#xD;&#xA;&#x9;PART_NO&#xD;&#xA;&#x9;,PART_NAME&#xD;&#xA;&#x9;,COO&#xD;&#xA;&#x9;,SUPPLIER_CD&#xD;&#xA;&#x9;,SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,PCK_TYPE&#xD;&#xA;&#x9;,KANBAN_QTY&#xD;&#xA;&#x9;,KANBAN_NO&#xD;&#xA;&#x9;,DOCK_CD&#xD;&#xA;&#x9;,DG_FLAG&#xD;&#xA;&#x9;,SYNC_DATE&#xD;&#xA;&#x9;,VALID_FROM&#xD;&#xA;&#x9;,VALID_TO&#xD;&#xA;&#x9;,LOCATION_GROUP_CD&#xD;&#xA;&#x9;,PALLETIZE_CD&#xD;&#xA;&#x9;,CREATED_DT&#xD;&#xA;&#x9;,CREATED_BY&#xD;&#xA;&#x9;,CHANGED_DT&#xD;&#xA;&#x9;,CHANGED_BY&#xD;&#xA;&#x9;,MAINTAIN_STS&#xD;&#xA;&#x9;,SEND_TO_SPEX_DT&#xD;&#xA;&#x9;,SEND_TO_SPEX_FLAG&#xD;&#xA;&#x9;,RE_EXPORT_CD&#xD;&#xA;&#x9;,CAR_FAMILY_CD&#xD;&#xA;&#x9;)&#xD;&#xA;SELECT&#xD;&#xA;PART_NO&#xD;&#xA;&#x9;,PART_NAME&#xD;&#xA;&#x9;,COO&#xD;&#xA;&#x9;,SUPPLIER_CD&#xD;&#xA;&#x9;,SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,PCK_TYPE&#xD;&#xA;&#x9;,KANBAN_QTY&#xD;&#xA;&#x9;,KANBAN_NO&#xD;&#xA;&#x9;,DOCK_CD&#xD;&#xA;&#x9;,DG_FLAG&#xD;&#xA;&#x9;,SYNC_DATE&#xD;&#xA;&#x9;,VALID_FROM&#xD;&#xA;&#x9;,VALID_TO&#xD;&#xA;&#x9;,LOCATION_GROUP_CD&#xD;&#xA;&#x9;,PALLETIZE_CD&#xD;&#xA;&#x9;,CREATED_DT&#xD;&#xA;&#x9;,CREATED_BY&#xD;&#xA;&#x9;,CHANGED_DT&#xD;&#xA;&#x9;,CHANGED_BY&#xD;&#xA;&#x9;,MAINTAIN_STS&#xD;&#xA;&#x9;,SEND_TO_SPEX_DT&#xD;&#xA;&#x9;,SEND_TO_SPEX_FLAG&#xD;&#xA;&#x9;,RE_EXPORT_CD&#xD;&#xA;&#x9;,CAR_FAMILY_CD&#xD;&#xA;&#x9;FROM TB_M_PART_MASTER&#xD;&#xA;&#x9;WHERE ISNULL(SEND_TO_SPEX_FLAG,'N') = 'N'&#xD;&#xA;&#x9;AND GETDATE() BETWEEN VALID_FROM AND VALID_TO&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;DECLARE&#xD;&#xA;&#x9;@PROD_PURPOSE_CD VARCHAR(MAX),&#xD;&#xA;&#x9;@SOURCE_TYPE VARCHAR(MAX),&#xD;&#xA;&#x9;@PLANT_CD VARCHAR(MAX),&#xD;&#xA;&#x9;@SLOC_CD_03 VARCHAR(MAX)&#xD;&#xA;&#xD;&#xA;SELECT @PROD_PURPOSE_CD = SYSTEM_VALUE&#xD;&#xA;&#x9;FROM TB_M_SYSTEM&#xD;&#xA;&#x9;WHERE SYSTEM_TYPE = 'PART_MASTER_IFAST'&#xD;&#xA;&#x9;&#x9;AND SYSTEM_CD = 'PROD_PURPOSE_CD';&#xD;&#xA;&#xD;&#xA;&#x9;SELECT @SOURCE_TYPE = SYSTEM_VALUE&#xD;&#xA;&#x9;FROM TB_M_SYSTEM&#xD;&#xA;&#x9;WHERE SYSTEM_TYPE = 'PART_MASTER_IFAST'&#xD;&#xA;&#x9;&#x9;AND SYSTEM_CD = 'SUPPLIER_CODE_IN_HOUSE';&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;IF @SOURCE_TYPE = '807B'&#xD;&#xA;&#x9;SET&#x9;@SOURCE_TYPE = '3';&#xD;&#xA;&#x9;ELSE&#xD;&#xA;&#x9;SET&#x9;@SOURCE_TYPE = '1';&#xD;&#xA;&#xD;&#xA;&#x9;SELECT @PLANT_CD = SYSTEM_VALUE&#xD;&#xA;&#x9;FROM TB_M_SYSTEM&#xD;&#xA;&#x9;WHERE SYSTEM_TYPE = 'COMMON'&#xD;&#xA;&#x9;&#x9;AND SYSTEM_CD = 'PLANT_CD';&#xD;&#xA;&#xD;&#xA;&#x9;SELECT @SLOC_CD_03 = SYSTEM_VALUE&#xD;&#xA;&#x9;FROM TB_M_SYSTEM&#xD;&#xA;&#x9;WHERE SYSTEM_TYPE = 'PART_MASTER_IFAST'&#xD;&#xA;&#x9;&#x9;AND SYSTEM_CD = 'SLOC_CD_03';&#xD;&#xA;&#xD;&#xA;INSERT INTO  &quot;+ context.NSP_TEMP_TABLE + &quot; (&#xD;&#xA;&#x9;PART_NO&#xD;&#xA;&#x9;,PART_NAME&#xD;&#xA;&#x9;,COO&#xD;&#xA;&#x9;,SUPPLIER_CD&#xD;&#xA;&#x9;,SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,PCK_TYPE&#xD;&#xA;&#x9;,KANBAN_QTY&#xD;&#xA;&#x9;,KANBAN_NO&#xD;&#xA;&#x9;,DOCK_CD&#xD;&#xA;&#x9;,DG_FLAG&#xD;&#xA;&#x9;,SYNC_DATE&#xD;&#xA;&#x9;,VALID_FROM&#xD;&#xA;&#x9;,VALID_TO&#xD;&#xA;&#x9;,LOCATION_GROUP_CD&#xD;&#xA;&#x9;,PALLETIZE_CD&#xD;&#xA;&#x9;,CREATED_DT&#xD;&#xA;&#x9;,CREATED_BY&#xD;&#xA;&#x9;,CHANGED_DT&#xD;&#xA;&#x9;,CHANGED_BY&#xD;&#xA;&#x9;,MAINTAIN_STS&#xD;&#xA;&#x9;,SEND_TO_SPEX_DT&#xD;&#xA;&#x9;,SEND_TO_SPEX_FLAG&#xD;&#xA;&#x9;,RE_EXPORT_CD&#xD;&#xA;&#x9;,CAR_FAMILY_CD&#xD;&#xA;&#x9;,PROD_PURPOSE&#xD;&#xA;&#x9;,SOURCE_TYPE&#xD;&#xA;&#x9;,PLANT&#xD;&#xA;&#x9;,SLOC&#xD;&#xA;&#x9;)&#xD;&#xA;SELECT&#xD;&#xA;PART_NO&#xD;&#xA;&#x9;,PART_NAME&#xD;&#xA;&#x9;,COO&#xD;&#xA;&#x9;,SUPPLIER_CD&#xD;&#xA;&#x9;,SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_CD&#xD;&#xA;&#x9;,SUB_SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;,PCK_TYPE&#xD;&#xA;&#x9;,KANBAN_QTY&#xD;&#xA;&#x9;,KANBAN_NO&#xD;&#xA;&#x9;,DOCK_CD&#xD;&#xA;&#x9;,DG_FLAG&#xD;&#xA;&#x9;,SYNC_DATE&#xD;&#xA;&#x9;,VALID_FROM&#xD;&#xA;&#x9;,VALID_TO&#xD;&#xA;&#x9;,LOCATION_GROUP_CD&#xD;&#xA;&#x9;,PALLETIZE_CD&#xD;&#xA;&#x9;,CREATED_DT&#xD;&#xA;&#x9;,CREATED_BY&#xD;&#xA;&#x9;,CHANGED_DT&#xD;&#xA;&#x9;,CHANGED_BY&#xD;&#xA;&#x9;,MAINTAIN_STS&#xD;&#xA;&#x9;,SEND_TO_SPEX_DT&#xD;&#xA;&#x9;,SEND_TO_SPEX_FLAG&#xD;&#xA;&#x9;,RE_EXPORT_CD&#xD;&#xA;&#x9;,CAR_FAMILY_CD&#xD;&#xA;&#x9;,@PROD_PURPOSE_CD&#xD;&#xA;&#x9;,@SOURCE_TYPE&#xD;&#xA;&#x9;,@PLANT_CD&#xD;&#xA;&#x9;,@SLOC_CD_03&#xD;&#xA;&#x9;FROM TB_M_PART_MASTER&#xD;&#xA;&#x9;WHERE ISNULL(SEND_TO_SPEX_FLAG,'N') = 'N'&#xD;&#xA;&#x9;AND GETDATE() BETWEEN VALID_FROM AND VALID_TO&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -306,13 +306,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:PS8G60wZPykMhZqDk/j/Rd/wgqRsVsK//bLlDb1B" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:C6+kcQkAVB+rtTwZjpvsXF+y83uA83k7/Yr6OiVv" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT&#xD;&#xA;PART_NO,&#xD;&#xA;SUPPLIER_CD,&#xD;&#xA;SUPPLIER_PLANT_CD,&#xD;&#xA;DOCK_CD,&#xD;&#xA;SUB_SUPPLIER_CD,&#xD;&#xA;SUB_SUPPLIER_PLANT_CD,&#xD;&#xA;KANBAN_NO,&#xD;&#xA;PART_NAME,&#xD;&#xA;PCK_TYPE,&#xD;&#xA;KANBAN_QTY,&#xD;&#xA;COO,&#xD;&#xA;DG_FLAG,&#xD;&#xA;CREATED_BY,&#xD;&#xA;CREATED_DT,&#xD;&#xA;CHANGED_BY,&#xD;&#xA;CHANGED_DT&#xD;&#xA;&#x9;FROM  &quot;+ context.NSP_TEMP_TABLE"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT&#xD;&#xA;PART_NO,&#xD;&#xA;SUPPLIER_CD,&#xD;&#xA;SUPPLIER_PLANT_CD,&#xD;&#xA;DOCK_CD,&#xD;&#xA;SUB_SUPPLIER_CD,&#xD;&#xA;SUB_SUPPLIER_PLANT_CD,&#xD;&#xA;KANBAN_NO,&#xD;&#xA;PART_NAME,&#xD;&#xA;PCK_TYPE,&#xD;&#xA;KANBAN_QTY,&#xD;&#xA;COO,&#xD;&#xA;DG_FLAG,&#xD;&#xA;CREATED_BY,&#xD;&#xA;CREATED_DT,&#xD;&#xA;CHANGED_BY,&#xD;&#xA;CHANGED_DT,&#xD;&#xA;PLANT,&#xD;&#xA;SLOC,&#xD;&#xA;PROD_PURPOSE,&#xD;&#xA;SOURCE_TYPE&#xD;&#xA;&#xD;&#xA;&#x9;FROM  &quot;+ context.NSP_TEMP_TABLE"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -374,6 +374,10 @@
       <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="false" pattern="" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PLANT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SLOC" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PROD_PURPOSE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SOURCE_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
   <node componentName="tMSSqlOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="352" posY="448">
@@ -387,7 +391,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:lkcsA6dgm2l3GZytFtyggo3DK0qxlVj0IKMQkxDr" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:KUewN/yYGkntI+8DqH1pcSql+1dYDbZ9qWkc7SiL" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="context.SPEX_TEMP_TABLE"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -491,6 +495,26 @@
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PLANT"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SLOC"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PROD_PURPOSE"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SOURCE_TYPE"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
     </elementParameter>
     <elementParameter field="CHECK" name="IGNORE_DATE_OUTOF_RANGE" value="false"/>
     <elementParameter field="CHECK" name="ENABLE_DEBUG_MODE" value="false"/>
@@ -516,6 +540,10 @@
       <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="false" pattern="" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PLANT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SLOC" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PROD_PURPOSE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SOURCE_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <metadata connector="REJECT" name="REJECT">
       <column comment="" key="false" length="-1" name="PART_NO" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -534,6 +562,10 @@
       <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="false" pattern="" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PLANT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SLOC" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PROD_PURPOSE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SOURCE_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
@@ -549,13 +581,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:HyGXCI5hcRL7TBgdJUMA6Y8NHiWjyElvXky1dXmr" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:fItvWtkgkJDjqkMTRfhsuDbQQY2dx8X78IXlXZnY" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS  &quot;+ context.SPEX_TEMP_TABLE + &quot;;&#xD;&#xA;CREATE TABLE   &quot;+ context.SPEX_TEMP_TABLE + &quot; (&#x9;&#xD;&#xA;&#x9;[PART_NO] [VARCHAR] (15)  ,&#xD;&#xA;&#x9;[PART_NAME] [VARCHAR] (100) ,&#xD;&#xA;&#x9;[COO] [VARCHAR] (25) ,&#xD;&#xA;&#x9;[SUPPLIER_CD] [VARCHAR] (4),&#xD;&#xA;&#x9;[SUPPLIER_PLANT_CD] [VARCHAR] (1),&#xD;&#xA;&#x9;[SUB_SUPPLIER_CD] [VARCHAR] (4),&#xD;&#xA;&#x9;[SUB_SUPPLIER_PLANT_CD] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[PCK_TYPE] [VARCHAR] (18)  ,&#xD;&#xA;&#x9;[KANBAN_QTY] [NUMERIC]   ,&#xD;&#xA;&#x9;[KANBAN_NO] [VARCHAR] (5)  ,&#xD;&#xA;&#x9;[DOCK_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[DG_FLAG] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[CREATED_DT] [DATETIME] ,&#xD;&#xA;&#x9;[CREATED_BY] [VARCHAR] (20),&#xD;&#xA;&#x9;[CHANGED_DT] [DATETIME],&#xD;&#xA;&#x9;[CHANGED_BY] [VARCHAR] (20) )&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS  &quot;+ context.SPEX_TEMP_TABLE + &quot;;&#xD;&#xA;CREATE TABLE   &quot;+ context.SPEX_TEMP_TABLE + &quot; (&#x9;&#xD;&#xA;&#x9;[PART_NO] [VARCHAR] (15)  ,&#xD;&#xA;&#x9;[PART_NAME] [VARCHAR] (100) ,&#xD;&#xA;&#x9;[COO] [VARCHAR] (25) ,&#xD;&#xA;&#x9;[SUPPLIER_CD] [VARCHAR] (4),&#xD;&#xA;&#x9;[SUPPLIER_PLANT_CD] [VARCHAR] (1),&#xD;&#xA;&#x9;[SUB_SUPPLIER_CD] [VARCHAR] (4),&#xD;&#xA;&#x9;[SUB_SUPPLIER_PLANT_CD] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[PCK_TYPE] [VARCHAR] (18)  ,&#xD;&#xA;&#x9;[KANBAN_QTY] [NUMERIC]   ,&#xD;&#xA;&#x9;[KANBAN_NO] [VARCHAR] (5)  ,&#xD;&#xA;&#x9;[DOCK_CD] [VARCHAR] (2)  ,&#xD;&#xA;&#x9;[DG_FLAG] [VARCHAR] (1)  ,&#xD;&#xA;&#x9;[CREATED_DT] [DATETIME] ,&#xD;&#xA;&#x9;[CREATED_BY] [VARCHAR] (20),&#xD;&#xA;&#x9;[CHANGED_DT] [DATETIME],&#xD;&#xA;&#x9;[CHANGED_BY] [VARCHAR] (20),&#xD;&#xA;&#x9;[PLANT] [VARCHAR] (4),&#xD;&#xA;&#x9;[SLOC] [VARCHAR] (4),&#xD;&#xA;&#x9;[PROD_PURPOSE] [VARCHAR] (1),&#xD;&#xA;&#x9;[SOURCE_TYPE] [VARCHAR] (1) )&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -587,13 +619,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:r2hYI5Zl6j1iBzeVyiN9SaO6Xqayk9CXntRQxWYh" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:CN78y7EeirXaNp9A90Q/AYfXVqG03DqpXLgdgOvv" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT \&quot;&quot;+context.SPEX_DB_Schema+&quot;\&quot;.\&quot;\&quot;&quot;+context.SPEX_DB_Schema+&quot;\&quot;._MyTable_\&quot;.errorCode,&#xA;&#x9;&#x9;\&quot;&quot;+context.SPEX_DB_Schema+&quot;\&quot;.\&quot;\&quot;&quot;+context.SPEX_DB_Schema+&quot;\&quot;._MyTable_\&quot;.errorMessage&quot;&#xA;+&quot;&#xA;FROM&#x9;\&quot;&quot;+context.SPEX_DB_Schema+&quot;\&quot;.\&quot;\&quot;&quot;+context.SPEX_DB_Schema+&quot;\&quot;._MyTable_\&quot;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;MERGE INTO spex.TB_M_PACKING_PART AS tgt&#xD;&#xA;USING (SELECT * FROM  &quot;+ context.SPEX_TEMP_TABLE + &quot;) AS src&#xD;&#xA;&#x9;ON (&#xD;&#xA;&#x9;&#x9;&#x9;tgt.PART_NO = src.PART_NO&#xD;&#xA;&#x9;&#x9;&#x9;AND tgt.SUPPLIER_CD = src.SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;AND tgt.SUPPLIER_PLANT = src.SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;&#x9;&#x9;AND tgt.DOCK_CD = src.DOCK_CD&#xD;&#xA;&#x9;&#x9;&#x9;)&#xD;&#xA;WHEN MATCHED&#xD;&#xA;&#x9;THEN&#xD;&#xA;&#x9;&#x9;UPDATE&#xD;&#xA;&#x9;&#x9;SET tgt.SUB_SUPPLIER_CD = src.SUB_SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;,tgt.SUB_SUPPLIER_PLANT = src.SUB_SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;&#x9;&#x9;,tgt.KANBAN_NO = src.KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;,tgt.PART_NAME = src.PART_NAME&#xD;&#xA;&#x9;&#x9;&#x9;,tgt.PCK_TYPE = src.PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;,tgt.KANBAN_QTY = src.KANBAN_QTY&#xD;&#xA;&#x9;&#x9;&#x9;,tgt.COO = src.COO&#xD;&#xA;&#x9;&#x9;&#x9;,tgt.DG_FLAG = src.DG_FLAG&#xD;&#xA;&#x9;&#x9;&#x9;,tgt.CHANGED_BY = src.CHANGED_BY&#xD;&#xA;&#x9;&#x9;&#x9;,tgt.CHANGED_DT = src.CHANGED_DT&#xD;&#xA;WHEN NOT MATCHED&#xD;&#xA;&#x9;THEN&#xD;&#xA;&#x9;&#x9;INSERT (&#xD;&#xA;&#x9;&#x9;&#x9;PART_NO&#xD;&#xA;&#x9;&#x9;&#x9;,SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;,SUPPLIER_PLANT&#xD;&#xA;&#x9;&#x9;&#x9;,DOCK_CD&#xD;&#xA;&#x9;&#x9;&#x9;,SUB_SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;,SUB_SUPPLIER_PLANT&#xD;&#xA;&#x9;&#x9;&#x9;,KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;,PART_NAME&#xD;&#xA;&#x9;&#x9;&#x9;,PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;,KANBAN_QTY&#xD;&#xA;&#x9;&#x9;&#x9;,COO&#xD;&#xA;&#x9;&#x9;&#x9;,DG_FLAG&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;,CREATED_BY&#xD;&#xA;&#x9;&#x9;&#x9;,CREATED_DT&#xD;&#xA;&#x9;&#x9;&#x9;,PLANT&#xD;&#xA;&#x9;&#x9;&#x9;,SLOC&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;,PROD_PURPOSE&#xD;&#xA;&#x9;&#x9;&#x9;,SOURCE_TYPE&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;VALUES (&#xD;&#xA;&#x9;&#x9;&#x9;src.PART_NO&#xD;&#xA;&#x9;&#x9;&#x9;,src.SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;,src.SUPPLIER_PLANT_CD&#xD;&#xA;&#x9;&#x9;&#x9;,src.DOCK_CD&#xD;&#xA;&#x9;&#x9;&#x9;,src.SUB_SUPPLIER_CD&#xD;&#xA;&#x9;&#x9;&#x9;,src.SUB_SUPPLIER_PLANT_CD&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;,src.KANBAN_NO&#xD;&#xA;&#x9;&#x9;&#x9;,src.PART_NAME&#xD;&#xA;&#x9;&#x9;&#x9;,src.PCK_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;,src.KANBAN_QTY&#xD;&#xA;&#x9;&#x9;&#x9;,src.COO&#xD;&#xA;&#x9;&#x9;&#x9;,src.DG_FLAG&#xD;&#xA;&#x9;&#x9;&#x9;,src.CREATED_BY&#xD;&#xA;&#x9;&#x9;&#x9;,src.CREATED_DT&#xD;&#xA;&#x9;&#x9;&#x9;,src.PLANT&#xD;&#xA;&#x9;&#x9;&#x9;,src.SLOC&#xD;&#xA;&#x9;&#x9;&#x9;,src.PROD_PURPOSE&#xD;&#xA;&#x9;&#x9;&#x9;,src.SOURCE_TYPE&#xD;&#xA;&#x9;&#x9;&#x9;);&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -625,7 +657,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Q6LW3Hy5l71/iZfBB+8JjiY44YJAPWTqIVKDRaSb" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:dDRAQC+M7sob7y2sUBrqsrMfLXbvnIzV3hUtQi11" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -703,6 +735,20 @@
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk7" show="false"/>
   </connection>
   <connection connectorName="FLOW" label="row1" lineStyle="0" metaname="tDBInput_1" offsetLabelX="0" offsetLabelY="0" source="tDBInput_1" target="tDBOutput_1">
+    <elementParameter field="TABLE" name="TRACES_CONNECTION_FILTER" show="false">
+      <elementValue elementRef="TRACE_COLUMN" value="PLANT"/>
+      <elementValue elementRef="TRACE_COLUMN_CHECKED" value="true"/>
+      <elementValue elementRef="TRACE_COLUMN_CONDITION" value=""/>
+      <elementValue elementRef="TRACE_COLUMN" value="PROD_PURPOSE"/>
+      <elementValue elementRef="TRACE_COLUMN_CHECKED" value="true"/>
+      <elementValue elementRef="TRACE_COLUMN_CONDITION" value=""/>
+      <elementValue elementRef="TRACE_COLUMN" value="SOURCE_TYPE"/>
+      <elementValue elementRef="TRACE_COLUMN_CHECKED" value="true"/>
+      <elementValue elementRef="TRACE_COLUMN_CONDITION" value=""/>
+      <elementValue elementRef="TRACE_COLUMN" value="SLOC"/>
+      <elementValue elementRef="TRACE_COLUMN_CHECKED" value="true"/>
+      <elementValue elementRef="TRACE_COLUMN_CONDITION" value=""/>
+    </elementParameter>
     <elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false"/>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="row1" show="false"/>
   </connection>
