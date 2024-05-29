@@ -31,7 +31,7 @@ CREATE TABLE #TEMP_TB_T_H0252_PRELIMINARY_CAL (
            ,PO_CYCLE_CD varchar(1)
            ,KANBAN_CYCLE_STD varchar(5)
            ,STANDARD_STOCK_DAYS INT
-           ,SS_DEMAND_DAYS INT
+           ,SS_DEMAND_DAYS numeric(6,1)
            ,SS_DEMAND_QTY INT
            ,SS_LT_DAYS INT
            ,SS_LT_QTY INT

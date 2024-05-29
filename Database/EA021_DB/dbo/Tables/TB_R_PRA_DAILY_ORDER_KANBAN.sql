@@ -23,8 +23,13 @@
     [MANIFEST_NO]                 VARCHAR (20) NOT NULL,
     [MANIFEST_ITEM]               NUMERIC (18) NOT NULL,
     [STATUS]                      VARCHAR (2)  NULL,
+    [SUB_ROUTE_CD]                VARCHAR (10) NULL,
+    [SUB_ROUTE_SEQ]               VARCHAR (10) NULL,
+    [SUB_ROUTE_DT]                DATETIME     NULL,
     CONSTRAINT [TB_R_PRA_DAILY_ORDER_KANBAN_PK] PRIMARY KEY CLUSTERED ([MANIFEST_NO] ASC, [MANIFEST_ITEM] ASC, [KANBAN_SERIAL_NO] ASC)
 );
+
+
 
 
 

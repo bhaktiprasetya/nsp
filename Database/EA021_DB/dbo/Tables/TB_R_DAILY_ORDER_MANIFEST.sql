@@ -32,7 +32,7 @@
     [SUB_ROUTE_SEQ]           VARCHAR (2)  NOT NULL,
     [SUB_ROUTE_DT]            DATETIME     NULL,
     [FST_X_DOC_CD]            VARCHAR (15) NULL,
-    [FST_X_PLANT_CD]          DATETIME     NULL,
+    [FST_X_PLANT_CD]          VARCHAR (10) NULL,
     [FST_X_SHIPPING_DOCK_CD]  VARCHAR (10) NULL,
     [FST_X_DOCK_ARRIVAL_DT]   DATETIME     NULL,
     [FST_X_DOCK_DEPART_DT]    DATETIME     NULL,
@@ -41,7 +41,7 @@
     [FST_X_ROUTE_DT]          DATETIME     NULL,
     [FTP_FLAG]                VARCHAR (3)  NULL,
     [STATUS]                  VARCHAR (3)  NOT NULL,
-    [REMARK]                  VARCHAR (20) NULL,
+    [REMARK]                  VARCHAR (10) NULL,
     [SEND_ASN_FLAG]           VARCHAR (3)  NULL,
     [SEND_ASN_DT]             DATETIME     NULL,
     [SEND_GR_ADM_FLAG]        VARCHAR (3)  NULL,
@@ -58,8 +58,12 @@
     [ITEM_RECEIVED]           NUMERIC (18) NULL,
     [QTY_RECEIVED]            NUMERIC (18) NULL,
     [COMPLETE_DT]             DATETIME     NULL,
+    [SEND_GR_COMPLETE]        VARCHAR (1)  NULL,
+    [SEND_GR_COMPLETE_DT]     DATETIME     NULL,
     CONSTRAINT [TB_R_DAILY_ORDER_MANIFEST_PK] PRIMARY KEY CLUSTERED ([MANIFEST_NO] ASC, [SUB_MANIFEST_NO] ASC)
 );
+
+
 
 
 

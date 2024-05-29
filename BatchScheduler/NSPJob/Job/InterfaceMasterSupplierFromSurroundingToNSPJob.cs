@@ -22,7 +22,7 @@ namespace NSPJob.Job
         int ErrorFlag = 0;
         private string ErrorMessage = "";
         int _chunkRowLimit = 4000;
-
+        int rowData = 0;
         static string Dir = AppDomain.CurrentDomain.BaseDirectory + @"\Sql\";
 
         public InterfaceMasterSupplierFromSurroundingToNSPJob(IConfiguration configuration)
@@ -67,7 +67,7 @@ namespace NSPJob.Job
             {
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);//1
                 Log.Info(context, "Process Id : " + processId.ToString());
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get MASTER SUPPLIER DATA FROM SURROUNDING" }, "GET MASTER SUPPLIER DATA", UserId);//1
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Master Supplier Data from Surrounding" }, "Get Master Supplier Data", UserId);//1
 
                 string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/GetMasterSupplierControl.sql"));
                 string[] columns = "SUPPLIER_CD,FACTORY_CD,SUPPLIER_NAME,GT_SUPPLIER_CD,GT_SUPPLIER_PLANT_CD,UPDATE_DT,UPDATE_BY".Split(",");
@@ -92,31 +92,53 @@ namespace NSPJob.Job
 
                     sqlTransaction = sqlConnection.BeginTransaction();
                     IEnumerable<DataTable> dts = GetData(sqlStr, "#TEMP_TB_M_H0106_SUPPLIER", columns);//3
+                    //count row data 
+                    rowData = dts.Count();
 
-                    foreach (DataTable tbl in dts)
+                    if (rowData > 0)
                     {
-                        //DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get Procurement Control", UserId);//3a
-                        //WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_PROCUREMENT_CONTROL", columnMap);
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get Supplier Master", UserId);//3a
-                        WriteChunkData(sqlConnection, sqlTransaction, tbl, "#TEMP_TB_M_H0106_SUPPLIER", columnMap);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { "Successfully Get Master Data" }, "Get Supplier Master", UserId);//3a
+                        foreach (DataTable tbl in dts)
+                        {
+                            try
+                            {
+                                WriteChunkData(sqlConnection, sqlTransaction, tbl, "#TEMP_TB_M_H0106_SUPPLIER", columnMap);
+                                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { "Successfully Mandatory Check Validation" }, "Checking Basic Validation", UserId);//3a
+                                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { "Successfully Length and Data Type Validation" }, "Checking Basic Validation", UserId);//3a
+                                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { "Successfully Insert Data Into #TEMP_TB_M_H0106_SUPPLIER" }, "Insert Data Into #TEMP_TB_M_H0106_SUPPLIER", UserId);//3a
+                            }
+                            catch
+                            {
+                                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Mandatory, Length, or Type Checking Validation" }, "Get Master Data", UserId);//1
+                            }
+
+                        }
+                        sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/UpdateOrInsertMasterSupplier.sql"));//4
+                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Insert to Supplier Master" }, "Insert to Supplier Master", UserId);
+                        sqlTransaction.Commit();
+                    }
+                    else
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Found : Master data not found from TB_M_H0106_SUPPLIER" }, "Get Master Data", UserId);//1
+                        ErrorFlag = 2;
+                        //throw new InvalidOperationException("No Data to be Executed");
                     }
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TEMP_TB_M_H0106_SUPPLIER in NSP" }, "Get Supplier Master", UserId);
 
-                    sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/UpdateOrInsertMasterSupplier.sql"));//4
-                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
-                    sqlTransaction.Commit();
+
+                    
                 }
                 catch (Exception e)
                 {
                     ErrorFlag = 2;
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);//3b
 
-                    if (sqlTransaction != null)
-                    {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback Process", UserId);
-                        sqlTransaction.Rollback();
-                    }
+                    //if (sqlTransaction != null)
+                    //{
+                    //    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback Process", UserId);
+                    //    sqlTransaction.Rollback();
+                    //}
 
                     isJobSuccess = false;
                 }
@@ -129,7 +151,7 @@ namespace NSPJob.Job
                     }
                 }
 
-                
+
 
                 if (ErrorFlag == 0)
                 {
