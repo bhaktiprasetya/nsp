@@ -1,0 +1,19 @@
+﻿CREATE TABLE [dbo].[TB_R_DRIVER_DATA] (
+    [DATAID]       VARCHAR (1)  NULL,
+    [RTEGRPCD]     VARCHAR (4)  NULL,
+    [RUNSEQ]       INT          NULL,
+    [RTEDATE]      DATETIME     NULL,
+    [LOGPTCD]      VARCHAR (10) NOT NULL,
+    [PLANTCD]      VARCHAR (15) NOT NULL,
+    [DOCKCD]       VARCHAR (10) NULL,
+    [DOORCD]       VARCHAR (5)  NULL,
+    [ARRVDATETIME] DATETIME     NULL,
+    [DPTDATETIME]  DATETIME     NULL,
+    [LOGPARTNERCD] VARCHAR (3)  NULL,
+    [CREATED_BY]   VARCHAR (20) NULL,
+    [CREATED_DT]   DATETIME     CONSTRAINT [df_r_driver_data_createddt] DEFAULT (getdate()) NULL,
+    [CHANGED_BY]   VARCHAR (20) NULL,
+    [CHANGED_DT]   DATETIME     NULL,
+    [TL_TYPE]      VARCHAR (2)  NULL
+);
+
