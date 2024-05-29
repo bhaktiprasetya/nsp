@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Toyota.Common;
 using Toyota.Common.Credential;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
@@ -390,73 +391,40 @@ namespace NSP.Models.Master.PartMasterMaintenance
             return result;
         }
 
-        public IList<PartMasterMaintenance> Submit(PartMasterMaintenanceSearch param, long rowStart, long rowEnd)
+        public string Submit(PartMasterMaintenanceUpload param, string user_id)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
-            IList<PartMasterMaintenance> Result;
+            string Result = "";
             try
             {
-                string GT_SUPPLIER_CD = "";
-                string GT_SUPPLIER_PLANT_CD = "";
-                string SUPPLIER_CD = "";
-                string SUPPLIER_PLANT_CD = "";
-                string SUB_SUPPLIER_CD = "";
-                string SUB_SUPPLIER_PLANT_CD = "";
-
-                if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
-                {
-                    GT_SUPPLIER_CD = param.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    GT_SUPPLIER_PLANT_CD = param.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-                if (param.SUPPLIER_CD != null && param.SUPPLIER_CD != "")
-                {
-                    SUPPLIER_CD = param.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    SUPPLIER_PLANT_CD = param.SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-                if (param.SUB_SUPPLIER_CD != null && param.SUB_SUPPLIER_CD != "")
-                {
-                    SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-
-
+                //Result = db.SingleOrDefault<string>("Master/PartMasterMaintenance/Submit", new
+                //{
+                //    user_id
+                //});
                 dynamic args = new
                 {
-                    RowStart = rowStart,
-                    RowEnd = rowEnd,
-                    CHANGED_DT_FROM = param.CHANGED_DT_FR,
-                    CHANGED_DT_TO = param.CHANGED_DT_TO,
-                    VALID_DT_FROM = param.VALID_FROM_FR,
-                    VALID_DT_TO = param.VALID_FROM_TO,
-                    PALLETIZE_CD = param.PALLETIZE_CD,
-                    MAINTAIN_STS = param.MAINTAIN_STS,
-                    LOCATION_GRP_CD = "%" + param.LOCATION_GROUP_CD + "%",
-                    PART_NAME = "%" + param.PART_NAME + "%",
-                    PART_NO = "%" + param.PART_NO + "%",
-                    SUPPLIER_CD = SUPPLIER_CD,
-                    SUPPLIER_PLANT_CD = SUPPLIER_PLANT_CD,
-                    SUB_SUPPLIER_CD = SUB_SUPPLIER_CD,
-                    SUB_SUPPLIER_PLANT_CD = SUB_SUPPLIER_PLANT_CD,
-                    GT_SUPPLIER_CD = GT_SUPPLIER_CD,
-                    GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
-                    CHANGED_BY = "%" + param.CHANGE_BY + "%",
-                    SEND_DT = param.SEND_DATE,
-                    SYNC_DT = param.SYNC_DATE
+
+                    //obj.SUPPLIER_NAME,
+                    USER_ID = user_id
                 };
-
-                Result = db.Fetch<PartMasterMaintenance>("Master/PartMasterMaintenance/Submit", args);
-
-                //return new List<PartMasterMaintenance>();
+                int result = db.Execute("Master/PartMasterMaintenance/Submit", args);
+                if(result == 1)
+                {
+                    Result = "SUCCESS";
+                }
+                else
+                {
+                    Result = "FAILED";
+                }
             }
             finally
             {
                 db.Close();
             }
-            return Result;
 
+            return Result;
         }
+
+
     }
 }

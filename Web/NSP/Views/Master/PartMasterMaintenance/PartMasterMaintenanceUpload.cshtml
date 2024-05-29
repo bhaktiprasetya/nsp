@@ -261,6 +261,24 @@
             window.location.href = '@Url.Action("CancelUploadData" , "PartMasterMaintenance")';
         }
 
+        function doSubmit() {
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $.ajax({
+                url: "@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Submit)",
+                headers: headers,
+                type: 'POST',
+                contentType: 'application/json',
+                success: function (response) {
+                    doSearch(1);
+                    $.messagepanel.showContent(response);
+                },
+                error: function (data) {
+                    $.messagepanel.showContent(data.responseText);
+                }
+            });
+        }
+
         function doDownload() {
             var download_parameter = {};
             debugger;
