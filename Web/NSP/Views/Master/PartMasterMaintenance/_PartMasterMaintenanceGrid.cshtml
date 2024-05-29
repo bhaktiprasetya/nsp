@@ -251,19 +251,19 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.SUPPLIER_CD
                                 </td>
-                                <td class="text-left _detail" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
                                     @item.SUB_SUPPLIER_CD
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.RE_EXPORT_CD
                                 </td>
-                                <td class="text-left _detail" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
                                     @item.CAR_FAMILY_CD
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.VALID_FROM != null)
                                     {
-                                        @Convert.ToDateTime(item.VALID_FROM).ToString(CommonDateTime);
+                                        @Convert.ToDateTime(item.VALID_FROM).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
@@ -273,7 +273,7 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.VALID_TO != null)
                                     {
-                                        @Convert.ToDateTime(item.VALID_TO).ToString(CommonDateTime);
+                                        @Convert.ToDateTime(item.VALID_TO).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
@@ -304,7 +304,7 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.SYNC_DATE != null)
                                     {
-                                        @Convert.ToDateTime(item.SYNC_DATE).ToString(CommonDateTime);
+                                        @Convert.ToDateTime(item.SYNC_DATE).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
@@ -320,7 +320,7 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.SEND_TO_IFAST_DT != null)
                                     {
-                                        @Convert.ToDateTime(item.SEND_TO_IFAST_DT).ToString(CommonDateTime);
+                                        @Convert.ToDateTime(item.SEND_TO_IFAST_DT).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
@@ -333,7 +333,7 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.SEND_TO_IPPCS_DT != null)
                                     {
-                                        @Convert.ToDateTime(item.SEND_TO_IPPCS_DT).ToString(CommonDateTime);
+                                        @Convert.ToDateTime(item.SEND_TO_IPPCS_DT).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
@@ -346,7 +346,7 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.SEND_TO_SPEX_DT != null)
                                     {
-                                        @Convert.ToDateTime(item.SEND_TO_SPEX_DT).ToString(CommonDateTime);
+                                        @Convert.ToDateTime(item.SEND_TO_SPEX_DT).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
@@ -359,7 +359,7 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.CHANGED_DT != null)
                                     {
-                                        @Convert.ToDateTime(item.CHANGED_DT).ToString(CommonDateTime);
+                                        @Convert.ToDateTime(item.CHANGED_DT).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
