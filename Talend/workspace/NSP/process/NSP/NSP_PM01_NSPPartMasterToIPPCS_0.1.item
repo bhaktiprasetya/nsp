@@ -7,10 +7,10 @@
     <contextParameter comment="" name="NSP_DB" prompt="NSP_DB?" promptNeeded="false" type="id_String" value="EA021_DB"/>
     <contextParameter comment="" name="NSP_PORT" prompt="NSP_PORT?" promptNeeded="false" type="id_String" value="1433"/>
     <contextParameter comment="" name="IPPCS_CONN" prompt="IPPCS_CONN?" promptNeeded="false" type="id_String" value="203.0.113.183"/>
-    <contextParameter comment="" name="IPPCS_USER" prompt="IPPCS_USER?" promptNeeded="false" type="id_String" value="ippcs_user"/>
-    <contextParameter comment="" name="IPPCS_PASS" prompt="IPPCS_PASS?" promptNeeded="false" type="id_String" value="fid123!!!"/>
+    <contextParameter comment="" name="IPPCS_USER" prompt="IPPCS_USER?" promptNeeded="false" type="id_String" value="sa"/>
+    <contextParameter comment="" name="IPPCS_PASS" prompt="IPPCS_PASS?" promptNeeded="false" type="id_String" value="fid123!!"/>
     <contextParameter comment="" name="IPPCS_DB" prompt="IPPCS_DB?" promptNeeded="false" type="id_String" value="IPPCS_DB"/>
-    <contextParameter comment="" name="IPPCS_PORT" prompt="IPPCS_PORT?" promptNeeded="false" type="id_String" value="1434"/>
+    <contextParameter comment="" name="IPPCS_PORT" prompt="IPPCS_PORT?" promptNeeded="false" type="id_String" value="1433"/>
   </context>
   <parameters>
     <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="224" show="false"/>
@@ -53,7 +53,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:+kUdCk+aZ28wJydhEoYXSi/EeZSv4pIXAZUrmC7B" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:MSahzUrdSXOcKDvuhKoeow0VPea0B6uDX4reAhWX" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -88,7 +88,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:dV+b6RYs8lHLVuXW8hptqZc+TcuEiSTzwKHD/0AC" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:NRHhbK3PLnlGOHPMBkVGS0e+EY3mcU2ykarGSqCY" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -125,13 +125,13 @@
   <node componentName="tMSSqlConnection" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="384" posY="96">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBConnection_1" show="false"/>
     <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS"/>
-    <elementParameter field="TEXT" name="HOST" value="Contexts.NSP_CONN"/>
+    <elementParameter field="TEXT" name="HOST" value="context.NSP_CONN"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="PORT" value="Contexts.NSP_PORT"/>
+    <elementParameter field="TEXT" name="PORT" value="context.NSP_PORT"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
-    <elementParameter field="TEXT" name="DBNAME" value="Contexts.NSP_DB"/>
-    <elementParameter field="TEXT" name="USER" value="Contexts.NSP_USER"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:0NNEjWRitDEkXKA42df9rCZZTIkTbOSf6uuM1M5VtizjrZFCHd9kadSlSgUW"/>
+    <elementParameter field="TEXT" name="DBNAME" value="context.NSP_DB"/>
+    <elementParameter field="TEXT" name="USER" value="context.NSP_USER"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:C39/cVfwqMTUjXgaTavyRLJAZDX9eK4/pQldkiApaFyj9VArkACQ7dSQ4nw="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -148,13 +148,13 @@
   <node componentName="tMSSqlConnection" componentVersion="0.102" offsetLabelX="18" offsetLabelY="1" posX="640" posY="96">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBConnection_2" show="false"/>
     <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS"/>
-    <elementParameter field="TEXT" name="HOST" value="Contexts.IPPCS_CONN"/>
+    <elementParameter field="TEXT" name="HOST" value="context.IPPCS_CONN"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="PORT" value="Contexts.IPPCS_PORT"/>
+    <elementParameter field="TEXT" name="PORT" value="context.IPPCS_PORT"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
-    <elementParameter field="TEXT" name="DBNAME" value="Contexts.IPPCS_DB"/>
-    <elementParameter field="TEXT" name="USER" value="Contexts.IPPCS_USER"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:vs18N1yqep6uwkPnIif89vQXt9vytACcxZGmv35epl3Bwq5VAmcT59R3Rs++UTw="/>
+    <elementParameter field="TEXT" name="DBNAME" value="context.IPPCS_DB"/>
+    <elementParameter field="TEXT" name="USER" value="context.IPPCS_USER"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:M3c5Pr84IRPZ+Lkgdl/lUtsGMPRKcisTudgovfVQbgZTnuJz1hERqW9ZBpjLzQ=="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -179,7 +179,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:qmuIWOL4sn9SsYIJpZAYBXXIS4s06Eip/zejPvYq" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:vfXI8tl9znOAfCf777YaYd2FmIW0tSIpbvvWcDgw" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -242,7 +242,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:OUKtjkSDwJOb+TZ0FKfhA7HdCVfSkGKKkwlRIajj" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ucAQF8usNO+U8o87SB5hawD/gs4rjLNHSuyHoZ+B" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -280,7 +280,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:WDthciPbSO6kkRmqdopEhPV+oxTouWt++eRawP1x" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:OhlhoO+6MFnvLheSIbmSOJi0jqyUhuMlldIJCH/7" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -349,7 +349,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:jRGInzDnvz0pUswUzNOhfEN9wC8dUB5qaf3ldmFP" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:bI1X3Ozs5RasvcqAGXSyhyZ64++ENaeoWyBvwUIQ" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;PART_INFO_TEMP_TABLE&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -483,7 +483,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:0uvRVNqvsNhXpz+ijnUpfyPZIxd3OYDBbmbfLhwF" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:oJzwh3R8hTIAVWZyHazlygA3rmSF+QieKSQ0m63t" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -529,7 +529,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:pBd9PLMM1LYT9Z7Db2AKjvuIz+lNLiG/0VAInbRZ" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:GvK0ea5N8YmWMMQozK+JxsAO12KaxSBKJFL0oSdQ" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -583,7 +583,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:mcHTChBnySsjMNw5nbYFBPY0ZAmVd85Sp2FDwtEs" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:JWVK44RmzD+NIT7oAUDGbUuD2WXLGC2MTJV8XMPc" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -621,7 +621,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:BVKF85JqribQ8+CGfLvmhHYa71iovTQojOEiqjcd" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:yKh9vj6dOoc0Un8Kegi/GpsvHoRHjOEgOCdOuF7G" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>

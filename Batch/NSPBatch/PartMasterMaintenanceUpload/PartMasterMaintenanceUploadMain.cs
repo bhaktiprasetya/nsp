@@ -26,7 +26,7 @@ namespace NSPBatch.PartMasterMaintenanceUpload
 
             Dictionary<String, Object> result = new Dictionary<string, object>();
 
-            String reportBatchName = "Sub Manifest Upload";
+            String reportBatchName = "Part Master Maintenance Upload";
             String processSts = "";
             try
             {
