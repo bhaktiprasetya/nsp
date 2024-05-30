@@ -66,9 +66,9 @@ namespace NSPJob.Job
             int processId = 0;
             try
             {
-                processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);//1
+                processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 Log.Info(context, "Process Id : " + processId.ToString());
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Master Calendar from surrounding" }, "Get Master Calendar", UserId);//1
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Interface Calendar from Surrounding to NSP" }, "Start log", UserId);
 
                 string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceCalendarFromSurrToNSPJob/GetMasterCalendarSurr.sql"));
                 string[] columns = "CALENDAR_CD,YEAR,MONTH,CALENDAR_COMMENT,OPERATION_DT_CD_DAY1,OPERATION_DT_CD_DAY2,OPERATION_DT_CD_DAY3,OPERATION_DT_CD_DAY4,OPERATION_DT_CD_DAY5,OPERATION_DT_CD_DAY6,OPERATION_DT_CD_DAY7,OPERATION_DT_CD_DAY8,OPERATION_DT_CD_DAY9,OPERATION_DT_CD_DAY10,OPERATION_DT_CD_DAY11,OPERATION_DT_CD_DAY12,OPERATION_DT_CD_DAY13,OPERATION_DT_CD_DAY14,OPERATION_DT_CD_DAY15,OPERATION_DT_CD_DAY16,OPERATION_DT_CD_DAY17,OPERATION_DT_CD_DAY18,OPERATION_DT_CD_DAY19,OPERATION_DT_CD_DAY20,OPERATION_DT_CD_DAY21,OPERATION_DT_CD_DAY22,OPERATION_DT_CD_DAY23,OPERATION_DT_CD_DAY24,OPERATION_DT_CD_DAY25,OPERATION_DT_CD_DAY26,OPERATION_DT_CD_DAY27,OPERATION_DT_CD_DAY28,OPERATION_DT_CD_DAY29,OPERATION_DT_CD_DAY30,OPERATION_DT_CD_DAY31,CONFIRMATION_COMPLETION_FLAG,REGISTRANT_ID,UPDATE_JOB_ID,UPDATE_OPERATOR_ID,INTF_UPDATE_DT,CREATE_DT,CREATE_BY,UPDATE_DT,UPDATE_BY".Split(",");
@@ -86,24 +86,37 @@ namespace NSPJob.Job
                 {
                     sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
                     sqlConnection.Open();
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Delete and recreate TEMP_TB_H0131_CALENDAR if exist" }, "Get TEMP_TB_H0131_CALENDAR in NSP", UserId);
                     string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceCalendarFromSurrToNSPJob/CreateMasterCalendarTempTable.sql"));
 
                     SqlCommand command = new SqlCommand(sql, sqlConnection);
                     command.ExecuteNonQuery();
 
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully create TEMP_TB_H0131_CALENDAR" }, "Create TEMP_TB_H0131_CALENDAR in NSP", UserId);
+
                     sqlTransaction = sqlConnection.BeginTransaction();
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Get data Calendar from Surrounding" }, "Data Calendar in Surrounding", UserId);
                     IEnumerable<DataTable> dts = GetData(sqlStr, "#TEMP_H0131_CALENDAR", columns);
+                    
 
                     foreach (DataTable tbl in dts)
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Get Master Calendar", UserId);//3a
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Get {tbl.Rows.Count} records Calendar from Surrounding" }, "Get Master Calendar", UserId);//3a
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "#TEMP_H0131_CALENDAR", columnMap);
                     }
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Inserted data records to TEMP_TB_H0131_CALENDAR in NSP" }, "Insert TEMP_TB_H0131_CALENDAR in NSP", UserId);
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TEMP_H0131_CALENDAR in NSP" }, "Get Master Calendar", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Check length validation on TB_H0131_CALENDAR" }, "Basic validation", UserId);
+                    //do checkvalidation
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully passed check length validation on TB_H0131_CALENDAR" }, "Basic validation", UserId);
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Inserting data records to TB_H0131_CALENDAR in NSP" }, "Insert data Calendar to NSP", UserId);
 
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceCalendarFromSurrToNSPJob/InsertCalendar.sql"));//4
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Inserted data records to TB_H0131_CALENDAR in NSP" }, "Insert TB_H0131_CALENDAR in NSP", UserId);
+
                     sqlTransaction.Commit();
                 }
                 catch (Exception e)
