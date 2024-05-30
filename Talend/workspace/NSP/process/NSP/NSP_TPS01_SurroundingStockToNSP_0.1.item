@@ -9,7 +9,7 @@
     <contextParameter comment="Surrounding DB Password" name="SURR_PWD" prompt="SURR_PWD?" promptNeeded="false" type="id_String" value="LN0USER00"/>
     <contextParameter comment="NSP DB Host" name="NSP_HOST" prompt="NSP_HOST?" promptNeeded="false" type="id_String" value="203.0.113.184"/>
     <contextParameter comment="NSP DB Port" name="NSP_PORT" prompt="NSP_PORT?" promptNeeded="false" type="id_String" value="1433"/>
-    <contextParameter comment="NSP DB Name" name="NSP_DB" prompt="NSP_DB?" promptNeeded="false" type="id_String" value="EA021_DB_DEV"/>
+    <contextParameter comment="NSP DB Name" name="NSP_DB" prompt="NSP_DB?" promptNeeded="false" type="id_String" value="EA021_DB"/>
     <contextParameter comment="NSP DB Schema" name="NSP_SCH" prompt="NSP_SCH?" promptNeeded="false" type="id_String" value="dbo"/>
     <contextParameter comment="NSP DB Username" name="NSP_UID" prompt="NSP_UID?" promptNeeded="false" type="id_String" value="nsp_user"/>
     <contextParameter comment="NSP DB Password" name="NSP_PWD" prompt="NSP_PWD?" promptNeeded="false" type="id_String" value="fid123!!"/>
@@ -83,7 +83,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:cWA4RcVn4pwY8LmyWjptMtvOmLtv6jlI0z+2Jpet" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:M9isNVE5kiqlSEXZLOtwjLY18KVGjsOaIdi1HIB/" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -118,7 +118,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:1DhFTb56WECTaLDSbGGZClAcmAaLm1G26einGWgA" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:QZ8fCpP9bYp9UsTbSl45U3f45pW8WyVM5/4+Yorv" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -170,13 +170,13 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SURR_SCH"/>
     <elementParameter field="TEXT" name="USER" value="context.SURR_UID"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:VTxG1Qxah5DYwpatD5FomDR+eUANu4soSf990gWFpLtqHSWFMOjV/uq+FpQ="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:G3D4ypqLPvhu+JaHBlYVpw4RJVTP4NI7E3KxAWML79aEO7oasCnFlUgPVGo="/>
     <elementParameter field="CHECK" name="USE_SSL" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_TRUSTSERVER_TRUSTSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:8mr4W+pBNHI0Z9Ozme25wcb49mdtQsqC5jo6Vq/q" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:MgVuZPBzh2JInftFmzxzIFeMUuGCYDLgx2AWpDoS" show="false"/>
     <elementParameter field="CHECK" name="NEED_CLIENT_AUTH" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_KEYSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:jSOsL2TWaaPdeiG7q2/XuDiVd9ckCwfCzkFsAYi+" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:GeDR7SRJDcNPNw2Olv9A41oR9qzKCpqcReYY78/7" show="false"/>
     <elementParameter field="CHECK" name="DISABLE_CBC_PROTECTION" value="true" show="false"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
@@ -201,7 +201,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.NSP_SCH"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.NSP_DB"/>
     <elementParameter field="TEXT" name="USER" value="context.NSP_UID"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:5OsqT1PS0vAGYXFip5xpjJoHSdp67t3qn5IwaLyJm4XXwLQG7jLBfs6RoA=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:tnzTNBHT6Y0ApF+BwOnzcn4OzRFBJM1aoFtMCowPtBs94wnU1kdJvIgeOg=="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -241,14 +241,14 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:XgWA82U4ZaLdAYCi5tyM90I1TjkSjMOdnGxMR5/C" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:cpRgvna9oqVljdX8u4kbidJjGPwKqlzZk9RgAzA0" show="false"/>
     <elementParameter field="TEXT" name="JDBC_URL" value="&quot;jdbc:oracle:oci:/@talend&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="StockSurrounding"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;WITH P AS (&#xD;&#xA;  SELECT a.SHIPPING_PART_NO MAT_NO &#xD;&#xA;   FROM TB_R_H0214_SHIPPING_INFO a &#xD;&#xA;   JOIN TB_R_H0205_BINNING_INFO b &#xD;&#xA;   ON a.SHIPPING_PART_NO = b.RECEIVED_PART_NO &#xD;&#xA;)SELECT &#xD;&#xA;  A.POST_PICKING_UPD_DT   DT&#xD;&#xA;, A.SHIPPING_PART_NO      MAT_NO&#xD;&#xA;, A.PICKING_QTY           QTY&#xD;&#xA;, 'S' FLAG&#xD;&#xA;, '0' ST&#xD;&#xA;FROM TB_R_H0214_SHIPPING_INFO a&#xD;&#xA;JOIN p on p.MAT_NO = a.SHIPPING_PART_NO &#xD;&#xA;UNION&#xD;&#xA;SELECT &#xD;&#xA;  B.BINNING_COMPLETION_UPDATE_DT DT &#xD;&#xA;, B.RECEIVED_PART_NO          MAT_NO &#xD;&#xA;, B.BINNING_UPDATE_QTY        QTY &#xD;&#xA;, 'B' FLAG&#xD;&#xA;, '0' ST&#xD;&#xA;FROM TB_R_H0205_BINNING_INFO b&#xD;&#xA;JOIN P on P.MAT_NO = b.RECEIVED_PART_NO&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;WITH P AS (&#xD;&#xA;  SELECT a.SHIPPING_PART_NO MAT_NO &#xD;&#xA;   FROM TB_R_H0214_SHIPPING_INFO a &#xD;&#xA;   JOIN TB_R_H0205_BINNING_INFO b &#xD;&#xA;   ON a.SHIPPING_PART_NO = b.RECEIVED_PART_NO &#xD;&#xA;)SELECT &#xD;&#xA; TO_TIMESTAMP(A.POST_PICKING_UPD_DT, 'YYYYMMDDHH24MISS')  DT&#xD;&#xA;, A.SHIPPING_PART_NO      MAT_NO&#xD;&#xA;, A.PICKING_QTY           QTY&#xD;&#xA;, 'S' FLAG&#xD;&#xA;, '0' ST&#xD;&#xA;FROM TB_R_H0214_SHIPPING_INFO a&#xD;&#xA;JOIN p on p.MAT_NO = a.SHIPPING_PART_NO &#xD;&#xA;UNION&#xD;&#xA;SELECT &#xD;&#xA;TO_TIMESTAMP( B.BINNING_COMPLETION_UPDATE_DT, 'YYYYMMDDHH24MISS') DT&#xD;&#xA;, B.RECEIVED_PART_NO          MAT_NO &#xD;&#xA;, B.BINNING_UPDATE_QTY        QTY &#xD;&#xA;, 'B' FLAG&#xD;&#xA;, '0' ST&#xD;&#xA;FROM TB_R_H0205_BINNING_INFO b&#xD;&#xA;JOIN P on P.MAT_NO = b.RECEIVED_PART_NO&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -278,7 +278,7 @@
     <elementParameter field="TEXT" name="LABEL" value="surrounding_stock"/>
     <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" name="tDBInput_2">
-      <column comment="" key="false" length="-1" name="DT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR2" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DT" nullable="false" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="VARCHAR2" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="MAT_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR2" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="QTY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR2" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="ST" nullable="true" pattern="" precision="-1" sourceType="VARCHAR2" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -337,7 +337,7 @@
         <mapperTableEntries name="FLAG_BINNING_SHIPPING" expression="row1.FLAG " type="id_String" nullable="true"/>
       </outputTables>
       <inputTables sizeState="INTERMEDIATE" name="row1" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
-        <mapperTableEntries name="DT" type="id_String" nullable="true"/>
+        <mapperTableEntries name="DT" type="id_String"/>
         <mapperTableEntries name="MAT_NO" type="id_String" nullable="true"/>
         <mapperTableEntries name="QTY" type="id_Integer" nullable="true"/>
         <mapperTableEntries name="ST" type="id_String" nullable="true"/>
@@ -367,7 +367,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:BstdQ8RUVhj6+3b9uQ8GE29GK4IBLE6uOvMb45X0" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:dCabwtjDBCk62HGhRmpIEb30uXkF7BOXZEPXHt23" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -557,7 +557,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:zcX5OtSB3e/GObeXhmQLruzX7IKrc8b1o6fgsuCM" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:0VQ5MxDEvjYFzdSHHid74sSwQbJF8NiGYEGnK8Q3" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_STOCK&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -663,6 +663,7 @@
     <elementParameter field="CHECK" name="USE_BATCH_SIZE" value="true" show="false"/>
     <elementParameter field="TEXT" name="BATCH_SIZE" value="10000" show="false"/>
     <elementParameter field="TEXT" name="LABEL" value="StockNSP"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" label="StockBuffer" name="tDBOutput_4">
       <column comment="" key="true" length="-1" name="TRANSACTION_DT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="true" length="-1" name="MAT_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -705,6 +706,7 @@
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
     <elementParameter field="CHECK" name="CLOSE" value="true"/>
     <elementParameter field="TEXT" name="LABEL" value="CommiNSP"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" name="tDBCommit_1"/>
   </node>
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tPrejob_2" offsetLabelX="0" offsetLabelY="0" source="tPrejob_2" target="tDBConnection_1">
