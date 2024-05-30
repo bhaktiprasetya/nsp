@@ -40,9 +40,10 @@ namespace NSPBatch.PartMasterMaintenanceUpload
 
                 using (FileStream fs = File.Open(filePath, FileMode.Open))
                 {
-                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Read data and insert into temporary table" }, "Read data and insert into temporary table", userId);
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Insert data into temp" }, "Insert data into table temp", userId);
                     XlsxUploadProcessor xlsx = new XlsxUploadProcessor("PartMasterMaintenanceUpload", processId, userId);
                     xlsx.Upload(fs);
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Insert data into temp" }, "Successfully Insert data into table temp", userId);
                 }
 
                 PartMasterMaintenanceUploadDTO dto = new PartMasterMaintenanceUploadDTO();
