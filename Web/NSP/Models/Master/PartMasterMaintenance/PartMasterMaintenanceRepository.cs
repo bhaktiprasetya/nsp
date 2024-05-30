@@ -408,7 +408,7 @@ namespace NSP.Models.Master.PartMasterMaintenance
                     USER_ID = user_id
                 };
                 int result = db.Execute("Master/PartMasterMaintenance/Submit", args);
-                if(result == 1)
+                if(result != 0)
                 {
                     Result = "SUCCESS";
                 }
