@@ -56,5 +56,14 @@
 
 
   </menu-item>
+	<menu-item Id="TransferPosting" Enabled="True" Visible="True" Url="#" Text="Transfer Posting" Description="Transfer Posting" Glyph="cubes">
+
+		<menu-item Id="StockInquiry" Enabled="True" Visible="True" Url="TransferPosting/StockInquiry" Text="Stock Inquiry" Description="Stock Inquiry" Glyph="file">
+			<authorization>
+				<role Id="NSP-ADMIN"/>
+			</authorization>
+		</menu-item>
+
+	</menu-item>
 
 </menu>
