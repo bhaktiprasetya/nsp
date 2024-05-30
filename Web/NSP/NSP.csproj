@@ -430,7 +430,9 @@
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Delete.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
+    <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\Submit.sql" />
+    <Content Include="SQL\Master\PartMasterMaintenance\UploadSearch.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\SubSupplierCount.sql" />
     <Content Include="SQL\Master\Timeline\GetDriver.sql" />
     <Content Include="SQL\Master\Timeline\GetOrderAssignment.sql" />
@@ -504,6 +506,10 @@
     <Content Include="Templates\Upload\Master\TM02.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\Driver.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\OrderAssignment.xlsx" />
+    <Content Include="Views\Master\PartMasterMaintenance\PartMasterMaintenanceUpload.cshtml" />
+    <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceUploadGrid.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="Views\TransferPosting\StockInquiry\StockInquiry.cshtml" />
     <Content Include="Views\TransferPosting\StockInquiry\_StockInquirySearch.cshtml" />
     <Content Include="Views\TransferPosting\StockInquiry\_StockInquiryGrid.cshtml" />
