@@ -31,6 +31,7 @@ using Toyota.Common.Download;
 using NSP.Models.Ordering.ServicePartOrder;
 using System.Runtime.Remoting.Contexts;
 using NPOI.SS.Formula.Functions;
+using NSP.Models.ASN.DeliveryNoteCreation;
 
 namespace NSP.Controllers.Master
 {
@@ -41,9 +42,11 @@ namespace NSP.Controllers.Master
 
         public const String _PartMasterMaintenance = "/Master/PartMasterMaintenance/";
         public const String _Search = _PartMasterMaintenance + "Search";
+        public const String _SearchUpload = _PartMasterMaintenance + "SearchUpload";
         public const String _Clear = _PartMasterMaintenance + "Clear";
         public const String _SaveAdd = _PartMasterMaintenance + "SaveAdd";
         public const String _SaveEdit = _PartMasterMaintenance + "SaveEdit";
+        public const String _SaveEditUpload = _PartMasterMaintenance + "SaveEditUpload";
         public const String _Save = _PartMasterMaintenance + "Save";
         public const String _Delete = _PartMasterMaintenance + "Delete";
         public const String _Generate = _PartMasterMaintenance + "Generate";
@@ -54,7 +57,8 @@ namespace NSP.Controllers.Master
         public const String _Submit = _PartMasterMaintenance + "Submit";
 
         private DownloadConfig dcSetting = new DownloadConfig();
-        protected override void Startup()
+
+        private void Initialize()
         {
             Settings.Title = "Part Master Maintenance";
             bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
@@ -62,6 +66,10 @@ namespace NSP.Controllers.Master
             {
                 throw new RefererException();
             }
+        }
+        protected override void Startup()
+        {
+            Initialize();
         }
 
         public PartMasterMaintenanceController()
@@ -414,7 +422,56 @@ namespace NSP.Controllers.Master
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        public ActionResult Submit(PartMasterMaintenanceSearch param)
+        public ActionResult Submit(PartMasterMaintenanceUpload param)
+        {
+
+            if (ModelState.IsValid)
+            {
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+
+
+                //if (!UserName.Contains("admin") && Company != "1000")
+                //{
+                //    param.COMPANY_CD = Company;
+                //}
+
+                string result = PartMasterMaintenanceRepository.Instance.Submit(param, UserName);
+                if (result == "SUCCESS")
+                {
+                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Submit data" }));
+                }
+                else
+                {
+                    return ShowErrorMessages(result);
+                }
+            }
+            else
+            {
+                return ShowErrorMessages();
+
+            }
+        }
+
+        public ActionResult UploadData()
+        {
+            Initialize();
+            Settings.Title = "Part Master Maintenance/Upload";
+            return View("PartMasterMaintenanceUpload");
+        }
+
+        public ActionResult CancelUploadData()
+        {
+            Initialize();
+            Settings.Title = "Part Master Maintenance";
+            return View("PartMasterMaintenance");
+        }
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        public ActionResult SearchUpload(PartMasterMaintenanceSearch param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
 
@@ -440,25 +497,7 @@ namespace NSP.Controllers.Master
                 }
                 else
                 {
-                    if (param.VALID_FROM != null)
-                    {
-                        string[] ValidDtFrTo = param.VALID_FROM.Split(new[] { "to" }, StringSplitOptions.None)
-                       .Select(value => value.Trim())
-                       .ToArray();
-                        param.VALID_FROM_FR = ValidDtFrTo[0];
-                        param.VALID_FROM_TO = ValidDtFrTo[1];
-                    }
-
-                    if (param.CREATED_DT != null)
-                    {
-                        string[] CreatedDtFtTo = param._CHANGED_DT.Split(new[] { "to" }, StringSplitOptions.None)
-                      .Select(value => value.Trim())
-                      .ToArray();
-                        param.CHANGED_DT_FR = CreatedDtFtTo[0];
-                        param.CHANGED_DT_TO = CreatedDtFtTo[1];
-                    }
-
-                    List<PartMasterMaintenance> data = PartMasterMaintenanceRepository.Instance.Submit(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+                    List<PartMasterMaintenanceUpload> data = PartMasterMaintenanceRepository.Instance.SearchUpload(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
 
                     ViewData["Header"] = data;
                     int count = PartMasterMaintenanceRepository.Instance.Count(param);
@@ -467,13 +506,45 @@ namespace NSP.Controllers.Master
                     ViewData["CommonDate"] = Constant.FormatDate;
                     ViewData["CommonDateTime"] = Constant.FormatDateTime;
 
-                    return PartialView("_PartMasterMaintenanceGrid");
+                    return PartialView("_PartMasterMaintenanceUploadGrid");
                 }
             }
             else
             {
                 return ShowErrorMessages();
 
+            }
+        }
+
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        public ActionResult SaveEditUpload(PartMasterMaintenanceUpload obj)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    obj.SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
+                    obj.SUPPLIER_CD = obj.SUPPLIER_CD.Trim();
+                    obj.PART_NO = obj.PART_NO.Trim();
+                    obj.DOCK_CD = obj.DOCK_CD.Trim();
+
+
+                    int result = PartMasterMaintenanceRepository.Instance.SaveEditUpload(obj, GetCurrentUsername());
+                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+
+                }
+                catch (Exception ex)
+                {
+
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
+                }
+
+            }
+            else
+            {
+                return ShowErrorMessages();
             }
         }
     }

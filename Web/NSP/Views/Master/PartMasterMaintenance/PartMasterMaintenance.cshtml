@@ -11,9 +11,9 @@
 @*<div class="text-center" style="margin-bottom: 3px">
         <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
     </div>*@
-<div id="uploadGrid">
+@*<div id="uploadGrid">
     @Html.Partial("_PartMasterMaintenanceUpload")
-</div>
+</div>*@
 <div id="datagrid">
     @Html.Partial("_PartMasterMaintenanceGrid")
 </div>
@@ -180,6 +180,10 @@
 
         function doCancel() {
             $.crud.doCancel("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Search)");
+        }
+
+        function openUploadScreen() {
+            window.location.href = '@Url.Action("UploadData" , "PartMasterMaintenance")';
         }
 
         function doSaveRow() {

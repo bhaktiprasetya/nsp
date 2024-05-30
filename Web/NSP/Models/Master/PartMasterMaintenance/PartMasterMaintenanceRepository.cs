@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Toyota.Common;
 using Toyota.Common.Credential;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
@@ -29,6 +30,31 @@ namespace NSP.Models.Master.PartMasterMaintenance
         }
         #endregion
 
+
+        public IList<PartMasterMaintenanceUpload> SearchUpload(PartMasterMaintenanceSearch param, long rowStart, long rowEnd)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IList<PartMasterMaintenanceUpload> Result;
+            try
+            {
+
+                dynamic args = new
+                {
+                    RowStart = rowStart,
+                    RowEnd = rowEnd,
+                };
+
+                Result = db.Fetch<PartMasterMaintenanceUpload>("Master/PartMasterMaintenance/UploadSearch", args);
+
+                //return new List<PartMasterMaintenance>();
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+
+        }
         public IList<PartMasterMaintenance> Search(PartMasterMaintenanceSearch param, long rowStart, long rowEnd)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
@@ -265,16 +291,29 @@ namespace NSP.Models.Master.PartMasterMaintenance
         {
             int result;
             IDBContext db = DatabaseManager.Instance.GetContext();
-            string SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD;
-            string SUPPLIER_CD = obj.SUPPLIER_CD;
+            string GT_SUPPLIER_CD = "";
+            string GT_SUPPLIER_PLANT_CD = "";
+            string SUPPLIER_CD = "";
+            string SUPPLIER_PLANT_CD = "";
+            string SUB_SUPPLIER_CD = "";
+            string SUB_SUPPLIER_PLANT_CD = "";
 
-            if (!string.IsNullOrEmpty(obj.SUB_SUPPLIER_CD))
+            if (obj.GT_SUPPLIER_CD != null && obj.GT_SUPPLIER_CD != "")
             {
-                SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
+                GT_SUPPLIER_CD = obj.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                GT_SUPPLIER_PLANT_CD = obj.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
             }
-            if (!string.IsNullOrEmpty(obj.SUPPLIER_CD))
+
+            if (obj.SUPPLIER_CD != null && obj.SUPPLIER_CD != "")
             {
-                SUPPLIER_CD = obj.SUPPLIER_CD.Trim();
+                SUPPLIER_CD = obj.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUPPLIER_PLANT_CD = obj.SUPPLIER_CD.Substring(5).Replace("-", "");
+            }
+
+            if (obj.SUB_SUPPLIER_CD != null && obj.SUB_SUPPLIER_CD != "")
+            {
+                SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUB_SUPPLIER_PLANT_CD = obj.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
             }
             try
             {
@@ -300,73 +339,92 @@ namespace NSP.Models.Master.PartMasterMaintenance
             return result;
         }
 
-        public IList<PartMasterMaintenance> Submit(PartMasterMaintenanceSearch param, long rowStart, long rowEnd)
+        public int SaveEditUpload(PartMasterMaintenanceUpload obj, string userid)
         {
+            int result;
             IDBContext db = DatabaseManager.Instance.GetContext();
-            IList<PartMasterMaintenance> Result;
+            string GT_SUPPLIER_CD = "";
+            string GT_SUPPLIER_PLANT_CD = "";
+            string SUPPLIER_CD = "";
+            string SUPPLIER_PLANT_CD = "";
+            string SUB_SUPPLIER_CD = "";
+            string SUB_SUPPLIER_PLANT_CD = "";
+
+            //if (obj.GT_SUPPLIER_CD != null && obj.GT_SUPPLIER_CD != "")
+            //{
+            //    GT_SUPPLIER_CD = obj.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+            //    GT_SUPPLIER_PLANT_CD = obj.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
+            //}
+
+            if (obj.SUPPLIER_CD != null && obj.SUPPLIER_CD != "")
+            {
+                SUPPLIER_CD = obj.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUPPLIER_PLANT_CD = obj.SUPPLIER_CD.Substring(5).Replace("-", "");
+            }
+
+            if (obj.SUB_SUPPLIER_CD != null && obj.SUB_SUPPLIER_CD != "")
+            {
+                SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUB_SUPPLIER_PLANT_CD = obj.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
+            }
             try
             {
-                string GT_SUPPLIER_CD = "";
-                string GT_SUPPLIER_PLANT_CD = "";
-                string SUPPLIER_CD = "";
-                string SUPPLIER_PLANT_CD = "";
-                string SUB_SUPPLIER_CD = "";
-                string SUB_SUPPLIER_PLANT_CD = "";
-
-                if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
-                {
-                    GT_SUPPLIER_CD = param.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    GT_SUPPLIER_PLANT_CD = param.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-                if (param.SUPPLIER_CD != null && param.SUPPLIER_CD != "")
-                {
-                    SUPPLIER_CD = param.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    SUPPLIER_PLANT_CD = param.SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-                if (param.SUB_SUPPLIER_CD != null && param.SUB_SUPPLIER_CD != "")
-                {
-                    SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-
-
                 dynamic args = new
                 {
-                    RowStart = rowStart,
-                    RowEnd = rowEnd,
-                    CHANGED_DT_FROM = param.CHANGED_DT_FR,
-                    CHANGED_DT_TO = param.CHANGED_DT_TO,
-                    VALID_DT_FROM = param.VALID_FROM_FR,
-                    VALID_DT_TO = param.VALID_FROM_TO,
-                    PALLETIZE_CD = param.PALLETIZE_CD,
-                    MAINTAIN_STS = param.MAINTAIN_STS,
-                    LOCATION_GRP_CD = "%" + param.LOCATION_GROUP_CD + "%",
-                    PART_NAME = "%" + param.PART_NAME + "%",
-                    PART_NO = "%" + param.PART_NO + "%",
-                    SUPPLIER_CD = SUPPLIER_CD,
-                    SUPPLIER_PLANT_CD = SUPPLIER_PLANT_CD,
-                    SUB_SUPPLIER_CD = SUB_SUPPLIER_CD,
-                    SUB_SUPPLIER_PLANT_CD = SUB_SUPPLIER_PLANT_CD,
-                    GT_SUPPLIER_CD = GT_SUPPLIER_CD,
-                    GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
-                    CHANGED_BY = "%" + param.CHANGE_BY + "%",
-                    SEND_DT = param.SEND_DATE,
-                    SYNC_DT = param.SYNC_DATE
+                    SUB_SUPPLIER_CD,
+                    SUPPLIER_CD,
+                    obj.PART_NO,
+                    obj.DOCK_CD,
+                    obj.SUPPLIER_PLANT_CD,
+                    obj.PCK_TYPE,
+                    obj.KANBAN_NO,
+                    obj.RE_EXPORT_CD,
+                    //obj.SUPPLIER_NAME,
+                    USER_ID = userid
                 };
-
-                Result = db.Fetch<PartMasterMaintenance>("Master/PartMasterMaintenance/Submit", args);
-
-                //return new List<PartMasterMaintenance>();
+                result = db.Execute("Master/PartMasterMaintenance/SaveEditUpload", args);
             }
             finally
             {
                 db.Close();
             }
-            return Result;
-
+            return result;
         }
+
+        public string Submit(PartMasterMaintenanceUpload param, string user_id)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            string Result = "";
+            try
+            {
+                //Result = db.SingleOrDefault<string>("Master/PartMasterMaintenance/Submit", new
+                //{
+                //    user_id
+                //});
+                dynamic args = new
+                {
+
+                    //obj.SUPPLIER_NAME,
+                    USER_ID = user_id
+                };
+                int result = db.Execute("Master/PartMasterMaintenance/Submit", args);
+                if(result == 1)
+                {
+                    Result = "SUCCESS";
+                }
+                else
+                {
+                    Result = "FAILED";
+                }
+            }
+            finally
+            {
+                db.Close();
+            }
+
+            return Result;
+        }
+
+
     }
 }

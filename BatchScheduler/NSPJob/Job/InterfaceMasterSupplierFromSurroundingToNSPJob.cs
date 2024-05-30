@@ -70,7 +70,7 @@ namespace NSPJob.Job
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Master Supplier Data from Surrounding" }, "Get Master Supplier Data", UserId);//1
 
                 string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/GetMasterSupplierControl.sql"));
-                string[] columns = "SUPPLIER_CD,FACTORY_CD,SUPPLIER_NAME,GT_SUPPLIER_CD,GT_SUPPLIER_PLANT_CD,UPDATE_DT,UPDATE_BY".Split(",");
+                string[] columns = "SUPPLIER_CD,FACTORY_CD,SUPPLIER_NAME,GT_SUPPLIER_CD,GT_SUPPLIER_PLANT_CD,CREATED_DT,CREATED_BY,UPDATE_DT,UPDATE_BY".Split(",");
                 IList<KeyValuePair<string, string>> columnMap = new List<KeyValuePair<string, string>>();
 
                 foreach (string column in columns)
@@ -97,6 +97,7 @@ namespace NSPJob.Job
 
                     if (rowData > 0)
                     {
+
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { "Successfully Get Master Data" }, "Get Supplier Master", UserId);//3a
                         foreach (DataTable tbl in dts)
                         {
@@ -109,18 +110,27 @@ namespace NSPJob.Job
                             }
                             catch
                             {
-                                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Mandatory, Length, or Type Checking Validation" }, "Get Master Data", UserId);//1
+                                ErrorFlag = 2;
+                                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Mandatory Checking Validation" }, "Checking Basic Validation", UserId);//1
+                                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Length or Type Checking Validation" }, "Checking Basic Validation", UserId);//1
                             }
 
                         }
-                        sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/UpdateOrInsertMasterSupplier.sql"));//4
-                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Insert to Supplier Master" }, "Insert to Supplier Master", UserId);
-                        sqlTransaction.Commit();
+                        if(ErrorFlag != 2)
+                        {
+                            sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/UpdateOrInsertMasterSupplier.sql"));//4
+                            sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Insert to Supplier Master" }, "Insert to Supplier Master", UserId);
+                            sqlTransaction.Commit();
+                        }
                     }
                     else
                     {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Mandatory Checking Validation" }, "Checking Basic Validation", UserId);//1
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Length or Type Checking Validation" }, "Checking Basic Validation", UserId);//1
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Found : Master data not found from TB_M_H0106_SUPPLIER" }, "Get Master Data", UserId);//1
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Found : Error Insert Data Into #TEMP_TB_M_H0106_SUPPLIER" }, "Insert Master Data", UserId);//1
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Found : Error Insert Into Table Supplier" }, "Insert Temp Data", UserId);//1
                         ErrorFlag = 2;
                         //throw new InvalidOperationException("No Data to be Executed");
                     }
@@ -160,7 +170,7 @@ namespace NSPJob.Job
                 }
                 else
                 {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
                     DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
                 }
             }
