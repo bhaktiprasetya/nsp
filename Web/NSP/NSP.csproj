@@ -296,6 +296,7 @@
     <Compile Include="Controllers\Common\MessageController.cs" />
     <Compile Include="Controllers\Master\SubSupplierMaintenanceController.cs" />
     <Compile Include="Controllers\Master\PartMasterMaintenanceController.cs" />
+    <Compile Include="Controllers\TransferPosting\StockInquiryController.cs" />
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrinting.cs" />
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrintingRepository.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cs" />
@@ -345,6 +346,8 @@
     <Compile Include="Models\Master\Timeline\TimelineSearch.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrder.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrderRepository.cs" />
+    <Compile Include="Models\TransferPosting\StockInquiry\StockInquiry.cs" />
+    <Compile Include="Models\TransferPosting\StockInquiry\StockInquiryRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Content Include="Configurations\Menu-DEV.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.dropdown.js" />
@@ -450,6 +453,8 @@
     <Content Include="SQL\Master\SubSupplierMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\SaveEdit.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\Search.sql" />
+    <Content Include="SQL\TransferPosting\StockInquiry\Count.sql" />
+    <Content Include="SQL\TransferPosting\StockInquiry\Search.sql" />
     <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder.txt" />
     <Content Include="Templates\Download\Master\PartMasterMaintenance\PartMasterMaintenanceDownload_Template.xlsx" />
     <Content Include="Views\Common\SystemMasterMaintenance\SystemMasterMaintenance.cshtml" />
@@ -499,6 +504,9 @@
     <Content Include="Templates\Upload\Master\TM02.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\Driver.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\OrderAssignment.xlsx" />
+    <Content Include="Views\TransferPosting\StockInquiry\StockInquiry.cshtml" />
+    <Content Include="Views\TransferPosting\StockInquiry\_StockInquirySearch.cshtml" />
+    <Content Include="Views\TransferPosting\StockInquiry\_StockInquiryGrid.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Configurations\Upload\Test123.xml" />
@@ -3239,6 +3247,7 @@
     <Folder Include="Content\Download\" />
     <Folder Include="Content\UploadFile\" />
     <Folder Include="ErrorLog\" />
+    <Folder Include="Views\StockInquiry\" />
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar-bootstrap\main.d.ts" />
