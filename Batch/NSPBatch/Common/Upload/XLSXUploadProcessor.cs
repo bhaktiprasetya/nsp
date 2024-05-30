@@ -81,7 +81,7 @@ namespace NSPBatch.Common.Upload
                       || !string.IsNullOrEmpty(DefMessageIdDateFormat) 
                       || !string.IsNullOrEmpty(DefMessageIdNumFormat))) ? 1 : 0;
                 Read(sheet, validate);
-                LogErrs();
+                //LogErrs();
             }
             catch (Exception e)
             {
