@@ -118,10 +118,19 @@ namespace NSPJob.Job
                         }
                         if(ErrorFlag != 2)
                         {
-                            sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/UpdateOrInsertMasterSupplier.sql"));//4
-                            sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
-                            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Insert to Supplier Master" }, "Insert to Supplier Master", UserId);
-                            sqlTransaction.Commit();
+                            try
+                            {
+                                sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/UpdateOrInsertMasterSupplier.sql"));//4
+                                sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Insert to Supplier Master" }, "Insert to Supplier Master", UserId);
+                                sqlTransaction.Commit();
+                            }
+                            catch
+                            {
+                                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Data Not Found in Table TB_M_SUB_SUPPLIER" }, "Insert Supplier Master", UserId);//1
+                                ErrorFlag = 2;
+                            }
+                            
                         }
                     }
                     else
