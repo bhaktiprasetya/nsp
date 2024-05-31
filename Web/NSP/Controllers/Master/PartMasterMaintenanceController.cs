@@ -415,7 +415,7 @@ namespace NSP.Controllers.Master
 
             file.SaveAs(path);
 
-            return RegisterODB("MD04", LookupRepository.Instance.GetFunctionName("MD04"), "PartMasterMaintenanceUpload", path);
+            return RegisterODB("MD03", LookupRepository.Instance.GetFunctionName("MD03"), "PartMasterMaintenanceUpload", path);
         }
 
 

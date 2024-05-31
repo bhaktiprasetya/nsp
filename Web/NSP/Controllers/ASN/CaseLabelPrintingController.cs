@@ -104,14 +104,26 @@ namespace NSP.Controllers.ASN
         [ValidateExtraPayload]
         public ActionResult Generate(CaseLabelPrintingSearch param)
         {
+            //return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
             if (ModelState.IsValid)
             {
-
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
-
                 string Company = currentUser.Company.Id;
+                string lock_reff = "Generate";
+                string function_id = "ASN01";
+                string username = currentUser.Username;
 
+
+                string res  = LockProcess.Instance.CheckLock(function_id, lock_reff);
+                if (res == "Failed")
+                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                else if (res == "Success")
+                {
+                    res = LockProcess.Instance.RegisterLock(function_id, username, lock_reff);
+                    if (res == "Failed")
+                        return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                }
 
                 if (!UserName.Contains("admin") && Company != "1000")
                 {
@@ -192,6 +204,12 @@ namespace NSP.Controllers.ASN
 
                 ViewData["FileName"] = outputFile;
                 ViewData["ImageFiles"] = img.ImageFiles();
+
+                res = LockProcess.Instance.ReleaseLock(function_id, lock_reff);
+                if (res == "Failed")
+                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+
+
                 return PartialView("_CaseLabelPrintingGrid");
             }
             else

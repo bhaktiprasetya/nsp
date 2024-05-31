@@ -1,0 +1,12 @@
+DECLARE
+@@RES varchar(50) = 'Success',
+@@COUNT int
+
+SET @@COUNT = (SELECT COUNT(1)
+  FROM [EA021_DB].[dbo].[TB_T_LOCK]
+  WHERE FUNCTION_ID = @FUNCTION_ID AND LOCK_REFF = @LOCK_REFF)
+
+  iF (@@COUNT > 0) SET @@RES = 'Failed'
+
+
+SELECT @@RES AS RESULT;
