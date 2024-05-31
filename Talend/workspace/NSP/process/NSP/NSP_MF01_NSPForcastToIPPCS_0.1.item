@@ -10,7 +10,7 @@
     <contextParameter comment="" name="NSP_DB_Host" prompt="NSP_DB_Host?" promptNeeded="false" type="id_String" value="203.0.113.184"/>
     <contextParameter comment="" name="NSP_DB_Port" prompt="NSP_DB_Port?" promptNeeded="false" type="id_String" value="1433"/>
     <contextParameter comment="" name="NSP_DB_Schema" prompt="NSP_DB_Schema?" promptNeeded="false" type="id_String" value="dbo"/>
-    <contextParameter comment="" name="NSP_DB_Database" prompt="NSP_DB_Database?" promptNeeded="false" type="id_String" value="EA021_DB_DEV"/>
+    <contextParameter comment="" name="NSP_DB_Database" prompt="NSP_DB_Database?" promptNeeded="false" type="id_String" value="EA021_DB"/>
     <contextParameter comment="" name="NSP_DB_Username" prompt="NSP_DB_Username?" promptNeeded="false" type="id_String" value="sa"/>
     <contextParameter comment="" name="NSP_DB_Password" prompt="NSP_DB_Password?" promptNeeded="false" type="id_String" value="fid123!!"/>
     <contextParameter comment="" name="NSP_TEMP_TABLE" prompt="NSP_TEMP_TABLE?" promptNeeded="false" type="id_String" value="##TEMP_TB_SPEX"/>
@@ -89,7 +89,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:uX5QFPs0Jss9h1Os3C2VyKs/C2hVSt7Dbmf41PAR" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:SThUw4ZlTDk9KjvYuToriogGJ0KSK3XsT+6WWp+9" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -124,7 +124,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:L4e1ycMRwC00Su5ptY9loTEDHk1Qr7v0K1rp0eoG" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:9Se2JOCFNa6lDj6qDSPmjfM/EOKNM3L5f5st2PiU" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -170,7 +170,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.NSP_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.NSP_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.NSP_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:B5E22mvQ7DFU8R7fh9cAcJ7raQcjFIqdqvjJLYscRgO7TXHyhPrGzwcBhog8+hTR8bkQ"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:yfJV6iX6pusOxnHnj7PTt4lt1Ndyl9Vds8ErdSK32VX58uLwaaa84mGquv19GgmCxKxT"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -193,7 +193,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.IPPCS_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.IPPCS_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.IPPCS_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:vZF3m6UlXmqNyXetudbhmswArcNgv/ldZZOvGFqeS2nTnwDBAW3WDUu+iDZaQ7rKkLLPOR4="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:vGKKLt6V+582TXIIOGhXnP3Xt/1XGaZr5IufU3LvU625w4+Jlr4z2NKU7xmtsw5SOnCBZfs="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -217,6 +217,7 @@
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBClose_3" show="false"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
     <elementParameter field="TEXT" name="LABEL" value="IPPCS Connection"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
   </node>
   <node componentName="tMSSqlInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="192" posY="416">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_1" show="false"/>
@@ -229,13 +230,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:BfToCZA7D67RoYK1aiErWjpB66MWB73vlfR2dTpL" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:eHiIJcVIVt0E4TnIS9Nzuo639iW5VrxezGiPRQhF" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;DECLARE &#xD;&#xA;@D_ID VARCHAR(MAX)&#xD;&#xA;,@VERS VARCHAR(MAX)&#xD;&#xA;,@REV_NO VARCHAR(MAX)&#xD;&#xA;,@COMP_CD VARCHAR(MAX)&#xD;&#xA;,@R_PLANT_CD VARCHAR(MAX)&#xD;&#xA;,@REX_CD VARCHAR(MAX)&#xD;&#xA;,@SRC VARCHAR(MAX)&#xD;&#xA;,@SOURCEDATA VARCHAR(MAX)&#xD;&#xA;,@TIMING VARCHAR(MAX)&#xD;&#xA;&#xD;&#xA;SET @D_ID = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'D_ID' )&#xD;&#xA;SET @VERS = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'VERS' )&#xD;&#xA;SET @REV_NO = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'REV_NO' )&#xD;&#xA;SET @COMP_CD = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'COMP_CD' )&#xD;&#xA;SET @R_PLANT_CD = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'R_PLANT_CD' )&#xD;&#xA;SET @REX_CD = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'REX_CD' )&#xD;&#xA;SET @SRC = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'SRC' )&#xD;&#xA;SET @SOURCEDATA = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'SOURCE_DATA' )&#xD;&#xA;SET @TIMING = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'TIMING' );&#xD;&#xA;&#xD;&#xA;DECLARE @TOTAL INT &#xD;&#xA;SET @TOTAL = (SELECT COUNT (1) FROM TB_T_H0252_PRELIMINARY_CAL A&#xD;&#xA;LEFT JOIN TB_M_PART_MASTER B ON A.PART_NO = B.PART_NO&#xD;&#xA;LEFT JOIN TB_M_H0131_CALENDAR C ON RIGHT('0' + CAST((CAST(MONTH(A.DT_REQUEST_MONTH) AS INT) % 12) AS VARCHAR(2)), 2) = C.MONTH &#xD;&#xA;LEFT JOIN TB_M_H0131_CALENDAR D ON RIGHT('0' + CAST((CAST(MONTH(A.DT_REQUEST_MONTH) AS INT) + 1 % 12) AS VARCHAR(2)), 2) = D.MONTH&#xD;&#xA;WHERE A.SEND_FLAG_TO_IPPCS IS NULL OR A.SEND_FLAG_TO_IPPCS = 'N')&#xD;&#xA;&#xD;&#xA;SELECT &#xD;&#xA;D_ID = @D_ID&#xD;&#xA;,VERS = @VERS&#xD;&#xA;,REV_NO = @REV_NO&#xD;&#xA;,COMP_CD = @COMP_CD&#xD;&#xA;,R_PLANT_CD = @R_PLANT_CD&#xD;&#xA;,B.DOCK_CD&#xD;&#xA;,A.SUPPLIER_CD&#xD;&#xA;,S_PLANT_CD =  A.FACTORY_CD&#xD;&#xA;,SHIP_CD = ''&#xD;&#xA;,ORD_TYPE = ''&#xD;&#xA;,PACK_MONTH = A.DT_REQUEST_MONTH&#xD;&#xA;,CAR_CD = A.CAR_FAMILY_CD&#xD;&#xA;,REX_CD = @REX_CD&#xD;&#xA;,SRC = @SRC&#xD;&#xA;,A.PART_NO&#xD;&#xA;,ORDER_TYPE = ''&#xD;&#xA;,ORDER_LOT_SZ = A.FIXED_KANBAN_QTY&#xD;&#xA;,KANBAN_NUMBER = ''&#xD;&#xA;,N_VOLUME = A.N1_PRELIMINARY_ORD_QTY&#xD;&#xA;,N_FREQ = 0&#xD;&#xA;,AICO_CEPT = 0&#xD;&#xA;,N_1_VOLUME = N2_PRELIMINARY_ORD_QTY&#xD;&#xA;,N_1_FREQ = 0&#xD;&#xA;,AICO_CEPT1 = 0&#xD;&#xA;,N_2_VOLUME = N3_PRELIMINARY_ORD_QTY&#xD;&#xA;,N_2_FREQ = 0&#xD;&#xA;,AICO_CEPT2 = 0&#xD;&#xA;,N_3_VOLUME = N4_PRELIMINARY_ORD_QTY&#xD;&#xA;,N_3_FREQ = 0&#xD;&#xA;,AICO_CEPT3 = 0&#xD;&#xA;,N_D01 = C.OPERATION_DT_CD_DAY1&#xD;&#xA;,N_D02 = C.OPERATION_DT_CD_DAY2&#xD;&#xA;,N_D03 = C.OPERATION_DT_CD_DAY3&#xD;&#xA;,N_D04 = C.OPERATION_DT_CD_DAY4&#xD;&#xA;,N_D05 = C.OPERATION_DT_CD_DAY5&#xD;&#xA;,N_D06 = C.OPERATION_DT_CD_DAY6&#xD;&#xA;,N_D07 = C.OPERATION_DT_CD_DAY7&#xD;&#xA;,N_D08 = C.OPERATION_DT_CD_DAY8&#xD;&#xA;,N_D09 = C.OPERATION_DT_CD_DAY9&#xD;&#xA;,N_D10 = C.OPERATION_DT_CD_DAY10&#xD;&#xA;,N_D11 = C.OPERATION_DT_CD_DAY11&#xD;&#xA;,N_D12 = C.OPERATION_DT_CD_DAY12&#xD;&#xA;,N_D13 = C.OPERATION_DT_CD_DAY13&#xD;&#xA;,N_D14 = C.OPERATION_DT_CD_DAY14&#xD;&#xA;,N_D15 = C.OPERATION_DT_CD_DAY15&#xD;&#xA;,N_D16 = C.OPERATION_DT_CD_DAY16&#xD;&#xA;,N_D17 = C.OPERATION_DT_CD_DAY17&#xD;&#xA;,N_D18 = C.OPERATION_DT_CD_DAY18&#xD;&#xA;,N_D19 = C.OPERATION_DT_CD_DAY19&#xD;&#xA;,N_D20 = C.OPERATION_DT_CD_DAY20&#xD;&#xA;,N_D21 = C.OPERATION_DT_CD_DAY21&#xD;&#xA;,N_D22 = C.OPERATION_DT_CD_DAY22&#xD;&#xA;,N_D23 = C.OPERATION_DT_CD_DAY23&#xD;&#xA;,N_D24 = C.OPERATION_DT_CD_DAY24&#xD;&#xA;,N_D25 = C.OPERATION_DT_CD_DAY25&#xD;&#xA;,N_D26 = C.OPERATION_DT_CD_DAY26&#xD;&#xA;,N_D27 = C.OPERATION_DT_CD_DAY27&#xD;&#xA;,N_D28 = C.OPERATION_DT_CD_DAY28&#xD;&#xA;,N_D29 = C.OPERATION_DT_CD_DAY29&#xD;&#xA;,N_D30 = C.OPERATION_DT_CD_DAY30&#xD;&#xA;,N_D31 = C.OPERATION_DT_CD_DAY31&#xD;&#xA;,N_1_D01 = D.OPERATION_DT_CD_DAY1&#xD;&#xA;,N_1_D02 = D.OPERATION_DT_CD_DAY2&#xD;&#xA;,N_1_D03 = D.OPERATION_DT_CD_DAY3&#xD;&#xA;,N_1_D04 = D.OPERATION_DT_CD_DAY4&#xD;&#xA;,N_1_D05 = D.OPERATION_DT_CD_DAY5&#xD;&#xA;,N_1_D06 = D.OPERATION_DT_CD_DAY6&#xD;&#xA;,N_1_D07 = D.OPERATION_DT_CD_DAY7&#xD;&#xA;,N_1_D08 = D.OPERATION_DT_CD_DAY8&#xD;&#xA;,N_1_D09 = D.OPERATION_DT_CD_DAY9&#xD;&#xA;,N_1_D10 = D.OPERATION_DT_CD_DAY10&#xD;&#xA;,N_1_D11 = D.OPERATION_DT_CD_DAY11&#xD;&#xA;,N_1_D12 = D.OPERATION_DT_CD_DAY12&#xD;&#xA;,N_1_D13 = D.OPERATION_DT_CD_DAY13&#xD;&#xA;,N_1_D14 = D.OPERATION_DT_CD_DAY14&#xD;&#xA;,N_1_D15 = D.OPERATION_DT_CD_DAY15&#xD;&#xA;,N_1_D16 = D.OPERATION_DT_CD_DAY16&#xD;&#xA;,N_1_D17 = D.OPERATION_DT_CD_DAY17&#xD;&#xA;,N_1_D18 = D.OPERATION_DT_CD_DAY18&#xD;&#xA;,N_1_D19 = D.OPERATION_DT_CD_DAY19&#xD;&#xA;,N_1_D20 = D.OPERATION_DT_CD_DAY20&#xD;&#xA;,N_1_D21 = D.OPERATION_DT_CD_DAY21&#xD;&#xA;,N_1_D22 = D.OPERATION_DT_CD_DAY22&#xD;&#xA;,N_1_D23 = D.OPERATION_DT_CD_DAY23&#xD;&#xA;,N_1_D24 = D.OPERATION_DT_CD_DAY24&#xD;&#xA;,N_1_D25 = D.OPERATION_DT_CD_DAY25&#xD;&#xA;,N_1_D26 = D.OPERATION_DT_CD_DAY26&#xD;&#xA;,N_1_D27 = D.OPERATION_DT_CD_DAY27&#xD;&#xA;,N_1_D28 = D.OPERATION_DT_CD_DAY28&#xD;&#xA;,N_1_D29 = D.OPERATION_DT_CD_DAY29&#xD;&#xA;,N_1_D30 = D.OPERATION_DT_CD_DAY30&#xD;&#xA;,N_1_D31 = D.OPERATION_DT_CD_DAY31&#xD;&#xA;,SYSTEM_DATE = GETDATE()&#xD;&#xA;,SERIES = ''&#xD;&#xA;,LIFE_CYCLE = ''&#xD;&#xA;,B_A_SIGN = ''&#xD;&#xA;,B_A_QUANTITY = 0&#xD;&#xA;,R_U_PREVIOUS = 0&#xD;&#xA;,R_U_PRESENT = 0&#xD;&#xA;,SUPPLIER_NAME = A.SUPPLIER_NAME&#xD;&#xA;,PART_NAME = B.PART_NAME&#xD;&#xA;,DUMMY = ''&#xD;&#xA;,TERM = ''&#xD;&#xA;,CREATED_BY = 'SYSTEM'&#xD;&#xA;,CREATED_DT = GETDATE()&#xD;&#xA;,CHANGED_BY = 'SYSTEM'&#xD;&#xA;,CHANGED_DT = GETDATE()&#xD;&#xA;,DT_REQUEST_MONTH&#xD;&#xA;,SOURCE_DATA = @SOURCEDATA&#xD;&#xA;,TIMING = @TIMING&#xD;&#xA;,[RECORDS] = @TOTAL&#xD;&#xA;,SEND_TO_IPPCS = 'Y'&#xD;&#xA;FROM TB_T_H0252_PRELIMINARY_CAL A&#xD;&#xA;LEFT JOIN TB_M_PART_MASTER B ON A.PART_NO = B.PART_NO&#xD;&#xA;LEFT JOIN TB_M_H0131_CALENDAR C ON RIGHT('0' + CAST((CAST(MONTH(A.DT_REQUEST_MONTH) AS INT) % 12) AS VARCHAR(2)), 2) = C.MONTH &#xD;&#xA;LEFT JOIN TB_M_H0131_CALENDAR D ON RIGHT('0' + CAST((CAST(MONTH(A.DT_REQUEST_MONTH) AS INT) + 1 % 12) AS VARCHAR(2)), 2) = D.MONTH&#xD;&#xA;WHERE A.SEND_FLAG_TO_IPPCS IS NULL OR A.SEND_FLAG_TO_IPPCS = 'N'&#xD;&#xA;&quot;&#xD;&#xA;&#xD;&#xA;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;DECLARE &#xD;&#xA;@D_ID VARCHAR(MAX)&#xD;&#xA;,@VERS VARCHAR(MAX)&#xD;&#xA;,@REV_NO VARCHAR(MAX)&#xD;&#xA;,@COMP_CD VARCHAR(MAX)&#xD;&#xA;,@R_PLANT_CD VARCHAR(MAX)&#xD;&#xA;,@REX_CD VARCHAR(MAX)&#xD;&#xA;,@SRC VARCHAR(MAX)&#xD;&#xA;,@SOURCEDATA VARCHAR(MAX)&#xD;&#xA;,@TIMING VARCHAR(MAX)&#xD;&#xA;&#xD;&#xA;SET @D_ID = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'D_ID' )&#xD;&#xA;SET @VERS = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'VERS' )&#xD;&#xA;SET @REV_NO = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'REV_NO' )&#xD;&#xA;SET @COMP_CD = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'COMP_CD' )&#xD;&#xA;SET @R_PLANT_CD = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'R_PLANT_CD' )&#xD;&#xA;SET @REX_CD = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'REX_CD' )&#xD;&#xA;SET @SRC = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'SRC' )&#xD;&#xA;SET @SOURCEDATA = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'SOURCE_DATA' )&#xD;&#xA;SET @TIMING = (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'FORECAST' AND SYSTEM_CD = 'TIMING' );&#xD;&#xA;&#xD;&#xA;DECLARE @TOTAL INT &#xD;&#xA;SET @TOTAL = (SELECT COUNT (1) FROM TB_T_H0252_PRELIMINARY_CAL A&#xD;&#xA;LEFT JOIN TB_M_PART_MASTER B ON A.PART_NO = B.PART_NO&#xD;&#xA;LEFT JOIN TB_M_H0131_CALENDAR C ON LEFT(A.DT_REQUEST_MONTH,4) = C.YEAR AND RIGHT('0' + CAST((CAST(RIGHT(A.DT_REQUEST_MONTH,2) AS INT) % 12) AS VARCHAR(2)), 2) = C.MONTH &#xD;&#xA;LEFT JOIN TB_M_H0131_CALENDAR D ON LEFT(A.DT_REQUEST_MONTH,4) = D.YEAR AND RIGHT('0' + CAST((CAST(RIGHT(A.DT_REQUEST_MONTH,2) AS INT) % 12 + 1) AS VARCHAR(2)), 2) = D.MONTH &#xD;&#xA;WHERE A.SEND_FLAG_TO_IPPCS IS NULL OR A.SEND_FLAG_TO_IPPCS = 'N')&#xD;&#xA;&#xD;&#xA;SELECT &#xD;&#xA;D_ID = @D_ID&#xD;&#xA;,VERS = @VERS&#xD;&#xA;,REV_NO = @REV_NO&#xD;&#xA;,COMP_CD = @COMP_CD&#xD;&#xA;,R_PLANT_CD = @R_PLANT_CD&#xD;&#xA;,B.DOCK_CD&#xD;&#xA;,A.SUPPLIER_CD&#xD;&#xA;,S_PLANT_CD =  A.FACTORY_CD&#xD;&#xA;,SHIP_CD = ''&#xD;&#xA;,ORD_TYPE = ''&#xD;&#xA;,PACK_MONTH = A.DT_REQUEST_MONTH&#xD;&#xA;,CAR_CD = A.CAR_FAMILY_CD&#xD;&#xA;,REX_CD = @REX_CD&#xD;&#xA;,SRC = @SRC&#xD;&#xA;,A.PART_NO&#xD;&#xA;,ORDER_TYPE = ''&#xD;&#xA;,ORDER_LOT_SZ = A.FIXED_KANBAN_QTY&#xD;&#xA;,KANBAN_NUMBER = ''&#xD;&#xA;,N_VOLUME = A.N1_PRELIMINARY_ORD_QTY&#xD;&#xA;,N_FREQ = 0&#xD;&#xA;,AICO_CEPT = 0&#xD;&#xA;,N_1_VOLUME = N2_PRELIMINARY_ORD_QTY&#xD;&#xA;,N_1_FREQ = 0&#xD;&#xA;,AICO_CEPT1 = 0&#xD;&#xA;,N_2_VOLUME = N3_PRELIMINARY_ORD_QTY&#xD;&#xA;,N_2_FREQ = 0&#xD;&#xA;,AICO_CEPT2 = 0&#xD;&#xA;,N_3_VOLUME = N4_PRELIMINARY_ORD_QTY&#xD;&#xA;,N_3_FREQ = 0&#xD;&#xA;,AICO_CEPT3 = 0&#xD;&#xA;,N_D01 = C.OPERATION_DT_CD_DAY1&#xD;&#xA;,N_D02 = C.OPERATION_DT_CD_DAY2&#xD;&#xA;,N_D03 = C.OPERATION_DT_CD_DAY3&#xD;&#xA;,N_D04 = C.OPERATION_DT_CD_DAY4&#xD;&#xA;,N_D05 = C.OPERATION_DT_CD_DAY5&#xD;&#xA;,N_D06 = C.OPERATION_DT_CD_DAY6&#xD;&#xA;,N_D07 = C.OPERATION_DT_CD_DAY7&#xD;&#xA;,N_D08 = C.OPERATION_DT_CD_DAY8&#xD;&#xA;,N_D09 = C.OPERATION_DT_CD_DAY9&#xD;&#xA;,N_D10 = C.OPERATION_DT_CD_DAY10&#xD;&#xA;,N_D11 = C.OPERATION_DT_CD_DAY11&#xD;&#xA;,N_D12 = C.OPERATION_DT_CD_DAY12&#xD;&#xA;,N_D13 = C.OPERATION_DT_CD_DAY13&#xD;&#xA;,N_D14 = C.OPERATION_DT_CD_DAY14&#xD;&#xA;,N_D15 = C.OPERATION_DT_CD_DAY15&#xD;&#xA;,N_D16 = C.OPERATION_DT_CD_DAY16&#xD;&#xA;,N_D17 = C.OPERATION_DT_CD_DAY17&#xD;&#xA;,N_D18 = C.OPERATION_DT_CD_DAY18&#xD;&#xA;,N_D19 = C.OPERATION_DT_CD_DAY19&#xD;&#xA;,N_D20 = C.OPERATION_DT_CD_DAY20&#xD;&#xA;,N_D21 = C.OPERATION_DT_CD_DAY21&#xD;&#xA;,N_D22 = C.OPERATION_DT_CD_DAY22&#xD;&#xA;,N_D23 = C.OPERATION_DT_CD_DAY23&#xD;&#xA;,N_D24 = C.OPERATION_DT_CD_DAY24&#xD;&#xA;,N_D25 = C.OPERATION_DT_CD_DAY25&#xD;&#xA;,N_D26 = C.OPERATION_DT_CD_DAY26&#xD;&#xA;,N_D27 = C.OPERATION_DT_CD_DAY27&#xD;&#xA;,N_D28 = C.OPERATION_DT_CD_DAY28&#xD;&#xA;,N_D29 = C.OPERATION_DT_CD_DAY29&#xD;&#xA;,N_D30 = C.OPERATION_DT_CD_DAY30&#xD;&#xA;,N_D31 = C.OPERATION_DT_CD_DAY31&#xD;&#xA;,N_1_D01 = D.OPERATION_DT_CD_DAY1&#xD;&#xA;,N_1_D02 = D.OPERATION_DT_CD_DAY2&#xD;&#xA;,N_1_D03 = D.OPERATION_DT_CD_DAY3&#xD;&#xA;,N_1_D04 = D.OPERATION_DT_CD_DAY4&#xD;&#xA;,N_1_D05 = D.OPERATION_DT_CD_DAY5&#xD;&#xA;,N_1_D06 = D.OPERATION_DT_CD_DAY6&#xD;&#xA;,N_1_D07 = D.OPERATION_DT_CD_DAY7&#xD;&#xA;,N_1_D08 = D.OPERATION_DT_CD_DAY8&#xD;&#xA;,N_1_D09 = D.OPERATION_DT_CD_DAY9&#xD;&#xA;,N_1_D10 = D.OPERATION_DT_CD_DAY10&#xD;&#xA;,N_1_D11 = D.OPERATION_DT_CD_DAY11&#xD;&#xA;,N_1_D12 = D.OPERATION_DT_CD_DAY12&#xD;&#xA;,N_1_D13 = D.OPERATION_DT_CD_DAY13&#xD;&#xA;,N_1_D14 = D.OPERATION_DT_CD_DAY14&#xD;&#xA;,N_1_D15 = D.OPERATION_DT_CD_DAY15&#xD;&#xA;,N_1_D16 = D.OPERATION_DT_CD_DAY16&#xD;&#xA;,N_1_D17 = D.OPERATION_DT_CD_DAY17&#xD;&#xA;,N_1_D18 = D.OPERATION_DT_CD_DAY18&#xD;&#xA;,N_1_D19 = D.OPERATION_DT_CD_DAY19&#xD;&#xA;,N_1_D20 = D.OPERATION_DT_CD_DAY20&#xD;&#xA;,N_1_D21 = D.OPERATION_DT_CD_DAY21&#xD;&#xA;,N_1_D22 = D.OPERATION_DT_CD_DAY22&#xD;&#xA;,N_1_D23 = D.OPERATION_DT_CD_DAY23&#xD;&#xA;,N_1_D24 = D.OPERATION_DT_CD_DAY24&#xD;&#xA;,N_1_D25 = D.OPERATION_DT_CD_DAY25&#xD;&#xA;,N_1_D26 = D.OPERATION_DT_CD_DAY26&#xD;&#xA;,N_1_D27 = D.OPERATION_DT_CD_DAY27&#xD;&#xA;,N_1_D28 = D.OPERATION_DT_CD_DAY28&#xD;&#xA;,N_1_D29 = D.OPERATION_DT_CD_DAY29&#xD;&#xA;,N_1_D30 = D.OPERATION_DT_CD_DAY30&#xD;&#xA;,N_1_D31 = D.OPERATION_DT_CD_DAY31&#xD;&#xA;,SYSTEM_DATE = GETDATE()&#xD;&#xA;,SERIES = ''&#xD;&#xA;,LIFE_CYCLE = ''&#xD;&#xA;,B_A_SIGN = ''&#xD;&#xA;,B_A_QUANTITY = 0&#xD;&#xA;,R_U_PREVIOUS = 0&#xD;&#xA;,R_U_PRESENT = 0&#xD;&#xA;,SUPPLIER_NAME = A.SUPPLIER_NAME&#xD;&#xA;,PART_NAME = B.PART_NAME&#xD;&#xA;,DUMMY = ''&#xD;&#xA;,TERM = ''&#xD;&#xA;,CREATED_BY = 'SYSTEM'&#xD;&#xA;,CREATED_DT = GETDATE()&#xD;&#xA;,CHANGED_BY = 'SYSTEM'&#xD;&#xA;,CHANGED_DT = GETDATE()&#xD;&#xA;,DT_REQUEST_MONTH&#xD;&#xA;,SOURCE_DATA = @SOURCEDATA&#xD;&#xA;,TIMING = @TIMING&#xD;&#xA;,[RECORDS] = @TOTAL&#xD;&#xA;,SEND_TO_IPPCS = 'Y'&#xD;&#xA;FROM TB_T_H0252_PRELIMINARY_CAL A&#xD;&#xA;LEFT JOIN TB_M_PART_MASTER B ON A.PART_NO = B.PART_NO&#xD;&#xA;LEFT JOIN TB_M_H0131_CALENDAR C ON LEFT(A.DT_REQUEST_MONTH,4) = C.YEAR AND RIGHT('0' + CAST((CAST(RIGHT(A.DT_REQUEST_MONTH,2) AS INT) % 12) AS VARCHAR(2)), 2) = C.MONTH &#xD;&#xA;LEFT JOIN TB_M_H0131_CALENDAR D ON LEFT(A.DT_REQUEST_MONTH,4) = D.YEAR AND RIGHT('0' + CAST((CAST(RIGHT(A.DT_REQUEST_MONTH,2) AS INT) % 12 + 1) AS VARCHAR(2)), 2) = D.MONTH &#xD;&#xA;WHERE A.SEND_FLAG_TO_IPPCS IS NULL OR A.SEND_FLAG_TO_IPPCS = 'N'&#xD;&#xA;&quot;&#xD;&#xA;&#xD;&#xA;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -483,7 +484,7 @@
       <column comment="" key="false" length="1" name="S_PLANT_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="SHIP_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="ORD_TYPE" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="6" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="0" sourceType="VARCHAR" type="id_String" originalLength="6" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="CAR_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="REX_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="SRC" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -580,7 +581,7 @@
       <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="CHANGED_BY" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="SOURCE_DATA" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="TIMING" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="RECORDS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
@@ -598,7 +599,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:3XsAJohKiUrHiGraFVrG7ok4azz2bTbH4SydmPRP" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:oZIWi7yY68qq9ISqC4x5W42O5wIQb64nGcBBMRLS" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_FORECAST&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -1201,7 +1202,7 @@
       <column comment="" key="false" length="1" name="S_PLANT_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="SHIP_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="ORD_TYPE" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="6" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="0" sourceType="VARCHAR" type="id_String" originalLength="6" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="CAR_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="REX_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="SRC" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -1298,7 +1299,7 @@
       <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="CHANGED_BY" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="SOURCE_DATA" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="TIMING" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="RECORDS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
@@ -1315,7 +1316,7 @@
       <column comment="" key="false" length="1" name="S_PLANT_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="SHIP_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="ORD_TYPE" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="6" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="0" sourceType="VARCHAR" type="id_String" originalLength="6" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="CAR_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="REX_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="SRC" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -1412,7 +1413,7 @@
       <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="CHANGED_BY" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="SOURCE_DATA" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="TIMING" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="RECORDS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
@@ -1432,7 +1433,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:XpyKmm111wkb8M+YOkti6amIG2kvMB75AG44CXDs" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:HEcp723zGjYGnlb+qO4y5ll2BL5qMC27ZG0fO0xo" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_IPPCS_FORECAST&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -2035,7 +2036,7 @@
       <column comment="" key="false" length="1" name="S_PLANT_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="SHIP_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="ORD_TYPE" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="6" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="0" sourceType="VARCHAR" type="id_String" originalLength="6" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="CAR_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="REX_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="SRC" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -2132,7 +2133,7 @@
       <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="CHANGED_BY" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="SOURCE_DATA" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="TIMING" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="RECORDS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
@@ -2149,7 +2150,7 @@
       <column comment="" key="false" length="1" name="S_PLANT_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="SHIP_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="ORD_TYPE" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="6" name="PACK_MONTH" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="0" sourceType="VARCHAR" type="id_String" originalLength="6" usefulColumn="true"/>
       <column comment="" key="false" length="10" name="CAR_CD" nullable="false" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="REX_CD" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="1" name="SRC" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
@@ -2246,7 +2247,7 @@
       <column comment="" key="false" length="-1" name="CREATED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="CHANGED_BY" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DT_REQUEST_MONTH" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="SOURCE_DATA" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="50" name="TIMING" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="RECORDS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
@@ -2260,6 +2261,7 @@
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
     <elementParameter field="CHECK" name="CLOSE" value="true"/>
     <elementParameter field="TEXT" name="LABEL" value="Commit NSP"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" name="tDBCommit_1"/>
   </node>
   <node componentName="tMSSqlRollback" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="768" posY="928">
@@ -2281,13 +2283,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:cXdhpVWhM40MEGT/7SFYw4btovp2q/DX4mqQznea" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:f69VguL5vAXhuMfiLl2jvpXtdRK5C8DRl479HuhO" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;with cte (D_ID,C_PART_NO) as&#xD;&#xA;(&#xD;&#xA;&#x9;SELECT D_ID, count(PART_NO) C_PART_NO FROM [TB_T_IPPCS_FORECAST]&#xD;&#xA;&#x9;GROUP BY D_ID&#xD;&#xA;)&#xD;&#xA;SELECT A.[D_ID]&#xD;&#xA;      ,A.[VERS]&#xD;&#xA;      ,A.[REV_NO]&#xD;&#xA;      ,A.[COMP_CD]&#xD;&#xA;      ,A.[R_PLANT_CD]&#xD;&#xA;      ,A.[DOCK_CD]&#xD;&#xA;      ,A.[SUPPLIER_CD]&#xD;&#xA;      ,A.[S_PLANT_CD]&#xD;&#xA;      ,A.[SHIP_CD]&#xD;&#xA;      ,A.[ORD_TYPE]&#xD;&#xA;      , [PACK_MONTH] = RIGHT('0' + CAST((CAST(MONTH(A.PACK_MONTH) AS INT)  % 12) AS VARCHAR(2)), 2)&#xD;&#xA;      ,A.[CAR_CD]&#xD;&#xA;      ,A.[REX_CD]&#xD;&#xA;      ,A.[SRC]&#xD;&#xA;      ,A.[PART_NO]&#xD;&#xA;      ,A.[ORDER_TYPE]&#xD;&#xA;      ,A.[ORDER_LOT_SZ]&#xD;&#xA;      ,A.[KANBAN_NUMBER]&#xD;&#xA;      ,A.[N_VOLUME]&#xD;&#xA;      ,A.[N_FREQ]&#xD;&#xA;      ,A.[AICO_CEPT]&#xD;&#xA;      ,A.[N_1_VOLUME]&#xD;&#xA;      ,A.[N_1_FREQ]&#xD;&#xA;      ,A.[AICO_CEPT1]&#xD;&#xA;      ,A.[N_2_VOLUME]&#xD;&#xA;      ,A.[N_2_FREQ]&#xD;&#xA;      ,A.[AICO_CEPT2]&#xD;&#xA;      ,A.[N_3_VOLUME]&#xD;&#xA;      ,A.[N_3_FREQ]&#xD;&#xA;      ,A.[AICO_CEPT3]&#xD;&#xA;      ,A.[N_D01]&#xD;&#xA;      ,A.[N_D02]&#xD;&#xA;      ,A.[N_D03]&#xD;&#xA;      ,A.[N_D04]&#xD;&#xA;      ,A.[N_D05]&#xD;&#xA;      ,A.[N_D06]&#xD;&#xA;      ,A.[N_D07]&#xD;&#xA;      ,A.[N_D08]&#xD;&#xA;      ,A.[N_D09]&#xD;&#xA;      ,A.[N_D10]&#xD;&#xA;      ,A.[N_D11]&#xD;&#xA;      ,A.[N_D12]&#xD;&#xA;      ,A.[N_D13]&#xD;&#xA;      ,A.[N_D14]&#xD;&#xA;      ,A.[N_D15]&#xD;&#xA;      ,A.[N_D16]&#xD;&#xA;      ,A.[N_D17]&#xD;&#xA;      ,A.[N_D18]&#xD;&#xA;      ,A.[N_D19]&#xD;&#xA;      ,A.[N_D20]&#xD;&#xA;      ,A.[N_D21]&#xD;&#xA;      ,A.[N_D22]&#xD;&#xA;      ,A.[N_D23]&#xD;&#xA;      ,A.[N_D24]&#xD;&#xA;      ,A.[N_D25]&#xD;&#xA;      ,A.[N_D26]&#xD;&#xA;      ,A.[N_D27]&#xD;&#xA;      ,A.[N_D28]&#xD;&#xA;      ,A.[N_D29]&#xD;&#xA;      ,A.[N_D30]&#xD;&#xA;      ,A.[N_D31]&#xD;&#xA;      ,A.[N_1_D01]&#xD;&#xA;      ,A.[N_1_D02]&#xD;&#xA;      ,A.[N_1_D03]&#xD;&#xA;      ,A.[N_1_D04]&#xD;&#xA;      ,A.[N_1_D05]&#xD;&#xA;      ,A.[N_1_D06]&#xD;&#xA;      ,A.[N_1_D07]&#xD;&#xA;      ,A.[N_1_D08]&#xD;&#xA;      ,A.[N_1_D09]&#xD;&#xA;      ,A.[N_1_D10]&#xD;&#xA;      ,A.[N_1_D11]&#xD;&#xA;      ,A.[N_1_D12]&#xD;&#xA;      ,A.[N_1_D13]&#xD;&#xA;      ,A.[N_1_D14]&#xD;&#xA;      ,A.[N_1_D15]&#xD;&#xA;      ,A.[N_1_D16]&#xD;&#xA;      ,A.[N_1_D17]&#xD;&#xA;      ,A.[N_1_D18]&#xD;&#xA;      ,A.[N_1_D19]&#xD;&#xA;      ,A.[N_1_D20]&#xD;&#xA;      ,A.[N_1_D21]&#xD;&#xA;      ,A.[N_1_D22]&#xD;&#xA;      ,A.[N_1_D23]&#xD;&#xA;      ,A.[N_1_D24]&#xD;&#xA;      ,A.[N_1_D25]&#xD;&#xA;      ,A.[N_1_D26]&#xD;&#xA;      ,A.[N_1_D27]&#xD;&#xA;      ,A.[N_1_D28]&#xD;&#xA;      ,A.[N_1_D29]&#xD;&#xA;      ,A.[N_1_D30]&#xD;&#xA;      ,A.[N_1_D31]&#xD;&#xA;      ,A.[SYSTEM_DATE]&#xD;&#xA;      ,A.[SERIES]&#xD;&#xA;      ,A.[LIFE_CYCLE]&#xD;&#xA;      ,A.[B_A_SIGN]&#xD;&#xA;      ,A.[B_A_QUANTITY]&#xD;&#xA;      ,A.[R_U_PREVIOUS]&#xD;&#xA;      ,A.[R_U_PRESENT]&#xD;&#xA;      ,A.[SUPPLIER_NAME]&#xD;&#xA;      ,A.[PART_NAME]&#xD;&#xA;      ,A.[DUMMY]&#xD;&#xA;      ,A.[TERM]&#xD;&#xA;      ,[CREATED_BY] ='SYSTEM'&#xD;&#xA;      ,[CREATED_DT] =GETDATE()&#xD;&#xA;      ,[CHANGED_BY] = 'SYSTEM'&#xD;&#xA;      ,[CHANGED_DT] = GETDATE()&#xD;&#xA;      ,[DT_REQUEST_MONTH]&#xD;&#xA;      ,A.[SOURCE_DATA]&#xD;&#xA;      ,A.[TIMING]&#xD;&#xA;      ,[RECORDS] = D.C_PART_NO&#xD;&#xA;      ,[SEND_TO_IPPCS] = 'Y'&#xD;&#xA;  FROM [dbo].[TB_T_IPPCS_FORECAST] A&#xD;&#xA;  LEFT JOIN TB_R_SPEX B ON A.D_ID = B.D_ID AND RIGHT('0' + CAST((CAST(MONTH(A.PACK_MONTH) AS INT) % 12) AS VARCHAR(2)), 2)  = B.PACK_MONTH&#xD;&#xA;  LEFT JOIN TB_R_LPOP_H C ON RIGHT('0' + CAST((CAST(MONTH(A.PACK_MONTH) AS INT) % 12) AS VARCHAR(2)), 2) = C.PRODUCTION_MONTH AND C.CONSOLIDATION_STATUS &lt;> 1&#xD;&#xA;  LEFT JOIN CTE D ON D.D_ID = A.D_ID&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;with cte (D_ID,C_PART_NO) as&#xD;&#xA;(&#xD;&#xA;&#x9;SELECT D_ID, count(PART_NO) C_PART_NO FROM [TB_T_IPPCS_FORECAST]&#xD;&#xA;&#x9;GROUP BY D_ID&#xD;&#xA;)&#xD;&#xA;SELECT A.[D_ID]&#xD;&#xA;      ,A.[VERS]&#xD;&#xA;      ,A.[REV_NO]&#xD;&#xA;      ,A.[COMP_CD]&#xD;&#xA;      ,A.[R_PLANT_CD]&#xD;&#xA;      ,A.[DOCK_CD]&#xD;&#xA;      ,A.[SUPPLIER_CD]&#xD;&#xA;      ,A.[S_PLANT_CD]&#xD;&#xA;      ,A.[SHIP_CD]&#xD;&#xA;      ,A.[ORD_TYPE]&#xD;&#xA;      ,A.[PACK_MONTH] &#xD;&#xA;      ,A.[CAR_CD]&#xD;&#xA;      ,A.[REX_CD]&#xD;&#xA;      ,A.[SRC]&#xD;&#xA;      ,A.[PART_NO]&#xD;&#xA;      ,A.[ORDER_TYPE]&#xD;&#xA;      ,A.[ORDER_LOT_SZ]&#xD;&#xA;      ,A.[KANBAN_NUMBER]&#xD;&#xA;      ,A.[N_VOLUME]&#xD;&#xA;      ,A.[N_FREQ]&#xD;&#xA;      ,A.[AICO_CEPT]&#xD;&#xA;      ,A.[N_1_VOLUME]&#xD;&#xA;      ,A.[N_1_FREQ]&#xD;&#xA;      ,A.[AICO_CEPT1]&#xD;&#xA;      ,A.[N_2_VOLUME]&#xD;&#xA;      ,A.[N_2_FREQ]&#xD;&#xA;      ,A.[AICO_CEPT2]&#xD;&#xA;      ,A.[N_3_VOLUME]&#xD;&#xA;      ,A.[N_3_FREQ]&#xD;&#xA;      ,A.[AICO_CEPT3]&#xD;&#xA;      ,A.[N_D01]&#xD;&#xA;      ,A.[N_D02]&#xD;&#xA;      ,A.[N_D03]&#xD;&#xA;      ,A.[N_D04]&#xD;&#xA;      ,A.[N_D05]&#xD;&#xA;      ,A.[N_D06]&#xD;&#xA;      ,A.[N_D07]&#xD;&#xA;      ,A.[N_D08]&#xD;&#xA;      ,A.[N_D09]&#xD;&#xA;      ,A.[N_D10]&#xD;&#xA;      ,A.[N_D11]&#xD;&#xA;      ,A.[N_D12]&#xD;&#xA;      ,A.[N_D13]&#xD;&#xA;      ,A.[N_D14]&#xD;&#xA;      ,A.[N_D15]&#xD;&#xA;      ,A.[N_D16]&#xD;&#xA;      ,A.[N_D17]&#xD;&#xA;      ,A.[N_D18]&#xD;&#xA;      ,A.[N_D19]&#xD;&#xA;      ,A.[N_D20]&#xD;&#xA;      ,A.[N_D21]&#xD;&#xA;      ,A.[N_D22]&#xD;&#xA;      ,A.[N_D23]&#xD;&#xA;      ,A.[N_D24]&#xD;&#xA;      ,A.[N_D25]&#xD;&#xA;      ,A.[N_D26]&#xD;&#xA;      ,A.[N_D27]&#xD;&#xA;      ,A.[N_D28]&#xD;&#xA;      ,A.[N_D29]&#xD;&#xA;      ,A.[N_D30]&#xD;&#xA;      ,A.[N_D31]&#xD;&#xA;      ,A.[N_1_D01]&#xD;&#xA;      ,A.[N_1_D02]&#xD;&#xA;      ,A.[N_1_D03]&#xD;&#xA;      ,A.[N_1_D04]&#xD;&#xA;      ,A.[N_1_D05]&#xD;&#xA;      ,A.[N_1_D06]&#xD;&#xA;      ,A.[N_1_D07]&#xD;&#xA;      ,A.[N_1_D08]&#xD;&#xA;      ,A.[N_1_D09]&#xD;&#xA;      ,A.[N_1_D10]&#xD;&#xA;      ,A.[N_1_D11]&#xD;&#xA;      ,A.[N_1_D12]&#xD;&#xA;      ,A.[N_1_D13]&#xD;&#xA;      ,A.[N_1_D14]&#xD;&#xA;      ,A.[N_1_D15]&#xD;&#xA;      ,A.[N_1_D16]&#xD;&#xA;      ,A.[N_1_D17]&#xD;&#xA;      ,A.[N_1_D18]&#xD;&#xA;      ,A.[N_1_D19]&#xD;&#xA;      ,A.[N_1_D20]&#xD;&#xA;      ,A.[N_1_D21]&#xD;&#xA;      ,A.[N_1_D22]&#xD;&#xA;      ,A.[N_1_D23]&#xD;&#xA;      ,A.[N_1_D24]&#xD;&#xA;      ,A.[N_1_D25]&#xD;&#xA;      ,A.[N_1_D26]&#xD;&#xA;      ,A.[N_1_D27]&#xD;&#xA;      ,A.[N_1_D28]&#xD;&#xA;      ,A.[N_1_D29]&#xD;&#xA;      ,A.[N_1_D30]&#xD;&#xA;      ,A.[N_1_D31]&#xD;&#xA;      ,A.[SYSTEM_DATE]&#xD;&#xA;      ,A.[SERIES]&#xD;&#xA;      ,A.[LIFE_CYCLE]&#xD;&#xA;      ,A.[B_A_SIGN]&#xD;&#xA;      ,A.[B_A_QUANTITY]&#xD;&#xA;      ,A.[R_U_PREVIOUS]&#xD;&#xA;      ,A.[R_U_PRESENT]&#xD;&#xA;      ,A.[SUPPLIER_NAME]&#xD;&#xA;      ,A.[PART_NAME]&#xD;&#xA;      ,A.[DUMMY]&#xD;&#xA;      ,A.[TERM]&#xD;&#xA;      ,[CREATED_BY] ='SYSTEM'&#xD;&#xA;      ,[CREATED_DT] =GETDATE()&#xD;&#xA;      ,[CHANGED_BY] = 'SYSTEM'&#xD;&#xA;      ,[CHANGED_DT] = GETDATE()&#xD;&#xA;      ,[DT_REQUEST_MONTH]&#xD;&#xA;      ,A.[SOURCE_DATA]&#xD;&#xA;      ,A.[TIMING]&#xD;&#xA;      ,[RECORDS] = D.C_PART_NO&#xD;&#xA;      ,[SEND_TO_IPPCS] = 'Y'&#xD;&#xA;  FROM [dbo].[TB_T_IPPCS_FORECAST] A&#xD;&#xA;  LEFT JOIN TB_R_SPEX B ON A.D_ID = B.D_ID AND A.PACK_MONTH  = B.PACK_MONTH&#xD;&#xA;  LEFT JOIN TB_R_LPOP_H C ON A.PACK_MONTH = C.PRODUCTION_MONTH AND C.CONSOLIDATION_STATUS &lt;> 1&#xD;&#xA;  LEFT JOIN CTE D ON D.D_ID = A.D_ID&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -2635,7 +2637,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Coaww13/cALmNlRFSdw2PARpwJw4E2yU7ho2Z4x6" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Bb/WNXpVUy2DO410sWmZUV9vr/wUlCz1B2EXEF+7" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_SPEX&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -2710,7 +2712,7 @@
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PACK_MONTH"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
@@ -2730,7 +2732,7 @@
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PART_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
@@ -3434,13 +3436,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:hZ7LQ89aOXNIp5Rq+jSgDvPwCmJKb1bGRGLW22OK" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:zN32L+dml33ihHgC2AV4M3x9LK/KTf3aUZzMTb0D" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;SELECT&#xD;&#xA;       [CREATED_BY] = 'SYSTEM'&#xD;&#xA;      ,[CREATED_DT] = GETDATE()&#xD;&#xA;      ,[CHANGED_BY] = 'SYSTEM'&#xD;&#xA;      ,[CHANGED_DT] = GETDATE()&#xD;&#xA;      ,PRODUCTION_MONTH = RIGHT('0' + CAST((CAST(MONTH(A.DT_REQUEST_MONTH) AS INT) % 12) AS VARCHAR(2)), 2) &#xD;&#xA;      ,A.[SOURCE_DATA]&#xD;&#xA;      ,A.[TIMING]&#xD;&#xA;      ,A.[RECORDS]&#xD;&#xA;      ,[CONSOLIDATION_STATUS] = 0&#xD;&#xA;  FROM [dbo].[TB_T_IPPCS_FORECAST] A&#xD;&#xA;  LEFT JOIN TB_R_SPEX B ON A.D_ID = B.D_ID AND RIGHT('0' + CAST((CAST(MONTH(A.PACK_MONTH) AS INT) % 12) AS VARCHAR(2)), 2)  = B.PACK_MONTH&#xD;&#xA;  LEFT JOIN TB_R_LPOP_H C ON A.PACK_MONTH = C.PRODUCTION_MONTH AND C.CONSOLIDATION_STATUS &lt;> 1&#xD;&#xA;&quot;&#xD;&#xA;&#xD;&#xA;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;SELECT&#xD;&#xA;       [CREATED_BY] = 'SYSTEM'&#xD;&#xA;      ,[CREATED_DT] = GETDATE()&#xD;&#xA;      ,[CHANGED_BY] = 'SYSTEM'&#xD;&#xA;      ,[CHANGED_DT] = GETDATE()&#xD;&#xA;      ,[PRODUCTION_MONTH] = A.DT_REQUEST_MONTH&#xD;&#xA;      ,A.[SOURCE_DATA]&#xD;&#xA;      ,A.[TIMING]&#xD;&#xA;      ,A.[RECORDS]&#xD;&#xA;      ,[CONSOLIDATION_STATUS] = 0&#xD;&#xA;  FROM [dbo].[TB_T_IPPCS_FORECAST] A&#xD;&#xA;  LEFT JOIN TB_R_SPEX B ON A.D_ID = B.D_ID AND A.PACK_MONTH  = B.PACK_MONTH&#xD;&#xA;  LEFT JOIN TB_R_LPOP_H C ON A.PACK_MONTH = C.PRODUCTION_MONTH AND C.CONSOLIDATION_STATUS &lt;> 1&#xD;&#xA;&quot;&#xD;&#xA;&#xD;&#xA;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -3494,7 +3496,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:EgdtWfV1PPyY6nnLnE+imRf94xzjqWeuHod8/oLO" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:TGbuPOshzzK8Tt78LXCGKn72qXqZarSLLMzuk/GR" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_LPOP_H&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -3596,719 +3598,12 @@
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
-  <node componentName="tMSSqlInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="704" posY="416">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_4" show="false"/>
-    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
-    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
-    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
-    <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
-    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
-    <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
-    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
-    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:7LkpS2Ym7MQzGYU1NPcDrd4plqfYqxW0TZntd30h" show="false"/>
-    <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
-    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
-    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
-    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;DELETE A &#xD;&#xA; FROM TB_R_SPEX A&#xD;&#xA; JOIN TB_T_IPPCS_FORECAST B ON A.D_ID = B.D_ID AND A.PACK_MONTH = RIGHT('0' + CAST((CAST(MONTH(B.PACK_MONTH) AS INT) % 12) AS VARCHAR(2)), 2)&#xD;&#xA; JOIN TB_R_LPOP_H C ON A.PACK_MONTH  = C.PRODUCTION_MONTH AND C.CONSOLIDATION_STATUS &lt;> 1&#xD;&#xA;&#xD;&#xA;select 1 FROM TB_R_SPEX&#xD;&#xA;&quot;"/>
-    <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
-    <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
-    <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
-    <elementParameter field="MAPPING_TYPE" name="MAPPING" value="id_MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;noDatetimeStringSync=true&quot;" show="false"/>
-    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
-    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
-    <elementParameter field="CHECK" name="TRIM_ALL_COLUMN" value="false"/>
-    <elementParameter field="TABLE" name="TRIM_COLUMN">
-      <elementValue elementRef="SCHEMA_COLUMN" value="D_ID"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="VERS"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="REV_NO"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="COMP_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="R_PLANT_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="DOCK_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SUPPLIER_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="S_PLANT_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SHIP_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="ORD_TYPE"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PACK_MONTH"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CAR_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="REX_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SRC"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PART_NO"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="ORDER_TYPE"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="ORDER_LOT_SZ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="KANBAN_NUMBER"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_VOLUME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_FREQ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="AICO_CEPT"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_VOLUME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_FREQ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="AICO_CEPT1"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_2_VOLUME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_2_FREQ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="AICO_CEPT2"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_3_VOLUME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_3_FREQ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="AICO_CEPT3"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D01"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D02"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D03"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D04"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D05"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D06"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D07"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D08"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D09"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D10"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D11"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D12"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D13"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D14"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D15"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D16"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D17"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D18"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D19"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D20"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D21"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D22"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D23"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D24"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D25"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D26"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D27"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D28"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D29"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D30"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D31"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D01"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D02"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D03"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D04"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D05"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D06"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D07"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D08"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D09"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D10"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D11"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D12"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D13"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D14"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D15"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D16"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D17"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D18"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D19"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D20"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D21"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D22"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D23"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D24"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D25"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D26"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D27"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D28"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D29"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D30"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D31"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SYSTEM_DATE"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SERIES"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="LIFE_CYCLE"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="B_A_SIGN"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="B_A_QUANTITY"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="R_U_PREVIOUS"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="R_U_PRESENT"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SUPPLIER_NAME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PART_NAME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="DUMMY"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="TERM"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_BY"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_DT"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_BY"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_DT"/>
-      <elementValue elementRef="TRIM" value="false"/>
-    </elementParameter>
-    <elementParameter field="TEXT" name="LABEL" value="Delete TB_R_SPEX"/>
-    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
-    <metadata connector="FLOW" name="tDBInput_4">
-      <column comment="" key="true" length="-1" name="D_ID" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="VERS" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="REV_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="COMP_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="R_PLANT_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="DOCK_CD" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUPPLIER_CD" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="S_PLANT_CD" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SHIP_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="ORD_TYPE" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PACK_MONTH" nullable="false" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CAR_CD" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="REX_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SRC" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PART_NO" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="ORDER_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="ORDER_LOT_SZ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="KANBAN_NUMBER" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_VOLUME" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="N_FREQ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="AICO_CEPT" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_VOLUME" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="N_1_FREQ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="AICO_CEPT1" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_2_VOLUME" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="N_2_FREQ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="AICO_CEPT2" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_3_VOLUME" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="N_3_FREQ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="AICO_CEPT3" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D01" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D02" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D03" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D04" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D05" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D06" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D07" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D08" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D09" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D10" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D11" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D12" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D13" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D14" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D15" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D16" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D17" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D18" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D19" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D20" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D21" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D22" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D23" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D24" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D25" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D26" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D27" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D28" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D29" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D30" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D31" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D01" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D02" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D03" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D04" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D05" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D06" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D07" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D08" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D09" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D10" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D11" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D12" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D13" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D14" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D15" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D16" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D17" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D18" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D19" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D20" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D21" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D22" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D23" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D24" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D25" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D26" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D27" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D28" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D29" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D30" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D31" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SYSTEM_DATE" nullable="true" pattern="" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SERIES" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="LIFE_CYCLE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="B_A_SIGN" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="B_A_QUANTITY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="R_U_PREVIOUS" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="R_U_PRESENT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUPPLIER_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PART_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="DUMMY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="TERM" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CREATED_BY" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CREATED_DT" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CHANGED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-    </metadata>
-  </node>
-  <node componentName="tMSSqlInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="864" posY="416">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_5" show="false"/>
-    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
-    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
-    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
-    <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
-    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
-    <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
-    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
-    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:FgSq9OeZHscXPYCVdeZFrewKqXAmA/01/R/tkJ43" show="false"/>
-    <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
-    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
-    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
-    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;DELETE A&#xD;&#xA; FROM TB_R_LPOP_H A&#xD;&#xA; JOIN [TB_T_IPPCS_FORECAST] B ON A.PRODUCTION_MONTH = RIGHT('0' + CAST((CAST(MONTH(B.PACK_MONTH) AS INT) % 12) AS VARCHAR(2)), 2) AND A.CONSOLIDATION_STATUS &lt;> 1&#xD;&#xA;&#xD;&#xA;select 1 FROM TB_R_LPOP_H&#xD;&#xA;&quot;"/>
-    <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
-    <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
-    <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
-    <elementParameter field="MAPPING_TYPE" name="MAPPING" value="id_MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;noDatetimeStringSync=true&quot;" show="false"/>
-    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
-    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
-    <elementParameter field="CHECK" name="TRIM_ALL_COLUMN" value="false"/>
-    <elementParameter field="TABLE" name="TRIM_COLUMN">
-      <elementValue elementRef="SCHEMA_COLUMN" value="D_ID"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="VERS"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="REV_NO"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="COMP_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="R_PLANT_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="DOCK_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SUPPLIER_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="S_PLANT_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SHIP_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="ORD_TYPE"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PACK_MONTH"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CAR_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="REX_CD"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SRC"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PART_NO"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="ORDER_TYPE"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="ORDER_LOT_SZ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="KANBAN_NUMBER"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_VOLUME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_FREQ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="AICO_CEPT"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_VOLUME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_FREQ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="AICO_CEPT1"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_2_VOLUME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_2_FREQ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="AICO_CEPT2"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_3_VOLUME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_3_FREQ"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="AICO_CEPT3"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D01"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D02"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D03"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D04"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D05"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D06"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D07"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D08"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D09"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D10"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D11"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D12"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D13"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D14"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D15"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D16"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D17"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D18"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D19"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D20"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D21"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D22"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D23"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D24"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D25"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D26"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D27"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D28"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D29"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D30"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_D31"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D01"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D02"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D03"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D04"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D05"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D06"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D07"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D08"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D09"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D10"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D11"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D12"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D13"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D14"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D15"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D16"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D17"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D18"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D19"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D20"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D21"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D22"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D23"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D24"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D25"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D26"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D27"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D28"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D29"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D30"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="N_1_D31"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SYSTEM_DATE"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SERIES"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="LIFE_CYCLE"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="B_A_SIGN"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="B_A_QUANTITY"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="R_U_PREVIOUS"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="R_U_PRESENT"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="SUPPLIER_NAME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PART_NAME"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="DUMMY"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="TERM"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_BY"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_DT"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_BY"/>
-      <elementValue elementRef="TRIM" value="false"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_DT"/>
-      <elementValue elementRef="TRIM" value="false"/>
-    </elementParameter>
-    <elementParameter field="TEXT" name="LABEL" value="Delete TB_R_LPOP_H"/>
-    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
-    <metadata connector="FLOW" name="tDBInput_5">
-      <column comment="" key="true" length="-1" name="D_ID" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="VERS" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="REV_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="COMP_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="R_PLANT_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="DOCK_CD" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUPPLIER_CD" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="S_PLANT_CD" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SHIP_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="ORD_TYPE" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PACK_MONTH" nullable="false" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CAR_CD" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="REX_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SRC" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PART_NO" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="ORDER_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="ORDER_LOT_SZ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="KANBAN_NUMBER" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_VOLUME" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="N_FREQ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="AICO_CEPT" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_VOLUME" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="N_1_FREQ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="AICO_CEPT1" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_2_VOLUME" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="N_2_FREQ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="AICO_CEPT2" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_3_VOLUME" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="N_3_FREQ" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="AICO_CEPT3" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D01" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D02" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D03" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D04" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D05" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D06" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D07" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D08" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D09" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D10" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D11" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D12" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D13" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D14" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D15" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D16" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D17" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D18" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D19" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D20" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D21" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D22" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D23" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D24" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D25" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D26" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D27" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D28" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D29" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D30" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_D31" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D01" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D02" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D03" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D04" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D05" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D06" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D07" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D08" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D09" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D10" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D11" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D12" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D13" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D14" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D15" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D16" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D17" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D18" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D19" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D20" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D21" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D22" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D23" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D24" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D25" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D26" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D27" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D28" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D29" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D30" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="" key="false" length="-1" name="N_1_D31" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SYSTEM_DATE" nullable="true" pattern="" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SERIES" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="LIFE_CYCLE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="B_A_SIGN" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="B_A_QUANTITY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="R_U_PREVIOUS" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="R_U_PRESENT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="SUPPLIER_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PART_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="DUMMY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="TERM" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CREATED_BY" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CREATED_DT" nullable="false" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CHANGED_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;yyyy-MM-dd&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-    </metadata>
-  </node>
   <node componentName="tMSSqlCommit" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="960" posY="800">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBCommit_3" show="false"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
     <elementParameter field="CHECK" name="CLOSE" value="true"/>
     <elementParameter field="TEXT" name="LABEL" value="Commit IPPCS"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" name="tDBCommit_3"/>
   </node>
   <node componentName="tMSSqlRollback" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="768" posY="800">
@@ -4362,7 +3657,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:NhrNXEnsZFpYisuVfdCgznTCEL25NxRFT9Z/AfuL" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ahQJYJYAf/mtNwz7BM3gmbWwTDkb86VsNnAdYfpu" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -4382,40 +3677,115 @@
     <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" name="tDBInput_6"/>
   </node>
-  <node componentName="tMSSqlInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="320" posY="288">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_7" show="false"/>
+  <node componentName="tMSSqlRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="928" posY="288">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_2" show="false"/>
     <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
     <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
-    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
     <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
-    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:b9m/dDcGMcr4Y0fdzOALx4CKs0FMdXxLYiylX0vk" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:68D0IelNREkQLBnBYvZ/iOYQ7HtOPOX9yRC8TDEs" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
+    <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;DELETE TB_T_IPPCS_FORECAST&#xD;&#xA;select 1 FROM TB_T_IPPCS_FORECAST&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;DELETE A &#xD;&#xA; FROM TB_R_SPEX A&#xD;&#xA; JOIN TB_T_IPPCS_FORECAST B ON A.D_ID = B.D_ID AND A.PACK_MONTH = B.PACK_MONTH&#xD;&#xA; JOIN TB_R_LPOP_H C ON A.PACK_MONTH  = C.PRODUCTION_MONTH AND C.CONSOLIDATION_STATUS &lt;> 1&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
-    <elementParameter field="MAPPING_TYPE" name="MAPPING" value="id_MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;noDatetimeStringSync=true&quot;" show="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false"/>
+    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="PROPAGATE_RECORD_SET" value="false"/>
+    <elementParameter field="COLUMN_LIST" name="RECORD_SET_COLUMN" value="" show="false"/>
+    <elementParameter field="CHECK" name="USE_PREPAREDSTATEMENT" value="false"/>
+    <elementParameter field="TABLE" name="SET_PREPAREDSTATEMENT_PARAMETERS" show="false"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
-    <elementParameter field="CHECK" name="TRIM_ALL_COLUMN" value="false"/>
-    <elementParameter field="TABLE" name="TRIM_COLUMN">
-      <elementValue elementRef="SCHEMA_COLUMN" value=""/>
-      <elementValue elementRef="TRIM" value="false"/>
-    </elementParameter>
-    <elementParameter field="TEXT" name="LABEL" value="Delete IPPCS FORECAST"/>
+    <elementParameter field="TEXT" name="COMMIT_EVERY" value="10000" show="false"/>
     <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
-    <metadata connector="FLOW" name="tDBInput_7">
-      <column comment="" defaultValue="" key="false" length="-1" name="" nullable="false" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="-1" usefulColumn="true"/>
+    <metadata connector="FLOW" name="tDBRow_2"/>
+    <metadata connector="REJECT" name="REJECT">
+      <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMSSqlRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="960" posY="416">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_3" show="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
+    <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:uNX5FZkTDq2zyAUqQ5wW/EKKb7yrJ4q4qFZOrOax" show="false"/>
+    <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
+    <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;DELETE A&#xD;&#xA; FROM TB_R_LPOP_H A&#xD;&#xA; JOIN [TB_T_IPPCS_FORECAST] B ON A.PRODUCTION_MONTH = B.PACK_MONTH AND A.CONSOLIDATION_STATUS &lt;> 1&#xD;&#xA;&quot;&#xD;&#xA;"/>
+    <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
+    <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false"/>
+    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="PROPAGATE_RECORD_SET" value="false"/>
+    <elementParameter field="COLUMN_LIST" name="RECORD_SET_COLUMN" value="" show="false"/>
+    <elementParameter field="CHECK" name="USE_PREPAREDSTATEMENT" value="false"/>
+    <elementParameter field="TABLE" name="SET_PREPAREDSTATEMENT_PARAMETERS" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
+    <elementParameter field="TEXT" name="COMMIT_EVERY" value="10000" show="false"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <metadata connector="FLOW" name="tDBRow_3"/>
+    <metadata connector="REJECT" name="REJECT">
+      <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMSSqlRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="416" posY="224">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_1" show="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_2"/>
+    <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:lOrmTjc9bGig1Vr7eASCl3vN/aQ5h+Ybc4AyYOsH" show="false"/>
+    <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
+    <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;DELETE TB_T_IPPCS_FORECAST&#xD;&#xA;&quot;"/>
+    <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
+    <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false"/>
+    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="PROPAGATE_RECORD_SET" value="false"/>
+    <elementParameter field="COLUMN_LIST" name="RECORD_SET_COLUMN" value="" show="false"/>
+    <elementParameter field="CHECK" name="USE_PREPAREDSTATEMENT" value="false"/>
+    <elementParameter field="TABLE" name="SET_PREPAREDSTATEMENT_PARAMETERS" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
+    <elementParameter field="TEXT" name="COMMIT_EVERY" value="10000" show="false"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <metadata connector="FLOW" name="tDBRow_1"/>
+    <metadata connector="REJECT" name="REJECT">
+      <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tPrejob_1" offsetLabelX="0" offsetLabelY="0" source="tPrejob_1" target="tDBConnection_1">
@@ -4542,8 +3912,8 @@
   <connection connectorName="COMPONENT_ERROR" label="OnComponentError" lineStyle="5" metaname="tDBOutput_1" offsetLabelX="0" offsetLabelY="0" source="tDBOutput_1" target="tDBRollback_3">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentError1" show="false"/>
   </connection>
-  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBOutput_4" offsetLabelX="0" offsetLabelY="0" source="tDBOutput_4" target="tDBInput_4">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk14" show="false"/>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBOutput_4" offsetLabelX="0" offsetLabelY="0" source="tDBOutput_4" target="tDBRow_2">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk25" show="false"/>
   </connection>
   <connection connectorName="COMPONENT_ERROR" label="OnComponentError" lineStyle="5" metaname="tDBOutput_4" offsetLabelX="0" offsetLabelY="0" source="tDBOutput_4" target="tDBRollback_6">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentError2" show="false"/>
@@ -4552,6 +3922,11 @@
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk12" show="false"/>
   </connection>
   <connection connectorName="FLOW" label="row2" lineStyle="0" metaname="tDBInput_2" offsetLabelX="0" offsetLabelY="0" source="tDBInput_2" target="tDBOutput_2">
+    <elementParameter field="TABLE" name="TRACES_CONNECTION_FILTER" show="false">
+      <elementValue elementRef="TRACE_COLUMN" value="DT_REQUEST_MONTH"/>
+      <elementValue elementRef="TRACE_COLUMN_CHECKED" value="true"/>
+      <elementValue elementRef="TRACE_COLUMN_CONDITION" value=""/>
+    </elementParameter>
     <elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false"/>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="row2" show="false"/>
   </connection>
@@ -4571,12 +3946,6 @@
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBOutput_3" offsetLabelX="0" offsetLabelY="0" outputId="2" source="tDBOutput_3" target="tDBRollback_1">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk18" show="false"/>
   </connection>
-  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBInput_4" offsetLabelX="0" offsetLabelY="0" source="tDBInput_4" target="tDBInput_5">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk16" show="false"/>
-  </connection>
-  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBInput_5" offsetLabelX="0" offsetLabelY="0" source="tDBInput_5" target="tDBInput_2">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk17" show="false"/>
-  </connection>
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRollback_1" offsetLabelX="0" offsetLabelY="0" source="tDBRollback_1" target="tDBRollback_2">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk19" show="false"/>
   </connection>
@@ -4586,11 +3955,17 @@
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRollback_6" offsetLabelX="0" offsetLabelY="0" source="tDBRollback_6" target="tDBRollback_3">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk6" show="false"/>
   </connection>
-  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBInput_6" offsetLabelX="0" offsetLabelY="0" source="tDBInput_6" target="tDBInput_7">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk8" show="false"/>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBInput_6" offsetLabelX="0" offsetLabelY="0" source="tDBInput_6" target="tDBRow_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk28" show="false"/>
   </connection>
-  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBInput_7" offsetLabelX="0" offsetLabelY="0" source="tDBInput_7" target="tDBInput_1">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk13" show="false"/>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_2" offsetLabelX="0" offsetLabelY="0" source="tDBRow_2" target="tDBRow_3">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk26" show="false"/>
+  </connection>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_3" offsetLabelX="0" offsetLabelY="0" source="tDBRow_3" target="tDBInput_2">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk27" show="false"/>
+  </connection>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBRow_1" offsetLabelX="0" offsetLabelY="0" source="tDBRow_1" target="tDBInput_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk29" show="false"/>
   </connection>
   <subjob>
     <elementParameter field="CHECK" name="SHOW_SUBJOB_TITLE" value="true" show="false"/>
@@ -4650,16 +4025,6 @@
     <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
   </subjob>
   <subjob>
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_4" show="false"/>
-    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
-    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
-  </subjob>
-  <subjob>
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_5" show="false"/>
-    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
-    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
-  </subjob>
-  <subjob>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBCommit_3" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
@@ -4696,7 +4061,17 @@
     <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
   </subjob>
   <subjob>
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_7" show="false"/>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_2" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_3" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_1" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
   </subjob>
