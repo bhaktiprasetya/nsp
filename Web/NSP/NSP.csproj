@@ -306,6 +306,9 @@
     <Compile Include="Models\Common\AjaxResult.cs" />
     <Compile Include="Models\Common\BaseResult.cs" />
     <Compile Include="Models\Common\ComboboxModel.cs" />
+    <Compile Include="Models\Common\LockProcess.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenance.cs" />
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenanceRepository.cs" />
     <Compile Include="Models\Master\PartMasterMaintenance\PartMasterMaintenance.cs" />
@@ -349,6 +352,9 @@
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiry.cs" />
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiryRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Content Include="SQL\Common\Transaction\GetLock.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Configurations\Menu-DEV.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.dropdown.js" />
     <Content Include="Content\Bootstrap4\dist\common\jquery.form.js" />
@@ -430,6 +436,12 @@
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Delete.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
+    <Content Include="SQL\Common\Transaction\AddLock.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SQL\Common\Transaction\ReleaseLock.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\Submit.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\UploadSearch.sql" />
