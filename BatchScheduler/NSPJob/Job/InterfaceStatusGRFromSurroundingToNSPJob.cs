@@ -93,17 +93,22 @@ namespace NSPJob.Job
                     SqlCommand command = new SqlCommand(sql, sqlConnection);
                     command.ExecuteNonQuery();
 
-                    sqlTransaction = sqlConnection.BeginTransaction();
                     IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_RECEIVING_UPDATE", columns);
-
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Get Receiving Update from Surrounding" }, "Get Receiving Update", UserId);
 
                     if (dts.Count() == 0)
                     {
+                        sqlTransaction = sqlConnection.BeginTransaction();
+                        sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/DeleteData.sql"));
+                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                        sqlTransaction.Commit();
+
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Data Not Found" }, "Error Data", UserId);
                     }
                     else if (dts.Count() > 0)
                     {
+                        sqlTransaction = sqlConnection.BeginTransaction();
+
                         foreach (DataTable tbl in dts)
                         {
                             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Insert Receiving Update", UserId);
@@ -116,9 +121,9 @@ namespace NSPJob.Job
                         sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
 
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_T_H0204_RECEIVING_UPDATE in NSP" }, "Insert Receiving Update", UserId);
+                        sqlTransaction.Commit();
                     }
 
-                    sqlTransaction.Commit();
                 }
                 catch (Exception e)
                 {

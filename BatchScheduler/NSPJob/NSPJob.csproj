@@ -114,6 +114,9 @@
     <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\CreateReceivingUpdateTempTable.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\DeleteData.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\InterfaceStatusGRFromSurroundingToNSPJob\GetReceivingUpdate.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

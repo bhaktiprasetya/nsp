@@ -71,7 +71,7 @@ namespace NSPJob.Job
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Procurement Control from Surrounding" }, "Get Procurement Control", UserId);
 
                 string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetProcurementControl.sql"));
-                string[] columns = "PART_NO,GT_SUPPLIER_CD,GT_SUPPLIER_PLANT_CD,KANBAN_QTY,VALID_FROM,VALID_TO,PART_NAME,COUNTRY_ORIGIN_CD,LOCATION_NO,SEND_FLAG_MASTER,DG_FLAG,PALLETIZE_CD,RECEIVING_AREA_CD,CAR_FAMILY_CD".Split(",");
+                string[] columns = "PART_NO,GT_SUPPLIER_CD,GT_SUPPLIER_PLANT_CD,KANBAN_QTY,VALID_FROM,VALID_TO,DEPOT_CD,MAKER_CD,KANBAN_GROUPING_CD,PRODUCTION_LT,INSPECTION_CD,RECEIVING_CONTAINER_BOX_CD,RECEIVING_CONTAINER_BOX_UNIT,UPDATE_JOB_ID,UPDATE_OPERATOR_ID,INTF_UPDATE_DT,CREATE_BY,CREATE_DT,REGISTRANT_ID,PART_NAME,COUNTRY_ORIGIN_CD,LOCATION_NO,SEND_FLAG_MASTER,DG_FLAG,PALLETIZE_CD,RECEIVING_AREA_CD,CAR_FAMILY_CD".Split(",");
                 IList<KeyValuePair<string, string>> columnMap = new List<KeyValuePair<string, string>>();
 
                 foreach (string column in columns)
@@ -115,7 +115,9 @@ namespace NSPJob.Job
                     sqlTransaction = sqlConnection.BeginTransaction();
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/UpdateOrInsertPartMaster.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update/Insert TB_M_PART_MASTER in NSP" }, "Update/Insert Part Master", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update Send Flag Master TB_T_H0124_PROCUREMENT_CONTROL" }, "Update Send Flag Master", UserId);
 
                     sqlTransaction.Commit();
                 }
