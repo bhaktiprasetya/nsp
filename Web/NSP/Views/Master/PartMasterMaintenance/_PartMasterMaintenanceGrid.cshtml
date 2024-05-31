@@ -52,7 +52,7 @@
                         <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">SPEX</th>
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change By</th>
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change Date</th>
-                        <th rowspan="2"style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Action</th>
+                        @*<th rowspan="2"style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Action</th>*@
 
                     </tr>
                     <tr>
@@ -211,7 +211,7 @@
                                 <input type="text" class="form-control _add _edit" id="txtChangedDt" data-name="CHANGED_DT" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 100px" class="text-center" id="row_col_1">
+                        @*<td style="width: 100px" class="text-center" id="row_col_1">
 
                             <button type="button" class="btn btn-primary btn-std " id="btnSave" onclick="javascript: doSave()" data-enabled="ADD EDIT">
                                 <i class="fas fa-save"></i>
@@ -221,7 +221,7 @@
                                 <i class="fas fa-window-close"></i>
                             </button>
 
-                        </td>
+                        </td>*@
                     </tr>
 
 
@@ -366,7 +366,7 @@
                                         @item.CHANGED_DT;
                                     }
                                 </td>
-                                <td style="width: 100px" class="actBtnGrid">
+                                @*<td style="width: 100px" class="actBtnGrid">
                                     <div class="actBtnEditDelete text-center">
 
                                         <button type="button" class="btn btn-primary btn-std" id="btnEditGrid" cb="cb-@i" onclick="javascript: doEditGrid(this)">
@@ -389,7 +389,7 @@
                                         </button>
 
                                     </div>
-                                </td>
+                                </td>*@
 
 
                             </tr>
