@@ -89,7 +89,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:shdn/KC1xPlcUwdDZ6HiDxIRia1SDTRFB8u+k5y/" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:gvzjl2sPkLtaGUlDTkX5c/VhAlh6O9iMvO1SuDW2" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -124,7 +124,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:saJXInieltEbGrDIrEfdwqkgsYcGtmLOCqQGGFXL" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:8hQjx/KMsuye7z7v0jk7q9vwp4KYoGkIUCLcnD6y" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -170,7 +170,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SPEX_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.SPEX_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.SPEX_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:qaIdTHSgOOWkkEXKfQUCbwi6Bsbjb6up5yON9HR8RsvXCuhh6tOgkZuiIcJnufI5UQBn/w=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:BYNxhrf/CEr3UbORchmVqv7g5YMljTX8AtlES2zoNT8mbQAdHD1fFVmyai3vkN1lsq56ew=="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -199,13 +199,13 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="context.SURR_DB_Database" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SURR_DB_Schema"/>
     <elementParameter field="TEXT" name="USER" value="context.SURR_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:tFFmM22TiHikJflR77PQKhl5LxNlyI46QdKVIPJ7A7A8axlju7MdnRR5NGLHtrqOpWvJIQ=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:gW8wiS3I6XQn9izwHehrkXf8DfEoI2J0nNXNXKdWSEJ8UJ+rwZ3fO08pvqRbtD4QjouiXA=="/>
     <elementParameter field="CHECK" name="USE_SSL" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_TRUSTSERVER_TRUSTSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:3t9CxPWEif0t2y/Q1BC9NnNHpa/BYV+Ye1yuux6Q" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:g6YRVrSRkmve0Ie8BnI6KKd8Yyc9hg0c+A5m9GRM" show="false"/>
     <elementParameter field="CHECK" name="NEED_CLIENT_AUTH" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_KEYSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:ZrTymNrkYlJiO0/ujPuv3fmVrYKV2H4CJZo8p+0e" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:UTDhNo3OGP8+5TJ/+Twzt2GeZy4UNVBm247ndus7" show="false"/>
     <elementParameter field="CHECK" name="DISABLE_CBC_PROTECTION" value="true" show="false"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
@@ -244,13 +244,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ZpTOrmK1DOaj1GPD/g57PNMu0XXStXxO5Thc9R60" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:9vYo6wD60y43LQR9vdiiOPkZAsop+4tNwQxBXLwE" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS &quot;+ context.SPEX_TEMP_TABLE + &quot;;&#xD;&#xA;CREATE TABLE   &quot;+ context.SPEX_TEMP_TABLE + &quot;(&#x9;&#xD;&#xA;&#x9;[INVOICE_NO] VARCHAR(7) NOT NULL, &#xD;&#xA;&#x9;[INVOICE_DT] DATETIME NOT NULL, &#xD;&#xA;&#x9;[BUYER_CD] VARCHAR(5) NOT NULL, &#xD;&#xA;&#x9;[PD_CD] VARCHAR(2) NOT NULL, &#xD;&#xA;&#x9;[TRANSPORTATION_CD] CHAR(1) NOT NULL, &#xD;&#xA;&#x9;[CONTAINER_NO] VARCHAR(12), &#xD;&#xA;&#x9;[CASE_NO] VARCHAR(8) NOT NULL, &#xD;&#xA;&#x9;[HAWB_NO] VARCHAR(20) NOT NULL, &#xD;&#xA;&#x9;[MAWB_NO] VARCHAR(20), &#xD;&#xA;&#x9;[SHIPPING_AIR_COMPANY] VARCHAR(20) NOT NULL, &#xD;&#xA;&#x9;[VESSEL_NAME] VARCHAR(30) NOT NULL, &#xD;&#xA;&#x9;[ETD_DT] DATETIME NOT NULL, &#xD;&#xA;&#x9;[ETA] DATETIME NOT NULL, &#xD;&#xA;&#x9;[FREIGHT_AMOUNT] DECIMAL(13,2), &#xD;&#xA;&#x9;[INSURANCE_AMOUNT] DECIMAL(11,2), &#xD;&#xA;&#x9;[HANDLING_CHARGE] DECIMAL(11,2), &#xD;&#xA;&#x9;[CREATE_DT] DATETIME2 (6) NOT NULL, &#xD;&#xA;&#x9;[CREATE_BY] VARCHAR(8) NOT NULL, &#xD;&#xA;&#x9;[UPDATE_DT] DATETIME2 (6), &#xD;&#xA;&#x9;[UPDATE_BY] VARCHAR(8), &#xD;&#xA;&#x9;[SEND_DT] DATETIME2 (6), &#xD;&#xA;&#x9;[SEND_BY] VARCHAR(8))&#xD;&#xA;   &#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;DROP TABLE IF EXISTS &quot;+ context.SPEX_TEMP_TABLE + &quot;;&#xD;&#xA;CREATE TABLE   &quot;+ context.SPEX_TEMP_TABLE + &quot;(&#x9;&#xD;&#xA;&#x9;[INVOICE_NO] VARCHAR(15) NOT NULL, &#xD;&#xA;&#x9;[INVOICE_DT] DATETIME NOT NULL, &#xD;&#xA;&#x9;[BUYER_CD] VARCHAR(5) NOT NULL, &#xD;&#xA;&#x9;[PD_CD] VARCHAR(2) NOT NULL, &#xD;&#xA;&#x9;[TRANSPORTATION_CD] CHAR(1) NOT NULL, &#xD;&#xA;&#x9;[CONTAINER_NO] VARCHAR(12), &#xD;&#xA;&#x9;[CASE_NO] VARCHAR(8) NOT NULL, &#xD;&#xA;&#x9;[HAWB_NO] VARCHAR(20) NOT NULL, &#xD;&#xA;&#x9;[MAWB_NO] VARCHAR(20), &#xD;&#xA;&#x9;[SHIPPING_AIR_COMPANY] VARCHAR(20) NOT NULL, &#xD;&#xA;&#x9;[VESSEL_NAME] VARCHAR(30) NOT NULL, &#xD;&#xA;&#x9;[ETD_DT] DATETIME NOT NULL, &#xD;&#xA;&#x9;[ETA] DATETIME NOT NULL, &#xD;&#xA;&#x9;[FREIGHT_AMOUNT] DECIMAL(13,2), &#xD;&#xA;&#x9;[INSURANCE_AMOUNT] DECIMAL(11,2), &#xD;&#xA;&#x9;[HANDLING_CHARGE] DECIMAL(11,2), &#xD;&#xA;&#x9;[CREATE_DT] DATETIME2 (6) NOT NULL, &#xD;&#xA;&#x9;[CREATE_BY] VARCHAR(8) NOT NULL, &#xD;&#xA;&#x9;[UPDATE_DT] DATETIME2 (6), &#xD;&#xA;&#x9;[UPDATE_BY] VARCHAR(8), &#xD;&#xA;&#x9;[SEND_DT] DATETIME2 (6), &#xD;&#xA;&#x9;[SEND_BY] VARCHAR(8))&#xD;&#xA;   &#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -282,7 +282,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Peo/PHZefIOSLJZ4Uh+lXWB5XqkDPAZ452jf97ul" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:weeXUHLXNqu3Z+jcqIH6v1cvr+qakqY/en/GD9xe" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -320,7 +320,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:HQrytmjPycPEEIVAAGfJq+b7zJ2K8Q+iFEjw7wtI" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Hm0oNckNBMV/u19j7/KsPdCP27TzCmx9TKG2Ud4n" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -416,7 +416,7 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TABLESCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:aFNmcNRbF0ByNIDQE3iuO9yBpayPiYh44Vgfx3rU" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:2/LmrrHJ3TUOr9Q3UE234VBSI4/kBCRP/N4wIQCZ" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_G12_SHIPMENT&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="LABEL" name="NOTE" value="Warning : this component configuration will automatically generate a commit before data insert/update/delete" show="false"/>
@@ -608,7 +608,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:c980s8illqNHXj0cQf4tLUxvjQTZKEGPBk79YM6h" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:M1WZwm+AWjrp5ryQoBwqdhxUylRUdUI2wntwRifP" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
