@@ -32,6 +32,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
 
         public string ROUTE { get; set; }
         public string RIT { get; set; }
+
+        public string RIT_ADDITIONAL { get; set; }
         public string CASE_NO { get; set; }
         public string SUPP_REFF_1 { get; set; }
         public string SUPP_REFF_2 { get; set; }

@@ -192,6 +192,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             int DELIVERY_QTY = obj.DELIVERY_QTY;
             string DELIVERY_DT = obj.DELIVERY_DT.ToString();
             string RIT = obj.RIT;
+            string RIT_ADDITIONAL = obj.RIT_ADDITIONAL;
             string CASE_NO = obj.CASE_NO;
             string SUPP_REFF_1 = obj.SUPP_REFF_1;
             string SUPP_REFF_2 = obj.SUPP_REFF_2;
@@ -200,12 +201,13 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNCreation/ASNSaveEdit",
                        new
                        {
-                           MANIFEST_ITEM,
+                           MANIFEST_ITEM,s
                            MANIFEST_NO,
                            PO_NO,
                            DELIVERY_QTY,
                            DELIVERY_DT,
                            RIT,
+                           RIT_ADDITIONAL,
                            CASE_NO,
                            SUPP_REFF_1,
                            SUPP_REFF_2,
