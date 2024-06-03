@@ -201,7 +201,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNCreation/ASNSaveEdit",
                        new
                        {
-                           MANIFEST_ITEM,s
+                           MANIFEST_ITEM,
                            MANIFEST_NO,
                            PO_NO,
                            DELIVERY_QTY,
