@@ -382,7 +382,7 @@ namespace NSP.Controllers.Master
             {
                 DATA = Param
             };
-            IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownload_Template.xlsx", "Master/PartMasterMaintenance/SearchHeaderCheck", false, args);
+            IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownload_Template.xlsx", "Master/PartMasterMaintenance/SearchCheck", false, args);
             return CreateResponse(wb, string.Format("PartMasterMaintenance_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
             
         }
