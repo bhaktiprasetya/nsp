@@ -46,71 +46,111 @@ IF EXISTS(SELECT (1) FROM TB_M_SUPPLIER A
 							  AND A.GT_SUPPLIER_PLANT_CD	= B.GT_SUPPLIER_PLANT_CD
 				  WHERE DATALENGTH(B.GT_SUPPLIER_CD) = 4
 				    AND A.GT_SUPPLIER_CD IS NULL
-					AND A.GT_SUPPLIER_PLANT_CD IS NULL
+					AND A.GT_SUPPLIER_PLANT_CD IS NULL;
 
-			INSERT INTO TB_M_SUPPLIER(SUPPLIER_NAME,
-									   GT_SUPPLIER_CD,
-									   GT_SUPPLIER_PLANT_CD,
-									   SUPPLIER_CD,
-			                           SUPPLIER_PLANT_CD,
-									   SUB_SUPPLIER_CD,
-									   SUB_SUPPLIER_PLANT_CD,
-									   CREATED_DT,
-									   CRETAED_BY
-									   )
-				  SELECT B.SUPPLIER_NAME,
-					     B.SUPPLIER_CD,
-						 B.GT_SUPPLIER_PLANT_CD,
-						 C.SUPPLIER_CD,
-						 C.SUPPLIER_PLANT_CD,
-						 LEFT(B.GT_SUPPLIER_CD,4),
-						 B.GT_SUPPLIER_PLANT_CD,
-						 getDate(),
-						 B.CREATED_BY
-					FROM #TEMP_TB_M_H0106_SUPPLIER B
-					     JOIN TB_M_SUB_SUPPLIER C 
-						   ON DATALENGTH(B.SUPPLIER_CD)    = 5
-						  AND B.GT_SUPPLIER_PLANT_CD	   = C.SUPPLIER_PLANT_CD
-						  AND LEFT(B.GT_SUPPLIER_CD,4)	   = C.SUPPLIER_CD
-						  AND C.SUB_SUPPLIER_CD            = RIGHT(B.GT_SUPPLIER_CD,1)
-						 LEFT JOIN TB_M_SUPPLIER A
-						        ON A.GT_SUPPLIER_CD       = B.SUPPLIER_CD 
-							   AND A.GT_SUPPLIER_PLANT_CD = B.GT_SUPPLIER_PLANT_CD
-				   WHERE DATALENGTH(B.GT_SUPPLIER_CD) = 5
-				     AND A.GT_SUPPLIER_CD IS NULL
-					 AND A.GT_SUPPLIER_PLANT_CD IS NULL
+			
+			IF EXISTS(SELECT COUNT(*) FROM #TEMP_TB_M_H0106_SUPPLIER B WHERE DATALENGTH(B.GT_SUPPLIER_CD) = 5)
+			BEGIN
+				IF EXISTS(SELECT *
+				            FROM #TEMP_TB_M_H0106_SUPPLIER B
+								 JOIN TB_M_SUB_SUPPLIER C
+									ON DATALENGTH(B.GT_SUPPLIER_CD) = 6
+								  AND B.GT_SUPPLIER_PLANT_CD	    = C.SUPPLIER_PLANT_CD
+								  AND LEFT(B.GT_SUPPLIER_CD,4)	    = C.SUPPLIER_CD
+								  AND C.SUB_SUPPLIER_CD             = RIGHT(B.GT_SUPPLIER_CD,1)
+								 --LEFT JOIN TB_M_SUPPLIER A
+									--	ON A.GT_SUPPLIER_CD       = B.SUPPLIER_CD 
+									--   AND A.GT_SUPPLIER_PLANT_CD = B.GT_SUPPLIER_PLANT_CD
+									)	
+					BEGIN
+							INSERT INTO TB_M_SUPPLIER(SUPPLIER_NAME,
+													   GT_SUPPLIER_CD,
+													   GT_SUPPLIER_PLANT_CD,
+													   SUPPLIER_CD,
+													   SUPPLIER_PLANT_CD,
+													   SUB_SUPPLIER_CD,
+													   SUB_SUPPLIER_PLANT_CD,
+													   CREATED_DT,
+													   CRETAED_BY
+													   )
+								  SELECT B.SUPPLIER_NAME,
+										 B.SUPPLIER_CD,
+										 B.GT_SUPPLIER_PLANT_CD,
+										 C.SUPPLIER_CD,
+										 C.SUPPLIER_PLANT_CD,
+										 LEFT(B.GT_SUPPLIER_CD,4),
+										 B.GT_SUPPLIER_PLANT_CD,
+										 getDate(),
+										 B.CREATED_BY
+									FROM #TEMP_TB_M_H0106_SUPPLIER B
+										 JOIN TB_M_SUB_SUPPLIER C 
+										   ON DATALENGTH(B.SUPPLIER_CD)    = 5
+										  AND B.GT_SUPPLIER_PLANT_CD	   = C.SUPPLIER_PLANT_CD
+										  AND LEFT(B.GT_SUPPLIER_CD,4)	   = C.SUPPLIER_CD
+										  AND C.SUB_SUPPLIER_CD            = RIGHT(B.GT_SUPPLIER_CD,1)
+										 LEFT JOIN TB_M_SUPPLIER A
+												ON A.GT_SUPPLIER_CD       = B.SUPPLIER_CD 
+											   AND A.GT_SUPPLIER_PLANT_CD = B.GT_SUPPLIER_PLANT_CD
+								   WHERE DATALENGTH(B.GT_SUPPLIER_CD) = 5
+									 AND A.GT_SUPPLIER_CD IS NULL
+									 AND A.GT_SUPPLIER_PLANT_CD IS NULL
+					  END
+					  ELSE
+					  BEGIN
+						RAISERROR ('asdadasda',16,1);
+					  END
+			END
 	  END
   ELSE 
 
 	BEGIN
-	         INSERT INTO TB_M_SUPPLIER(SUPPLIER_NAME,
-									   GT_SUPPLIER_CD,
-									   GT_SUPPLIER_PLANT_CD,
-									   SUPPLIER_CD,
-			                           SUPPLIER_PLANT_CD,
-									   SUB_SUPPLIER_CD,
-									   SUB_SUPPLIER_PLANT_CD,
-									   CREATED_DT,
-									   CRETAED_BY
-									   )
-				  SELECT B.SUPPLIER_NAME,
-					     B.SUPPLIER_CD,
-						 B.GT_SUPPLIER_PLANT_CD,
-						 C.SUPPLIER_CD,
-						 C.SUPPLIER_PLANT_CD,
-						 LEFT(B.GT_SUPPLIER_CD,4),
-						 B.GT_SUPPLIER_PLANT_CD,
-						 getDate(),
-						 B.CREATED_BY
-					FROM #TEMP_TB_M_H0106_SUPPLIER B
-					     JOIN TB_M_SUB_SUPPLIER C 
-						   ON DATALENGTH(B.SUPPLIER_CD)    = 5
-						  AND B.GT_SUPPLIER_PLANT_CD	   = C.SUPPLIER_PLANT_CD
-						  AND LEFT(B.GT_SUPPLIER_CD,4)	   = C.SUPPLIER_CD
-						  AND C.SUB_SUPPLIER_CD            = RIGHT(B.GT_SUPPLIER_CD,1)
-      --END//unused
-     --ELSE
-	        --BEGIN//unused
+			 
+			 IF EXISTS(SELECT COUNT(*) FROM #TEMP_TB_M_H0106_SUPPLIER B WHERE DATALENGTH(B.GT_SUPPLIER_CD) = 5)
+			 BEGIN
+				  IF EXISTS(SELECT *
+				            FROM #TEMP_TB_M_H0106_SUPPLIER B
+								 JOIN TB_M_SUB_SUPPLIER C
+									ON DATALENGTH(B.GT_SUPPLIER_CD) = 5
+								  AND B.GT_SUPPLIER_PLANT_CD	    = C.SUPPLIER_PLANT_CD
+								  AND LEFT(B.GT_SUPPLIER_CD,4)	    = C.SUPPLIER_CD
+								  AND C.SUB_SUPPLIER_CD             = RIGHT(B.GT_SUPPLIER_CD,1)
+								 --LEFT JOIN TB_M_SUPPLIER A
+									--	ON A.GT_SUPPLIER_CD       = B.SUPPLIER_CD 
+									--   AND A.GT_SUPPLIER_PLANT_CD = B.GT_SUPPLIER_PLANT_CD
+									)
+				  BEGIN
+						 INSERT INTO TB_M_SUPPLIER(SUPPLIER_NAME,
+												   GT_SUPPLIER_CD,
+												   GT_SUPPLIER_PLANT_CD,
+												   SUPPLIER_CD,
+												   SUPPLIER_PLANT_CD,
+												   SUB_SUPPLIER_CD,
+												   SUB_SUPPLIER_PLANT_CD,
+												   CREATED_DT,
+												   CRETAED_BY
+												   )
+							  SELECT B.SUPPLIER_NAME,
+									 B.SUPPLIER_CD,
+									 B.GT_SUPPLIER_PLANT_CD,
+									 C.SUPPLIER_CD,
+									 C.SUPPLIER_PLANT_CD,
+									 LEFT(B.GT_SUPPLIER_CD,4),
+									 B.GT_SUPPLIER_PLANT_CD,
+									 getDate(),
+									 B.CREATED_BY
+								FROM #TEMP_TB_M_H0106_SUPPLIER B
+									 JOIN TB_M_SUB_SUPPLIER C 
+									   ON DATALENGTH(B.SUPPLIER_CD)    = 5
+									  AND B.GT_SUPPLIER_PLANT_CD	   = C.SUPPLIER_PLANT_CD
+									  AND LEFT(B.GT_SUPPLIER_CD,4)	   = C.SUPPLIER_CD
+									  AND C.SUB_SUPPLIER_CD            = RIGHT(B.GT_SUPPLIER_CD,1)
+					END
+					ELSE
+					BEGIN
+						RAISERROR ('asdadasda',16,1);
+					END
+		END
+
 			     INSERT INTO TB_M_SUPPLIER(SUPPLIER_NAME,
 								       GT_SUPPLIER_CD,
 									   GT_SUPPLIER_PLANT_CD,
