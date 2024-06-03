@@ -79,29 +79,29 @@ namespace NSP.Controllers.Master
             dcSetting.Detail.Add(new DetailConfig { ColumnNo = 2, ColumnDbField = "PART_NAME", ColumnHeader = "Part Name" });
             dcSetting.Detail.Add(new DetailConfig { ColumnNo = 3, ColumnDbField = "COO", ColumnHeader = "COO" });
             dcSetting.Detail.Add(new DetailConfig { ColumnNo = 4, ColumnDbField = "SUPPLIER_CD", ColumnHeader = "Supplier Cd" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "SUPPLIER_PLANT_CD", ColumnHeader = "Sub Supplier Cd" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "SUB_SUPPLIER_PLANT_CD", ColumnHeader = "Sub Supplier Cd" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 6, ColumnDbField = "KANBAN_QTY", ColumnHeader = "Kanban Qty" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 7, ColumnDbField = "KANBAN_NO", ColumnHeader = "Kanban No" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "LOCATION_GROUP_CD", ColumnHeader = "Kanban No" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "GT_SUPPLIER_CD", ColumnHeader = "GT Supplier Cd" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 6, ColumnDbField = "SUB_SUPPLIER_CD", ColumnHeader = "Sub Supplier Cd" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 7, ColumnDbField = "RE_EXPORT_CD", ColumnHeader = "Re Export Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "CAR_FAMILY_CD", ColumnHeader = "Car Family Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "VALID_FROM", ColumnHeader = "Valid From" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "VALID_TO", ColumnHeader = "Valid To" });
             dcSetting.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "PCK_TYPE", ColumnHeader = "Pack Type" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "DG_FLAG", ColumnHeader = "DG Flag" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "SYNC_DATE", ColumnHeader = "Sync Date" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "VALID_FROM", ColumnHeader = "Valid From" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "VALID_TO", ColumnHeader = "Valid To" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "CHANGED_DT", ColumnHeader = "Changed Date" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "MAINTAIN_STS", ColumnHeader = "Maintain Status" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "CHANGED_BY", ColumnHeader = "Changed By" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_IFAST_FLAG", ColumnHeader = "Send To IFAST Flag" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_IFAST_DT", ColumnHeader = "Send To IFAST Date" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_IPPCS_FLAG", ColumnHeader = "Send To IPPCS Flag" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_IPPCS_DT", ColumnHeader = "Send To IPPCS Date" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_SPEX_FLAG", ColumnHeader = "Send To Spex Flag" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SEND_TO_SPEX_DT", ColumnHeader = "Send To Spex Date" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "RE_EXPORT_CD", ColumnHeader = "Re Export Code" });
-            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "CAR_FAMILY_CD", ColumnHeader = "Car Family Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "KANBAN_QTY", ColumnHeader = "Kanban Qty" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "KANBAN_NO", ColumnHeader = "Kanban No" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "LOCATION_GROUP_CD", ColumnHeader = "Lock Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock Code" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "DG_FLAG", ColumnHeader = "DG Flag" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "SYNC_DATE", ColumnHeader = "Sync Date" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "MAINTAIN_STS", ColumnHeader = "Maintain Status" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "SEND_TO_IFAST_FLAG", ColumnHeader = "Send To IFAST Flag" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 21, ColumnDbField = "SEND_TO_IFAST_DT", ColumnHeader = "Send To IFAST Date" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 22, ColumnDbField = "SEND_TO_IPPCS_FLAG", ColumnHeader = "Send To IPPCS Flag" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 23, ColumnDbField = "SEND_TO_IPPCS_DT", ColumnHeader = "Send To IPPCS Date" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 24, ColumnDbField = "SEND_TO_SPEX_FLAG", ColumnHeader = "Send To Spex Flag" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 25, ColumnDbField = "SEND_TO_SPEX_DT", ColumnHeader = "Send To Spex Date" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 26, ColumnDbField = "CHANGED_BY", ColumnHeader = "Changed By" });
+            dcSetting.Detail.Add(new DetailConfig { ColumnNo = 27, ColumnDbField = "CHANGED_DT", ColumnHeader = "Changed Date" });
         }
 
         [HttpPost]
@@ -311,7 +311,23 @@ namespace NSP.Controllers.Master
                     SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
                 }
 
+                if (param.VALID_FROM != null)
+                {
+                    string[] ValidDtFrTo = param.VALID_FROM.Split(new[] { "to" }, StringSplitOptions.None)
+                   .Select(value => value.Trim())
+                   .ToArray();
+                    param.VALID_FROM_FR = ValidDtFrTo[0];
+                    param.VALID_FROM_TO = ValidDtFrTo[1];
+                }
 
+                if (param.CREATED_DT != null)
+                {
+                    string[] CreatedDtFtTo = param._CHANGED_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                  .Select(value => value.Trim())
+                  .ToArray();
+                    param.CHANGED_DT_FR = CreatedDtFtTo[0];
+                    param.CHANGED_DT_TO = CreatedDtFtTo[1];
+                }
 
                 dynamic args = new
                 {
