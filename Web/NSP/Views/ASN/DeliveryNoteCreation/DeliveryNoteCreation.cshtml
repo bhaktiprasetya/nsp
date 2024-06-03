@@ -42,7 +42,7 @@
             doSearch(1);
 
             $(document).on("change", "input[data-name='DELIVERY_DT']", function () {
-                $("#cmbRit").empty();
+                //$("#cmbRit").empty();
                 deliveryDate = $(this).val();
                 route = $("input[data-name='ROUTE']").val();
 
@@ -297,7 +297,7 @@
                     dataType: "json",
                     success: function (data) {
                         $(obj).empty();
-                        if (data > 0) {
+                        //if (data > 0) {
                             $(obj).append($("<option></option>").attr("value", "").text("--Select--"));
                             $.each(data, function (index) {
                                 $(obj).append($("<option></option>").attr("value", data[index]['VALUE']).text(data[index]['DESCRIPTION'])
@@ -308,18 +308,19 @@
                             if ($(obj).hasClass('chosen-select')) {
                                 $(obj).trigger("chosen:updated");
                             }
-                        } else {
-                            $("#cmbRit").each(function () {
-                                var txtRit = $("<input type='text'>");
-                                txtRit.attr("id", this.id);
-                                txtRit.attr("data-name", "RIT");
-                                txtRit.attr("class", "form-control _edit mandatory");
-                                txtRit.attr("maxlength", "3");
-                                txtRit.attr("data-mandatory", "EDIT");
-                                $(this).replaceWith(txtRit);
+                        //}
+                        //else {
+                        //    $("#cmbRit").each(function () {
+                        //        var txtRit = $("<input type='text'>");
+                        //        txtRit.attr("id", this.id);
+                        //        txtRit.attr("data-name", "RIT");
+                        //        txtRit.attr("class", "form-control _edit mandatory");
+                        //        txtRit.attr("maxlength", "3");
+                        //        txtRit.attr("data-mandatory", "EDIT");
+                        //        $(this).replaceWith(txtRit);
 
-                            });
-                        }
+                        //    });
+                        //}
                     },
                     error: function (err) {
                         console.log(err);

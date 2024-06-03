@@ -71,6 +71,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public DateTime DELIVERY_DATE { get; set; }
         public string ROUTE { get; set; }
         public string RIT { get; set; }
+        public string RIT_ADDITIONAL { get; set; }
         public string CASE_NO { get; set; }
         public string REF_1 { get; set; }
         public string REF_2 { get; set; }
