@@ -51,6 +51,8 @@
                 $('#dynamic-table tbody').html('<tr class="removed text-center"><td colspan="20"> MNSPSTD006E : No Data Found</td></tr>');
 
                 $("#btnDownload").hide();
+                $("._search").val('');
+                $("._search").trigger("chosen:updated");
                 });
 
             $("#rbSearchTypeH").prop("checked", true).trigger("click");;
