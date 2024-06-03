@@ -52,10 +52,12 @@
             if (!manifestNo && !poDate) {
                 $.messagepanel.show("MNSPASN007E: Manifest No. or Order Date cannot be empty for search operation.");
             } else {
-                 $.crud.doSearch("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._SearchSubmanifest)", page, '', '')
+                doSearch(page);
             }
+        }
 
-
+        function doSearch(page) {
+            $.crud.doSearch("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._SearchSubmanifest)", page, '', '');
         }
 
         function CancelAddSubmanifest() {
