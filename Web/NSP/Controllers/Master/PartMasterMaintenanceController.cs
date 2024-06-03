@@ -142,7 +142,7 @@ namespace NSP.Controllers.Master
                         param.VALID_FROM_TO = ValidDtFrTo[1];
                     }
 
-                    if (param.CREATED_DT != null)
+                    if (param._CHANGED_DT != null)
                     {
                         string[] CreatedDtFtTo = param._CHANGED_DT.Split(new[] { "to" }, StringSplitOptions.None)
                       .Select(value => value.Trim())
@@ -320,7 +320,7 @@ namespace NSP.Controllers.Master
                     param.VALID_FROM_TO = ValidDtFrTo[1];
                 }
 
-                if (param.CREATED_DT != null)
+                if (param._CHANGED_DT != null)
                 {
                     string[] CreatedDtFtTo = param._CHANGED_DT.Split(new[] { "to" }, StringSplitOptions.None)
                   .Select(value => value.Trim())
@@ -331,7 +331,7 @@ namespace NSP.Controllers.Master
 
                 dynamic args = new
                 {
-                    CHANGED_DT_FROM = param.CHANGED_DT_FR,
+                    CHANGED_DT_FR = param.CHANGED_DT_FR,
                     CHANGED_DT_TO = param.CHANGED_DT_TO,
                     VALID_DT_FROM = param.VALID_FROM_FR,
                     VALID_DT_TO = param.VALID_FROM_TO,
