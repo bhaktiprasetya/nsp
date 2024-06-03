@@ -41,16 +41,33 @@
                     if (this.value == 'H') {
                         $("._header").show();
                         $("._detail").hide();
+                        $("#cmbSupplierCd").val('');
+                        $("#txtASNNo").val('');
+                        $("#cmbDockCd").val('');
+                        $("#txtETD").val('');
+                        $("#txtCreatedDt").val('');
+                        $("#txtRouteRate").val('');
+                        $("#cmbStatus").val('');
+                        $("#txtRefNo").val('');
                     }
                     else if (this.value == 'D') {
                         $("._header").hide();
                         $("._detail").show();
+                        $("#cmbSupplierCd").val('');
+                        $("#txtASNNo").val('');
+                        $("#cmbDockCd").val('');
+                        $("#txtETD").val('');
+                        $("#txtCreatedDt").val('');
+                        $("#txtRouteRate").val('');
+                        $("#txtSubManifestNo").val('');
                     }
 
                 $('#dynamic-table tbody').empty();
                 $('#dynamic-table tbody').html('<tr class="removed text-center"><td colspan="20"> MNSPSTD006E : No Data Found</td></tr>');
 
                 $("#btnDownload").hide();
+                /*$("._search").val('');*/
+                $("._search").trigger("chosen:updated");
                 });
 
             $("#rbSearchTypeH").prop("checked", true).trigger("click");;

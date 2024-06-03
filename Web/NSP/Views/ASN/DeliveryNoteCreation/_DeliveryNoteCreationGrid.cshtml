@@ -92,6 +92,7 @@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Delivery Date</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Route</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Rit</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Rit Additional</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Case No.</th> @*15*@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Ref 1</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Ref 2</th>
@@ -197,7 +198,12 @@
                         </td>
                         <td style="width: 150px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="cmbRit" data-name="RIT" data-dropdown-id="RIT" data-enabled="EDIT" data-mandatory="EDIT" maxlength="3"/>
+                                <input type="text" class="form-control _edit mandatory" id="cmbRit" data-name="RIT" data-dropdown-id="RIT" data-enabled="EDIT" data-mandatory="EDIT" maxlength="3" />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="cmbRit2" data-name="RIT_ADDITIONAL" data-dropdown-id="RIT_ADDITIONAL" data-enabled="EDIT" data-mandatory="EDIT" maxlength="3" />
                             </div>
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
@@ -207,12 +213,12 @@
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtRef1" data-name="SUPP_REFF_1" data-enabled="EDIT" data-mandatory="EDIT" maxlength="50"/>
+                                <input type="text" class="form-control _edit mandatory" id="txtRef1" data-name="SUPP_REFF_1" data-enabled="EDIT" data-mandatory="EDIT" maxlength="50" />
                             </div>
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtRef2" data-name="SUPP_REFF_2" data-enabled="EDIT" data-mandatory="EDIT" maxlength="50"/>
+                                <input type="text" class="form-control _edit mandatory" id="txtRef2" data-name="SUPP_REFF_2" data-enabled="EDIT" data-mandatory="EDIT" maxlength="50" />
                             </div>
                         </td>
 
@@ -286,6 +292,9 @@
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.RIT
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
+                                    @item.RIT_ADDITIONAL
                                 </td>
                                 <td class="text-center " style="word-wrap: break-word; width: 100px">
                                     @item.CASE_NO @*15*@

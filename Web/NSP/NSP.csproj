@@ -443,6 +443,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
+    <Content Include="SQL\Master\PartMasterMaintenance\SearchCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\Submit.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\UploadSearch.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\SubSupplierCount.sql" />
