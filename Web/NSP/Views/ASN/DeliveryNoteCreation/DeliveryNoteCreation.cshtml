@@ -182,8 +182,8 @@
 
         function doDeleteAllGrid() {
             //$("#" + $(obj).attr("cb")).prop("checked", true);
-            $("table .grid-checkbox-body").prop("checked", true);
-            $.crud.doDelete("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._DeleteAllRow)");
+            $("table .grid-checkbox-body").prop("checked", false);
+            $.crud.doDeleteAll("@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._DeleteAllRow)");
         }
 
         function doEdit() {

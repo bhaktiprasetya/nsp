@@ -648,6 +648,41 @@
             }
         },
 
+        doDeleteAll: function (url) {
+            $.messagebox.show(
+                "Delete Data",
+                "MVISSTD001C: Are you sure you want to delete the record ?",
+                "INF",
+                "CONFIRM",
+                "$.crud.doDeleteAllRow('" + url + "')",
+                "$.crud.doClearCheckBox()"
+            );
+        },
+
+        doDeleteAllRow: function (url) {
+            var deletedKeys = [];
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $.progressbox.show("Delete Data", "Delete Data onprogress . . .");
+            $.ajax({
+                type: "POST",
+                url: url,
+                headers: headers,
+                contentType: "application/json; charset=utf-8",
+                success: function (res) {
+                    $.progressbox.hide();
+                    doSearch(1);
+                    $.messagepanel.showContent(res);
+                },
+                error: function (data) {
+                    $.progressbox.hide();
+                    $.messagepanel.showContent(data.responseText);
+
+                }
+            });
+            $.progressbox.hide();
+        },
+
         doClearCheckBox: function () {
             $("#tblDetail tbody .isrow").each(function (i, row) {
                 $(row).find(".grid-checkbox-body").prop("checked", false);

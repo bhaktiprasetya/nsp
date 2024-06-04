@@ -271,12 +271,13 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             try
             {
 
-                dynamic args = new
-                {
-                    objs[0].MANIFEST_NO,
-                };
+                //dynamic args = new
+                //{
+                //    objs[0].MANIFEST_NO,
+                //};
 
-                db.Execute("ASN/DeliveryNoteASNCreation/ASNDeleteAllRow", args);
+                //db.Execute("ASN/DeliveryNoteASNCreation/ASNDeleteAllRow", args);
+                db.Execute("ASN/DeliveryNoteASNCreation/ASNDeleteAllRow");
 
             }
             finally
