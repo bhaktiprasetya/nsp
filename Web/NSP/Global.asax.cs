@@ -26,7 +26,7 @@ namespace NSP
             ApplicationSettings.Instance.Menu.Enabled = true; // option setting enable/disable all menu
 
             ApplicationSettings.Instance.Security.EnableAuthentication = true; // option setting authentication app  
-            //ApplicationSettings.Instance.Security.IgnoreAuthorization = false; // option setting ignore or restrict controller
+            ApplicationSettings.Instance.Security.IgnoreAuthorization = true; // option setting ignore or restrict controller
             //ApplicationSettings.Instance.Security.EnableSingleSignOn = false; // option setting using SSO service or not
             #endregion
 

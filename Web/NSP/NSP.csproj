@@ -410,15 +410,25 @@
     <Content Include="SQL\ASN\CaseLabelPrinting\Generate.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\UpdateSeq.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\Search.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSubmitManifest.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteAllRow.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteRow.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSubmitManifest.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteAllRow.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteRow.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\GetRitGridDropdown.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSaveEdit.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSaveEdit.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSubmit.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNCount.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestCount.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSearch.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSearch.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSearch.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountDetail.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountHeader.sql" />
@@ -521,6 +531,7 @@
     <Content Include="Templates\Download\Master\TimeLine\OrderAssignment.xlsx" />
     <Content Include="Views\Master\PartMasterMaintenance\PartMasterMaintenanceUpload.cshtml" />
     <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceUploadGrid.cshtml" />
+    <Content Include="Templates\Download\TransferPosting\StockInquiry\StockInquiry.xlsx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\TransferPosting\StockInquiry\StockInquiry.cshtml" />
@@ -637,7 +648,9 @@
     <Content Include="Content\Bootstrap4\common\RSC.js" />
     <Content Include="Content\Bootstrap4\common\RSC.messagelist.js" />
     <Content Include="Content\Bootstrap4\common\tdk.crud.css" />
-    <Content Include="Content\Bootstrap4\common\tdk.crud.js" />
+    <Content Include="Content\Bootstrap4\common\tdk.crud.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Content\Bootstrap4\common\tdk.disable_enable_button.js" />
     <Content Include="Content\Bootstrap4\common\tdk.download.js" />
     <Content Include="Content\Bootstrap4\common\tdk.logmonitoring.js" />
