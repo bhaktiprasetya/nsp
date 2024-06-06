@@ -123,10 +123,9 @@
                 textField.attr("class", "form-control _edit mandatory");
                 textField.attr("data-mandatory", "EDIT");
                 textField.attr("maxlength", "8");
-                textField.attr("size", "8");
                 textField.val(this.value);
                 textField.on("input", function (e) {
-                    var newValue = e.target.value.replace(/[^1-9]/g, '');
+                    var newValue = e.target.value.replace(/[^0-9]/g, '');
                     e.target.value = newValue.substring(0, 9999);
                 });
                 $(this).replaceWith(textField);
