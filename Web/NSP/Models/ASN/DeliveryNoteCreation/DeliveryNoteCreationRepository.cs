@@ -109,7 +109,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                     param.MANIFEST_NO_SRC,
                     param.PO_DATE_SRC,
                     param.ORDER_TYPE_SRC,
-                    param.DOCK_CD_SRC
+                    param.DOCK_CD_SRC,
+                    param.COMPANY_CD
                 });
 
             }
