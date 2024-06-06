@@ -49,6 +49,7 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                         param.STATUS,
                         param.COMPANY_CD,
                         param.ROUTE_RATE,
+                        param.REF_NO,
                         RowStart = rowStart,
                         RowEnd = rowEnd
 
@@ -67,7 +68,6 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                         param.ETD_TO,
                         param.CREATED_DT_FR,
                         param.CREATED_DT_TO,
-                        param.REF_NO,
                         param.SUB_MANIFEST_NO,
                         param.COMPANY_CD,
                         param.ROUTE_RATE,
@@ -108,6 +108,7 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                        param.CREATED_DT_FR,
                        param.CREATED_DT_TO,
                        param.STATUS,
+                       param.REF_NO,
                        param.COMPANY_CD,
                        param.ROUTE_RATE
                    });

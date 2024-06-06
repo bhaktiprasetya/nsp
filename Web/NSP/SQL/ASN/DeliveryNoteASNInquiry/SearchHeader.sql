@@ -60,4 +60,9 @@ WHERE A.CREATED_DT BETWEEN @CREATED_DT_FR
 		ISNULL(@STATUS, '') = ''
 		OR A.STATUS = @STATUS
 		)
+  AND (
+    ISNULL(@REF_NO, '') = ''
+   OR A.SUPP_REFF_1 LIKE '%' + @REF_NO + '%'
+   OR A.SUPP_REFF_2 LIKE '%' + @REF_NO + '%'
+    )
 ) A WHERE seq_no between @RowStart and @RowEnd order by seq_no asc
