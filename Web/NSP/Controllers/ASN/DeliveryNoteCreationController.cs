@@ -271,6 +271,19 @@ namespace NSP.Controllers.ASN
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
+                string lock_reff = "SubmitASN";
+                string function_id = "ASN03";
+
+
+                string res = LockProcess.Instance.CheckLock(function_id, lock_reff);
+                if (res == "Failed")
+                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                else if (res == "Success")
+                {
+                    res = LockProcess.Instance.RegisterLock(function_id, UserName, lock_reff);
+                    if (res == "Failed")
+                        return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                }
 
 
                 if (!UserName.Contains("admin") && Company != "1000")
@@ -279,6 +292,11 @@ namespace NSP.Controllers.ASN
                 }
 
                 string result = DeliveryNoteCreationRepository.Instance.SubmitASN(param, UserName);
+
+                res = LockProcess.Instance.ReleaseLock(function_id, lock_reff);
+                if (res == "Failed")
+                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+
                 if (result == "SUCCESS")
                 {
                     return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Submit data" }));
@@ -422,20 +440,36 @@ namespace NSP.Controllers.ASN
         public ActionResult SubmitSubmanifest(List<DeliveryNoteCreation> checkedData)
         {
 
-            //if (ModelState.IsValid)
-            //{
+                //if (ModelState.IsValid)
+                //{
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
+                string lock_reff = "SubmitSubmanifest";
+                string function_id = "ASN03";
 
 
-                //if (!UserName.Contains("admin") && Company != "1000")
-                //{
-                //    checkedData.COMPANY_CD = Company;
-                //}
+            //if (!UserName.Contains("admin") && Company != "1000")
+            //{
+            //    checkedData.COMPANY_CD = Company;
+            //}
+            string res = LockProcess.Instance.CheckLock(function_id, lock_reff);
+                if (res == "Failed")
+                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                else if (res == "Success")
+                {
+                    res = LockProcess.Instance.RegisterLock(function_id, UserName, lock_reff);
+                    if (res == "Failed")
+                        return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                }
 
-                string result = DeliveryNoteCreationRepository.Instance.SubmitSubmanifest(checkedData, UserName);
-                if (result == "SUCCESS")
+            string result = DeliveryNoteCreationRepository.Instance.SubmitSubmanifest(checkedData, UserName);
+            
+            res = LockProcess.Instance.ReleaseLock(function_id, lock_reff);
+            if (res == "Failed")
+                return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+
+            if (result == "SUCCESS")
                 {
                     return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
                 }
