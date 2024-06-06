@@ -198,7 +198,8 @@ namespace NSP.Controllers.ASN
                         param.CREATED_DT_TO,
                         param.STATUS,
                         param.COMPANY_CD,
-                        param.ROUTE_RATE
+                        param.ROUTE_RATE,
+                        param.REF_NO
                     };
                     IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Header.xlsx", "ASN/DeliveryNoteASNInquiry/SearchHeader", true, args);
                     //IWorkbook wb = download.Download( "ASN/DeliveryNoteASNInquiry/SearchHeader", true, args);
