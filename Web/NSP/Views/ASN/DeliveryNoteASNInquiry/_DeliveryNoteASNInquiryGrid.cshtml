@@ -28,7 +28,7 @@
            
             @if (DataHeader.Count > 0)
             {
-                <button data-rel="tooltip" title="Download files" id="btnDownload" class="btn btn-std btn-warning" onclick="javascript:checkInternetConnection()">
+                <button data-rel="tooltip" title="Download files" id="btnDownload" class="btn btn-std btn-warning" onclick="javascript: doDownload()">
                     <i class="fas fa-download "></i>
                 </button>
             }
@@ -291,17 +291,6 @@
   //    //$.crud.doInit();
 
   //})
-
-      function checkInternetConnection() {
-        if (navigator.onLine) {
-            // Internet connection is available
-            doDownload();
-        } else {
-            // No internet connection
-            console.log('test)
-            $.messagepanel.show("Download Failed");
-        }
-    }
 
     
 </script>
