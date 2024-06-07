@@ -157,7 +157,13 @@ namespace NSPJob.Job
                     //sqlTransaction = sqlConnection.BeginTransaction();
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/CallSPGR01.sql"));
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Exec SP_GR01_UpdateGRStatus in NSP" }, "Exec SP_GR01_UpdateGRStatus", UserId);
-                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                    var reader = sqlConnection.ExecuteReader(sqlStr,null, transaction: sqlTransaction);
+
+                    if (reader.Read())
+                    {
+                        var PROCESS_ID = reader.GetInt64(reader.GetOrdinal("PROCESS_ID"));
+                        Log.Info(context, "SP Process Id : " + PROCESS_ID.ToString());
+                    }
 
                     //sqlTransaction.Commit();
                 }
