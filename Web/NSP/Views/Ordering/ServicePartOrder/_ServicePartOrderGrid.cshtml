@@ -17,6 +17,26 @@
         display: none;
     }
 </style>
+
+<div class="modal fade" id="internetConnectionModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
+            <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                <h5 class="modal-title" id="exampleModalLabel">Download Failed</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                No internet connection. Please check your connection and try again.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="row">
     <div class="col-12 col-sm-6 col-md-6">
 
@@ -274,7 +294,7 @@
             doDownload();
         } else {
             // No internet connection
-            $.messagepanel.show(" Download Failed");
+            $('#internetConnectionModal').modal('show');
         }
     }
     

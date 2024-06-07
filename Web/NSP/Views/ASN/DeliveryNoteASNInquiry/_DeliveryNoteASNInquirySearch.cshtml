@@ -3,6 +3,25 @@
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
 
+    <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                    <h5 class="modal-title" id="exampleModalLabel">Searching Failed</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    No internet connection. Please check your connection and try again.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="card-body">
         <div class="row">
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
@@ -18,7 +37,7 @@
                 </div>
             </div>
         </div>
-     
+
         <div class="row">
 
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
@@ -49,8 +68,8 @@
 
                     <div class="input-group  col-7 col-sm-7 col-md-7">
                         @*<select class="form-control  chosen-select _search" style="width: 100%;" id="cmbDockCd" data-name="DOCK_CD" data-dropdown-id="DOCK_CD" tabindex="3">
-                            <option />
-                        </select>*@
+                                <option />
+                            </select>*@
                         <input type="text" class="form-control _search" id="cmbDockCd" data-name="DOCK_CD" tabindex="3" maxlength="2" />
                     </div>
                 </div>
@@ -81,8 +100,8 @@
                         <input type="text" class="form-control _search" id="txtRouteRate" data-name="ROUTE_RATE" tabindex="6" maxlength="7" />
 
                         @* <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbRouteRate" data-name="ROUTE_RATE" data-dropdown-id="ROUTE_RATE" tabindex="6">
-            <option />
-        </select>*@
+                                <option />
+                            </select>*@
                     </div>
                 </div>
 
@@ -125,7 +144,7 @@
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
 
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="6">Search</button>
+                    <button type="button" class="btn btn-primary btn-std" onclick="javascript: checkInternetSearching()" tabindex="6">Search</button>
 
                     <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
 
@@ -135,7 +154,16 @@
     </div>
 </form>
 <script type="text/javascript">
-    
+
+    function checkInternetSearching() {
+        if (navigator.onLine) {
+            // Internet connection is available
+            doSearch(1);
+        } else {
+            // No internet connection
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    }
 
 </script>
 
