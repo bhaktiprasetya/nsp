@@ -514,6 +514,11 @@ BEGIN
    BEGIN CATCH
     PRINT 'Debug CATCH ERROR'
 
+	IF @FUNCTION_LOCKED = 1
+	BEGIN
+		EXEC [dbo].Sp_Common_UnlockFunction @PROCESS_ID, @FUNCTION_ID;
+	END
+
 		SET @PROCESS_LOC = 'System Error';
 		SET @MSG_ID = 'MNSPSTD003I';
 		SET @MSG_TXT = error_message();
