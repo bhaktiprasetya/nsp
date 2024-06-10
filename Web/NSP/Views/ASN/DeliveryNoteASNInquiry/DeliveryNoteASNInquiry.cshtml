@@ -93,9 +93,22 @@
             });
         }
 
-        function doSearch(page) {
-            $.crud.doSearch("@Url.Content(NSP.Controllers.ASN.DeliveryNoteASNInquiryController._Search)", page,'', completeCallback)
-        }
+function doSearch(page) {
+    const etd = $('#txtETD').val();
+    const createdDate = $('#txtCreatedDt').val();
+
+    console.log('ETD:', etd);
+    console.log('Created Date:', createdDate);
+
+    $.crud.doSearch("@Url.Content(NSP.Controllers.ASN.DeliveryNoteASNInquiryController._Search)", page, '', completeCallback)
+        .done(function (response) {
+            console.log('Search Response:', response);
+        })
+        .fail(function (error) {
+            console.error('Search Error:', error);
+        });
+}
+
 
         function completeCallback() {
             console.log("callback");

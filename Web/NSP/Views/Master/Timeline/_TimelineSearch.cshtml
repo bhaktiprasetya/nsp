@@ -2,6 +2,26 @@
 @using NSP.Controllers;
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
+
+    <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                    <h5 class="modal-title" id="exampleModalLabel">Searching/Downloading Failed</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    No internet connection. Please check your connection and try again.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="card-body">
         <div class="row" id="DataTypeCriteria">
             <div class="col-12 col-sm-6 col-md-4 col-lg-4">
@@ -80,18 +100,56 @@
                 </div>
 
             </div>
-            <input type="hidden" class="_search" name="IDLIST" data-name="IDLIST" id="hiddenIDlist"/>
+            <input type="hidden" class="_search" name="IDLIST" data-name="IDLIST" id="hiddenIDlist" />
         </div>
 
         <div class="row">
             <div class="col-4 col-sm-4 col-md-4">&nbsp;</div>
             <div class="col-8 col-sm-6 col-md-8 text-right" style="margin-top: 5px;">
                 <div class="form-group form-group-sm">
-                    <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="doSearch(1)" tabindex="6">Search</button>
+                    <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="checkInternetSearching()" tabindex="6">Search</button>
                     <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="doClear()" tabindex="7">Clear</button>
-                    <button id="btnDownload" type="button" class="btn btn-default btn-std" onclick="doDownload()" tabindex="8">Download</button>
+                    <button id="btnDownload" type="button" class="btn btn-default btn-std" onclick="checkInternetDownloading()" tabindex="8">Download</button>
                 </div>
             </div>
         </div>
     </div>
 </form>
+
+<script type="text/javascript">
+
+    function checkInternetSearching() {
+        if (navigator.onLine) {
+            // Internet connection is available
+            doSearch(1);
+        } else {
+            // No internet connection
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    }
+
+    function checkInternetDownloading() {
+        if (navigator.onLine) {
+            // Internet connection is available
+            doDownload();
+        } else {
+            // No internet connection
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    }
+
+    window.addEventListener('online', function () {
+        $('#internetConnectionModalSearch').modal('hide');
+    });
+
+    window.addEventListener('offline', function () {
+        $('#internetConnectionModalSearch').modal('show');
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!navigator.onLine) {
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    });
+
+</script>

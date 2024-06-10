@@ -2,6 +2,26 @@
 @using NSP.Controllers;
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
+@* Alert Internet Connection*@
+    <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                    <h5 class="modal-title" id="exampleModalLabel">Searching/Downloading Failed</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    No internet connection. Please check your connection and try again.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="card-body">
 
         <div id="searchCriteria" class="row">
@@ -28,7 +48,7 @@
                     <label class="col-5 col-sm-5 col-md-5 control-label ">Change Date</label>
 
                     <div class="input-group  col-7 col-sm-7 col-md-7">
-                        <input type="text" class="form-control date-range-picker _search" id="txtChangedDt" data-name="_CHANGED_DT" tabindex="5" />
+                        <input type="text" class="form-control flatpickr _search" id="txtChangedDt" data-name="_CHANGED_DT" tabindex="5" />
 
                     </div>
                 </div>
@@ -60,14 +80,14 @@
                     <label class="col-5 col-sm-5 col-md-3 control-label ">Valid From</label>
 
                     <div class="input-group  col-7 col-sm-7 col-md-3">
-                        <input type="text" class="form-control date-range-picker _search" id="txtValidFromTo" data-name="VALID_FROM" tabindex="5" required/>
+                        <input type="text" class="form-control flatpickr _search" id="txtValidFromTo" data-name="VALID_FROM" tabindex="5" required />
 
                     </div>
 
                     <label class="col-5 col-sm-5 col-md-3 control-label ">*Sync Date</label>
 
                     <div class="input-group  col-7 col-sm-7 col-md-3">
-                        <input type="text" class="form-control date-picker _search" id="txtSyncDt" data-name="SYNC_DATE" tabindex="5" required/>
+                        <input type="text" class="form-control date-picker _search" id="txtSyncDt" data-name="SYNC_DATE" tabindex="5" required />
 
                     </div>
                 </div>
@@ -123,23 +143,64 @@
         <div class="row">
             <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;">
 
-                </div>
+            </div>
 
             <div class="col-6 col-sm-6 col-md-6 text-right" style="margin-top: 5px;">
                 <div class="form-group-sm">
                     <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
-                    <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="6">Search</button>
-                    <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="javascript:doDownload()" tabindex="6">Download</button>
+                    <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()" tabindex="6">Search</button>
+                    <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetDownloading()" tabindex="6">Download</button>
                     <button id="btnSubmit" type="button" class="btn btn-primary btn-std" onclick="javascript:openUploadScreen()" tabindex="6">Upload</button>
                 </div>
             </div>
         </div>
     </div>
-    
+
 </form>
+<!-- Date Flatpickr -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<!-- Include Flatpickr JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 <script type="text/javascript">
-    
+    document.addEventListener("DOMContentLoaded", function () {
+        // Inisialisasi Flatpickr
+        flatpickr(".flatpickr", {
+            mode: "range",
+            dateFormat: "Y-m-d"
+        });
+    });
 
+    function checkInternetSearching() {
+        if (navigator.onLine) {
+            // Internet connection is available
+            doSearch(1);
+        } else {
+            // No internet connection
+            $('#internetConnectionModalSearch').modal('show');
+        }
+
+    function checkInternetDownloading() {
+            if (navigator.onLine) {
+                // Internet connection is available
+                doDownload();
+            } else {
+                // No internet connection
+                $('#internetConnectionModalSearch').modal('show');
+            }
+        }
+
+    window.addEventListener('online', function () {
+        $('#internetConnectionModalSearch').modal('hide');
+    });
+
+    window.addEventListener('offline', function () {
+        $('#internetConnectionModalSearch').modal('show');
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!navigator.onLine) {
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    });
 </script>
-
-

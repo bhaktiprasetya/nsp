@@ -4,56 +4,76 @@
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
 
+    <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                    <h5 class="modal-title" id="exampleModalLabel">Searching/Downloading Failed</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    No internet connection. Please check your connection and try again.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     <div class="card-body">
         @*<div class="row">*@
-            <div class="form-group row">
+        <div class="form-group row">
 
-                <label class="col-sm-1 control-label">Sloc From</label>
-                <div class="input-group col-sm-1">
-                    <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSlocFrom" data-name="SLOC_CD_FROM" tabindex="1">
-                        <option value=""></option>
-                        <option value="1700">1700</option>
-                        <option value="1800">1800</option>
-                    </select>
-                </div>
-
-                <label class="col-sm-1 control-label">Sloc To</label>
-                <div class="input-group col-sm-1">
-                    <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSlocTo" data-name="SLOC_CD_TO" tabindex="2">
-                        <option value=""></option>
-                        <option value="1800">1800</option>
-                        <option value="1900">1900</option>
-                    </select>
-                </div>
-
-                <label class="col-sm-1">Post From*</label>
-                <div class="input-group col-sm-1" style="cursor: pointer;">
-                    <input class="form-control date-picker _search" id="txtLogDateFrom" type="text" data-date-format="dd.mm.yyyy" data-name="TRANSACTION_DT_fROM" tabindex="3" />
-                    @*<div class="input-group-append" style="max-height: 24.8px;">
-                    <span class="input-group-text">
-                        <i class="far fa-calendar-alt"></i>
-                    </span>
-                </div>*@
-                </div>
-
-                <label class="col-sm-1">Post To*</label>
-                <div class="input-group col-sm-1" style="cursor: pointer;">
-                    <input class="form-control date-picker _search" id="txtLogDateTo" type="text" data-date-format="dd.mm.yyyy" data-name="TRANSACTION_DT_TO" tabindex="4" />
-                    @*<div class="input-group-append" style="max-height: 24.8px;">
-                    <span class="input-group-text">
-                        <i class="far fa-calendar-alt"></i>
-                    </span>
-                </div>*@
-                </div>
-
-                <label class="col-sm-1 control-label">Status</label>
-                <div class="input-group col-sm-2" style="max-height: 26px;">
-                    <select class="form-control chosen-select _search" style="width: 100%;" id="cmbStatus" data-name="STATUS_SEND_TP" data-dropdown-id="TP_STATUS" tabindex="5">
-                        <option />
-                    </select>
-                </div>
-
+            <label class="col-sm-1 control-label">Sloc From</label>
+            <div class="input-group col-sm-1">
+                <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSlocFrom" data-name="SLOC_CD_FROM" tabindex="1">
+                    <option value=""></option>
+                    <option value="1700">1700</option>
+                    <option value="1800">1800</option>
+                </select>
             </div>
+
+            <label class="col-sm-1 control-label">Sloc To</label>
+            <div class="input-group col-sm-1">
+                <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSlocTo" data-name="SLOC_CD_TO" tabindex="2">
+                    <option value=""></option>
+                    <option value="1800">1800</option>
+                    <option value="1900">1900</option>
+                </select>
+            </div>
+
+            <label class="col-sm-1">Post From*</label>
+            <div class="input-group col-sm-1" style="cursor: pointer;">
+                <input class="form-control date-picker _search" id="txtLogDateFrom" type="text" data-date-format="dd.mm.yyyy" data-name="TRANSACTION_DT_fROM" tabindex="3" />
+                @*<div class="input-group-append" style="max-height: 24.8px;">
+                        <span class="input-group-text">
+                            <i class="far fa-calendar-alt"></i>
+                        </span>
+                    </div>*@
+            </div>
+
+            <label class="col-sm-1">Post To*</label>
+            <div class="input-group col-sm-1" style="cursor: pointer;">
+                <input class="form-control date-picker _search" id="txtLogDateTo" type="text" data-date-format="dd.mm.yyyy" data-name="TRANSACTION_DT_TO" tabindex="4" />
+                @*<div class="input-group-append" style="max-height: 24.8px;">
+                        <span class="input-group-text">
+                            <i class="far fa-calendar-alt"></i>
+                        </span>
+                    </div>*@
+            </div>
+
+            <label class="col-sm-1 control-label">Status</label>
+            <div class="input-group col-sm-2" style="max-height: 26px;">
+                <select class="form-control chosen-select _search" style="width: 100%;" id="cmbStatus" data-name="STATUS_SEND_TP" data-dropdown-id="TP_STATUS" tabindex="5">
+                    <option />
+                </select>
+            </div>
+
+        </div>
         @*</div>*@
     </div>
 
@@ -64,9 +84,9 @@
             </div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="9">Search</button>
+                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()" tabindex="9">Search</button>
                     <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="10">Clear</button>
-                    <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="javascript:doDownload()" tabindex="11">Download</button>
+                    <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetDownloading()" tabindex="11">Download</button>
                 </div>
             </div>
         </div>
@@ -74,5 +94,42 @@
 
 </form>
 
+<script  type="text/javascript">
+
+    function checkInternetSearching() {
+        if (navigator.onLine) {
+            // Internet connection is available
+            doSearch(1);
+        } else {
+            // No internet connection
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    }
+
+    function checkInternetDownloading() {
+        if (navigator.onLine) {
+            // Internet connection is available
+            doDownload();
+        } else {
+            // No internet connection
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    }
+
+    window.addEventListener('online', function () {
+        $('#internetConnectionModalSearch').modal('hide');
+    });
+
+    window.addEventListener('offline', function () {
+        $('#internetConnectionModalSearch').modal('show');
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!navigator.onLine) {
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    });
+
+</script>
 
 

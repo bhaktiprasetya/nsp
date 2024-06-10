@@ -78,7 +78,7 @@
                     <label class="col-5 col-sm-5 col-md-5 control-label ">ETD*</label>
 
                     <div class="input-group  col-7 col-sm-7 col-md-7">
-                        <input type="text" class="form-control date-range-picker _search" id="txtETD" data-name="ETD" tabindex="4" />
+                        <input type="text" class="form-control flatpickr _search" id="txtETD" data-name="ETD" tabindex="4" />
 
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                     <label class="col-5 col-sm-5 col-md-5 control-label ">Created Date*</label>
 
                     <div class="input-group  col-7 col-sm-7 col-md-7">
-                        <input type="text" class="form-control date-range-picker _search" id="txtCreatedDt" data-name="_CREATED_DT" tabindex="5" />
+                        <input type="text" class="form-control flatpickr _search" id="txtCreatedDt" data-name="_CREATED_DT" tabindex="5" />
 
                     </div>
                 </div>
@@ -153,7 +153,19 @@
         </div>
     </div>
 </form>
+<!-- Date Flatpickr -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<!-- Include Flatpickr JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+        // Inisialisasi Flatpickr
+        flatpickr(".flatpickr", {
+            mode: "range",
+            dateFormat: "Y-m-d"
+        });
+    });
 
     function checkInternetSearching() {
         if (navigator.onLine) {
@@ -165,6 +177,18 @@
         }
     }
 
-</script>
+    window.addEventListener('online', function () {
+        $('#internetConnectionModalSearch').modal('hide');
+    });
 
+    window.addEventListener('offline', function () {
+        $('#internetConnectionModalSearch').modal('show');
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!navigator.onLine) {
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    });
+</script>
 
