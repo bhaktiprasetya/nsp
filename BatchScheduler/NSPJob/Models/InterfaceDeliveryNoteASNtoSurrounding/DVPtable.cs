@@ -30,5 +30,7 @@
         public string? DEALER_CD { get; set; }
         public string? DIST_COLUMN { get; set; }
         public string? DELIVERY_PART_NO { get; set; }
+        public string? CREATED_DT { get; set; }
+        public string? CREATED_BY { get; set; }
     }
 }
