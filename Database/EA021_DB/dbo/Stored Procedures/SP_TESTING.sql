@@ -1,0 +1,7 @@
+﻿CREATE PROCEDURE SP_TESTING 
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	THROW 50000, 'Houston, we have a problem.', 1;
+END

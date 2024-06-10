@@ -215,7 +215,10 @@ namespace NSPJob.Job
                     RECEIVING_CASE_NO = param.RECEIVING_CASE_NO,
                     DEALER_CD = param.DEALER_CD,
                     DIST_COLUMN = param.DIST_COLUMN,
-                    DELIVERY_PART_NO = param.DELIVERY_PART_NO
+                    DELIVERY_PART_NO = param.DELIVERY_PART_NO,
+                    CREATED_DT = param.CREATED_DT,
+                    CREATED_BY = param.CREATED_BY,
+                    UPDATED_DT = DateTime.Now.ToString("yyyy-MM-dd")
                 }, Transaction);
 
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Mandatory Checking {i + 1} records to Table in DVP" }, "Insert ASN", UserId);

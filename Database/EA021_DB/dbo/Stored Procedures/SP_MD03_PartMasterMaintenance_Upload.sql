@@ -31,23 +31,24 @@ BEGIN --begin at the first
         ,@FUNCTION_ID VARCHAR (12) = 'MD03'        
         ,@NR_ERR INT = NULL
         ,@LOCK_REF VARCHAR(50)
-        ,@KANBAN_ADDRESS_CKD VARCHAR(MAX);
+        ,@KANBAN_ADDRESS_CKD VARCHAR(MAX)
+        ,@ROW_COUNT INT;
 
 
    BEGIN TRY -- begin try
    --commanded 1
-     -- SET @LOCK_REF = @FUNCTION_ID
-    -- EXEC [dbo].Sp_Common_LockingProcess @PROCESS_ID, @FUNCTION_ID, @LOCK_REF, @USER_ID,'',@PROCESS_ERR,@PROCESS_STS OUTPUT;
+      SET @LOCK_REF = @FUNCTION_ID
+     EXEC [dbo].Sp_Common_LockingProcess @PROCESS_ID, @FUNCTION_ID, @LOCK_REF, @USER_ID,'',@PROCESS_ERR,@PROCESS_STS OUTPUT;
 
-    -- IF @PROCESS_STS != '0'    --2
-    -- BEGIN--2 begin
-        -- SET @RESULT = 1
-    -- END--2
-    -- ELSE --2 else
-    -- BEGIN--2
-        -- SET @RESULT = 0
-        -- SET @FUNCTION_LOCKED = 1;        
-    -- END--2 end   
+     IF @PROCESS_STS != '0'    --2
+     BEGIN--2 begin
+         SET @RESULT = 1
+     END--2
+     ELSE --2 else
+     BEGIN--2
+         SET @RESULT = 0
+         SET @FUNCTION_LOCKED = 1;        
+     END--2 end   
     --commanded 1
     --start here
 
@@ -83,7 +84,7 @@ BEGIN --begin at the first
           FROM TB_T_PART_UPLOAD T
          WHERE PROCESS_ID = @PROCESS_ID
            AND 
-			   (
+               (
                 COALESCE(T.PART_NO,'')           = ''   OR
                 COALESCE(T.PART_NAME,'')         = ''   OR
                 COALESCE(T.COO,'')               = ''   OR
@@ -94,6 +95,12 @@ BEGIN --begin at the first
                 COALESCE(T.VALID_FROM,NULL)      = NULL
                  )
             PRINT 'Debug After Select Error'
+            
+        -- Insert log checking basic validation
+        EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+        SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','Checking Basic Validation')
+        EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Checking Basic Validation', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
+        
         IF EXISTS (SELECT 1 FROM ##TMPMandatoryChecking T)--4
         BEGIN--4 begin
                 PRINT 'Debug 6  Mandatory Checking Validation'
@@ -112,8 +119,8 @@ BEGIN --begin at the first
                 SELECT @PROCESS_ID, 
                        @USER_ID, 
                        ROW_NUMBER() OVER (ORDER BY PROCESS_ID) + (SELECT MAX(SEQ_NO) 
-                  FROM TB_R_LOG_D 
-                 WHERE PROCESS_ID = @PROCESS_ID), 
+                                                                    FROM TB_R_LOG_D 
+                                                                   WHERE PROCESS_ID = @PROCESS_ID), 
                        GETDATE(), 
                        @PROCESS_LOC, 
                        @MSG_ID, 
@@ -131,14 +138,19 @@ BEGIN --begin at the first
                   FROM ##TMPMandatoryChecking            
                   PRINT 'Debug 6.3  Mandatory Checking Validation'
         END--4 end
-
+        ELSE
+        BEGIN
+            EXEC [Sp_Common_GetMessage] 'MNSPSTD013I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+            SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','Successfully mandatory checking validation')
+            EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Checking Basic Validation', 'MNSPSTD013I', @MSG_TXT, @NR_ERR OUTPUT
+        END
         /*
         2. Format Checking Save
         */
 
-        EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
-        SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','length and format data checking')
-        EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Length and format data checking', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
+        -- EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+        -- SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','length and format data checking')
+        -- EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Length and format data checking', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
 
         DROP TABLE IF EXISTS ##TMPFormatChecking
         SELECT * INTO ##TMPFormatChecking
@@ -196,57 +208,109 @@ BEGIN --begin at the first
               FROM ##TMPFormatChecking
              PRINT 'Debug 8 Format Length ValidatioN2'
         END--5 end
+        ELSE
+        BEGIN
+            EXEC [Sp_Common_GetMessage] 'MNSPSTD013I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+            SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','Successfully length and data type checking validation')
+            EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Checking Basic Validation', 'MNSPSTD013I', @MSG_TXT, @NR_ERR OUTPUT
+        END
         
         /*
         3. Business Process
         */
         IF (@ERR_FLAG != '1')--6
         BEGIN--6 begin
+            EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+            SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','Insert Data into TB_T_PART_MASTER')
+            EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Insert data into TB_T_PART_MASTER', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT
                 PRINT 'UPDATE'
-                IF EXISTS (SELECT 1 FROM TB_T_PART_UPLOAD A 
-                                         JOIN TB_M_PART_MASTER B
-                                           ON A.PART_NO                 = B.PART_NO
-                                          AND A.SUPPLIER_CD             = B.SUPPLIER_CD
-                                          AND A.SUPPLIER_PLANT_CD       = B.SUPPLIER_PLANT_CD
-                                          AND A.SUB_SUPPLIER_CD         = B.SUB_SUPPLIER_CD
-                                          AND A.SUB_SUPPLIER_PLANT_CD   = B.SUB_SUPPLIER_PLANT_CD
-                                          AND A.LOCATION_GROUP_CD       = B.LOCATION_GROUP_CD
-                                          AND A.PALLETIZE_CD            = B.PALLETIZE_CD
-                                          AND A.VALID_FROM              = B.VALID_FROM)--8
-                    BEGIN--8 begin
-                    EXEC [Sp_Common_GetMessage] 'MNSPSTD002I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
-                    SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}','update data into master table')
-                    EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Exec Update', 'MNSPSTD002I', @MSG_TXT, @NR_ERR OUTPUT    
-                       PRINT 'Debug Update'
-                       UPDATE TB_M_PART_MASTER
-                          SET [PCK_TYPE]     = A.[PCK_TYPE],
-                              [KANBAN_NO]    = A.[KANBAN_NO],
-                              [RE_EXPORT_CD] = A.[RE_EXPORT_CD]
-                            FROM TB_T_PART_UPLOAD A
-                                 JOIN TB_M_PART_MASTER B
-                                   ON A.PART_NO                 = B.PART_NO
-                                  AND A.SUPPLIER_CD             = B.SUPPLIER_CD
-                                  AND A.SUPPLIER_PLANT_CD       = B.SUPPLIER_PLANT_CD
-                                  AND A.SUB_SUPPLIER_CD         = B.SUB_SUPPLIER_CD
-                                  AND A.SUB_SUPPLIER_PLANT_CD   = B.SUB_SUPPLIER_PLANT_CD
-                                  AND A.LOCATION_GROUP_CD       = B.LOCATION_GROUP_CD
-                                  AND A.PALLETIZE_CD            = B.PALLETIZE_CD
-                                  AND A.VALID_FROM              = B.VALID_FROM
-                    END--8 end
+                INSERT INTO TB_T_PART_MASTER(
+                            PART_NO,
+                            PART_NAME,
+                            COO,
+                            SUPPLIER_CD,
+                            SUPPLIER_PLANT_CD,
+                            SUB_SUPPLIER_CD,
+                            SUB_SUPPLIER_PLANT_CD,
+                            PCK_TYPE,
+                            KANBAN_QTY,
+                            KANBAN_NO,
+                            DOCK_CD,
+                            DG_FLAG,
+                            SYNC_DATE,
+                            VALID_FROM,
+                            VALID_TO,
+                            LOCATION_GROUP_CD,
+                            PALLETIZE_CD,
+                            CREATED_DT,
+                            CREATED_BY,
+                            MAINTAIN_STS,
+                            SEND_TO_IFAST_DT,
+                            SEND_TO_IFAST_FLAG,
+                            SEND_TO_IPPCS_DT,
+                            SEND_TO_IPPCS_FLAG,
+                            SEND_TO_SPEX_DT,
+                            SEND_TO_SPEX_FLAG,
+                            RE_EXPORT_CD,
+                            CAR_FAMILY_CD,
+                            CHANGED_DT,
+                            CHANGED_BY
+                            )
+                     SELECT PART_NO,
+                            PART_NAME,
+                            COO,
+                            SUPPLIER_CD,
+                            SUPPLIER_PLANT_CD,
+                            SUB_SUPPLIER_CD,
+                            SUB_SUPPLIER_PLANT_CD,
+                            PCK_TYPE,
+                            KANBAN_QTY,
+                            KANBAN_NO,
+                            DOCK_CD,
+                            DG_FLAG,
+                            SYNC_DATE,
+                            VALID_FROM,
+                            VALID_TO,
+                            LOCATION_GROUP_CD,
+                            PALLETIZE_CD,
+                            CREATED_DT,
+                            CREATED_BY,
+                            MAINTAIN_STS,
+                            SEND_TO_IFAST_DT,
+                            SEND_TO_IFAST_FLAG,
+                            SEND_TO_IPPCS_DT,
+                            SEND_TO_IPPCS_FLAG,
+                            SEND_TO_SPEX_DT,
+                            SEND_TO_SPEX_FLAG,
+                            RE_EXPORT_CD,
+                            CAR_FAMILY_CD,
+                            CHANGED_DT,
+                            CHANGED_BY
+                       FROM TB_T_PART_UPLOAD
+                       
+                    
+                    SET @ROW_COUNT = (SELECT COUNT(*) 
+                                        FROM TB_T_PART_UPLOAD)
+                    
+                    EXEC [Sp_Common_GetMessage] 'MNSPSTD013I', @MSG_TXT OUTPUT, @MSG_TYPE OUTPUT, @NR_ERR OUTPUT
+                    SET @MSG_TXT =  REPLACE(@MSG_TXT,'{0}',CONCAT('Successfully Insert ',CAST(@ROW_COUNT AS VARCHAR),' Data into TB_T_PART_MASTER'))
+                    EXEC [Sp_Common_LogWriteDetail] @PROCESS_ID, @USER_ID, 'Insert data into TB_T_PART_MASTER', 'MNSPSTD013I', @MSG_TXT, @NR_ERR OUTPUT
+                    
+                    
             END--6 end
         END --3 end
     
 
         -- release lock
-    -- IF @FUNCTION_LOCKED = 1
-    -- BEGIN
-        -- EXEC [dbo].Sp_Common_UnlockFunction @PROCESS_ID, @FUNCTION_ID;
-        -- SELECT @TOT_ERROR = COUNT(1) FROM TB_T_ASN_UPLOAD WHERE PROCESS_ID = @PROCESS_ID AND ERR_FLAG = 'Y'
-        -- IF @TOT_ERROR > 0
-        -- BEGIN
-          -- SET @PROCESS_STS = 1
-          -- END                
-   -- END
+     IF @FUNCTION_LOCKED = 1
+     BEGIN
+         EXEC [dbo].Sp_Common_UnlockFunction @PROCESS_ID, @FUNCTION_ID;
+         SELECT @TOT_ERROR = COUNT(1) FROM TB_T_ASN_UPLOAD WHERE PROCESS_ID = @PROCESS_ID AND ERR_FLAG = 'Y'
+         IF @TOT_ERROR > 0
+         BEGIN
+           SET @PROCESS_STS = 1
+         END                
+    END
     
    EXEC [dbo].Sp_Common_LogWriteFinish @PROCESS_ID,@USER_ID,  @PROCESS_NAME, @PROCESS_STS , @NR_ERR;
    END TRY --end try

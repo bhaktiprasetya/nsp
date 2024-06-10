@@ -12,6 +12,7 @@ using System.Configuration;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Security.Cryptography;
 using System.ServiceModel.Channels;
 using System.Web;
@@ -104,113 +105,117 @@ namespace NSP.Controllers.ASN
         [ValidateExtraPayload]
         public ActionResult Generate(CaseLabelPrintingSearch param)
         {
-            //return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
             if (ModelState.IsValid)
             {
-                User currentUser = Lookup.Get<User>();
-                string UserName = currentUser.Username;
-                string Company = currentUser.Company.Id;
                 string lock_reff = "Generate";
                 string function_id = "ASN01";
-                string username = currentUser.Username;
+                try {
+                    User currentUser = Lookup.Get<User>();
+                    string UserName = currentUser.Username;
+                    string Company = currentUser.Company.Id;
+                    string username = currentUser.Username;
 
+                    if (!UserName.Contains("admin") && Company != "1000")
+                    {
+                        param.COMPANY_CD = Company;
+                        if (param.SUPPLIER_CD.Substring(0, 4) != param.COMPANY_CD)
+                        {
+                            return ShowErrorMessages("Invalid Supplier Code");
+                        }
+                    }
 
-                string res  = LockProcess.Instance.CheckLock(function_id, lock_reff);
-                if (res == "Failed")
-                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
-                else if (res == "Success")
+                    List<SystemMaster> sysQty = SystemMasterRepository.Instance.SearchSystemTypeAndCode("CASE_LABEL", "MAX_PRINT").ToList();
+                    if (sysQty.Count > 0)
+                    {
+                        string qty = sysQty[0].SYSTEM_VALUE;
+                        if (qty != null && int.Parse(param.QTY) > int.Parse(qty))
+                        {
+
+                            return ShowErrorMessages("Quantity must be less than or equal to " + qty);
+                        }
+                    }
+
+                    IDictionary<string, object> reportParameters = new Dictionary<string, object>
+                    {
+                        { "SUPPLIERCD", param.SUPPLIER_CD },
+                        { "DOCKCD", param.PALLETE_CD },
+                        { "QTY", param.QTY },
+                        { "USERID", UserName }
+                    };
+
+                    /*Telerik.Reporting.ReportParameterCollection reportParameters = new Telerik.Reporting.ReportParameterCollection
+                    {
+                        { "SUPPLIERCD", ReportParameterType.String, param.SUPPLIER_CD },
+                        { "DOCKCD", ReportParameterType.String, param.PALLETE_CD },
+                        { "QTY", ReportParameterType.Integer, param.QTY },
+                        { "USERID", ReportParameterType.String, UserName }
+                    };*/
+                    /*Telerik.Reporting.SqlDataSourceParameterCollection parameters = new Telerik.Reporting.SqlDataSourceParameterCollection
                 {
-                    res = LockProcess.Instance.RegisterLock(function_id, username, lock_reff);
+                    { "@SUPPLIER_CD", System.Data.DbType.AnsiString, param.SUPPLIER_CD },
+                    { "@DOCK_CD", System.Data.DbType.AnsiString, param.PALLETE_CD },
+                    { "@QTY", System.Data.DbType.Int32, param.QTY },
+                    { "@USER_ID", System.Data.DbType.AnsiString, UserName }
+                };*/
+                    string res = LockProcess.Instance.CheckLock(function_id, lock_reff);
                     if (res == "Failed")
                         return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
-                }
-
-                if (!UserName.Contains("admin") && Company != "1000")
-                {
-                    param.COMPANY_CD = Company;
-                    if (param.SUPPLIER_CD.Substring(0, 4) != param.COMPANY_CD)
+                    else if (res == "Success")
                     {
-                        return ShowErrorMessages("Invalid Supplier Code");
+                        res = LockProcess.Instance.RegisterLock(function_id, username, lock_reff);
+                        if (res == "Failed")
+                            return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
                     }
+
+                    ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabel.trdp"), "SP_ASN02_GenerateCaseLabel", null, reportParameters);
+
+
+
+                    ReportProcessor reportProcess = new ReportProcessor();
+                    RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
+
+                    string outputFile = string.Format("CASELABEL_{0:yyyyMMddHHmmss}", DateTime.Now);
+                    FileStream fs = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".pdf", FileMode.Create);
+                    fs.Write(result.DocumentBytes, 0, result.DocumentBytes.Length);
+                    fs.Flush();
+                    fs.Close();
+
+
+                    //Generate image for displaying
+
+
+                    /* var deviceInfo = new System.Collections.Hashtable();
+                     deviceInfo["OutputFormat"] = "JPEG";
+                     RenderingResult resultImage = reportProcess.RenderReport("IMAGE", rpt, deviceInfo);
+                    // FileStream fsImage = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".jpeg", FileMode.Create);
+                     string base64Image = Convert.ToBase64String(resultImage.DocumentBytes);
+                   //  fsImage.Write(resultImage.DocumentBytes, 0, resultImage.DocumentBytes.Length);
+
+                   //  fsImage.Flush();
+                   //  fsImage.Close();*/
+
+                    ImageReportExporter img = new ImageReportExporter(rpt, Server.MapPath("~/Report/Download"), outputFile);
+                    img.Generate();
+                    int counter = img.Counter();
+
+
+                    CaseLabelPrintingRepository.Instance.UpdateLastSeq(param, UserName);
+
+                    ViewData["FileName"] = outputFile;
+                    ViewData["ImageFiles"] = img.ImageFiles();
+
+                    LockProcess.Instance.ReleaseLock(function_id, lock_reff);
+
+                    return PartialView("_CaseLabelPrintingGrid");
                 }
+                catch(Exception e){
+                    LockProcess.Instance.ReleaseLock(function_id, lock_reff);
 
-                List<SystemMaster> sysQty = SystemMasterRepository.Instance.SearchSystemTypeAndCode("CASE_LABEL", "MAX_PRINT").ToList();
-                if (sysQty.Count > 0)
-                {
-                    string qty = sysQty[0].SYSTEM_VALUE;
-                    if (qty != null && int.Parse(param.QTY) > int.Parse(qty))
-                    {
-
-                        return ShowErrorMessages("Quantity must be less than or equal to " + qty);
-                    } 
+                    //ErrorMessage = e.Message;
+                    Console.WriteLine(
+                        e.Message);
+                    throw e;
                 }
-
-                IDictionary<string, object> reportParameters = new Dictionary<string, object>
-                {
-                     { "SUPPLIERCD", param.SUPPLIER_CD },
-                    { "DOCKCD", param.PALLETE_CD },
-                    { "QTY", param.QTY },
-                    { "USERID", UserName }
-                };
-
-                /*Telerik.Reporting.ReportParameterCollection reportParameters = new Telerik.Reporting.ReportParameterCollection
-                {
-                    { "SUPPLIERCD", ReportParameterType.String, param.SUPPLIER_CD },
-                    { "DOCKCD", ReportParameterType.String, param.PALLETE_CD },
-                    { "QTY", ReportParameterType.Integer, param.QTY },
-                    { "USERID", ReportParameterType.String, UserName }
-                };*/
-                /*Telerik.Reporting.SqlDataSourceParameterCollection parameters = new Telerik.Reporting.SqlDataSourceParameterCollection
-            {
-                { "@SUPPLIER_CD", System.Data.DbType.AnsiString, param.SUPPLIER_CD },
-                { "@DOCK_CD", System.Data.DbType.AnsiString, param.PALLETE_CD },
-                { "@QTY", System.Data.DbType.Int32, param.QTY },
-                { "@USER_ID", System.Data.DbType.AnsiString, UserName }
-            };*/
-
-                ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabel.trdp"), "SP_ASN02_GenerateCaseLabel", null, reportParameters);
-                
-                
-
-                ReportProcessor reportProcess = new ReportProcessor();
-                RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
-
-                string outputFile = string.Format("CASELABEL_{0:yyyyMMddHHmmss}", DateTime.Now);
-                FileStream fs = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".pdf", FileMode.Create);
-                fs.Write(result.DocumentBytes, 0, result.DocumentBytes.Length);
-                fs.Flush();
-                fs.Close();
-
-
-                //Generate image for displaying
-
-
-                /* var deviceInfo = new System.Collections.Hashtable();
-                 deviceInfo["OutputFormat"] = "JPEG";
-                 RenderingResult resultImage = reportProcess.RenderReport("IMAGE", rpt, deviceInfo);
-                // FileStream fsImage = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".jpeg", FileMode.Create);
-                 string base64Image = Convert.ToBase64String(resultImage.DocumentBytes);
-               //  fsImage.Write(resultImage.DocumentBytes, 0, resultImage.DocumentBytes.Length);
-
-               //  fsImage.Flush();
-               //  fsImage.Close();*/
-
-                ImageReportExporter img = new ImageReportExporter(rpt, Server.MapPath("~/Report/Download"), outputFile);
-                img.Generate();
-                int counter = img.Counter();
-
-
-                CaseLabelPrintingRepository.Instance.UpdateLastSeq(param, UserName);
-
-                ViewData["FileName"] = outputFile;
-                ViewData["ImageFiles"] = img.ImageFiles();
-
-                res = LockProcess.Instance.ReleaseLock(function_id, lock_reff);
-                if (res == "Failed")
-                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
-
-
-                return PartialView("_CaseLabelPrintingGrid");
             }
             else
             {
