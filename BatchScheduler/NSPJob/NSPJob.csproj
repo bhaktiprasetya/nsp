@@ -51,6 +51,9 @@
 	  <None Update="Sql\InterfaceForecastFromSurroundingToNSPJob\InsertForecastKatashikiDataToNSP.sql">
 		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </None>
+	  <None Update="Sql\InterfaceGRFromNSPToADM\CallSPODS01.sql">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
     <None Update="Sql\InterfaceGRFromNSPToADM\GetLengthValidation.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
