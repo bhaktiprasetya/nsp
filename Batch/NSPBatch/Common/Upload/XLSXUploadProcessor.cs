@@ -80,8 +80,11 @@ namespace NSPBatch.Common.Upload
                       || !string.IsNullOrEmpty(DefMessageIdLength)
                       || !string.IsNullOrEmpty(DefMessageIdDateFormat) 
                       || !string.IsNullOrEmpty(DefMessageIdNumFormat))) ? 1 : 0;
-                Read(sheet, validate);
+                //not used use manually error validate 
+                //Read(sheet, validate);
                 //LogErrs();
+
+                Read(sheet, 0);
             }
             catch (Exception e)
             {
@@ -323,7 +326,7 @@ namespace NSPBatch.Common.Upload
                     param["@CREATED_DT"] = DateTime.Now;
                     parm = param;
 
-                    if (!errorInRow)
+                    //if (!errorInRow)
                         CSTDDBUtil.ExecuteUpdate(conn, trans, sql, param);
 
                     indexReadRow++;

@@ -514,13 +514,13 @@ namespace Common.STD.Util
                 {
                    
                     case "0":
-                        msgId = "MNSPSTD039I";
+                        msgId = "MNSPSTD004I";
                         break;
                     case "1":
-                        msgId = "MNSPSTD037I";
+                        msgId = "MNSPSTD003I";
                         break;
                     case "2":
-                        msgId = "MNSPSTD038I";
+                        msgId = "MNSPSTD003I";
                         break;
                     case "3":
                         msgId = "MCEDSTD009I";
