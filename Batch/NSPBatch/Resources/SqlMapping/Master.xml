@@ -24,5 +24,43 @@
       exec tm02_Upload #ProcessId#, #UserId#
     </select>
 
+	<select id="TM01.Select" parameterClass="System.String">
+		SELECT
+		TL_TYPE
+		,RTEGRPCD
+		,RUNSEQ
+		,RTEDATE
+		,LOGPTCD
+		,PLANTCD
+		,DOCKCD
+		,ARRVDATETIME
+		,DPTDATETIME
+		,LOGPARTNERCD
+		FROM [TB_T_DRIVER_DATA] WHERE process_id =try_convert(bigint, #ProcessId#)
+	</select>
+
+	<select id="TM02.Select" parameterClass="System.String">
+		SELECT
+		TL_TYPE
+		,RTEGRPCD
+		,RUNSEQ
+		,RTEDATE
+		,RCVCOMPDOCKCD
+		,SUPPCD
+		,SUPPPLANTCD
+		,SUPPDOCKCD
+		,DHNDSTRTIME2
+		,DHNDENDTIME2
+		,UNLOADSTRDATE
+		,UNLOADSTRTIME
+		,UNLOADENDDATE
+		,UNLOADENDTIME
+		,DORDDATE
+		,ORDDATE
+		,ORDSEQ
+		,PLANE
+		FROM [TB_T_ORDER_ASSIGNMENT] WHERE process_id =try_convert(bigint, #ProcessId#)
+	</select>
+
   </statements>
 </sqlMap>
