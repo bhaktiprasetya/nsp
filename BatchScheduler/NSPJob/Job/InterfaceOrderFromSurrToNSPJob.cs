@@ -104,7 +104,7 @@ namespace NSPJob.Job
 
                     sqlTransaction.Commit();
 
-                    
+
                 }
                 catch (Exception e)
                 {
@@ -189,6 +189,48 @@ namespace NSPJob.Job
                     }
 
                 }
+
+                if (isJobSuccess)
+                {
+                    try
+                    {
+                        sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
+                        sqlConnection.Open();
+
+                        sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/CallSPODS01.sql"));
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Exec SP_OD0S1_INTERFACE_DATA_FINAL_ORDER in NSP" }, "Exec SP_OD0S1_INTERFACE_DATA_FINAL_ORDER", UserId);
+                        var reader = sqlConnection.ExecuteReader(sqlStr, null, transaction: sqlTransaction);
+
+                        if (reader.Read())
+                        {
+                            var PROCESS_ID = reader.GetInt64(reader.GetOrdinal("PROCESS_ID"));
+                            Log.Info(context, "SP Process Id : " + PROCESS_ID.ToString());
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        ErrorFlag = 2;
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
+
+                        if (sqlTransaction != null)
+                        {
+                            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback SP_OD0S1_INTERFACE_DATA_FINAL_ORDER", UserId);
+                            sqlTransaction.Rollback();
+                        }
+
+                        isJobSuccess = false;
+                    }
+                    finally
+                    {
+                        if (sqlConnection != null)
+                        {
+                            sqlConnection.Close();
+                            sqlConnection.Dispose();
+                        }
+                    }
+                }
+
+
 
                 if (ErrorFlag == 0)
                 {

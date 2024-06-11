@@ -123,18 +123,23 @@ namespace NSP.Controllers.ASN
                 }
                 else
                 {
-                    string[] CreatedDtFtTo = param._CREATED_DT.Split(new[] { "to" }, StringSplitOptions.None)
-                           .Select(value => value.Trim())
-                           .ToArray();
-                    param.CREATED_DT_FR = CreatedDtFtTo[0];
-                    param.CREATED_DT_TO = CreatedDtFtTo[1];
+                    if (!string.IsNullOrEmpty(param._CREATED_DT))
+                    {
+                        string[] CreatedDtFtTo = param._CREATED_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                               .Select(value => value.Trim())
+                               .ToArray();
+                        param.CREATED_DT_FR = CreatedDtFtTo[0];
+                        param.CREATED_DT_TO = CreatedDtFtTo[1];
+                    }
 
-                    string[] EtdFrTo = param.ETD.Split(new[] { "to" }, StringSplitOptions.None)
-                           .Select(value => value.Trim())
-                           .ToArray();
-                    param.ETD_FR = EtdFrTo[0];
-                    param.ETD_TO = EtdFrTo[1];
-                    
+                    if (!string.IsNullOrEmpty(param.ETD))
+                    {
+                        string[] EtdFrTo = param.ETD.Split(new[] { "to" }, StringSplitOptions.None)
+                               .Select(value => value.Trim())
+                               .ToArray();
+                        param.ETD_FR = EtdFrTo[0];
+                        param.ETD_TO = EtdFrTo[1];
+                    }
                     List<DeliveryNoteASN> data = DeliveryNoteASNInquiryRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
 
                     ViewData["Header"] = data;
