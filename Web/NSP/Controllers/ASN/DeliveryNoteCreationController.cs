@@ -265,51 +265,58 @@ namespace NSP.Controllers.ASN
         [ValidateExtraPayload]
         public ActionResult SubmitASN(DeliveryNoteCreation param)
         {
-
-            if (ModelState.IsValid)
+            string lock_reff = "SubmitASN";
+            string function_id = "ASN03";
+            string res = "";
+            try
             {
-                User currentUser = Lookup.Get<User>();
-                string UserName = currentUser.Username;
-                string Company = currentUser.Company.Id;
-                string lock_reff = "SubmitASN";
-                string function_id = "ASN03";
-
-
-                string res = LockProcess.Instance.CheckLock(function_id, lock_reff);
-                if (res == "Failed")
-                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
-                else if (res == "Success")
+                if (ModelState.IsValid)
                 {
-                    res = LockProcess.Instance.RegisterLock(function_id, UserName, lock_reff);
+                    User currentUser = Lookup.Get<User>();
+                    string UserName = currentUser.Username;
+                    string Company = currentUser.Company.Id;
+
+
+                    if (!UserName.Contains("admin") && Company != "1000")
+                    {
+                        param.COMPANY_CD = Company;
+                    }
+
+                    res = LockProcess.Instance.CheckLock(function_id, lock_reff);
                     if (res == "Failed")
                         return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
-                }
+                    else if (res == "Success")
+                    {
+                        res = LockProcess.Instance.RegisterLock(function_id, UserName, lock_reff);
+                        if (res == "Failed")
+                            return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                    }
 
+                    string result = DeliveryNoteCreationRepository.Instance.SubmitASN(param, UserName);
 
-                if (!UserName.Contains("admin") && Company != "1000")
-                {
-                    param.COMPANY_CD = Company;
-                }
+                    res = LockProcess.Instance.ReleaseLock(function_id, lock_reff);
+                    if (result == "SUCCESS")
+                    {
 
-                string result = DeliveryNoteCreationRepository.Instance.SubmitASN(param, UserName);
-
-                res = LockProcess.Instance.ReleaseLock(function_id, lock_reff);
-                if (res == "Failed")
-                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
-
-                if (result == "SUCCESS")
-                {
-                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Submit data" }));
+                        return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Submit data" }));
+                    }
+                    else
+                    {
+                        return ShowErrorMessages(result);
+                    }
                 }
                 else
                 {
-                    return ShowErrorMessages(result);
+                    return ShowErrorMessages();
+
                 }
             }
-            else
+            catch (Exception e)
             {
-                return ShowErrorMessages();
-
+                LockProcess.Instance.ReleaseLock(function_id, lock_reff);
+                Console.WriteLine(
+                    e.Message);
+                throw e;
             }
         }
 
@@ -501,8 +508,11 @@ namespace NSP.Controllers.ASN
         [ValidateExtraPayload]
         public JsonResult GetRitGridDropdown(string DELIVERY_DT, string ROUTE)
         {
+            User currentUser = Lookup.Get<User>();
+            //string UserName = currentUser.Username;
+            string Company = currentUser.Company.Id;
 
-            return Json(DeliveryNoteCreationRepository.Instance.GetCaseRitDropdown(DELIVERY_DT, ROUTE));
+            return Json(DeliveryNoteCreationRepository.Instance.GetCaseRitDropdown(DELIVERY_DT, ROUTE, Company));
         }
         #endregion
     }

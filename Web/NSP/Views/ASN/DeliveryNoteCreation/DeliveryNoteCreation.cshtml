@@ -41,7 +41,7 @@
 
             doSearch(1);
 
-            $(document).on("change", "input[data-name='DELIVERY_DT']", function () {
+            $(document).on("focusout", "input[data-name='DELIVERY_DT']", function () {
                 //$("#cmbRit").empty();
                 deliveryDate = $(this).val();
                 route = $("input[data-name='ROUTE']").val();

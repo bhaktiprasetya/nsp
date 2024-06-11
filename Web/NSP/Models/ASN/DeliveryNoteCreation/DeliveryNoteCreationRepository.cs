@@ -132,14 +132,15 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             db.Close();
             return result.ToList();
         }
-        public IList<ComboboxModel> GetCaseRitDropdown(string DELIVERY_DT, string ROUTE)
+        public IList<ComboboxModel> GetCaseRitDropdown(string DELIVERY_DT, string ROUTE, string COMPANY_CD)
         {
 
             IDBContext db = DatabaseManager.Instance.GetContext();
             dynamic args = new
             {
                 DELIVERY_DT = DELIVERY_DT,
-                ROUTE = ROUTE
+                ROUTE = ROUTE,
+                COMPANY_CD = COMPANY_CD
             };
             IList<ComboboxModel> result = db.Fetch<ComboboxModel>("ASN/DeliveryNoteASNCreation/GetRitGridDropdown", args);
             db.Close();
