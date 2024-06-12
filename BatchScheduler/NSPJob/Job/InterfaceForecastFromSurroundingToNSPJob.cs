@@ -17,7 +17,7 @@ namespace NSPJob.Job
         private string UserId = "Scheduler";
         private string FunctionId = "FR01";
         private string ModuleId = "FR";
-        private string ProcessName = "Interface Forecast from SRD to NSP";
+        private string ProcessName = "Interface Forecast from Surrounding to NSP";
         private string JobType = "";
         int ErrorFlag = 0;
         private string ErrorMessage = "";
@@ -148,12 +148,12 @@ namespace NSPJob.Job
 
                 if (ErrorFlag == 0)
                 {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
                     DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
                 }
                 else
                 {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
                     DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
                 }
             }
