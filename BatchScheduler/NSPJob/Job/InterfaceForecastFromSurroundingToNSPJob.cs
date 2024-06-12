@@ -148,8 +148,8 @@ namespace NSPJob.Job
 
                 if (ErrorFlag == 0)
                 {
-                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
-                    //DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
                 }
                 else
                 {
