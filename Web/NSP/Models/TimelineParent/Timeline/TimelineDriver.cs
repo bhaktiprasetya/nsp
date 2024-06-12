@@ -3,7 +3,7 @@ using NSP.Commons.Models;
 using System.ComponentModel;
 using System;
 
-namespace NSP.Models.Master.Timeline
+namespace NSP.Models.TimelineParent.Timeline
 {
     public class TimelineDriver : BaseModel
     {

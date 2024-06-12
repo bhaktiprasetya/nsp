@@ -204,7 +204,7 @@ namespace NSP.Controllers.TimelineParent
             {
                 templateName = string.Concat(unm[dt], (templateName));
             }
-            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/Master"), templateName);
+            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/TimelineParent"), templateName);
             if (!System.IO.File.Exists(fullName))
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullName  }));

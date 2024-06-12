@@ -14,11 +14,11 @@ using Toyota.Common.Download;
 
 namespace NSP.Controllers.Master
 {
-    [RoutePrefix("Master/Timeline")]
+    [RoutePrefix("TimelineParent/Timeline")]
     [Route("{action=index}")]
     public class TimelineController : BaseController
     {
-        public const string _baseUri = "/Master/Timeline/";
+        public const string _baseUri = "/TimelineParent/Timeline/";
         public const string _Search = _baseUri + "Search";
         public const string _Upload = _baseUri + "Upload";
         public const string _Template = _baseUri + "Template";

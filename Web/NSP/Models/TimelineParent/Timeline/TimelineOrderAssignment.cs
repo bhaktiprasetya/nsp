@@ -3,7 +3,7 @@ using NSP.Commons.Models;
 using System;
 using System.ComponentModel;
 
-namespace NSP.Models.Master.Timeline
+namespace NSP.Models.TimelineParent.Timeline
 {
     public class TimelineOrderAssignment : BaseModel
     {

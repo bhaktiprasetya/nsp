@@ -344,6 +344,11 @@
     <Compile Include="Models\Common\SystemMasterRepository.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrder.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrderRepository.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineData.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineDriver.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineOrderAssignment.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineRepository.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineSearch.cs" />
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiry.cs" />
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiryRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -452,10 +457,6 @@
     <Content Include="SQL\Master\PartMasterMaintenance\Submit.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\UploadSearch.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\SubSupplierCount.sql" />
-    <Content Include="SQL\Master\Timeline\GetDriver.sql" />
-    <Content Include="SQL\Master\Timeline\GetOrderAssignment.sql" />
-    <Content Include="SQL\Master\Timeline\SearchDriver.sql" />
-    <Content Include="SQL\Master\Timeline\SearchOrderAssignment.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\CountSearch.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchDownload.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\Delete.sql" />
@@ -473,6 +474,10 @@
     <Content Include="SQL\Master\SubSupplierMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\SaveEdit.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\Search.sql" />
+    <Content Include="SQL\TimelineParent\Timeline\GetDriver.sql" />
+    <Content Include="SQL\TimelineParent\Timeline\GetOrderAssignment.sql" />
+    <Content Include="SQL\TimelineParent\Timeline\SearchDriver.sql" />
+    <Content Include="SQL\TimelineParent\Timeline\SearchOrderAssignment.sql" />
     <Content Include="SQL\TransferPosting\StockInquiry\Count.sql" />
     <Content Include="SQL\TransferPosting\StockInquiry\Search.sql" />
     <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder.txt" />
@@ -516,17 +521,19 @@
     <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceSearch.cshtml" />
     <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceGrid.cshtml" />
     <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceUpload.cshtml" />
-    <Content Include="Templates\Upload\Master\TM01.xlsx" />
-    <Content Include="Templates\Upload\Master\TM02.xlsx" />
+    <Content Include="Templates\Upload\TimelineParent\TM01.xlsx" />
+    <Content Include="Templates\Upload\TimelineParent\TM02.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\Driver.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\OrderAssignment.xlsx" />
     <Content Include="Views\Master\PartMasterMaintenance\PartMasterMaintenanceUpload.cshtml" />
     <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceUploadGrid.cshtml" />
     <Content Include="Templates\Download\TransferPosting\StockInquiry\StockInquiry.xlsx" />
-    <Content Include="Views\Master\Timeline\_TimelineDriverGrid.cshtml" />
-    <Content Include="Views\Master\Timeline\_TimelineOrderAssignmentGrid.cshtml" />
-    <Content Include="Views\Master\Timeline\_TimelineSearch.cshtml" />
-    <Content Include="Views\Master\Timeline\Timeline.cshtml" />
+    <Content Include="Views\TimelineParent\Timeline\_TimelineDriverGrid.cshtml" />
+    <Content Include="Views\TimelineParent\Timeline\_TimelineOrderAssignmentGrid.cshtml" />
+    <Content Include="Views\TimelineParent\Timeline\_TimelineSearch.cshtml" />
+    <Content Include="Views\TimelineParent\Timeline\Timeline.cshtml" />
+    <Content Include="Templates\Download\TimelineParent\TimeLine\Driver.xlsx" />
+    <Content Include="Templates\Download\TimelineParent\TimeLine\OrderAssignment.xlsx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\TransferPosting\StockInquiry\StockInquiry.cshtml" />
