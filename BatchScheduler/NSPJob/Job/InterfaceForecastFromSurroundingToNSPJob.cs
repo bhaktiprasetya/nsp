@@ -67,7 +67,7 @@ namespace NSPJob.Job
             {
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);//1
                 Log.Info(context, "Process Id : " + processId.ToString());
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD001I", new String[] { "Interface Forecast from Surrounding to NSP is Started" }, "Start Log", UserId);//1
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD001I", new String[] { "Interface Forecast from Surrounding to NSP" }, "Start Log", UserId);//1
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Check Data From NSP" }, "Check Data From NSP", UserId);//1
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Truncate Data Exist From NSP" }, "Truncate All Data", UserId);//1
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Data Forecast and Katashiki From Surrounding" }, "Get Data Forecast and Katashiki From Surrounding", UserId);//1
