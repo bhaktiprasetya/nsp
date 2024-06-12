@@ -91,7 +91,7 @@
                 <label class="col-3 col-sm-3 col-md-3text-right  control-label" for="txtDateFrom">Date *</label>
 
                 <div class="input-group col-9 col-sm-9 col-md-9" style="cursor: pointer;">
-                    <input class="form-control  date-range-picker _search mandatory" id="txtDate" type="text" data-date-format="dd.mm.yyyy" data-name="DT" aria-label="Date" />
+                    <input class="form-control  flatpickr _search mandatory" id="txtDate" type="text" data-date-format="dd.mm.yyyy" data-name="DT" aria-label="Date" />
                     <div class="input-group-append" style="max-height: 24.8px;">
                         <span class="input-group-text">
                             <i class="far fa-calendar-alt"></i>
@@ -115,8 +115,34 @@
         </div>
     </div>
 </form>
+<!-- Date Flatpickr -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- Include Custom CSS for Flatpickr -->
+<style>
+    .flatpickr-calendar {
+        font-size: 10px; /* Sesuaikan ukuran font sesuai kebutuhan */
+    }
+
+        .flatpickr-calendar .flatpickr-day,
+        .flatpickr-calendar .flatpickr-month,
+        .flatpickr-calendar .flatpickr-weekday {
+            font-size: 12px; /* Sesuaikan ukuran font sesuai kebutuhan */
+        }
+</style>
+
+
+<!-- Include Flatpickr JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+        // Inisialisasi Flatpickr
+        flatpickr(".flatpickr", {
+            mode: "range",
+            dateFormat: "Y-m-d"
+        });
+    });
 
     function checkInternetSearching() {
         if (navigator.onLine) {

@@ -2,7 +2,7 @@
 @using NSP.Controllers;
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
-@* Alert Internet Connection*@
+    @* Alert Internet Connection*@
     <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
@@ -159,6 +159,19 @@
 </form>
 <!-- Date Flatpickr -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- Include Custom CSS for Flatpickr -->
+<style>
+    .flatpickr-calendar {
+        font-size: 12px; /* Sesuaikan ukuran font sesuai kebutuhan */
+    }
+
+        .flatpickr-calendar .flatpickr-day,
+        .flatpickr-calendar .flatpickr-month,
+        .flatpickr-calendar .flatpickr-weekday {
+            font-size: 12px; /* Sesuaikan ukuran font sesuai kebutuhan */
+        }
+</style>
 <!-- Include Flatpickr JavaScript -->
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
@@ -182,14 +195,14 @@
     }
 
     function checkInternetDownloading() {
-            if (navigator.onLine) {
-                // Internet connection is available
-                doDownload();
-            } else {
-                // No internet connection
-                $('#internetConnectionModalSearch').modal('show');
-            }
+        if (navigator.onLine) {
+            // Internet connection is available
+            doDownload();
+        } else {
+            // No internet connection
+            $('#internetConnectionModalSearch').modal('show');
         }
+    }
 
     window.addEventListener('online', function () {
         $('#internetConnectionModalSearch').modal('hide');

@@ -3279,7 +3279,6 @@
     <Folder Include="Content\Download\" />
     <Folder Include="Content\UploadFile\" />
     <Folder Include="ErrorLog\" />
-    <Folder Include="Views\StockInquiry\" />
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar-bootstrap\main.d.ts" />
