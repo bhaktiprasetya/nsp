@@ -26,6 +26,7 @@ WHERE (P.SUPP IS NULL OR P.SUPP = roa.SUPPCD)
 select
   ROW_NUMBER() over(order by (select 1)) seq_no
 , @@TOT [RowsCount]
+, roa.TL_TYPE 
 , roa.RTEGRPCD
 , try_convert(int, roa.RUNSEQ) runseq
 , roa.RTEDATE
