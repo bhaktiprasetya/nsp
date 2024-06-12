@@ -113,6 +113,9 @@ namespace NSPJob.Job
                     }
                     else
                     {
+                        sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceForecastFromSurroundingToNSPJob/InsertForecastKatashikiDataToNSP.sql"));//4
+                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                        sqlTransaction.Commit();
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Get Data Forecast and Katashiki From Surrounding" }, "Get Master Data", UserId);//1
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Executing Insert Data Forecast" }, "Insert Data Forecast and Katashiki to NSP", UserId);//1
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Insert 0 records to TB_T_H0252_PRELIMINARY_CAL" }, "Insert Data Forecast and Katashiki to NSP", UserId);//1
