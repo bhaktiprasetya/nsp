@@ -4,7 +4,7 @@
 }
 @using NSP.Controllers;
 @using NSP.Models.Common;
-@using NSP.Controllers.Master;
+@using NSP.Controllers.TimelineParent;
 @using NSP.Common;
 @using NSP.Commons.Helpers;
 
@@ -177,7 +177,7 @@
          var file = $("#fileInput").get(0).files;
          console.log(file);
          var l_file = file.length;
-         var base_url = "@Url.Content(NSP.Controllers.Master.TimelineController._Upload)";
+         var base_url = "@Url.Content(NSP.Controllers.TimelineParent.TimelineController._Upload)";
          for (var i = 0; i < l_file; i++) {
              var file = document.getElementById("fileInput").files[i];
              formData.append("FileUpload", file);

@@ -6,7 +6,8 @@
     User user = Html.Toyota().Page.User;
 
     string URL = "", ALT = "", UNM = "{usernamme}";
-    if (user != null) {
+    if (user != null)
+    {
         UNM = user.Name;
     }
     ALT = string.Concat(UNM, "'s Photo");
@@ -19,6 +20,10 @@
         URL = "~/Content/Bootstrap4/images/avatars/anonymous.jpg";
     }
     URL = Url.Content(URL);
+
+    // Ubah urutan menu di sini
+    var newOrder = new List<string> { "Dashboard", "Ordering", "ASN", "Transfer Posting", "Timeline", "Master", "Common" };
+    menuList = new MenuList(menuList.OrderBy(m => newOrder.Contains(m.Text) ? newOrder.IndexOf(m.Text) : int.MaxValue).ToList());
 }
 
 @functions {
@@ -47,14 +52,12 @@
 
         foreach (Menu submenuItem in submenuList)
         {
-
             menuId = string.Format("{0}-{1}", parentId, submenuItem.Id);
             menuBuilder.Append(string.Format("<li id=\"{0}\" data-parent=\"{1}\" class=\"nav-item has-treeview\">", menuId, parentId));
             submenuItem.NavigateUrl = _RemoveDoubleUrl(submenuItem.NavigateUrl);
             if (submenuItem.HasChildren())
             {
                 menuBuilder.Append(string.Format("<a href=\"{0}\" class=\"nav-link\">{1} <p>{2}</p> <i class=\"right fas fa-angle-left\"></i> </a>", submenuItem.NavigateUrl, _DrawMenuIcon(submenuItem), submenuItem.Text));
-                // menuBuilder.Append("<b class=\"arrow\"></b>");
                 menuBuilder.Append("<ul class=\"nav nav-treeview\">");
                 menuBuilder.Append(_DrawSubmenu(submenuItem.Children, menuId));
                 menuBuilder.Append("</ul>");
@@ -62,9 +65,7 @@
             else
             {
                 menuBuilder.Append(string.Format("<a href=\"{0}\" class=\"nav-link\" data-parent=\"{1}\" data-menu=\"{2}\">{3} <p>{4}</p></a>", submenuItem.NavigateUrl, parentId, menuId, _DrawMenuIcon(submenuItem), submenuItem.Text));
-                //menuBuilder.Append("<b class=\"arrow\"></b>");
             }
-
             menuBuilder.Append("</li>");
         }
 
@@ -85,10 +86,8 @@
     }
 }
 
-
 @if (menuList != null)
 {
-
     <div class="sidebar">
         <!-- Sidebar user panel (optional) -->
         <div class="user-panel mt-2 pb-1 mb-2 d-flex">
@@ -105,7 +104,6 @@
             <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
                 @foreach (Menu menuItem in menuList)
                 {
-
                     if (!menuItem.Visible)
                     {
                         continue;
@@ -116,15 +114,9 @@
                         {
                             <a href="@menuItem.NavigateUrl" class="nav-link">
                                 @_DrawMenuIcon(menuItem)
-                                <p>
-                                    @menuItem.Text
-                                </p>
-
+                                <p>@menuItem.Text</p>
                                 <i class="right fas fa-angle-left"></i>
                             </a>
-
-
-
                             <ul class="nav nav-treeview">
                                 @_DrawSubmenu(menuItem.Children, menuItem.Id)
                             </ul>
@@ -133,18 +125,13 @@
                         {
                             <a href="@menuItem.NavigateUrl" class="nav-link">
                                 @_DrawMenuIcon(menuItem)
-                                <p> @menuItem.Text </p>
+                                <p>@menuItem.Text</p>
                             </a>
-
-
                         }
                     </li>
-
                 }
-
             </ul>
         </nav>
         <!-- /.sidebar-menu -->
     </div>
-
 }
