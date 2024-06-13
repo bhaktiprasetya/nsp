@@ -23,6 +23,7 @@ namespace NSP.Models.Master.PartMasterMaintenance
         public string PCK_TYPE { get; set; }
         public string DG_FLAG { get; set; }
         public string SYNC_DATE { get; set; }
+        public string SEND_DATE { get; set; }
         public string VALID_FROM { get; set; }
         public string VALID_TO { get; set; }
         public string MAINTAIN_STS { get; set; }
