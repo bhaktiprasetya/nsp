@@ -84,6 +84,7 @@ namespace NSPJob.Job
 
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface Order Part from NSP to ADM" }, "Start Log", UserId);
+                Log.Info(context, "Process Id : " + processId.ToString());
 
                 string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderPartFromNSPToADM/GetMasterInterface.sql"));
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
@@ -93,7 +94,6 @@ namespace NSPJob.Job
 
                     sqlTransaction = sqlConnection.BeginTransaction();
 
-                    Log.Info(context, "Process Id : " + processId.ToString());
                     long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName);
 
                     DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);

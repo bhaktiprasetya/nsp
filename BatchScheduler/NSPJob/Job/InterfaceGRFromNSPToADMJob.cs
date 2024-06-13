@@ -86,6 +86,7 @@ namespace NSPJob.Job
 
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface GR from NSP to ADM" }, "Start Log", UserId);
+                Log.Info(context, "Process Id : " + processId.ToString());
 
                 string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetMasterInterface.sql"));
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
@@ -94,8 +95,6 @@ namespace NSPJob.Job
                     var fileName = mInterface.FILE_ID + "." + DateTime.Now.ToString("yyyyMMddHHmmss");
 
                     sqlTransaction = sqlConnection.BeginTransaction();
-
-                    Log.Info(context, "Process Id : " + processId.ToString());
 
                     string sqlValidation = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetLengthValidation.sql"));
                     var p = new DynamicParameters();
