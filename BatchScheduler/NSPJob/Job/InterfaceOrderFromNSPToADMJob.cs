@@ -120,9 +120,15 @@ namespace NSPJob.Job
             }
             catch (Exception ex)
             {
+
                 if (sqlTransaction != null)
                 {
-                    sqlTransaction.Rollback();
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
+                    if (sqlTransaction != null)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Process Data to ADM", UserId);
+                        sqlTransaction.Rollback();
+                    }
 
                     isJobSuccess = false;
                 }
