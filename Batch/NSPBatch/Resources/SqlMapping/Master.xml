@@ -9,13 +9,13 @@
 
   <statements>
     <delete id="TM01.Delete" parameterClass="System.String">
-      DELETE FROM TB_T_DRIVER_DATA WHERE process_id =try_convert(bigint, #ProcessId#)
+      DELETE FROM TB_T_DRIVER_DATA
     </delete>
 
     <delete id="TM02.Delete" parameterClass="System.String">
-       DELETE FROM TB_T_ORDER_ASSIGNMENT  WHERE PROCESS_ID = try_convert(bigint, #ProcessId#)
+       DELETE FROM TB_T_ORDER_ASSIGNMENT
     </delete>
-    
+	  
     <select id="TM01.Upload" parameterClass="TM01DTO">
       exec tm01_Upload #ProcessId#, #UserId#
     </select>
@@ -36,7 +36,7 @@
 		,ARRVDATETIME
 		,DPTDATETIME
 		,LOGPARTNERCD
-		FROM [TB_T_DRIVER_DATA] WHERE process_id =try_convert(bigint, #ProcessId#)
+		FROM [TB_T_DRIVER_DATA]
 	</select>
 
 	<select id="TM02.Select" parameterClass="System.String">
@@ -59,7 +59,7 @@
 		,ORDDATE
 		,ORDSEQ
 		,PLANE
-		FROM [TB_T_ORDER_ASSIGNMENT] WHERE process_id =try_convert(bigint, #ProcessId#)
+		FROM [TB_T_ORDER_ASSIGNMENT]
 	</select>
 
   </statements>
