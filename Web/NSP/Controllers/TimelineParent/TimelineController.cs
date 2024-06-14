@@ -3,7 +3,7 @@ using NSP.Common.ExceptionHandler;
 using NSP.Common.Helpers;
 using NSP.Controllers.Common;
 using NSP.Models.Common;
-using NSP.Models.Master.Timeline;
+using NSP.Models.TimelineParent.Timeline;
 using System;
 using System.IO;
 using System.Linq;
@@ -12,13 +12,13 @@ using System.Web.Mvc;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
 
-namespace NSP.Controllers.Master
+namespace NSP.Controllers.TimelineParent
 {
-    [RoutePrefix("Master/Timeline")]
+    [RoutePrefix("TimelineParent/Timeline")]
     [Route("{action=index}")]
     public class TimelineController : BaseController
     {
-        public const string _baseUri = "/Master/Timeline/";
+        public const string _baseUri = "/TimelineParent/Timeline/";
         public const string _Search = _baseUri + "Search";
         public const string _Upload = _baseUri + "Upload";
         public const string _Template = _baseUri + "Template";
@@ -112,8 +112,8 @@ namespace NSP.Controllers.Master
             } 
             return               
                 this.Download(dc
-                , "Download/Master/Timeline/" + finama[dataType] + ".xlsx"
-                , "Master/Timeline/Get" + qry[dataType]
+                , "Download/TimelineParent/Timeline/" + finama[dataType] + ".xlsx"
+                , "TimelineParent/Timeline/Get" + qry[dataType]
                 , true, new
                 {
                     page = param.CurrentPage,                    
@@ -204,7 +204,7 @@ namespace NSP.Controllers.Master
             {
                 templateName = string.Concat(unm[dt], (templateName));
             }
-            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/Master"), templateName);
+            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/TimelineParent"), templateName);
             if (!System.IO.File.Exists(fullName))
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullName  }));
@@ -241,7 +241,7 @@ namespace NSP.Controllers.Master
             }
             return base.Download(dc
                 , finama[dataType] 
-                , "Master/Timeline/get" + qry[dataType]
+                , "TimelineParent/Timeline/get" + qry[dataType]
                 , true, new
                 {
                     page = param.CurrentPage,

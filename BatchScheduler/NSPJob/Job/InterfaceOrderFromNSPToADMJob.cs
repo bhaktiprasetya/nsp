@@ -84,45 +84,59 @@ namespace NSPJob.Job
 
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface Order Part from NSP to ADM" }, "Start Log", UserId);
+                Log.Info(context, "Process Id : " + processId.ToString());
 
                 string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderPartFromNSPToADM/GetMasterInterface.sql"));
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
-                var fileName = mInterface.FILE_ID+"."+DateTime.Now.ToString("yyyyMMddHHmmss");
-
-                sqlTransaction = sqlConnection.BeginTransaction();
-
-                Log.Info(context, "Process Id : " + processId.ToString());
-                long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName);
-                
-                DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
-
-                if (ErrorFlag == 0)
+                if (mInterface != null)
                 {
-                    string sqlUpdate = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderPartFromNSPToADM/UpdateFlagPRADOM.sql"));
-                    SqlCommand command = new SqlCommand(
-                                sqlUpdate, sqlConnection);
-                    command.Transaction = sqlTransaction;
-                    command.ExecuteNonQuery();
+                    var fileName = mInterface.FILE_ID + "." + DateTime.Now.ToString("yyyyMMddHHmmss");
 
-                    sqlTransaction.Commit();
+                    sqlTransaction = sqlConnection.BeginTransaction();
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Update Success Send Flag" }, "Update Success Send Flag", UserId);
+                    long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName);
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
-                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                    DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
+
+                    if (ErrorFlag == 0)
+                    {
+                        string sqlUpdate = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderPartFromNSPToADM/UpdateFlagPRADOM.sql"));
+                        SqlCommand command = new SqlCommand(
+                                    sqlUpdate, sqlConnection);
+                        command.Transaction = sqlTransaction;
+                        command.ExecuteNonQuery();
+
+                        sqlTransaction.Commit();
+
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Update Success Send Flag" }, "Update Success Send Flag", UserId);
+
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                    }
+                    else
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Update Success Send Flag" }, "Update Success Send Flag", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                    }
                 }
-                else
-                {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Update Success Send Flag" }, "Update Success Send Flag", UserId);
+                else {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Master Interface File ADM_ORDER not found" }, "Start Log", UserId);
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
                     DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
                 }
             }
             catch (Exception ex)
             {
+
                 if (sqlTransaction != null)
                 {
-                    sqlTransaction.Rollback();
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { ex.Message }, "Error Catch", UserId);
+                    if (sqlTransaction != null)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Process Data to ADM", UserId);
+                        sqlTransaction.Rollback();
+                    }
 
                     isJobSuccess = false;
                 }

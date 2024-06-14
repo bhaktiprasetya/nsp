@@ -9,7 +9,7 @@ using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
 
-namespace NSP.Models.Master.Timeline
+namespace NSP.Models.TimelineParent.Timeline
 {
     public class TimelineRepository
     {
@@ -49,7 +49,7 @@ namespace NSP.Models.Master.Timeline
             
             try
             {
-                Result = db.Fetch<TimelineOrderAssignment>("Master/Timeline/SearchOrderAssignment",
+                Result = db.Fetch<TimelineOrderAssignment>("TimelineParent/Timeline/SearchOrderAssignment",
                     new { 
                         page=param.CurrentPage, 
                         param.RowsPerPage, 
@@ -72,7 +72,7 @@ namespace NSP.Models.Master.Timeline
             IList<TimelineDriver> Result;
             try
             {
-                Result = db.Fetch<TimelineDriver>("Master/Timeline/SearchDriver", new
+                Result = db.Fetch<TimelineDriver>("TimelineParent/Timeline/SearchDriver", new
                 {
                     page = param.CurrentPage,
                     param.RowsPerPage,

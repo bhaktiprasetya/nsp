@@ -29,11 +29,12 @@
 		<menu-item Id="PartMasterMaintenance" Enabled="True" Visible="True" Url="Master/PartMasterMaintenance" Text="Part Master Maintenance" Description="Part Master Maintenance" Glyph="file">
 		</menu-item>
 		
-    <menu-item Id="Timeline" Enabled="True" Visible="True" Url="Master/Timeline" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="clock">
-    </menu-item>
-
 
   </menu-item>
+	<menu-item Id="TimelineParent" Enabled="True" Visible="True" Url="#" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="clock">
+		<menu-item Id="Timeline" Enabled="True" Visible="True" Url="TimelineParent/Timeline" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="file">
+		</menu-item>
+	</menu-item>
 	<menu-item Id="TransferPosting" Enabled="True" Visible="True" Url="#" Text="Transfer Posting" Description="Transfer Posting" Glyph="cubes">
 
 		<menu-item Id="StockInquiry" Enabled="True" Visible="True" Url="TransferPosting/StockInquiry" Text="Stock Inquiry" Description="Stock Inquiry" Glyph="file">

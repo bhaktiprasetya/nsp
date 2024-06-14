@@ -5,7 +5,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 
-namespace NSP.Models.Master.Timeline
+namespace NSP.Models.TimelineParent.Timeline
 {
     public class TimelineSearch : BaseModel
     {

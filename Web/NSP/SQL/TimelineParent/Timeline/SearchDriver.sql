@@ -23,6 +23,7 @@ where ((p.dfr IS NULL AND p.dto IS NULL) OR  d.ARRVDATETIME BETWEEN p.dfr AND p.
 select
   ROW_NUMBER() over(order by (select 1)) seq_no
 , @@tot [RowsCount]
+, d.TL_TYPE
 , d.DATAID
 , d.RTEGRPCD
 , d.RUNSEQ

@@ -286,7 +286,6 @@
     <Compile Include="Controllers\Common\SystemMasterMaintenanceController.cs" />
     <Compile Include="Controllers\DefaultController.cs" />
     <Compile Include="Controllers\LoginValidateController.cs" />
-    <Compile Include="Controllers\Master\TimelineController.cs" />
     <Compile Include="Controllers\Ordering\ServicePartOrderController.cs" />
     <Compile Include="Controllers\OtpController.cs" />
     <Compile Include="Controllers\Common\BaseController.cs" />
@@ -296,6 +295,7 @@
     <Compile Include="Controllers\Common\MessageController.cs" />
     <Compile Include="Controllers\Master\SubSupplierMaintenanceController.cs" />
     <Compile Include="Controllers\Master\PartMasterMaintenanceController.cs" />
+    <Compile Include="Controllers\TimelineParent\TimelineController.cs" />
     <Compile Include="Controllers\TransferPosting\StockInquiryController.cs" />
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrinting.cs" />
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrintingRepository.cs" />
@@ -306,9 +306,7 @@
     <Compile Include="Models\Common\AjaxResult.cs" />
     <Compile Include="Models\Common\BaseResult.cs" />
     <Compile Include="Models\Common\ComboboxModel.cs" />
-    <Compile Include="Models\Common\LockProcess.cs">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Compile>
+    <Compile Include="Models\Common\LockProcess.cs" />
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenance.cs" />
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenanceRepository.cs" />
     <Compile Include="Models\Master\PartMasterMaintenance\PartMasterMaintenance.cs" />
@@ -342,19 +340,17 @@
     <Compile Include="Models\Common\SystemMasterMaintenance\SystemMasterMaintenance.cs" />
     <Compile Include="Models\Common\SystemMasterMaintenance\SystemMasterMaintenanceRepository.cs" />
     <Compile Include="Models\Common\SystemMasterRepository.cs" />
-    <Compile Include="Models\Master\Timeline\TimelineData.cs" />
-    <Compile Include="Models\Master\Timeline\TimelineDriver.cs" />
-    <Compile Include="Models\Master\Timeline\TimelineOrderAssignment.cs" />
-    <Compile Include="Models\Master\Timeline\TimelineRepository.cs" />
-    <Compile Include="Models\Master\Timeline\TimelineSearch.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrder.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrderRepository.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineData.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineDriver.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineOrderAssignment.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineRepository.cs" />
+    <Compile Include="Models\TimelineParent\Timeline\TimelineSearch.cs" />
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiry.cs" />
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiryRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Content Include="SQL\Common\Transaction\GetLock.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="SQL\Common\Transaction\GetLock.sql" />
     <Content Include="Configurations\Menu-DEV.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.dropdown.js" />
     <Content Include="Content\Bootstrap4\dist\common\jquery.form.js" />
@@ -410,25 +406,15 @@
     <Content Include="SQL\ASN\CaseLabelPrinting\Generate.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\UpdateSeq.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\Search.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSubmitManifest.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteAllRow.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteRow.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSubmitManifest.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteAllRow.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNDeleteRow.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\GetRitGridDropdown.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSaveEdit.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSaveEdit.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSubmit.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNCount.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestCount.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSearch.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSearch.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSearch.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountDetail.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\CountHeader.sql" />
@@ -446,21 +432,13 @@
     <Content Include="SQL\Common\SystemMasterMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Delete.sql" />
     <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
-    <Content Include="SQL\Common\Transaction\AddLock.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="SQL\Common\Transaction\ReleaseLock.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="SQL\Common\Transaction\AddLock.sql" />
+    <Content Include="SQL\Common\Transaction\ReleaseLock.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\Submit.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\UploadSearch.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\SubSupplierCount.sql" />
-    <Content Include="SQL\Master\Timeline\GetDriver.sql" />
-    <Content Include="SQL\Master\Timeline\GetOrderAssignment.sql" />
-    <Content Include="SQL\Master\Timeline\SearchDriver.sql" />
-    <Content Include="SQL\Master\Timeline\SearchOrderAssignment.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\CountSearch.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchDownload.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\Delete.sql" />
@@ -478,6 +456,10 @@
     <Content Include="SQL\Master\SubSupplierMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\SaveEdit.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\Search.sql" />
+    <Content Include="SQL\TimelineParent\Timeline\GetDriver.sql" />
+    <Content Include="SQL\TimelineParent\Timeline\GetOrderAssignment.sql" />
+    <Content Include="SQL\TimelineParent\Timeline\SearchDriver.sql" />
+    <Content Include="SQL\TimelineParent\Timeline\SearchOrderAssignment.sql" />
     <Content Include="SQL\TransferPosting\StockInquiry\Count.sql" />
     <Content Include="SQL\TransferPosting\StockInquiry\Search.sql" />
     <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder.txt" />
@@ -488,24 +470,16 @@
     <Content Include="Views\Ordering\ServicePartOrder\ServicePartOrder.cshtml" />
     <Content Include="Views\Ordering\ServicePartOrder\_ServicePartOrderSearch.cshtml" />
     <Content Include="Views\Ordering\ServicePartOrder\_ServicePartOrderGrid.cshtml" />
-    <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder_Detail.xlsx">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder_Header.xlsx">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder_Detail.xlsx" />
+    <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder_Header.xlsx" />
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\_DeliveryNoteASNInquiryGrid.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\_DeliveryNoteASNInquirySearch.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cshtml" />
     <Content Include="Views\Master\SubSupplierMaintenance\SubSupplierMaintenance.cshtml" />
     <Content Include="Views\Master\SubSupplierMaintenance\_SubSupplierMaintenanceGrid.cshtml" />
     <Content Include="Views\Master\SubSupplierMaintenance\_SubSupplierMaintenanceSearch.cshtml" />
-    <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Header.xlsx">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Detail.xlsx">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Header.xlsx" />
+    <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Detail.xlsx" />
     <Content Include="Views\ASN\CaseLabelPrinting\CaseLabelPrinting.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingGrid.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingSearch.cshtml" />
@@ -517,21 +491,23 @@
     <Content Include="Views\ASN\DeliveryNoteCreation\_DeliveryNoteCreationSubmanifestSearch.cshtml" />
     <Content Include="Templates\Upload\ASN\Submanifest %28ASN%29 Template.xlsx" />
     <Content Include="Templates\Upload\Master\Part Master Maintenance Template.xlsx" />
-    <Content Include="Views\Master\Timeline\Timeline.cshtml" />
-    <Content Include="Views\Master\Timeline\_TimelineOrderAssignmentGrid.cshtml" />
-    <Content Include="Views\Master\Timeline\_TimelineDriverGrid.cshtml" />
-    <Content Include="Views\Master\Timeline\_TimelineSearch.cshtml" />
     <Content Include="Views\Master\PartMasterMaintenance\PartMasterMaintenance.cshtml" />
     <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceSearch.cshtml" />
     <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceGrid.cshtml" />
     <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceUpload.cshtml" />
-    <Content Include="Templates\Upload\Master\TM01.xlsx" />
-    <Content Include="Templates\Upload\Master\TM02.xlsx" />
+    <Content Include="Templates\Upload\TimelineParent\TM01.xlsx" />
+    <Content Include="Templates\Upload\TimelineParent\TM02.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\Driver.xlsx" />
     <Content Include="Templates\Download\Master\TimeLine\OrderAssignment.xlsx" />
     <Content Include="Views\Master\PartMasterMaintenance\PartMasterMaintenanceUpload.cshtml" />
     <Content Include="Views\Master\PartMasterMaintenance\_PartMasterMaintenanceUploadGrid.cshtml" />
     <Content Include="Templates\Download\TransferPosting\StockInquiry\StockInquiry.xlsx" />
+    <Content Include="Views\TimelineParent\Timeline\_TimelineDriverGrid.cshtml" />
+    <Content Include="Views\TimelineParent\Timeline\_TimelineOrderAssignmentGrid.cshtml" />
+    <Content Include="Views\TimelineParent\Timeline\_TimelineSearch.cshtml" />
+    <Content Include="Views\TimelineParent\Timeline\Timeline.cshtml" />
+    <Content Include="Templates\Download\TimelineParent\TimeLine\Driver.xlsx" />
+    <Content Include="Templates\Download\TimelineParent\TimeLine\OrderAssignment.xlsx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\TransferPosting\StockInquiry\StockInquiry.cshtml" />
@@ -648,9 +624,7 @@
     <Content Include="Content\Bootstrap4\common\RSC.js" />
     <Content Include="Content\Bootstrap4\common\RSC.messagelist.js" />
     <Content Include="Content\Bootstrap4\common\tdk.crud.css" />
-    <Content Include="Content\Bootstrap4\common\tdk.crud.js">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="Content\Bootstrap4\common\tdk.crud.js" />
     <Content Include="Content\Bootstrap4\common\tdk.disable_enable_button.js" />
     <Content Include="Content\Bootstrap4\common\tdk.download.js" />
     <Content Include="Content\Bootstrap4\common\tdk.logmonitoring.js" />
