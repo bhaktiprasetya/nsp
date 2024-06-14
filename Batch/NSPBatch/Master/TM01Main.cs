@@ -107,7 +107,6 @@ namespace NSPBatch.Master
                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                       , new string[] { "Error Found : Data Not Found" }, "Basic Validation", userId);
             }
-            DateTime temp;
 
             foreach (var detail in data)
             {
@@ -123,19 +122,25 @@ namespace NSPBatch.Master
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                        , new string[] { "Error Found : Route Length > 4 : " + detail[1] }, "Basic Validation", userId);
                 }
-                if (!(detail[2] is int))//RUNSEQ
+                if (!string.IsNullOrEmpty(detail[2]))//RUNSEQ
                 {
-                    cError++;
-                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
-                  , new string[] { "Error Found : Invalid Numeric Value Rit  : " + detail[2] }, "Basic Validation", userId);
+                    if (!int.TryParse(detail[2], out int value))
+                    {
+                        cError++;
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                      , new string[] { "Error Found : Invalid Numeric Value Rit  : " + detail[2] }, "Basic Validation", userId);
+                    }
                 }
                 //RTEDATE
-
-                if (!(detail[3] is DateTime))
+                if (!string.IsNullOrEmpty(detail[3]))
                 {
-                    cError++;
-                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
-                  , new string[] { "Error Found : Invalid Date Format Route Date : " + detail[3] }, "Basic Validation", userId);
+                    DateTime temp;
+                    if (!DateTime.TryParse(detail[3], out temp))
+                    {
+                        cError++;
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                      , new string[] { "Error Found : Invalid Date Format Route Date : " + detail[3] }, "Basic Validation", userId);
+                    }
                 }
 
                 if (string.IsNullOrEmpty(detail[4]))//LOGPTCD
@@ -169,19 +174,26 @@ namespace NSPBatch.Master
                          , new string[] { "Error Found : Dock Cd Length > 5 : " + detail[6] }, "Basic Validation", userId);
                 }
                 //ARRVDATETIME
-                if (!(detail[7] is DateTime))
+                if (!string.IsNullOrEmpty(detail[7]))
                 {
-                    //DateTime temp;
-                    cError++;
-                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
-                    , new string[] { "Error Found : Invalid Date Format Arrival DTM : " + detail[7] }, "Basic Validation", userId);
+                    DateTime temp;
+                    if (!DateTime.TryParse(detail[7], out temp))
+                    {
+                        cError++;
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                       , new string[] { "Error Found : Invalid Date Format Arrival DTM : " + detail[7] }, "Basic Validation", userId);
+                    }
                 }
                 //DPTDATETIME
-                if (!(detail[8] is DateTime))
+                if (!string.IsNullOrEmpty(detail[8]))
                 {
-                    cError++;
-                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
-                  , new string[] { "Error Found : Invalid Date Format Departure DTM : " + detail[8] }, "Basic Validation", userId);
+                    DateTime temp;
+                    if (!DateTime.TryParse(detail[8], out temp))
+                    {
+                        cError++;
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                      , new string[] { "Error Found : Invalid Date Format Departure DTM : " + detail[8] }, "Basic Validation", userId);
+                    }
                 }
                 if (!string.IsNullOrEmpty(detail[9]) && detail[9].Length > 5)//LOGPARTNERCD
                 {
