@@ -215,6 +215,9 @@ namespace NSPBatch.Common.Upload
                     i = indexReadRow;
 
                     IRow row = sheet.GetRow(indexReadRow);
+
+                    if (row.Cells.All(d => d.CellType == CellType.Blank)) continue;
+
                     if (row == null)
                     {
                         indexReadRow++;
