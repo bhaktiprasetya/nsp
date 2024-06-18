@@ -86,49 +86,55 @@ namespace NSPJob.Job
 
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface GR from NSP to ADM" }, "Start Log", UserId);
+                Log.Info(context, "Process Id : " + processId.ToString());
 
                 string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetMasterInterface.sql"));
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
-                var fileName = mInterface.FILE_ID +"."+ DateTime.Now.ToString("yyyyMMddHHmmss");
-
-                sqlTransaction = sqlConnection.BeginTransaction();
-
-                Log.Info(context, "Process Id : " + processId.ToString());
-
-                string sqlValidation = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetLengthValidation.sql"));
-                var p = new DynamicParameters();
-                p.Add("@PROCESS_ID", processId);
-                p.Add("@USER_ID", UserId);
-                IEnumerable<dynamic> dataLegthValidation = sqlConnection.Query<dynamic>(sqlValidation, p, sqlTransaction);
-
-                long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, dataLegthValidation);
-                DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
-
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Update Success Send Flag" }, "Update Success Send Flag", UserId);
-
-                if (ErrorFlag == 0)
+                if (mInterface != null)
                 {
-                    string sqlUpdate = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/UpdateFlagDOM.sql"));
-                    SqlCommand command = new SqlCommand(
-                                sqlUpdate, sqlConnection);
-                    command.Transaction = sqlTransaction;
-                    command.ExecuteNonQuery();
+                    var fileName = mInterface.FILE_ID + "." + DateTime.Now.ToString("yyyyMMddHHmmss");
 
-                    sqlTransaction.Commit();
+                    sqlTransaction = sqlConnection.BeginTransaction();
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Update Success Send Flag" }, "Update Success Send Flag", UserId);
+                    string sqlValidation = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/GetLengthValidation.sql"));
+                    var p = new DynamicParameters();
+                    p.Add("@PROCESS_ID", processId);
+                    p.Add("@USER_ID", UserId);
+                    IEnumerable<dynamic> dataLegthValidation = sqlConnection.Query<dynamic>(sqlValidation, p, sqlTransaction);
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
-                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                    long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, dataLegthValidation);
+                    DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Update Success Send Flag" }, "Update Success Send Flag", UserId);
+
+                    if (ErrorFlag == 0)
+                    {
+                        string sqlUpdate = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceGRFromNSPToADM/UpdateFlagDOM.sql"));
+                        SqlCommand command = new SqlCommand(
+                                    sqlUpdate, sqlConnection);
+                        command.Transaction = sqlTransaction;
+                        command.ExecuteNonQuery();
+
+                        sqlTransaction.Commit();
+
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Update Success Send Flag" }, "Update Success Send Flag", UserId);
+
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                    }
+                    else
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Update Success Send Flag" }, "Update Success Send Flag", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                    }
                 }
                 else
                 {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Update Success Send Flag" }, "Update Success Send Flag", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Master Interface File ADM_GOOD_RECEIPT not found" }, "Start Log", UserId);
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
                     DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
                 }
-
-
             }
             catch (Exception e)
             {
