@@ -46,10 +46,10 @@ namespace NSPBatch.PartMasterMaintenanceUpload
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Insert data into temp" }, "Successfully Insert data into table temp", userId);
                 }
 
-                //PartMasterMaintenanceUploadDTO dto = new PartMasterMaintenanceUploadDTO();
-                //dto.ProcessId = Int32.Parse(processId);
-                //dto.UserId = userId;
-                //CSTDMapper.Instance().QueryForList<string>("PartMasterMaintenanceUpload.Upload", dto);
+                PartMasterMaintenanceUploadDTO dto = new PartMasterMaintenanceUploadDTO();
+                dto.ProcessId = Int32.Parse(processId);
+                dto.UserId = userId;
+                CSTDMapper.Instance().QueryForList<string>("PartMasterMaintenanceUpload.Upload", dto);
 
                 //Console.WriteLine(dto.Result);
 
