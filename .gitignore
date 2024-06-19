@@ -13,3 +13,7 @@
 /Database/EA021_ODB/EA021_ODB.jfm
 Web/NSP/Content/Bootstrap4/plugins/daterangepicker/node_modules/*
 /.vs/new-sps/v17/workspaceFileList.bin
+/Web/NSP/Configurations/Database-DEV - Copy.config
+/Web/NSP/Configurations/Database-DEV.config
+/Web/NSP/Configurations/Database-Local.config
+/Web/NSP/NSP.csproj
