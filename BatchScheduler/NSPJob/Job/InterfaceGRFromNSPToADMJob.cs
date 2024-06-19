@@ -104,7 +104,6 @@ namespace NSPJob.Job
 
                     long fileLength = DoProcessTxt(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, dataLegthValidation);
                     DoProcessCTF(context, processId, sqlConnection, sqlTransaction, mInterface, fileName, fileLength);
-
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Update Success Send Flag" }, "Update Success Send Flag", UserId);
 
                     if (ErrorFlag == 0)
@@ -162,6 +161,8 @@ namespace NSPJob.Job
         private long DoProcessTxt(PerformContext context, int processId, SqlConnection sqlConnection, SqlTransaction sqlTransaction, MInterface mInterface, string fileName, IEnumerable<dynamic> dataLengthValidation)
         {
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"get data NSP to TB_S_GR_TO_ADM" }, "Get Data NSP", UserId);
+
+            DBLogger.WriteLogDetail(context, processId, "MNSPSTD030I", new String[] { $"Executing Checking Basic Validation" }, "Get Data NSP", UserId);
 
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Length Validation" }, "Get Data NSP", UserId);
             if (dataLengthValidation.Any())
