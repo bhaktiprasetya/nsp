@@ -103,7 +103,7 @@ namespace NSPJob.Job
                         {
                             try
                             {
-                                WriteChunkData(sqlConnection, sqlTransaction, tbl, "TEMP_TB_M_H0106_SUPPLIER", columnMap);
+                                WriteChunkData(sqlConnection, sqlTransaction, tbl, "#TEMP_TB_M_H0106_SUPPLIER", columnMap);
                                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { "Successfully Mandatory Check Validation" }, "Checking Basic Validation", UserId);//3a
                                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { "Successfully Length and Data Type Validation" }, "Checking Basic Validation", UserId);//3a
                                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { "Successfully Insert Data Into #TEMP_TB_M_H0106_SUPPLIER" }, "Insert Data Into #TEMP_TB_M_H0106_SUPPLIER", UserId);//3a
