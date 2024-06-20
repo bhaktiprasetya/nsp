@@ -33,7 +33,7 @@ namespace NSP
 
             #region new setting app
             ApplicationSettings.Instance.DefaultDbSc = "SecurityCenter";    // default connfig key for DB SC
-            ApplicationSettings.Instance.Menu.SecurityCenter = true;        // option setting data menu (true=get menu from sc, false =get data menu from xml)
+            ApplicationSettings.Instance.Menu.SecurityCenter = false;        // option setting data menu (true=get menu from sc, false =get data menu from xml)
             ApplicationSettings.Instance.Security.EnableTracking = false;    // option setting tracking (DB : SC , Table : TB_T_COUNTER)
             ApplicationSettings.Instance.Security.Encrypt = false;           // Option setting encryption password/ not
             #endregion
