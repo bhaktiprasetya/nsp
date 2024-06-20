@@ -256,16 +256,17 @@ namespace NSPJob.Util
             }
             catch (WebException ex)
             {
-                using (var reader = new System.IO.StreamReader(ex.Response.GetResponseStream()))
-                {
-                    Errresponse = reader.ReadToEnd();
 
-                }
-                //throw ex;
-                objectRespond = JsonConvert.DeserializeObject<response>(Errresponse);
+                //using (var reader = new System.IO.StreamReader(ex.Response.GetResponseStream()))
+                //{
+                //    Errresponse = reader.ReadToEnd();
+
+                //}
+                throw;
+                //objectRespond = JsonConvert.DeserializeObject<response>(Errresponse);
                 //ajax_array.Message = JsonConvert.DeserializeObject(Errresponse).ToString();
 
-                return objectRespond;
+                //return objectRespond;
             }
         }
 
