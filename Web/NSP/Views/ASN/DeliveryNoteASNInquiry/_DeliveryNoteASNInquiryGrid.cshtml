@@ -92,8 +92,9 @@
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Reff 2</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Delivery Date (ADJ)</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Complete Date</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Status</th>
-
+                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Status</th>
+                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Send Date</th>
+                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Send Asn Flag</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Delivery Qty</th>
 
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Date</th>
@@ -211,8 +212,21 @@
                                     <td class="text-center _header" style="word-wrap: break-word; width: 80px"></td>
                                 }
 
-                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-left _header" style="word-wrap: break-word; width: 80px">
                                     @item.STATUS
+                                </td>
+                                @if (item.SEND_ASN_DT != null)
+                                {
+                                    <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                        @Convert.ToDateTime(item.SEND_ASN_DT).ToString(CommonDate)
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td class="text-center _header" style="word-wrap: break-word; width: 80px"></td>
+                                }
+                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                    @item.SEND_ASN_FLAG
                                 </td>
 
                                 <td class="text-right _detail" style="word-wrap: break-word; width: 100px">
@@ -241,7 +255,7 @@
                                 @if (item.DELIVERY_DT_ACTUAL != null)
                                 {
                                     <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
-                                        @Convert.ToDateTime(item.DELIVERY_DT_ACTUAL).ToString(CommonDate)                                       
+                                        @Convert.ToDateTime(item.DELIVERY_DT_ACTUAL).ToString(CommonDate)
                                     </td>
                                 }
                                 else
@@ -249,31 +263,31 @@
                                     <td class="text-center _detail" style="word-wrap: break-word; width: 80px"></td>
                                 }
 
-                                    <td class="text-center" style="word-wrap: break-word; width: 150px">
-                                        @if (item._CREATED_DT != null)
-                                        {
-                                            @Convert.ToDateTime(item._CREATED_DT).ToString(CommonDate);
-                                        }
-                                    </td>
-                                    <td style="width: 65px" class="actBtnGrid _header">
-                                        <div class="actBtnDownload text-center">
+                                <td class="text-center" style="word-wrap: break-word; width: 150px">
+                                    @if (item._CREATED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item._CREATED_DT).ToString(CommonDate);
+                                    }
+                                </td>
+                                <td style="width: 65px" class="actBtnGrid _header">
+                                    <div class="actBtnDownload text-center">
 
-                                            <button type="button" class="btn btn-primary btn-std" id="btnDownloadGrid" cb="cb-@i" onclick="location.href='@Url.Action("Generate", "DeliveryNoteASNInquiry", new { ASN_NO = item.ASN_NO, MANIFEST_NO = item.MANIFEST_NO, SUB_MANIFEST_NO = item.SUB_MANIFEST_NO })';return false;">
-                                                <i class="fas fa-download"></i>
-                                            </button>
-                                        </div>
+                                        <button type="button" class="btn btn-primary btn-std" id="btnDownloadGrid" cb="cb-@i" onclick="location.href='@Url.Action("Generate", "DeliveryNoteASNInquiry", new { ASN_NO = item.ASN_NO, MANIFEST_NO = item.MANIFEST_NO, SUB_MANIFEST_NO = item.SUB_MANIFEST_NO })';return false;">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
 
-                                    </td>
+                                </td>
 
 
-                                </tr>
+                            </tr>
                             i++;
                         }
                     }
                     else
                     {
                         <tr class="removed text-center">
-                            <td colspan="20"> MNSPSTD006E : No Data Found</td>
+                            <td colspan="22"> MNSPSTD006E : No Data Found</td>
                         </tr>
                     }
                 </tbody>

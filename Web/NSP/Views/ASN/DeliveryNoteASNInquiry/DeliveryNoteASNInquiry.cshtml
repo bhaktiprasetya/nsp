@@ -46,7 +46,9 @@
                         $("#cmbDockCd").val('');
                         $("#txtETD").val('');
                         $("#txtCreatedDt").val('');
+                        $("#txtSendDt").val('');
                         $("#txtRouteRate").val('');
+                        $("#cmbAsnFlag").val('');
                         $("#cmbStatus").val('');
                         $("#txtRefNo").val('');
                     }
@@ -63,7 +65,7 @@
                     }
 
                 $('#dynamic-table tbody').empty();
-                $('#dynamic-table tbody').html('<tr class="removed text-center"><td colspan="20"> MNSPSTD006E : No Data Found</td></tr>');
+                $('#dynamic-table tbody').html('<tr class="removed text-center"><td colspan="22"> MNSPSTD006E : No Data Found</td></tr>');
 
                 $("#btnDownload").hide();
                 /*$("._search").val('');*/
@@ -91,6 +93,17 @@
                     $('#btnDelete').removeAttr('disabled');
                 }
             });
+        }
+
+        function Search(page) {
+            var Created_Date = document.getElementById("txtCreatedDt").value;
+            var ETD = document.getElementById("txtETD").value;
+
+            if (!ETD && !Created_Date) {
+                $.messagepanel.show("MNSPASN007E: Created Date or ETD cannot be empty for search operation.");
+            } else {
+                doSearch(page);
+            }
         }
 
 function doSearch(page) {

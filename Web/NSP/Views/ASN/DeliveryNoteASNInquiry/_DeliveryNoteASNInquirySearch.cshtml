@@ -61,6 +61,13 @@
 
                     </div>
                 </div>
+                <div class="form-group row">
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Send Date</label>
+                    <div class="input-group  col-7 col-sm-7 col-md-5">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtSendDt" data-name="SEND_ASN_DT" tabindex="5" required />
+
+                    </div>
+                </div>
             </div>
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row">
@@ -80,6 +87,18 @@
                     <div class="input-group  col-7 col-sm-7 col-md-7">
                         <input type="text" class="form-control flatpickr _search" id="txtETD" data-name="ETD" tabindex="4" />
 
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-5 col-sm-5 col-md-5 control-label ">Send Flag</label>
+
+                    <div class="input-group  col-7 col-sm-7 col-md-7">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbAsnFlag" data-name="SEND_ASN_FLAG" tabindex="2">
+                            <option value=""></option>
+                            <option value="N">N</option>
+                            <option value="Y">Y</option>
+                        </select>
                     </div>
                 </div>
 
@@ -153,11 +172,10 @@
         </div>
     </div>
 </form>
-<!-- Date Flatpickr -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
 
 <!-- Include Custom CSS for Flatpickr -->
-<style>
+@*<style>
     .flatpickr-calendar {
         font-size: 12px; /* Sesuaikan ukuran font sesuai kebutuhan */
     }
@@ -167,24 +185,15 @@
         .flatpickr-calendar .flatpickr-weekday {
             font-size: 12px; /* Sesuaikan ukuran font sesuai kebutuhan */
         }
-</style>
+</style>*@
 
-<!-- Include Flatpickr JavaScript -->
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <script type="text/javascript">
-    document.addEventListener("DOMContentLoaded", function () {
-        // Inisialisasi Flatpickr
-        flatpickr(".flatpickr", {
-            mode: "range",
-            dateFormat: "Y-m-d"
-        });
-    });
 
     function checkInternetSearching() {
         if (navigator.onLine) {
             // Internet connection is available
-            doSearch(1);
+            Search(1);
         } else {
             // No internet connection
             $('#internetConnectionModalSearch').modal('show');

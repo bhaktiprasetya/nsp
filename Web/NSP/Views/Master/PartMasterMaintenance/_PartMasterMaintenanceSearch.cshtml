@@ -87,7 +87,7 @@
                     <label class="col-5 col-sm-5 col-md-3 control-label ">*Sync Date</label>
 
                     <div class="input-group  col-7 col-sm-7 col-md-3">
-                        <input type="text" class="form-control date-picker _search" id="txtSyncDt" data-name="SYNC_DATE" tabindex="5" required />
+                        <input type="text" class="form-control flatpickr-one _search" id="txtSyncDt" data-name="SYNC_DATE" tabindex="5" required />
 
                     </div>
                 </div>
@@ -114,7 +114,7 @@
                     <label class="col-5 col-sm-5 col-md-6 control-label ">*Send Date</label>
 
                     <div class="input-group  col-7 col-sm-7 col-md-6">
-                        <input type="text" class="form-control date-picker _search" id="txtSendDt" data-name="SEND_DATE" tabindex="5" required />
+                        <input type="text" class="form-control flatpickr-one _search" id="txtSendDt" data-name="SEND_DATE" tabindex="5" required />
 
                     </div>
                 </div>
@@ -157,32 +157,21 @@
     </div>
 
 </form>
-<!-- Date Flatpickr -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
 <!-- Include Custom CSS for Flatpickr -->
 <style>
     .flatpickr-calendar {
-        font-size: 12px; /* Sesuaikan ukuran font sesuai kebutuhan */
+        font-size: 12px;
     }
 
         .flatpickr-calendar .flatpickr-day,
         .flatpickr-calendar .flatpickr-month,
         .flatpickr-calendar .flatpickr-weekday {
-            font-size: 12px; /* Sesuaikan ukuran font sesuai kebutuhan */
+            font-size: 12px;
         }
 </style>
-<!-- Include Flatpickr JavaScript -->
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <script type="text/javascript">
-    document.addEventListener("DOMContentLoaded", function () {
-        // Inisialisasi Flatpickr
-        flatpickr(".flatpickr", {
-            mode: "range",
-            dateFormat: "Y-m-d"
-        });
-    });
 
     function checkInternetSearching() {
         if (navigator.onLine) {
