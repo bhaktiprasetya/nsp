@@ -46,7 +46,7 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
         public string QTY_RECEIVED { get; set; }
         public string COMPLETE_DT { get; set; }
         public string STATUS { get; set; }
-        public DateTime SEND_ASN_DT { get; set; }
+        public string SEND_ASN_DT { get; set; }
         public string SEND_ASN_FLAG { get; set; }
         public string SUPP_REFF_1 { get; set; }
         public string SUPP_REFF_2 { get; set; }

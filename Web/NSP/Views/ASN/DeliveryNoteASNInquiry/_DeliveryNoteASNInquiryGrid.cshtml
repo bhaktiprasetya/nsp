@@ -93,8 +93,8 @@
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Delivery Date (ADJ)</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Complete Date</th>
                         <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Status</th>
-                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Send Date</th>
-                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Send Asn Flag</th>
+                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Send ASN Date</th>
+                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Send ASN Flag</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Delivery Qty</th>
 
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Date</th>
@@ -215,16 +215,12 @@
                                 <td class="text-left _header" style="word-wrap: break-word; width: 80px">
                                     @item.STATUS
                                 </td>
-                                @if (item.SEND_ASN_DT != null)
-                                {
-                                    <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                    @if (item.SEND_ASN_DT != null)
+                                    {
                                         @Convert.ToDateTime(item.SEND_ASN_DT).ToString(CommonDate)
-                                    </td>
-                                }
-                                else
-                                {
-                                    <td class="text-center _header" style="word-wrap: break-word; width: 80px"></td>
-                                }
+                                    }
+                                </td>
                                 <td class="text-center _header" style="word-wrap: break-word; width: 80px">
                                     @item.SEND_ASN_FLAG
                                 </td>
@@ -263,10 +259,10 @@
                                     <td class="text-center _detail" style="word-wrap: break-word; width: 80px"></td>
                                 }
 
-                                <td class="text-center" style="word-wrap: break-word; width: 150px">
+                                <td class="text-center" style="word-wrap: break-word; width: 80px">
                                     @if (item._CREATED_DT != null)
                                     {
-                                        @Convert.ToDateTime(item._CREATED_DT).ToString(CommonDate);
+                                        @Convert.ToDateTime(item._CREATED_DT).ToString(CommonDate)
                                     }
                                 </td>
                                 <td style="width: 65px" class="actBtnGrid _header">

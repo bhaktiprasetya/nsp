@@ -40,7 +40,7 @@ namespace NSP.Controllers.ASN
         private DownloadConfig dcDetail = new DownloadConfig();
         protected override void Startup()
         {
-            Settings.Title = "Delivery Note/ASN Inquiry";
+            Settings.Title = "Delivery Note ASN Inquiry";
             bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
             if (IsValidReferer == false)
             {
@@ -69,8 +69,8 @@ namespace NSP.Controllers.ASN
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "DELIVERY_DT_ADJUST", ColumnHeader = "Delivery Date (ADJ)" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "COMPLETE_DT", ColumnHeader = "Complete Date" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "STATUS", ColumnHeader = "Status" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "SEND_ASN_DT", ColumnHeader = "Send Date" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "SEND_ASN_FLAG", ColumnHeader = "Send Asn Flag" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "SEND_ASN_DT", ColumnHeader = "Send ASN Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "SEND_ASN_FLAG", ColumnHeader = "Send ASN Flag" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 21, ColumnDbField = "_CREATED_DT", ColumnHeader = "Created Date" });
 
             dcDetail.Header.StartRow = 2;
