@@ -350,6 +350,10 @@
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiry.cs" />
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiryRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Content Include="Content\Bootstrap4\plugins\flatpickr\flatpickr.min.css" />
+    <Content Include="Content\Bootstrap4\plugins\flatpickr\flatpickr.min.js" />
+    <Content Include="Scripts\flatpickr.min.css" />
+    <Content Include="Scripts\flatpickr.min.js" />
     <Content Include="SQL\Common\Transaction\GetLock.sql" />
     <Content Include="Configurations\Menu-DEV.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.dropdown.js" />
@@ -3046,9 +3050,6 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Configurations\Database-DEV.config">
-      <SubType>Designer</SubType>
-    </Content>
     <Content Include="Configurations\Locale-US.config" />
     <Content Include="Configurations\SingleSignOn-DEV.config" />
     <None Include="Configurations\System.config" />
