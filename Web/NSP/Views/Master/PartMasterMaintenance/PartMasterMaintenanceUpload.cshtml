@@ -148,16 +148,163 @@
             $.crud.doSearch("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Search)", page, '', completeCallback);
         }
 
-        function doSubmit(page) {
-            debugger;
-            $.crud.doSearch("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Submit)", page, '', completeCallback);
+        function doSubmitCustom(page) {
+            $.fn.doSubmitCustom("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Submit)", page, '', completeCallback);
         }
 
         function doDeleteGrid(obj) {
             $("#" + $(obj).attr("cb")).prop("checked", true);
-             $.crud.doDelete("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Delete)");
+            $.fn.doDeleteCustom("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Delete)");
         }
 
+        (function ($) {
+            $.fn.doDeleteCustom = function (url) {
+                if ($(".grid-checkbox-body:checked").length == 0) {
+                    $.messagepanel.show("MVISSTD008E:At least one record should be selected for delete operation");
+                    return;
+                } else {
+                    $.messagebox.show(
+                        "Delete Data",
+                        "MVISSTD001C: Are you sure you want to delete the record ?",
+                        "INF",
+                        "CONFIRM",
+                        "$.fn.doDeleteSelectedCustom('" + url + "')",
+                        "$.crud.doClearCheckBox()"
+                    );
+                }
+            },
+                $.fn.doDeleteSelectedCustom = function (url) {
+                    var deletedKeys = [];
+                    var headers = {};
+                    headers['__RequestVerificationToken'] = doGetToken();
+                    $(".grid-checkbox-body").each(function (i, obj) {
+                        if (obj.id != null && obj.id.length > 0 && obj.checked) {
+                            var deletedKey = {};
+                            var data = $(obj).data();
+                            for (var key in data) {
+                                deletedKey[key] = data[key];
+                            }
+                            deletedKeys.push(deletedKey);
+                        }
+                    }
+                    );
+                    $.progressbox.show("Delete Data", "Delete Data onprogress . . .");
+                    $.ajax({
+                        type: "POST",
+                        url: url,
+                        headers: headers,
+                        data: JSON.stringify(deletedKeys),
+                        contentType: "application/json; charset=utf-8",
+                        success: function (res) {
+                            $.progressbox.hide();
+                            searchUpload(1);
+                            $.messagepanel.showContent(res);
+                        },
+                        error: function (data) {
+                            $.progressbox.hide();
+                            $.messagepanel.showContent(data.responseText);
+
+                        }
+                    });
+                    $.progressbox.hide();
+                },
+                $.fn.doSubmitProcessCustom = function (url) {
+                    //var addParameter = {};
+                    //$('._add').each(function (i, obj) {
+                    //    addParameter[$(obj).data('name')] = $(obj).val();
+                    //});
+                    var headers = {};
+                    headers['__RequestVerificationToken'] = doGetToken();
+                    $.progressbox.show("Save Data", "Submit Data onprogress . . .");
+                    $.ajax({
+                        type: "POST",
+                        url: url,
+                        headers: headers,
+                        data: '',
+                        contentType: "application/json; charset=utf-8",
+                        success: function (res) {
+                            $.progressbox.hide();
+                            searchUpload(1);
+                            $.messagepanel.showContent(res);
+                        },
+
+                        error: function (data) {
+                            $.progressbox.hide();
+                            $.messagepanel.showContent(data.responseText);
+                        }
+                    });
+                    $.progressbox.hide();
+                },
+                $.fn.doSubmitCustom = function (url, preValidations) {
+
+
+                    //var dataMandatory = [];
+                    //$('._add[data-mandatory*="ADD"]').each(function (i, obj) {
+                    //    dataMandatory.push('#' + $(obj).attr('id'));
+                    //});
+
+                    //var isValid = $.crud.validateMandatory(dataMandatory);
+                    //if (!isValid) return;
+
+                    $.messagebox.show(
+                        "Save Data",
+                        "MVISSTD002C: Are you sure you want to proceed?",
+                        "INF",
+                        "CONFIRM",
+                        "$.fn.doSubmitProcessCustom('" + url + "')",
+                        ""
+                    );
+                },
+
+                $.fn.doSaveEditCustom = function (url, moduleName = '') {
+                    var dataMandatory = [];
+                    $('._edit[data-mandatory*="EDIT"]').each(function (i, obj) {
+                        dataMandatory.push('#' + $(obj).attr('id'));
+                    });
+
+                    //var isValid = $.crud.validateMandatory(dataMandatory);
+                    //if (!isValid) return;
+
+                    $.messagebox.show(
+                        "Save Data",
+                        "MVISSTD002C: Are you sure you want to proceed?",
+                        "INF",
+                        "CONFIRM",
+                        "$.fn.doSaveEditProcessCustom('" + url + "','" + moduleName + "')",
+                        ""
+                    );
+                },
+
+                $.fn.doSaveEditProcessCustom = function (url, moduleName = '') {
+                    var editParameter = {};
+                    $('._edit' + moduleName).each(function (i, obj) {
+                        editParameter[$(obj).data('name')] = $(obj).val();
+                    });
+                    var a = JSON.stringify(editParameter);
+                    var headers = {};
+                    headers['__RequestVerificationToken'] = doGetToken();
+                    $.progressbox.show("Save Data", "Saving Data onprogress . . .");
+                    $.ajax({
+                        type: "POST",
+                        url: url,
+                        headers: headers,
+                        data: JSON.stringify(editParameter),
+                        contentType: "application/json; charset=utf-8",
+                        success: function (res) {
+                            $.progressbox.hide();
+                            let searchFunction = window["doSearch" + moduleName];
+                            searchUpload(1);
+                            $.messagepanel.showContent(res);
+                        },
+
+                        error: function (data) {
+                            $.progressbox.hide();
+                            $.messagepanel.showContent(data.responseText);
+                        }
+                    });
+                    $.progressbox.hide();
+                }
+        })(jQuery);
 
         function doCancel() {
             $.crud.doCancel("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._Search)");
@@ -249,11 +396,10 @@
 
         function doSave() {
             if ($('#form-mode').val() == 'ADD') {
-
-                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveAdd)");
+                 $.fn.doSaveEditCustom("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveAdd)");
 
             } else if ($('#form-mode').val() == 'EDIT') {
-                $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveEditUpload)");
+                $.fn.doSaveEditCustom("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveEditUpload)");
             }
         }
 

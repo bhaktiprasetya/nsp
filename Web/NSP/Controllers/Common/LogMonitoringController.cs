@@ -111,10 +111,10 @@ namespace NSP.Controllers.Common
                     string SuppCd = user.Company.Id;
                     string TMMIN_CODE = Constant.TmminCode;
 
-                    if (SuppCd != TMMIN_CODE)
-                    {
-                        param.userId = user.Username;
-                    }
+                    //if (SuppCd != TMMIN_CODE)
+                    //{
+                    //    param.userId = user.Username;
+                    //}
 
                     List<LogHeader> data = LogMonitoringRepository.Instance.SearchLogHeader(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
                     int count = (data != null && data.Count > 0) ? data[0].CNT : 0;

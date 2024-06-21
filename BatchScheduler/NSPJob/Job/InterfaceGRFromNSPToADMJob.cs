@@ -17,6 +17,7 @@ using NSPJob.Models.Common;
 using System;
 using System.Diagnostics;
 using Microsoft.VisualBasic;
+using Microsoft.Extensions.Localization;
 
 
 namespace NSPJob.Job
@@ -188,6 +189,7 @@ namespace NSPJob.Job
 
             var fileLength = (long)0;
             MemoryStream memoryStreamTxt = new MemoryStream();
+            string data = "";
             using (IDataReader reader = command.ExecuteReader())
             {
                 StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
@@ -202,8 +204,9 @@ namespace NSPJob.Job
                         {
                             while (readerAgain.Read())
                             {
-                                string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
+                                data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
                                 writer.WriteLine(data);
+                                
                             }
                         }
 
@@ -226,7 +229,7 @@ namespace NSPJob.Job
             if (ErrorFlag == 0)
             {
                 string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName + ".txt");
-                UploadFileToFTPAsync(mInterface, tempFilePath, fileName + ".txt", UserId, processId, context);
+                UploadFileToFTPAsync(mInterface, tempFilePath, data, fileName + ".txt", UserId, processId, context);
             }
             else {
                 ErrorFlag++;
@@ -262,6 +265,7 @@ namespace NSPJob.Job
             parameter3.Value = fileLength;
             command2.Parameters.Add(parameter3);
             MemoryStream memoryStreamCtf = new MemoryStream();
+            string data = "";
             using (IDataReader reader = command2.ExecuteReader())
             {
                 StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
@@ -273,7 +277,7 @@ namespace NSPJob.Job
                     {
                         while (readerAgain.Read())
                         {
-                            string data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
+                            data = readerAgain.GetString(readerAgain.GetOrdinal("DATA"));
                             writer.WriteLine(data);
                         }
                     }
@@ -291,7 +295,7 @@ namespace NSPJob.Job
                 if (ErrorFlag == 0)
                 {
                     string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
-                    UploadFileToFTPAsync(mInterface, tempFilePathCtf, fileName + ".CTF", UserId, processId, context);
+                    UploadFileToFTPAsync(mInterface, tempFilePathCtf, data, fileName + ".CTF", UserId, processId, context);
                 }
                 else
                 {
@@ -323,7 +327,7 @@ namespace NSPJob.Job
             }
         }
 
-        void UploadFileToFTPAsync(MInterface mInterface,string tempFilePath, string fileName,string userId,int processId, PerformContext context)
+        void UploadFileToFTPAsync(MInterface mInterface,string tempFilePath, string data, string fileName,string userId,int processId, PerformContext context)
         {
             // Generate a unique file name
             using (FtpClient client = new FtpClient(mInterface.FTP, mInterface.USERNAME_FTP, mInterface.PASSWORD_FTP))
@@ -331,8 +335,11 @@ namespace NSPJob.Job
                 // Connect to the FTP server
                 client.Connect();
 
+                //save files before send to FTP server
+                saveFileToUpServer(mInterface?.PATH_CREATE_DB, data, fileName, userId, processId, context, "create archive");
+
                 // Ensure the destination folder exists
-                if (!client.DirectoryExists(mInterface.PATH_SUCCES_FTP))
+                if (!client.DirectoryExists(mInterface?.PATH_SUCCES_FTP))
                 {
                     //client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
                     ErrorFlag++;
@@ -341,20 +348,43 @@ namespace NSPJob.Job
                 else {
                     // Upload the file to the FTP server
 
-                    client.UploadFile(tempFilePath, mInterface.PATH_SUCCES_FTP + fileName);
+                    client.UploadFile(tempFilePath, mInterface?.PATH_SUCCES_FTP + fileName);
 
-                    if (client.FileExists(mInterface.PATH_SUCCES_FTP + fileName))
+                    if (client.FileExists(mInterface?.PATH_SUCCES_FTP + fileName))
                     {
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully move file to archive folder" }, "Send file via ftp", userId);
+                        saveFileToUpServer(mInterface?.PATH_SUCCES_DB, data, fileName, userId, processId, context, "success archive");
                     }
                     else
                     {
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                        saveFileToUpServer(mInterface?.PATH_ERROR_DB, data, fileName, userId, processId, context, "error archive");
                     }
                 }
 
                 // Delete the temporary file
                 File.Delete(tempFilePath);
+            }
+        }
+
+        void saveFileToUpServer(string? filePath, string data, string fileName, string userId, int processId, PerformContext context, string loc)
+        {
+            //default //Server/MyDocument/
+            string defaultPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments); // "C:\\Users\\{USER_WINDOWS}\\Documents
+
+            if (String.IsNullOrEmpty(filePath)) {
+                if (!Directory.Exists(filePath))
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { $"Directory path : "+loc+ " Not Exist. Saving file to default path (/Documents)" }, "Saving Files", userId);
+                    
+                    //temporary save file to mydocument
+                    filePath = defaultPath;
+                }
+            }
+
+            using (StreamWriter outputFile = new StreamWriter(Path.Combine(filePath, fileName)))
+            {
+                 outputFile.WriteLine(data);
             }
         }
     }

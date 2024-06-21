@@ -438,35 +438,27 @@ namespace NSP.Controllers.Master
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        public ActionResult Submit(PartMasterMaintenanceUpload param)
+        public ActionResult Submit()
         {
 
-            if (ModelState.IsValid)
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username;
+            string Company = currentUser.Company.Id;
+
+
+            //if (!UserName.Contains("admin") && Company != "1000")
+            //{
+            //    param.COMPANY_CD = Company;
+            //}
+
+            string result = PartMasterMaintenanceRepository.Instance.Submit(null, UserName);
+            if (result == "SUCCESS")
             {
-                User currentUser = Lookup.Get<User>();
-                string UserName = currentUser.Username;
-                string Company = currentUser.Company.Id;
-
-
-                //if (!UserName.Contains("admin") && Company != "1000")
-                //{
-                //    param.COMPANY_CD = Company;
-                //}
-
-                string result = PartMasterMaintenanceRepository.Instance.Submit(param, UserName);
-                if (result == "SUCCESS")
-                {
-                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Submit data" }));
-                }
-                else
-                {
-                    return ShowErrorMessages(result);
-                }
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Submit data" }));
             }
             else
             {
-                return ShowErrorMessages();
-
+                return ShowErrorMessages(result);
             }
         }
 
