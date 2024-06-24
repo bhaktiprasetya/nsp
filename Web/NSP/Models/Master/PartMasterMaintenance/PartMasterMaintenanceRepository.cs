@@ -86,6 +86,7 @@ namespace NSP.Models.Master.PartMasterMaintenance
                     SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
                 }
 
+
                 dynamic args = new
                 {
                     RowStart = rowStart,
@@ -106,8 +107,14 @@ namespace NSP.Models.Master.PartMasterMaintenance
                     GT_SUPPLIER_CD = GT_SUPPLIER_CD,
                     GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
                     CHANGED_BY = "%" + param.CHANGE_BY + "%",
-                    SEND_DT = param.SEND_DATE,
-                    SYNC_DT = param.SYNC_DATE
+                    param.START_SEND_TO_IPPCS_DT,
+                    param.END_SEND_TO_IPPCS_DT,
+                    param.START_SEND_TO_IFAST_DT,
+                    param.END_SEND_TO_IFAST_DT,
+                    param.START_SEND_TO_SPEX_DT,
+                    param.END_SEND_TO_SPEX_DT,
+                    param.START_SYNC_DT, // New start date parameter
+                    param.END_SYNC_DT // New end date parameter
                 };
 
                 Result = db.Fetch<PartMasterMaintenance>("Master/PartMasterMaintenance/Search", args);
@@ -191,12 +198,12 @@ namespace NSP.Models.Master.PartMasterMaintenance
                     SUPPLIER_CD = param.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
                     SUPPLIER_PLANT_CD = param.SUPPLIER_CD.Substring(5).Replace("-", "");
                 }
-
                 if (param.SUB_SUPPLIER_CD != null && param.SUB_SUPPLIER_CD != "")
                 {
-                    SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
+                        SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                        SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", ""); 
                 }
+
 
                 result = db.SingleOrDefault<int>("Master/PartMasterMaintenance/CountSearch",
                    new
@@ -217,9 +224,15 @@ namespace NSP.Models.Master.PartMasterMaintenance
                        GT_SUPPLIER_CD = GT_SUPPLIER_CD,
                        GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
                        CHANGED_BY = "%" + param.CHANGE_BY + "%",
-                       SEND_DT = param.SEND_DATE,
-                       SYNC_DT = param.SYNC_DATE,
-                   });
+                       param.START_SEND_TO_IPPCS_DT,
+                       param.END_SEND_TO_IPPCS_DT,
+                       param.START_SEND_TO_IFAST_DT,
+                       param.END_SEND_TO_IFAST_DT,
+                       param.START_SEND_TO_SPEX_DT,
+                       param.END_SEND_TO_SPEX_DT,
+                       param.START_SYNC_DT, // New start date parameter
+                       param.END_SYNC_DT // New end date parameter
+            });
             }
             finally
             {

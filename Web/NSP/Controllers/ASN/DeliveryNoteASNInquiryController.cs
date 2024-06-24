@@ -40,7 +40,7 @@ namespace NSP.Controllers.ASN
         private DownloadConfig dcDetail = new DownloadConfig();
         protected override void Startup()
         {
-            Settings.Title = "Delivery Note ASN Inquiry";
+            Settings.Title = "ASN Inquiry";
             bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
             if (IsValidReferer == false)
             {

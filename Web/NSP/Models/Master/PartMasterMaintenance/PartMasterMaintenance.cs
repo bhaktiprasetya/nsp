@@ -102,10 +102,21 @@ namespace NSP.Models.Master.PartMasterMaintenance
         public string VALID_FROM { get; set; }
         public string VALID_FROM_FR { get; set; }
         public string VALID_FROM_TO { get; set; }
-        public string SYNC_DATE { get; set; }
+        [DisplayName("SYNC DATE Date From/To")]
+        public string SYNC_DATE { get; set; } 
+        public string START_SYNC_DT { get; set; }
+        public string END_SYNC_DT { get; set; }
+        [DisplayName("SEND DATE Date From/To")]
+        public string SEND_DATE { get; set; }
+        public string START_SEND_TO_SPEX_DT { get; set; }
+        public string END_SEND_TO_SPEX_DT { get; set; }
+        public string SEND_TO_IFAST_DT { get; set; }
+        public string START_SEND_TO_IFAST_DT { get; set; }
+        public string END_SEND_TO_IFAST_DT { get; set; }
+        public string START_SEND_TO_IPPCS_DT { get; set; }
+        public string END_SEND_TO_IPPCS_DT { get; set; }
         public string PALLETIZE_CD { get; set; }
         public string LOCATION_GROUP_CD { get; set; }
-        public string SEND_DATE { get; set; }
         public string CHANGE_BY { get; set; }
         public string MAINTAIN_STS { get; set; }
         public string file { get; set; }

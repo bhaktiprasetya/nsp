@@ -17,3 +17,5 @@ Web/NSP/Content/Bootstrap4/plugins/daterangepicker/node_modules/*
 /Web/NSP/NSP.csproj.user
 /Web/NSP/NSP.csproj.user
 /Web/NSP/Properties/PublishProfiles/FolderProfile1.pubxml.user
+/Web/NSP/Configurations/Database-Local.config
+/Web/NSP/Configurations/Database-DEV.config

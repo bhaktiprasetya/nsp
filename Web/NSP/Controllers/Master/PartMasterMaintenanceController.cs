@@ -150,7 +150,33 @@ namespace NSP.Controllers.Master
                         param.CHANGED_DT_FR = CreatedDtFtTo[0];
                         param.CHANGED_DT_TO = CreatedDtFtTo[1];
                     }
-                    
+                    if (!string.IsNullOrEmpty(param.SYNC_DATE))
+                    {
+                        string[] SyncDtFtTo = param.SYNC_DATE.Split(new[] { "to" }, StringSplitOptions.None)
+                      .Select(value => value.Trim())
+                      .ToArray();
+                        param.START_SYNC_DT = SyncDtFtTo[0];
+                        param.END_SYNC_DT = SyncDtFtTo[1];
+                    }
+                    if (!string.IsNullOrEmpty(param.SEND_DATE))
+                    {
+                        string[] dateRange = param.SEND_DATE.Split(new[] { "to" }, StringSplitOptions.None)
+                       .Select(value => value.Trim())
+                       .ToArray();
+                        param.START_SEND_TO_IFAST_DT = dateRange[0];
+                        param.END_SEND_TO_IFAST_DT = dateRange[1];
+                        param.START_SEND_TO_IPPCS_DT = dateRange[0];
+                        param.END_SEND_TO_IPPCS_DT = dateRange[1];
+                        param.START_SEND_TO_SPEX_DT = dateRange[0];
+                        param.END_SEND_TO_SPEX_DT = dateRange[1];
+                    }
+                    System.Diagnostics.Debug.WriteLine("START_SEND_TO_SPEX_DT: " + param.START_SEND_TO_SPEX_DT);
+                    System.Diagnostics.Debug.WriteLine("END_SEND_TO_SPEX_DT: " + param.END_SEND_TO_SPEX_DT);
+                    System.Diagnostics.Debug.WriteLine("START_SEND_TO_IFAST_DT: " + param.START_SEND_TO_IFAST_DT);
+                    System.Diagnostics.Debug.WriteLine("END_SEND_TO_IFAST_DT: " + param.END_SEND_TO_IFAST_DT);
+                    System.Diagnostics.Debug.WriteLine("START_SEND_TO_IPPCS_DT: " + param.START_SEND_TO_IPPCS_DT);
+                    System.Diagnostics.Debug.WriteLine("END_SEND_TO_IPPCS_DT: " + param.END_SEND_TO_IPPCS_DT);
+
                     List<PartMasterMaintenance> data = PartMasterMaintenanceRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
 
                     ViewData["Header"] = data;
@@ -290,8 +316,8 @@ namespace NSP.Controllers.Master
                 string GT_SUPPLIER_PLANT_CD = "";
                 string SUPPLIER_CD = "";
                 string SUPPLIER_PLANT_CD = "";
-                string SUB_SUPPLIER_CD = "";
-                string SUB_SUPPLIER_PLANT_CD = "";
+                string SUB_SUPPLIER_CD = ""; // Default to null
+                string SUB_SUPPLIER_PLANT_CD = ""; // Default to null
 
                 if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
                 {
@@ -328,7 +354,26 @@ namespace NSP.Controllers.Master
                     param.CHANGED_DT_FR = CreatedDtFtTo[0];
                     param.CHANGED_DT_TO = CreatedDtFtTo[1];
                 }
-
+                if (!string.IsNullOrEmpty(param.SYNC_DATE))
+                {
+                    string[] SyncDtFtTo = param.SYNC_DATE.Split(new[] { "to" }, StringSplitOptions.None)
+                  .Select(value => value.Trim())
+                  .ToArray();
+                    param.START_SYNC_DT = SyncDtFtTo[0];
+                    param.END_SYNC_DT = SyncDtFtTo[1];
+                }
+                if (!string.IsNullOrEmpty(param.SEND_DATE))
+                {
+                    string[] dateRange = param.SEND_DATE.Split(new[] { "to" }, StringSplitOptions.None)
+                   .Select(value => value.Trim())
+                   .ToArray();
+                    param.START_SEND_TO_SPEX_DT = dateRange[0];
+                    param.END_SEND_TO_SPEX_DT = dateRange[1];
+                    param.START_SEND_TO_IFAST_DT = dateRange[0];
+                    param.END_SEND_TO_IFAST_DT = dateRange[1];
+                    param.START_SEND_TO_IPPCS_DT = dateRange[0];
+                    param.END_SEND_TO_IPPCS_DT = dateRange[1];
+                }
                 dynamic args = new
                 {
                     CHANGED_DT_FR = param.CHANGED_DT_FR,
@@ -348,7 +393,14 @@ namespace NSP.Controllers.Master
                     GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
                     CHANGED_BY = "%" + param.CHANGE_BY + "%",
                     SEND_DT = param.SEND_DATE,
-                    SYNC_DT = param.SYNC_DATE
+                    param.START_SEND_TO_IPPCS_DT,
+                    param.END_SEND_TO_IPPCS_DT,
+                    param.START_SEND_TO_IFAST_DT,
+                    param.END_SEND_TO_IFAST_DT,
+                    param.START_SEND_TO_SPEX_DT,
+                    param.END_SEND_TO_SPEX_DT,
+                    param.START_SYNC_DT, // New start date parameter
+                    param.END_SYNC_DT // New end date parameter
                 };
 
                 StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcSetting);

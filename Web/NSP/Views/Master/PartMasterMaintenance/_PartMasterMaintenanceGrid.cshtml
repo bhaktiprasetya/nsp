@@ -305,7 +305,7 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.SYNC_DATE != null)
                                     {
-                                        @Convert.ToDateTime(item.SYNC_DATE).ToString("yyyy-MM-dd");
+                                        @Convert.ToDateTime(item.SYNC_DATE).ToString(CommonDate);
                                     }
                                     else
                                     {

@@ -304,7 +304,7 @@
 
         function doDownload() {
             var download_parameter = {};
-            debugger;
+            /*debugger;*/
             if ($(".grid-checkbox-body:checked").length == 0) {
                 //$.messagepanel.show("MVISSTD008E:At least one record should be selected for delete operation");
                 var options = {};
@@ -312,7 +312,7 @@
                 options.searchFormId = 'searchForm';
                 options.gridId = 'tblDetail';
                 options.dataName = '';
-                debugger;
+               /* debugger;*/
                 $.download.doDownload(
                     options);
             } else {
