@@ -47,6 +47,8 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                         param.CREATED_DT_FR,
                         param.CREATED_DT_TO,
                         param.STATUS,
+                        param.SEND_ASN_FLAG,
+                        SEND_DT = param.SEND_ASN_DT,
                         param.COMPANY_CD,
                         param.ROUTE_RATE,
                         param.REF_NO,
@@ -108,6 +110,8 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                        param.CREATED_DT_FR,
                        param.CREATED_DT_TO,
                        param.STATUS,
+                       param.SEND_ASN_FLAG,
+                       SEND_DT = param.SEND_ASN_DT,
                        param.REF_NO,
                        param.COMPANY_CD,
                        param.ROUTE_RATE

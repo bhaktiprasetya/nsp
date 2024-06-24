@@ -15,6 +15,8 @@
            A.ITEM_RECEIVED,
            A.QTY_RECEIVED,
            A.DELIVERY_DT_ADJUST,
+           A.SEND_ASN_DT,
+           A.SEND_ASN_FLAG,
            A.COMPLETE_DT,
            A.SUPP_REFF_1,
            A.SUPP_REFF_2,
@@ -37,8 +39,15 @@
       AND (ISNULL(@ASN_NO, '') = '' OR A.ASN_NO LIKE '%' + TRIM(@ASN_NO) + '%')
       AND (ISNULL(@ROUTE_RATE, '') = ''
            OR CONCAT(A.SUB_ROUTE_CD, '-', A.SUB_ROUTE_SEQ) LIKE '%' + @ROUTE_RATE + '%')
-      AND (ISNULL(@DOCK_CD, '') = '' OR A.DOCK_CD = @DOCK_CD)
+      AND (ISNULL(@DOCK_CD, '') = '' OR A.DOCK_CD LIKE '%' + TRIM(@DOCK_CD) + '%')
+AND (
+    ISNULL(@SEND_ASN_FLAG, '') = '' OR 
+    A.SEND_ASN_FLAG = @SEND_ASN_FLAG OR 
+    (@SEND_ASN_FLAG = 'N' AND (A.SEND_ASN_FLAG = '0' OR A.SEND_ASN_FLAG = 'N' OR A.SEND_ASN_FLAG IS NULL OR A.SEND_ASN_FLAG = ''))
+    OR (@SEND_ASN_FLAG = 'Y' AND A.SEND_ASN_FLAG = 'Y')
+)
       AND (ISNULL(@STATUS, '') = '' OR A.STATUS = @STATUS)
+        AND (@SEND_DT IS NULL OR (A.SEND_ASN_DT IS NOT NULL AND A.SEND_ASN_DT >= @SEND_DT))
       AND (ISNULL(@REF_NO, '') = ''
            OR A.SUPP_REFF_1 LIKE '%' + @REF_NO + '%'
            OR A.SUPP_REFF_2 LIKE '%' + @REF_NO + '%')

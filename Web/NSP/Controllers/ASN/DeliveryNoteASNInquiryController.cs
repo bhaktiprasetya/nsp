@@ -40,7 +40,7 @@ namespace NSP.Controllers.ASN
         private DownloadConfig dcDetail = new DownloadConfig();
         protected override void Startup()
         {
-            Settings.Title = "Delivery Note/ASN Inquiry";
+            Settings.Title = "ASN Inquiry";
             bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
             if (IsValidReferer == false)
             {
@@ -69,7 +69,9 @@ namespace NSP.Controllers.ASN
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "DELIVERY_DT_ADJUST", ColumnHeader = "Delivery Date (ADJ)" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "COMPLETE_DT", ColumnHeader = "Complete Date" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "STATUS", ColumnHeader = "Status" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "_CREATED_DT", ColumnHeader = "Created Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "SEND_ASN_DT", ColumnHeader = "Send ASN Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "SEND_ASN_FLAG", ColumnHeader = "Send ASN Flag" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 21, ColumnDbField = "_CREATED_DT", ColumnHeader = "Created Date" });
 
             dcDetail.Header.StartRow = 2;
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "No" });
@@ -178,17 +180,23 @@ namespace NSP.Controllers.ASN
                 {
                     param.COMPANY_CD = Company;
                 }
-                string[] CreatedDtFtTo = param._CREATED_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                if (!string.IsNullOrEmpty(param._CREATED_DT))
+                {
+                    string[] CreatedDtFtTo = param._CREATED_DT.Split(new[] { "to" }, StringSplitOptions.None)
                            .Select(value => value.Trim())
                            .ToArray();
-                param.CREATED_DT_FR = CreatedDtFtTo[0];
-                param.CREATED_DT_TO = CreatedDtFtTo[1];
+                    param.CREATED_DT_FR = CreatedDtFtTo[0];
+                    param.CREATED_DT_TO = CreatedDtFtTo[1];
+                }
 
-                string[] EtdFrTo = param.ETD.Split(new[] { "to" }, StringSplitOptions.None)
-                       .Select(value => value.Trim())
-                       .ToArray();
-                param.ETD_FR = EtdFrTo[0];
-                param.ETD_TO = EtdFrTo[1];
+                if (!string.IsNullOrEmpty(param.ETD))
+                {
+                    string[] EtdFrTo = param.ETD.Split(new[] { "to" }, StringSplitOptions.None)
+                           .Select(value => value.Trim())
+                           .ToArray();
+                    param.ETD_FR = EtdFrTo[0];
+                    param.ETD_TO = EtdFrTo[1];
+                }
                 if (param.SearchType == "H")
                 {
                     StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcHeader);
@@ -202,6 +210,8 @@ namespace NSP.Controllers.ASN
                         param.CREATED_DT_FR,
                         param.CREATED_DT_TO,
                         param.STATUS,
+                        SEND_DT = param.SEND_ASN_DT,
+                        param.SEND_ASN_FLAG,
                         param.COMPANY_CD,
                         param.ROUTE_RATE,
                         param.REF_NO

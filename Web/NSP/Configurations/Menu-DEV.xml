@@ -9,7 +9,7 @@
 		</menu-item>
 		<menu-item Id="CaseLabelPrinting" Enabled="True" Visible="True" Url="ASN/CaseLabelPrinting" Text="Case Label Printing" Description="Case Label Printing" Glyph="file">
 		</menu-item>
-		<menu-item Id="DeliveryNoteASNInquiry" Enabled="True" Visible="True" Url="ASN/DeliveryNoteASNInquiry" Text="Delivery Note/ ASN Inquiry" Description="Delivery Note/ ASN Inquiry" Glyph="file">
+		<menu-item Id="DeliveryNoteASNInquiry" Enabled="True" Visible="True" Url="ASN/DeliveryNoteASNInquiry" Text="ASN Inquiry" Description="ASN Inquiry" Glyph="file">
 		</menu-item>
 	</menu-item>
 	<menu-item Id="Common" Enabled="True" Visible="True" Url="#" Text="Common" Description="Common" Glyph="cubes">
@@ -31,7 +31,7 @@
 		
 
   </menu-item>
-	<menu-item Id="TimelineParent" Enabled="True" Visible="True" Url="#" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="clock">
+	<menu-item Id="TimelineParent" Enabled="True" Visible="True" Url="#" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="cubes">
 		<menu-item Id="Timeline" Enabled="True" Visible="True" Url="TimelineParent/Timeline" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="file">
 		</menu-item>
 	</menu-item>

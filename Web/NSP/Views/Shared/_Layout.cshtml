@@ -50,6 +50,8 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
 
     <title>@Html.Toyota().Application.Name - @Html.Toyota().Page.Title</title>
+    <!-- Date Flatpickr -->
+    <link rel="stylesheet" href="@Url.Content("~/Content/Bootstrap4/plugins/flatpickr/flatpickr.min.css")">
 
     <!-- App favicon /Content/Bootstrap4/img/app-logo.png -->
     <link rel="shortcut icon" href="@Url.Content("~/Content/Bootstrap4/img/app-logo.png")">
@@ -92,6 +94,8 @@
     <link rel="stylesheet" href="@Url.Content("~/Content/Bootstrap4/common/tdk.crud.css")">
 
     <link rel="stylesheet" href="@Url.Content("~/Content/Bootstrap4/dist/css/bootstrap-table.min.css")">
+    @* Include Flatpickr JavaScript *@
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/flatpickr/flatpickr.min.js")"></script>
 
     <script>var gRootPath = "@Url.Content("~/")";</script>
     <!-- Google Font: Source Sans Pro -->
@@ -209,6 +213,16 @@
                 display: none;
             }
         }
+
+        .flatpickr-calendar {
+            font-size: 11px; /* Sesuaikan ukuran font sesuai kebutuhan */
+        }
+
+            .flatpickr-calendar .flatpickr-day,
+            .flatpickr-calendar .flatpickr-month,
+            .flatpickr-calendar .flatpickr-weekday {
+                font-size: 11px; /* Sesuaikan ukuran font sesuai kebutuhan */
+            }
 
         /* swal2*/
 
@@ -464,6 +478,18 @@
                     }
                 });
         }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            flatpickr(".flatpickr", {
+                mode: "range",
+                dateFormat: "Y-m-d",
+                allowInput: true
+            });
+            flatpickr(".flatpickr-one", {
+                dateFormat: "Y-m-d",
+                allowInput: true
+            });
+        });
 
 
 
