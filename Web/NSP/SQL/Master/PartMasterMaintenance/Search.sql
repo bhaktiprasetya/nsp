@@ -61,7 +61,6 @@
                 AND @START_SEND_TO_SPEX_DT IS NULL AND @END_SEND_TO_SPEX_DT IS NULL
             )
         )
-        
         AND A.PART_NAME LIKE @PART_NAME
         AND A.PART_NO LIKE @PART_NO
         AND A.LOCATION_GROUP_CD LIKE @LOCATION_GRP_CD
