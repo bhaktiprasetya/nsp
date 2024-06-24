@@ -6,20 +6,37 @@ declare
 ,@@DFR DATETIME = TRY_CONVERT(DATETIME, NULLIF(@DFR,''))
 ,@@DTO DATETIME = TRY_CONVERT(DATETIME, NULLIF(@DTO,''))
 ,@@seqfr INT,@@seqto INT,@@tot int
+,@@SUP_CD varchar(max) 
+,@@SUPP_PLAN varchar(max)
+
+
+set @@SUP_CD = LEFT(@@SUPP,4)
+set @@SUPP_PLAN = RIGHT(@@SUPP,1)
+
 SELECT
     @@seqfr= ((@@page - 1) * @@lim)
   , @@seqto = @@page * @@lim
-select @@tot = count(1) from tB_R_DRIVER_DATA d
+select @@tot = count(1) from tB_R_DRIVER_DATA D
 JOIN (
    SELECT      
-      @@SUPP SUPP
+      @@SUP_CD SUP_CD 
+    , @@SUPP_PLAN SUPP_PLAN
     , @@RTE RTE
     , @@DFR DFR
     , @@DTO DTO
     ) P ON 1=1
-where ((p.dfr IS NULL AND p.dto IS NULL) OR  d.ARRVDATETIME BETWEEN p.dfr AND p.dto)
- AND (P.SUPP IS NULL OR D.LOGPTCD = P.SUPP)
- AND (P.RTE IS NULL OR D.RTEGRPCD = P.RTE)
+where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME BETWEEN P.dfr AND P.dto)
+        AND (
+        ISNULL(@@SUP_CD, '') = ''
+		OR (
+			P.SUP_CD = D.LOGPTCD
+			AND P.SUPP_PLAN = D.PLANTCD
+			)
+		) 
+		AND (
+		ISNULL(@@RTE, '') = ''
+		OR D.RTEGRPCD LIKE '%' + @@RTE + '%'
+		)
 select
   ROW_NUMBER() over(order by (select 1)) seq_no
 , @@tot [RowsCount]
@@ -35,17 +52,27 @@ select
 , d.DPTDATETIME
 , d.LOGPARTNERCD
 , CONVERT(VARCHAR(12), d.DD_ID) PK
-from TB_R_DRIVER_DATA d
+from TB_R_DRIVER_DATA D
 JOIN (
    SELECT      
-      @@SUPP SUPP
+      @@SUP_CD SUP_CD 
+    , @@SUPP_PLAN SUPP_PLAN
     , @@RTE RTE
     , @@DFR DFR
     , @@DTO DTO
     ) P ON 1=1
-where ((p.dfr IS NULL AND p.dto IS NULL) OR  d.ARRVDATETIME BETWEEN p.dfr AND p.dto)
- AND (P.SUPP IS NULL OR D.LOGPTCD = P.SUPP)
- AND (P.RTE IS NULL OR D.RTEGRPCD = P.RTE)
-  ORDER BY d.rtedate
+where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME BETWEEN P.dfr AND P.dto)
+ AND (
+        ISNULL(@@SUP_CD, '') = ''
+		OR (
+			P.SUP_CD = D.LOGPTCD
+			AND P.SUPP_PLAN = D.PLANTCD
+			)
+		) 
+		AND (
+		ISNULL(@@RTE, '') = ''
+		OR D.RTEGRPCD LIKE '%' + @@RTE + '%'
+		)
+  ORDER BY D.rtedate
  OFFSET @@SEQFR ROWS
  FETCH NEXT @@lim ROWS ONLY

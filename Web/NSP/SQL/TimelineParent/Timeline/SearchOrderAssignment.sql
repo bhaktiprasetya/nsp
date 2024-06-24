@@ -8,19 +8,35 @@ declare
 ,@@seqfr INT
 ,@@seqto INT
 ,@@TOT INT = 0
+,@@SUP_CD varchar(max) 
+,@@SUPP_PLAN varchar(max)
+
+
+set @@SUP_CD = LEFT(@@SUPP,4)
+set @@SUPP_PLAN = RIGHT(@@SUPP,1)
 SELECT
     @@seqfr= ((@@page - 1) * @@lim), @@seqto = @@page * @@lim
    
 SELECT @@TOT=COUNT(1) FROM TB_R_ORDER_ASSIGNMENT roa
 JOIN (
    SELECT
-      @@SUPP SUPP 
+      @@SUP_CD SUP_CD 
+    , @@SUPP_PLAN SUPP_PLAN
     , @@RTE RTE
     , @@DFR DFR
     , @@DTO DTO
     ) P ON 1=1
-WHERE (P.SUPP IS NULL OR P.SUPP = roa.SUPPCD)
- AND (P.RTE IS NULL OR P.RTE = roa.RTEGRPCD)
+WHERE 	(
+		ISNULL(@@SUP_CD, '') = ''
+		OR (
+			P.SUP_CD = roa.SUPPCD
+			AND P.SUPP_PLAN = roa.SUPPPLANTCD
+			)
+		) 
+		AND (
+		ISNULL(@@RTE, '') = ''
+		OR roa.RTEGRPCD LIKE '%' + @@RTE + '%'
+		)
  and ((P.DFR IS NULL AND P.DTO IS NULL) OR  roa.UNLOADSTRDATE between P.DFR AND P.DTO)
  
 select
@@ -48,13 +64,23 @@ select
 from TB_R_ORDER_ASSIGNMENT roa
 JOIN (
    SELECT
-      @@SUPP SUPP 
+      @@SUP_CD SUP_CD 
+    , @@SUPP_PLAN SUPP_PLAN
     , @@RTE RTE
     , @@DFR DFR
     , @@DTO DTO
     ) P ON 1=1
-WHERE (P.SUPP IS NULL OR P.SUPP = roa.SUPPCD)
- AND (P.RTE IS NULL OR P.RTE = roa.RTEGRPCD)
+WHERE (
+		ISNULL(@@SUP_CD, '') = ''
+		OR (
+			P.SUP_CD = roa.SUPPCD
+			AND P.SUPP_PLAN = roa.SUPPPLANTCD
+			)
+		)
+		AND (
+		ISNULL(@@RTE, '') = ''
+		OR roa.RTEGRPCD LIKE '%' + @@RTE + '%'
+		)
  and ((P.DFR IS NULL AND P.DTO IS NULL) OR  roa.UNLOADSTRDATE between P.DFR AND P.DTO)
   ORDER BY roa.rtedate
   OFFSET @@SEQFR ROWS
