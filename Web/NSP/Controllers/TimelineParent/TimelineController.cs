@@ -118,7 +118,7 @@ namespace NSP.Controllers.TimelineParent
                 {
                     page = param.CurrentPage,                    
                     param.RowsPerPage,                    
-                    SUP = param.SUPPLIER_CD ?? "",
+                    SUP = string.IsNullOrEmpty(param.SUPPLIER_CD) ? "" : param.SUPPLIER_CD.Substring(0,4),
                     RTE = param.ROUTE_CD ?? "",
                     DFR = param.DATE_FROM ?? "",
                     DTO = param.DATE_TO ?? "",
