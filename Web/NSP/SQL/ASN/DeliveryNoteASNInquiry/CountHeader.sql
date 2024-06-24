@@ -21,7 +21,7 @@ AND (
     OR (@SEND_ASN_FLAG = 'Y' AND A.SEND_ASN_FLAG = 'Y')
 )
       AND (ISNULL(@STATUS, '') = '' OR A.STATUS = @STATUS)
-        AND (@SEND_DT IS NULL OR (A.SEND_ASN_DT IS NOT NULL AND A.SEND_ASN_DT >= @SEND_DT))
+      AND (@SEND_DT IS NULL OR (A.SEND_ASN_DT IS NOT NULL AND A.SEND_ASN_DT = @SEND_DT))
       AND (ISNULL(@REF_NO, '') = ''
            OR A.SUPP_REFF_1 LIKE '%' + @REF_NO + '%'
            OR A.SUPP_REFF_2 LIKE '%' + @REF_NO + '%')
