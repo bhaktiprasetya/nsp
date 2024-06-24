@@ -18,6 +18,6 @@ left join (select distinct try_convert(bigint, value) id from string_split(@IDLI
    on (NULLIF(@IDLIST, '') is null or v.id = d.dd_id )
 where ((x.DFR IS NULL AND x.DTO is null) OR  d.ARRVDATETIME BETWEEN x.DFR AND x.DTO)
  AND (nullif(x.SUP,'') IS NULL OR D.LOGPTCD = x.SUP)
- AND (nullif(x.RTE,'') IS NULL OR D.RTEGRPCD = x.RTE)
+ AND (nullif(x.RTE,'') IS NULL OR D.RTEGRPCD like '%' + x.RTE + '%')
  AND (NULLIF(@IDLIST,'') IS NULL OR v.id IS NOT NULL)
 ) A 
