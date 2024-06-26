@@ -133,43 +133,49 @@ namespace NSP.Controllers.Master
                 }
                 else
                 {
-                    if (param.VALID_FROM != null)
-                    {
-                        string[] ValidDtFrTo = param.VALID_FROM.Split(new[] { "to" }, StringSplitOptions.None)
-                       .Select(value => value.Trim())
-                       .ToArray();
-                        param.VALID_FROM_FR = ValidDtFrTo[0];
-                        param.VALID_FROM_TO = ValidDtFrTo[1];
-                    }
+                    /*                    if (param.VALID_FROM != null)
+                                        {
+                                            string[] ValidDtFrTo = param.VALID_FROM.Split(new[] { "to" }, StringSplitOptions.None)
+                                           .Select(value => value.Trim())
+                                           .ToArray();
+                                            param.VALID_FROM_FR = ValidDtFrTo[0];
+                                            param.VALID_FROM_TO = ValidDtFrTo[1];
+                                        }*/
 
-                    if (param._CHANGED_DT != null)
-                    {
-                        string[] CreatedDtFtTo = param._CHANGED_DT.Split(new[] { "to" }, StringSplitOptions.None)
-                      .Select(value => value.Trim())
-                      .ToArray();
-                        param.CHANGED_DT_FR = CreatedDtFtTo[0];
-                        param.CHANGED_DT_TO = CreatedDtFtTo[1];
-                    }
-                    if (!string.IsNullOrEmpty(param.SYNC_DATE))
-                    {
-                        string[] SyncDtFtTo = param.SYNC_DATE.Split(new[] { "to" }, StringSplitOptions.None)
-                      .Select(value => value.Trim())
-                      .ToArray();
-                        param.START_SYNC_DT = SyncDtFtTo[0];
-                        param.END_SYNC_DT = SyncDtFtTo[1];
-                    }
-                    if (!string.IsNullOrEmpty(param.SEND_DATE))
-                    {
-                        string[] dateRange = param.SEND_DATE.Split(new[] { "to" }, StringSplitOptions.None)
-                       .Select(value => value.Trim())
-                       .ToArray();
-                        param.START_SEND_TO_IFAST_DT = dateRange[0];
-                        param.END_SEND_TO_IFAST_DT = dateRange[1];
-                        param.START_SEND_TO_IPPCS_DT = dateRange[0];
-                        param.END_SEND_TO_IPPCS_DT = dateRange[1];
-                        param.START_SEND_TO_SPEX_DT = dateRange[0];
-                        param.END_SEND_TO_SPEX_DT = dateRange[1];
-                    }
+                    /*                    if (param._CHANGED_DT != null)
+                                        {
+                                            string[] CreatedDtFtTo = param._CHANGED_DT.Split(new[] { "to" }, StringSplitOptions.None)
+                                          .Select(value => value.Trim())
+                                          .ToArray();
+                                            param.CHANGED_DT_FR = CreatedDtFtTo[0];
+                                            param.CHANGED_DT_TO = CreatedDtFtTo[1];
+                                        }*/
+                    /*                    if (!string.IsNullOrEmpty(param.SYNC_DATE))
+                                        {
+                                            string[] SyncDtFtTo = param.SYNC_DATE.Split(new[] { "to" }, StringSplitOptions.None)
+                                          .Select(value => value.Trim())
+                                          .ToArray();
+                                            param.START_SYNC_DT = SyncDtFtTo[0];
+                                            param.END_SYNC_DT = SyncDtFtTo[1];
+                                        }*/
+                    /*                    if (!string.IsNullOrEmpty(param.SEND_DATE))
+                                        {
+                                            string[] dateRange = param.SEND_DATE.Split(new[] { "to" }, StringSplitOptions.None)
+                                           .Select(value => value.Trim())
+                                           .ToArray();
+                                            param.START_SEND_TO_IFAST_DT = dateRange[0];
+                                            param.END_SEND_TO_IFAST_DT = dateRange[1];
+                                            param.START_SEND_TO_IPPCS_DT = dateRange[0];
+                                            param.END_SEND_TO_IPPCS_DT = dateRange[1];
+                                            param.START_SEND_TO_SPEX_DT = dateRange[0];
+                                            param.END_SEND_TO_SPEX_DT = dateRange[1];
+                                        }*/
+                    param.START_SEND_TO_IFAST_DT = param.START_SEND_DATE;
+                    param.END_SEND_TO_IFAST_DT = param.END_SEND_DATE;
+                    param.START_SEND_TO_IPPCS_DT = param.START_SEND_DATE;
+                    param.END_SEND_TO_IPPCS_DT = param.END_SEND_DATE;
+                    param.START_SEND_TO_SPEX_DT = param.START_SEND_DATE;
+                    param.END_SEND_TO_SPEX_DT = param.END_SEND_DATE;
                     System.Diagnostics.Debug.WriteLine("START_SEND_TO_SPEX_DT: " + param.START_SEND_TO_SPEX_DT);
                     System.Diagnostics.Debug.WriteLine("END_SEND_TO_SPEX_DT: " + param.END_SEND_TO_SPEX_DT);
                     System.Diagnostics.Debug.WriteLine("START_SEND_TO_IFAST_DT: " + param.START_SEND_TO_IFAST_DT);
@@ -337,14 +343,14 @@ namespace NSP.Controllers.Master
                     SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
                 }
 
-                if (param.VALID_FROM != null)
+/*                if (param.VALID_FROM != null)
                 {
                     string[] ValidDtFrTo = param.VALID_FROM.Split(new[] { "to" }, StringSplitOptions.None)
                    .Select(value => value.Trim())
                    .ToArray();
                     param.VALID_FROM_FR = ValidDtFrTo[0];
                     param.VALID_FROM_TO = ValidDtFrTo[1];
-                }
+                }*/
 
                 if (param._CHANGED_DT != null)
                 {
@@ -354,15 +360,15 @@ namespace NSP.Controllers.Master
                     param.CHANGED_DT_FR = CreatedDtFtTo[0];
                     param.CHANGED_DT_TO = CreatedDtFtTo[1];
                 }
-                if (!string.IsNullOrEmpty(param.SYNC_DATE))
+/*                if (!string.IsNullOrEmpty(param.SYNC_DATE))
                 {
                     string[] SyncDtFtTo = param.SYNC_DATE.Split(new[] { "to" }, StringSplitOptions.None)
                   .Select(value => value.Trim())
                   .ToArray();
                     param.START_SYNC_DT = SyncDtFtTo[0];
                     param.END_SYNC_DT = SyncDtFtTo[1];
-                }
-                if (!string.IsNullOrEmpty(param.SEND_DATE))
+                }*/
+/*                if (!string.IsNullOrEmpty(param.SEND_DATE))
                 {
                     string[] dateRange = param.SEND_DATE.Split(new[] { "to" }, StringSplitOptions.None)
                    .Select(value => value.Trim())
@@ -373,7 +379,7 @@ namespace NSP.Controllers.Master
                     param.END_SEND_TO_IFAST_DT = dateRange[1];
                     param.START_SEND_TO_IPPCS_DT = dateRange[0];
                     param.END_SEND_TO_IPPCS_DT = dateRange[1];
-                }
+                }*/
                 dynamic args = new
                 {
                     CHANGED_DT_FR = param.CHANGED_DT_FR,
@@ -392,7 +398,6 @@ namespace NSP.Controllers.Master
                     GT_SUPPLIER_CD = GT_SUPPLIER_CD,
                     GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
                     CHANGED_BY = "%" + param.CHANGE_BY + "%",
-                    SEND_DT = param.SEND_DATE,
                     param.START_SEND_TO_IPPCS_DT,
                     param.END_SEND_TO_IPPCS_DT,
                     param.START_SEND_TO_IFAST_DT,

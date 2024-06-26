@@ -26,10 +26,9 @@
 
         <div id="searchCriteria" class="row">
 
-            <div class="col-12 col-sm-12 col-md-3 col-lg-2">
+            <div class="col-12 col-sm-12 col-md-4 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-5 control-label ">GT Supp Cd</label>
-
+                    <label class="col-3 col-sm-3 col-md-4 control-label ">GT Supp Cd</label>
                     <div class="input-group  col-8 col-sm-8 col-md-7">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbGTSubSupplierMaintenanceGTSuppCd" data-name="GT_SUPPLIER_CD" tabindex="2" data-dropdown-id="GT_SUPPLIER_CD">
                             <option />
@@ -37,7 +36,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-5 control-label ">Part No</label>
+                    <label class="col-3 col-sm-3 col-md-4 control-label ">Part No</label>
 
                     <div class="input-group  col-7 col-sm-3 col-md-7">
                         <input type="text" class="form-control _search" id="txtPartNo" data-name="PART_NO" tabindex="2" maxlength="15" />
@@ -45,11 +44,22 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-5 col-sm-5 col-md-5 control-label ">Change Date</label>
+                    <label class="col-3 col-sm-3 col-md-4 control-label ">Change Date From</label>
+                    <div class="input-group  col-7 col-sm-7 col-md-3" style="width: 15%; flex: 0 0 27%;max-width: 27%;">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtChangedDt" data-name="CHANGED_DT_FR" tabindex="5"/>
+                    </div>To
+                    <div class="input-group  col-7 col-sm-7 col-md-3" style="width: 15%; flex: 0 0 27%;max-width: 27%;">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtChangedDt" data-name="CHANGED_DT_TO" tabindex="5" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-4 control-label ">Valid From</label>
 
-                    <div class="input-group  col-7 col-sm-7 col-md-7">
-                        <input type="text" class="form-control flatpickr _search" id="txtChangedDt" data-name="_CHANGED_DT" tabindex="5" />
-
+                    <div class="input-group  col-7 col-sm-7 col-md-3" style="width: 15%; flex: 0 0 27%;max-width: 27%;">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtValidFromTo" data-name="VALID_FROM_FR" tabindex="5" />
+                    </div>To
+                    <div class="input-group  col-7 col-sm-7 col-md-3" style="width: 15%; flex: 0 0 27%;max-width: 27%;">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtChangedDt" data-name="VALID_FROM_TO" tabindex="5" />
                     </div>
                 </div>
             </div>
@@ -65,8 +75,6 @@
                     <div class="input-group  col-8 col-sm-8 col-md-3">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbGTSubSupplierMaintenanceSubSuppCd" data-name="SUB_SUPPLIER_CD" tabindex="2" data-dropdown-id="SUB_SUPPLIER_CD_PMM">
                             <option />
-@*                            <option value=""></option>
-                            <option value="0000-0">-</option>*@
                         </select>
                     </div>
                 </div>
@@ -79,49 +87,46 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-5 col-sm-5 col-md-3 control-label ">Valid From</label>
 
-                    <div class="input-group  col-7 col-sm-7 col-md-3">
-                        <input type="text" class="form-control flatpickr _search" id="txtValidFromTo" data-name="VALID_FROM" tabindex="5" />
+                    <label class="col-4 col-sm-4 col-md-3 control-label">*Sync Date</label>
 
-                    </div>
-
-                    <label class="col-5 col-sm-5 col-md-3 control-label ">*Sync Date</label>
-
-                    <div class="input-group  col-7 col-sm-7 col-md-3">
-                        <input type="text" class="form-control flatpickr _search" id="txtSyncDt" data-name="SYNC_DATE" tabindex="5">
-
+                    <div class="input-group  col-7 col-sm-7 col-md-3" style="width: 15%; flex: 0 0 20%;max-width: 20%;">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtSyncDt" data-name="START_SYNC_DT" tabindex="5">
+                    </div>To
+                    <div class="input-group  col-7 col-sm-7 col-md-3" style="width: 15%; flex: 0 0 20%; max-width: 20%;">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtSyncDt" data-name="END_SYNC_DT" tabindex="5" />
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-sm-12 col-md-3 col-lg-2">
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-6 control-label ">Palletize Code</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Palletize Code</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-6">
+                    <div class="input-group  col-8 col-sm-8 col-md-4">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbGTSubSupplierMaintenancePalletizeCd" data-name="PALLETIZE_CD" tabindex="2" data-dropdown-id="PALLETIZE_CD">
                             <option />
                         </select>
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-6 control-label ">Loc Code</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">Loc Code</label>
 
-                    <div class="input-group  col-7 col-sm-3 col-md-6">
+                    <div class="input-group  col-7 col-sm-3 col-md-4">
                         <input type="text" class="form-control _search" id="txtLocCd" data-name="LOCATION_GROUP_CD" tabindex="2" maxlength="2" />
 
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-5 col-sm-5 col-md-6 control-label ">*Send Date</label>
-
-                    <div class="input-group  col-7 col-sm-7 col-md-6">
-                        <input type="text" class="form-control flatpickr _search" id="txtSendDt" data-name="SEND_DATE" tabindex="5" />
-
+                    <label class="col-4 col-sm-4 col-md-4 control-label ">*Send Date</label>
+                    <div class="input-group  col-7 col-sm-7 col-md-3" style="width: 15%; flex: 0 0 27%;max-width: 27%;">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtSendDt" data-name="START_SEND_DATE" tabindex="5" />
+                    </div>To
+                    <div class="input-group  col-7 col-sm-7 col-md-3" style="width: 15%; flex: 0 0 27%;max-width: 27%;">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtChangedDt" data-name="END_SEND_DATE" tabindex="5" />
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+            <div class="col-12 col-sm-12 col-md-3 col-lg-2">
                 <div class="form-group row">
                     <label class="col-4 col-sm-4 col-md-4 control-label ">Change By</label>
 

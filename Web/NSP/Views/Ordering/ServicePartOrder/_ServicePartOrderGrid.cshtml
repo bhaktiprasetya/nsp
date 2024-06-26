@@ -47,9 +47,9 @@
 
 
             @if (DataHeader.Count > 0)
-            {   
+            {
                 <button hidden type="button" class="btn btn-warning btn-std" id="btnUpload" onclick="javascript: doUploadModal()">
-                <i class="fas fa-upload"></i>
+                    <i class="fas fa-upload"></i>
                 </button>
                 <button data-rel="tooltip" title="Download files" id="btnDownload" class="btn btn-std btn-warning" onclick="javascript:checkInternetConnection()">
                     <i class="fas fa-download "></i>
@@ -80,10 +80,10 @@
                         <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Part Name</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Type</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Qty</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Delivery Qty</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Receive Qty</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Remain Qty</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Qty</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Delivery Qty</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Receive Qty</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Remain Qty</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Sub Manifest No</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ASN No</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Case No</th>
@@ -96,16 +96,16 @@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Status</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Action</th>
                     </tr>
-                    
 
-                    
 
-                    
+
+
+
 
                 </thead>
                 <tbody class="col-3 col-sm-3">
 
-                    
+
 
                     @if (DataHeader.Count > 0)
                     {
@@ -116,7 +116,7 @@
 
                                 <td style="width: 20px" class="text-center grid-checkbox-col">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
-                                           data-MANIFEST_NO="@item.MANIFEST_NO",
+                                           data-MANIFEST_NO="@item.MANIFEST_NO" ,
                                            data-MANIFEST_ITEM="@item.MANIFEST_ITEM"
                                            data-SearchType="@item.SearchType"
                                            onclick="doCheck(this)" />
@@ -155,16 +155,16 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.ORDER_TYPE
                                 </td>
-                                <td class="text-right" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.ORDER_QTY
                                 </td>
-                                <td class="text-right" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.DELIVERY_QTY
                                 </td>
-                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
                                     @item.RECEIVED_QTY
                                 </td>
-                                <td class="text-right" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.REMAIN_QTY
                                 </td>
                                 <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
@@ -275,19 +275,19 @@
 </div>
 
 <script type="text/javascript">
-  //$("#tScrollBody").scroll(function() {
-  //    $("#tScrollHead").scrollLeft($("#tScrollBody").scrollLeft());
-  //});
+    //$("#tScrollBody").scroll(function() {
+    //    $("#tScrollHead").scrollLeft($("#tScrollBody").scrollLeft());
+    //});
 
 
 
-  //$(document).ready(function() {
-  //    //$.crud.doInitElement();
-  //    //$.crud.doInit();
+    //$(document).ready(function() {
+    //    //$.crud.doInitElement();
+    //    //$.crud.doInit();
 
-  //})
+    //})
 
-  
+
     function checkInternetConnection() {
         if (navigator.onLine) {
             // Internet connection is available
@@ -297,5 +297,5 @@
             $('#internetConnectionModal').modal('show');
         }
     }
-    
+
 </script>

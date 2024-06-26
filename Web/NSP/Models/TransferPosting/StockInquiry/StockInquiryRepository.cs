@@ -38,11 +38,10 @@ namespace NSP.Models.TransferPosting.StockInquiry
 
             try
             {
-                string slocCdTo = string.IsNullOrEmpty(param.SLOC_CD_TO) ? param.SLOC_CD_FROM : param.SLOC_CD_TO;
                 dynamic args = new
                 {
                     param.SLOC_CD_FROM,
-                    SLOC_CD_TO = slocCdTo,
+                    param.SLOC_CD_TO,
                     param.TRANSACTION_DT_fROM,
                     param.TRANSACTION_DT_TO,
                     param.STATUS_SEND_TP,
@@ -67,11 +66,10 @@ namespace NSP.Models.TransferPosting.StockInquiry
 
             try
             {
-                string slocCdTo = string.IsNullOrEmpty(param.SLOC_CD_TO) ? param.SLOC_CD_FROM : param.SLOC_CD_TO;
                 Result = db.SingleOrDefault<int>("TransferPosting/StockInquiry/Count", new
                 {
                     param.SLOC_CD_FROM,
-                    SLOC_CD_TO = slocCdTo,
+                    param.SLOC_CD_TO,
                     param.TRANSACTION_DT_fROM,
                     param.TRANSACTION_DT_TO,
                     param.STATUS_SEND_TP

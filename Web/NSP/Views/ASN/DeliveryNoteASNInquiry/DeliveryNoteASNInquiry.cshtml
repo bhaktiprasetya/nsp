@@ -44,8 +44,10 @@
                         $("#cmbSupplierCd").val('');
                         $("#txtASNNo").val('');
                         $("#cmbDockCd").val('');
-                        $("#txtETD").val('');
-                        $("#txtCreatedDt").val('');
+                        $("#txtETD1").val('');
+                        $("#txtETD2").val('');
+                        $("#txtCreatedDt1").val('');
+                        $("#txtCreatedDt2").val('');
                         $("#txtSendDt").val('');
                         $("#txtRouteRate").val('');
                         $("#cmbAsnFlag").val('');
@@ -58,8 +60,10 @@
                         $("#cmbSupplierCd").val('');
                         $("#txtASNNo").val('');
                         $("#cmbDockCd").val('');
-                        $("#txtETD").val('');
-                        $("#txtCreatedDt").val('');
+                        $("#txtETD1").val('');
+                        $("#txtETD2").val('');
+                        $("#txtCreatedDt1").val('');
+                        $("#txtCreatedDt2").val('');
                         $("#txtRouteRate").val('');
                         $("#txtSubManifestNo").val('');
                     }
@@ -96,11 +100,15 @@
         }
 
         function Search(page) {
-            var Created_Date = document.getElementById("txtCreatedDt").value;
-            var ETD = document.getElementById("txtETD").value;
+            var Created_Date1 = document.getElementById("txtCreatedDt1").value;
+            var Created_Date2 = document.getElementById("txtCreatedDt2").value;
+            var ETD1 = document.getElementById("txtETD1").value;
+            var ETD2 = document.getElementById("txtETD2").value;
+            var Created_Date = Created_Date1 && Created_Date2
+            var ETD = ETD1 && ETD2
 
             if (!ETD && !Created_Date) {
-                $.messagepanel.show("MNSPASN007E: Created Date or ETD cannot be empty for search operation.");
+                $.messagepanel.show("MNSPASN007E: Created Date From/To or ETD From/To cannot be empty for search operation.");
             } else {
                 doSearch(page);
             }
@@ -162,11 +170,11 @@ function doSearch(page) {
                             downloadKey[key] = data[key];
 
                         }
-                        params += data['manifest_no'] + ';' + data['manifest_item'] + '|';
+                        //params += data['manifest_no'] + ';' + data['manifest_item'] + '|';
                         downloadKeys.push(downloadKey);
                     }
                 });
-                download_parameter['Param'] = params;
+                //download_parameter['Param'] = params;
                 download_parameter['SearchType'] = $('input[type=radio][name=SearchType]:checked').val();
                 $.disable_enable_button.disable();
                 $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.ASN.DeliveryNoteASNInquiryController._DownloadCheck, "", null)',

@@ -41,7 +41,8 @@
                     if (this.value == 'H') {
                         $("._header").show();
                         $("._detail").hide();
-                        $("#txtOrderDt").val('');
+                        $("#txtOrderDtFr").val('');
+                        $("#txtOrderDtTo").val('');
                         $("#cmbSupplierCd").val('');
                         $("#txtPoNo").val('');
                         $("#txtManifestNo").val('');
@@ -52,7 +53,8 @@
                     else if (this.value == 'D') {
                         $("._header").hide();
                         $("._detail").show();
-                        $("#txtOrderDt").val('');
+                        $("#txtOrderDtFr").val('');
+                        $("#txtOrderDtTo").val('');
                         $("#cmbSupplierCd").val('');
                         $("#txtPoNo").val('');
                         $("#txtManifestNo").val('');
@@ -93,7 +95,19 @@
         }
 
         function doSearch(page) {
-            $.crud.doSearch("@Url.Content(NSP.Controllers.Ordering.ServicePartOrderController._Search)", page,'', completeCallback)
+            var Datefrom = document.getElementById("txtOrderDtFr").value;
+            var Dateto = document.getElementById("txtOrderDtTo").value;
+            if (!Datefrom && !Dateto) {
+                $.messagepanel.show("MNSPASN007E: Order From/To cannot be empty for search operation.");
+            }
+            else if (!Datefrom) {
+                $.messagepanel.show("MNSPASN007E: Order From cannot be empty for search operation.");
+            }
+            else if (!Dateto) {
+                $.messagepanel.show("MNSPASN007E: Order To cannot be empty for search operation.");
+            } else {
+                $.crud.doSearch("@Url.Content(NSP.Controllers.Ordering.ServicePartOrderController._Search)", page, '', completeCallback)
+            }
         }
 
         function completeCallback() {

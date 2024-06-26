@@ -36,7 +36,7 @@
            OR (A.SUB_SUPP_CD = LEFT(@SUPPLIER_CD, 4)
                AND A.SUB_SUPP_PLANT = RIGHT(@SUPPLIER_CD, 1)))
       AND (ISNULL(@COMPANY_CD, '') = '' OR B.SUPPLIER_CD = @COMPANY_CD)
-      AND (ISNULL(@ASN_NO, '') = '' OR A.ASN_NO LIKE '%' + TRIM(@ASN_NO) + '%')
+      AND (ISNULL(@ASN_NO, '') = '' OR A.ASN_NO LIKE '%' + @ASN_NO + '%')
       AND (ISNULL(@ROUTE_RATE, '') = ''
            OR CONCAT(A.SUB_ROUTE_CD, '-', A.SUB_ROUTE_SEQ) LIKE '%' + @ROUTE_RATE + '%')
       AND (ISNULL(@DOCK_CD, '') = '' OR A.DOCK_CD LIKE '%' + TRIM(@DOCK_CD) + '%')
@@ -47,7 +47,8 @@ AND (
     OR (@SEND_ASN_FLAG = 'Y' AND A.SEND_ASN_FLAG = 'Y')
 )
       AND (ISNULL(@STATUS, '') = '' OR A.STATUS = @STATUS)
-      AND (@SEND_DT IS NULL OR (A.SEND_ASN_DT IS NOT NULL AND A.SEND_ASN_DT = @SEND_DT))
+      AND (@SEND_DT IS NULL OR A.SEND_ASN_DT >= @SEND_DT)
+      AND (@SEND_DT IS NULL OR A.SEND_ASN_DT < DATEADD(DAY, 1, @SEND_DT))
       AND (ISNULL(@REF_NO, '') = ''
            OR A.SUPP_REFF_1 LIKE '%' + @REF_NO + '%'
            OR A.SUPP_REFF_2 LIKE '%' + @REF_NO + '%')

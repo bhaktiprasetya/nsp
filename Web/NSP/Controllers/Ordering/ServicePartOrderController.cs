@@ -130,11 +130,6 @@ namespace NSP.Controllers.Ordering
                 }
                 else
                 {
-                    string[] OrderDtFtTo = param.ORDER_DT.Split(new[] { "to" }, StringSplitOptions.None)
-                           .Select(value => value.Trim())
-                           .ToArray();
-                    param.ORDER_DT_FR = OrderDtFtTo[0];
-                    param.ORDER_DT_TO = OrderDtFtTo[1];
                     //List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
                     List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
                     
@@ -174,11 +169,6 @@ namespace NSP.Controllers.Ordering
                 {
                     param.COMPANY_CD = Company;
                 }
-                string[] OrderDtFtTo = param.ORDER_DT.Split(new[] { "to" }, StringSplitOptions.None)
-                           .Select(value => value.Trim())
-                           .ToArray();
-                param.ORDER_DT_FR = OrderDtFtTo[0];
-                param.ORDER_DT_TO = OrderDtFtTo[1];
                 if (param.SearchType == "H")
                 {
                     StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcHeader);

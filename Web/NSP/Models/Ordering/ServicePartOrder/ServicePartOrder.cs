@@ -19,10 +19,6 @@ namespace NSP.Models.Ordering.ServicePartOrder
         public string ORDER_TYPE { get; set; }
         public string MANIFEST_NO { get; set; }
         public string PART_NO { get; set; }
-        [DisplayName("Order Date")]
-        [ConditionalAttribute(new string[] { "Search" }, typeof(Mandatory))]
-        [ConditionalAttribute(new string[] { "Download" }, typeof(Mandatory))]
-        public string ORDER_DT { get; set; }
         public string ORDER_DT_FR { get; set; }
         public string ORDER_DT_TO { get; set; }
         public string PO_NO { get; set; }

@@ -72,7 +72,7 @@
             <div class="col-12 col-sm-12 col-md-3 col-lg-4">
                 <div class="form-group row">
                     <label class="col-4 col-sm-4 col-md-4 control-label ">Supplier Code</label>
-                    <div class="input-group  col-8 col-sm-8col-md-8 ">
+                    <div class="input-group  col-8 col-sm-8 col-md-4">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
                             <option />
                         </select>
@@ -81,24 +81,21 @@
             </div>
 
             <div class="form-group row">
-                <label class="col-4 col-sm-4 col-md-4 control-label ">Route</label>
-                <div class="input-group  col-8 col-sm-8 col-md-8">
+                <label class="col-3 col-sm-3 col-md-3 control-label ">Route</label>
+                <div class="input-group  col-8 col-sm-8 col-md-4">
                     <input type="text" class="form-control _search" id="txtRoute" data-name="ROUTE_CD" tabindex="6" maxlength="4" />
                 </div>
             </div>
 
+
             <div class="form-group row">
-                <label class="col-3 col-sm-3 col-md-3text-right  control-label" for="txtDateFrom">Date *</label>
-
-                <div class="input-group col-9 col-sm-9 col-md-9" style="cursor: pointer;">
-                    <input class="form-control  flatpickr _search mandatory" id="txtDate" type="text" data-date-format="dd.mm.yyyy" data-name="DT" aria-label="Date" />
-                    <div class="input-group-append" style="max-height: 24.8px;">
-@*                        <span class="input-group-text">
-                            <i class="far fa-calendar-alt"></i>
-                        </span>*@
-                    </div>
+                <label class="col-2 col-sm-2 col-md-3 control-label ">Date From*</label>
+                <div class="input-group col-7 col-sm-7 col-md-3">
+                    <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_FROM" tabindex="1" />
+                </div>To
+                <div class="input-group col-7 col-sm-7 col-md-3">
+                    <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_TO" tabindex="1" />
                 </div>
-
             </div>
             <input type="hidden" class="_search" name="IDLIST" data-name="IDLIST" id="hiddenIDlist" />
         </div>
@@ -109,25 +106,12 @@
                 <div class="form-group form-group-sm">
                     <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="checkInternetSearching()" tabindex="6">Search</button>
                     <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="doClear()" tabindex="7">Clear</button>
-                    <button id="btnDownload" type="button" class="btn btn-default btn-std" onclick="checkInternetDownloading()" tabindex="8">Download</button>
+                    <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="checkInternetDownloading()" tabindex="8">Download</button>
                 </div>
             </div>
         </div>
     </div>
 </form>
-
-<!-- Include Custom CSS for Flatpickr -->
-<style>
-    .flatpickr-calendar {
-        font-size: 10px;
-    }
-
-        .flatpickr-calendar .flatpickr-day,
-        .flatpickr-calendar .flatpickr-month,
-        .flatpickr-calendar .flatpickr-weekday {
-            font-size: 12px;
-        }
-</style>
 
 
 

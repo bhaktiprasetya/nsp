@@ -64,8 +64,8 @@ label {
   border: 1px solid #bcbcbc;
 }
 .table-bordered th, .table-bordered td {
-   border: 1px solid #bcbcbc;
-}
+        border: 0.14em solid #bcbcbc;
+ }
 
 .table > thead > tr > th 
 {

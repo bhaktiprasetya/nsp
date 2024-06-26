@@ -31,7 +31,7 @@ WHERE (ISNULL(@CREATED_DT_FR, '') = '' OR A.CREATED_DT BETWEEN @CREATED_DT_FR AN
 		)
 	AND (
 		ISNULL(@DOCK_CD, '') = ''
-		OR A.DOCK_CD = @DOCK_CD
+		OR A.DOCK_CD LIKE '%' + @DOCK_CD + '%'
 		)
      AND (
 		ISNULL(@SUB_MANIFEST_NO, '') = ''

@@ -3205,7 +3205,6 @@
     <Content Include="Content\Bootstrap4\dist\fonts\ionicons.woff" />
     <Content Include="Content\Bootstrap4\dist\js\bootstrap.bundle.js.map" />
     <Content Include="Content\Bootstrap4\dist\js\bootstrap.bundle.min.js.map" />
-    <Content Include="Configurations\Database-Local.config" />
     <Content Include="Content\Bootstrap4\plugins\daterangepicker\package.json" />
     <Content Include="Content\Bootstrap4\plugins\daterangepicker\README.md" />
     <Content Include="Content\Bootstrap4\plugins\dropzone\CONTRIBUTING.md" />

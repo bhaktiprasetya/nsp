@@ -20,11 +20,9 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
         public string COMPANY_CD { get; set; }
         public string ROUTE_RATE { get; set; }
         [DisplayName("Created Date From/To")]
-        public string _CREATED_DT { get; set; }
         public string CREATED_DT_FR { get; set; }
         public string CREATED_DT_TO { get; set; }
         [DisplayName("ETD From/To")]
-        public string ETD { get; set; }
         public string ETD_FR { get; set; }
         public string ETD_TO { get; set; }
         public string SEND_ASN_DT { get; set; }
