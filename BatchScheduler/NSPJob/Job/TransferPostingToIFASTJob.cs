@@ -267,9 +267,9 @@ namespace NSPJob.Job
                     }
                     else
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Send File CSV to IFAST Success, PROCESS_ID : "+isResult.PROCESS_ID }, "Send File CSV to IFAST", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Send File CSV to IFAST Success, PROCESS_ID : "+isResult.PROCESS_ID }, "Send File CSV to IFAST", UserId);
 
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Error Update Flag on TB_R_STOCK AND TB_R_TRANSFER_POSTING from NSP" }, "Update Flag", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error Update Flag on TB_R_STOCK AND TB_R_TRANSFER_POSTING from NSP" }, "Update Flag", UserId);
                         string updateFlag = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "TransferPostingToIFAST/UpdateFlag.sql"));
                         var update = sqlConnection.Execute(updateFlag, null, sqlTransaction);
                     }
@@ -280,7 +280,7 @@ namespace NSPJob.Job
             }
             else {
                 errorFound++;
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Error found : Error Get Data Transfer Posting not found" }, "Get data Transfer Posting", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error found : Error Get Data Transfer Posting not found" }, "Get data Transfer Posting", UserId);
             }
         }
 
