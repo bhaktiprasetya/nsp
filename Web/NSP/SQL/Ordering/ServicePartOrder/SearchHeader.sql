@@ -1,6 +1,6 @@
 ﻿select * from (
-SELECT ROW_NUMBER() OVER(ORDER BY PO_NO asc) AS seq_no 
-,CONCAT(A.SUPPLIER_CD,'-', A.SUPPLIER_PLANT) as SUPPLIER_CD
+SELECT ROW_NUMBER() OVER(ORDER BY PO_NO asc) AS seq_no
+	,CONCAT(A.SUPPLIER_CD,'-', A.SUPPLIER_PLANT) as SUPPLIER_CD
 	,CONCAT(A.SUB_SUPP_CD,'-',A.SUB_SUPP_PLANT) as SUB_SUPP_CD
 	,A.SUPPLIER_NAME
 	,A.PO_NO
@@ -56,4 +56,24 @@ WHERE A.PO_DT BETWEEN @ORDER_DT_FR
 		ISNULL(@STATUS, '') = ''
 		OR A.STATUS = @STATUS
 		)
-) A WHERE seq_no between @RowStart and @RowEnd order by seq_no asc
+) A 
+ WHERE seq_no between @RowStart and @RowEnd 
+ GROUP BY 	
+	A.seq_no
+	,A.SUPPLIER_CD
+	,A.SUB_SUPP_CD
+	,A.SUPPLIER_NAME
+	,A.PO_NO
+	,A.MANIFEST_NO
+	,A.DOCK_CD
+	,A.ORDER_TYPE
+	,A.ORDER_QTY
+	,A.DELIVERY_QTY
+	,A.RECEIVED_QTY
+	,A.REMAIN_QTY
+	,A.PO_DT
+	,A.DELIVERY_DT
+	,A.DELIVERY_DT_ACTUAL
+	,A.[STATUS]
+	,a.SearchType
+order by seq_no asc
