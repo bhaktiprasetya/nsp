@@ -56,4 +56,4 @@ WHERE A.PO_DT BETWEEN @ORDER_DT_FR
 		ISNULL(@STATUS, '') = ''
 		OR A.STATUS = @STATUS
 		)
-) A WHERE seq_no between @RowStart and @RowEnd order by seq_no asc
+) A WHERE seq_no between @RowStart and @RowEnd order by seq_no asc;

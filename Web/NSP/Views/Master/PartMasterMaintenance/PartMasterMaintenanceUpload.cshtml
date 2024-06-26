@@ -51,6 +51,10 @@
                 if (fileInput.files.length > 0) {
                     var selectedFile = fileInput.files[0];
                     lblFileName.value = selectedFile.name;
+                    $('#uploadASN').removeClass('btn-disable');
+                } else {
+                    $('#uploadASN').addClass('btn-disable');
+                    $('#lblFileName').val('');
                 }
             });
 
@@ -106,12 +110,14 @@
                     $.messagepanel.showContent(resultMessage);
                     //restartUpload();
                     $('#fileInput').val('');
+                    $('#lblFileName').val('');
                     //$('.custom-file-label').text('Choose file');
                 },
                 error: function (resultMessage) {
                     $.disable_enable_button.enable();
                     $.messagepanel.showContent(resultMessage.responseText);
                     $('#fileInput').val('');
+                    $('#lblFileName').val('');
                 }
             })
         }
