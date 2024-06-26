@@ -58,9 +58,9 @@ namespace NSP.Controllers.Master
         public const String _DownloadTemplateUpload = _PartMasterMaintenance + "DownloadUploadTemplate";
         public const String _DownloadCheckUpload = _PartMasterMaintenance + "DownloadUploadCheck";
 
-
         private DownloadConfig dcSetting = new DownloadConfig();
         private DownloadConfig dcSettingUpload = new DownloadConfig();
+        private DownloadConfig dcSetting = new DownloadConfig();
 
         private void Initialize()
         {
@@ -106,36 +106,6 @@ namespace NSP.Controllers.Master
             dcSetting.Detail.Add(new DetailConfig { ColumnNo = 25, ColumnDbField = "SEND_TO_SPEX_DT", ColumnHeader = "Send To Spex Date" });
             dcSetting.Detail.Add(new DetailConfig { ColumnNo = 26, ColumnDbField = "CHANGED_BY", ColumnHeader = "Changed By" });
             dcSetting.Detail.Add(new DetailConfig { ColumnNo = 27, ColumnDbField = "CHANGED_DT", ColumnHeader = "Changed Date" });
-
-            dcSettingUpload.Header.StartRow = 2;
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "PART_NO", ColumnHeader = "Part No" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 2, ColumnDbField = "PART_NAME", ColumnHeader = "Part Name" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 3, ColumnDbField = "COO", ColumnHeader = "COO" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 4, ColumnDbField = "SUPPLIER_CD", ColumnHeader = "Supplier Cd" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "SUPPLIER_PLANT_CD", ColumnHeader = "Supplier Plant" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 6, ColumnDbField = "SUB_SUPPLIER_CD", ColumnHeader = "Sub Supplier Cd" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 7, ColumnDbField = "SUB_SUPPLIER_PLANT_CD", ColumnHeader = "Sub Supplier Plant Code" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "KANBAN_QTY", ColumnHeader = "Kanban Qty" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "KANBAN_NO", ColumnHeader = "Kanban No" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "LOCATION_GROUP_CD", ColumnHeader = "Lock Code" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock Code" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "PCK_TYPE", ColumnHeader = "Pack Type" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "DG_FLAG", ColumnHeader = "DG Flag" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SYNC_DATE", ColumnHeader = "Sync Date" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "VALID_FROM", ColumnHeader = "Valid From" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "VALID_TO", ColumnHeader = "Valid To" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "CHANGED_DT", ColumnHeader = "Changed Date" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "MAINTAIN_STS", ColumnHeader = "Maintain Status" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "CHANGED_BY", ColumnHeader = "Changed By" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 21, ColumnDbField = "SEND_TO_IFAST_FLAG", ColumnHeader = "Send To IFAST Flag" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 22, ColumnDbField = "SEND_TO_IFAST_DT", ColumnHeader = "Send To IFAST Date" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 23, ColumnDbField = "SEND_TO_IPPCS_FLAG", ColumnHeader = "Send To IPPCS Flag" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 24, ColumnDbField = "SEND_TO_IPPCS_DT", ColumnHeader = "Send To IPPCS Date" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 25, ColumnDbField = "SEND_TO_SPEX_FLAG", ColumnHeader = "Send To Spex Flag" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 26, ColumnDbField = "SEND_TO_SPEX_DT", ColumnHeader = "Send To Spex Date" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 27, ColumnDbField = "RE_EXPORT_CD", ColumnHeader = "Re Export Code" });
-            dcSettingUpload.Detail.Add(new DetailConfig { ColumnNo = 28, ColumnDbField = "CAR_FAMILY_CD", ColumnHeader = "Car Family Code" });
         }
 
         [HttpPost]
@@ -167,12 +137,35 @@ namespace NSP.Controllers.Master
                 }
                 else
                 {
+                    if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
+                    {
+                        GT_SUPPLIER_CD = param.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                        GT_SUPPLIER_PLANT_CD = param.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
+                    }
+
+                    if (param.SUPPLIER_CD != null && param.SUPPLIER_CD != "")
+                    {
+                        SUPPLIER_CD = param.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                        SUPPLIER_PLANT_CD = param.SUPPLIER_CD.Substring(5).Replace("-", "");
+                    }
+
+                    if (param.SUB_SUPPLIER_CD != null && param.SUB_SUPPLIER_CD != "")
+                    {
+                        SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                        SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
+                    }
                     param.START_SEND_TO_IFAST_DT = param.START_SEND_DATE;
                     param.END_SEND_TO_IFAST_DT = param.END_SEND_DATE;
                     param.START_SEND_TO_IPPCS_DT = param.START_SEND_DATE;
                     param.END_SEND_TO_IPPCS_DT = param.END_SEND_DATE;
                     param.START_SEND_TO_SPEX_DT = param.START_SEND_DATE;
                     param.END_SEND_TO_SPEX_DT = param.END_SEND_DATE;
+                    System.Diagnostics.Debug.WriteLine("START_SEND_TO_SPEX_DT: " + param.START_SEND_TO_SPEX_DT);
+                    System.Diagnostics.Debug.WriteLine("END_SEND_TO_SPEX_DT: " + param.END_SEND_TO_SPEX_DT);
+                    System.Diagnostics.Debug.WriteLine("START_SEND_TO_IFAST_DT: " + param.START_SEND_TO_IFAST_DT);
+                    System.Diagnostics.Debug.WriteLine("END_SEND_TO_IFAST_DT: " + param.END_SEND_TO_IFAST_DT);
+                    System.Diagnostics.Debug.WriteLine("START_SEND_TO_IPPCS_DT: " + param.START_SEND_TO_IPPCS_DT);
+                    System.Diagnostics.Debug.WriteLine("END_SEND_TO_IPPCS_DT: " + param.END_SEND_TO_IPPCS_DT);
 
                     List<PartMasterMaintenance> data = PartMasterMaintenanceRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
 
@@ -302,42 +295,44 @@ namespace NSP.Controllers.Master
 
             try
             {
-                dynamic args = GetParam(param);
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                string Company = currentUser.Company.Id;
+                if (!UserName.Contains("admin") && Company != "1000")
+                {
+                    param.COMPANY_CD = Company;
+                }
+                string GT_SUPPLIER_CD = "";
+                string GT_SUPPLIER_PLANT_CD = "";
+                string SUPPLIER_CD = "";
+                string SUPPLIER_PLANT_CD = "";
+                string SUB_SUPPLIER_CD = ""; // Default to null
+                string SUB_SUPPLIER_PLANT_CD = ""; // Default to null
 
-                StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcSetting);
-                IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownload_Template.xlsx", "Master/PartMasterMaintenance/Search", true, args);
-                return CreateResponse(wb, string.Format("PartMasterMaintenanceDownload_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
-            }
-            catch (Exception ex)
-            {
+                if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
+                {
+                    GT_SUPPLIER_CD = param.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                    GT_SUPPLIER_PLANT_CD = param.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
+                }
 
-                return ShowErrorMessages(ex.Message);
-            }
-        }
+                if (param.SUPPLIER_CD != null && param.SUPPLIER_CD != "")
+                {
+                    SUPPLIER_CD = param.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                    SUPPLIER_PLANT_CD = param.SUPPLIER_CD.Substring(5).Replace("-", "");
+                }
 
-        private dynamic GetParam(PartMasterMaintenanceSearch param)
-        {
-            User currentUser = Lookup.Get<User>();
-            string UserName = currentUser.Username;
-            string Company = currentUser.Company.Id;
-            if (!UserName.Contains("admin") && Company != "1000")
-            {
-                param.COMPANY_CD = Company;
-            }
-            string GT_SUPPLIER_CD = "";
-            string GT_SUPPLIER_PLANT_CD = "";
-            string SUPPLIER_CD = "";
-            string SUPPLIER_PLANT_CD = "";
-            string SUB_SUPPLIER_CD = ""; // Default to null
-            string SUB_SUPPLIER_PLANT_CD = ""; // Default to null
-
-            param.START_SEND_TO_IFAST_DT = param.START_SEND_DATE;
-            param.END_SEND_TO_IFAST_DT = param.END_SEND_DATE;
-            param.START_SEND_TO_IPPCS_DT = param.START_SEND_DATE;
-            param.END_SEND_TO_IPPCS_DT = param.END_SEND_DATE;
-            param.START_SEND_TO_SPEX_DT = param.START_SEND_DATE;
-            param.END_SEND_TO_SPEX_DT = param.END_SEND_DATE;
-            dynamic args = new
+                if (param.SUB_SUPPLIER_CD != null && param.SUB_SUPPLIER_CD != "")
+                {
+                    SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                    SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
+                }
+                param.START_SEND_TO_IFAST_DT = param.START_SEND_DATE;
+                param.END_SEND_TO_IFAST_DT = param.END_SEND_DATE;
+                param.START_SEND_TO_IPPCS_DT = param.START_SEND_DATE;
+                param.END_SEND_TO_IPPCS_DT = param.END_SEND_DATE;
+                param.START_SEND_TO_SPEX_DT = param.START_SEND_DATE;
+                param.END_SEND_TO_SPEX_DT = param.END_SEND_DATE;
+                dynamic args = new
                 {
                     CHANGED_DT_FR = param.CHANGED_DT_FR,
                     CHANGED_DT_TO = param.CHANGED_DT_TO,
@@ -364,19 +359,12 @@ namespace NSP.Controllers.Master
                     param.START_SYNC_DT, // New start date parameter
                     param.END_SYNC_DT // New end date parameter
                 };
-            return args;
-        }
 
-        public ActionResult DownloadUploadTemplate(PartMasterMaintenanceSearch param)
-        {
+                StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcSetting);
 
-            try
-            {
-                dynamic args = GetParam(param);
+                IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownload_Template.xlsx", "Master/PartMasterMaintenance/Search", true, args);
+                return CreateResponse(wb, string.Format("PartMasterMaintenanceDownload_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
 
-                StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcSettingUpload);
-                IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownloadUpload_Template.xlsx", "Master/PartMasterMaintenance/SearchNewUpload", true, args);
-                return CreateResponse(wb, string.Format("PartMasterMaintenanceTemplate_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
             }
             catch (Exception ex)
             {
@@ -386,32 +374,6 @@ namespace NSP.Controllers.Master
         }
 
         public ActionResult DownloadCheck(string Param, string SearchType)
-        {
-            StreamingXlsxDownloadProcessor download;
-            dynamic args;
-            GetDownloadCheckParam(Param, out args);
-
-            download = new StreamingXlsxDownloadProcessor(dcSetting);
-
-            IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownload_Template.xlsx", "Master/PartMasterMaintenance/SearchCheck", false, args);
-            return CreateResponse(wb, string.Format("PartMasterMaintenance_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
-
-        }
-
-        public ActionResult DownloadUploadCheck(string Param, string SearchType)
-        {
-            StreamingXlsxDownloadProcessor download;
-            dynamic args;
-            GetDownloadCheckParam(Param, out args);
-
-            download = new StreamingXlsxDownloadProcessor(dcSettingUpload);
-
-            IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownloadUpload_Template.xlsx", "Master/PartMasterMaintenance/SearchNewUploadCheck", false, args);
-            return CreateResponse(wb, string.Format("PartMasterMaintenance_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
-
-        }
-
-        private void GetDownloadCheckParam(string Param, out dynamic args)
         {
             User currentUser = Lookup.Get<User>();
             string UserName = currentUser.Username;
@@ -424,10 +386,14 @@ namespace NSP.Controllers.Master
             }
 
 
-            args = new
+            StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcSetting);
+            dynamic args = new
             {
                 DATA = Param
             };
+            IWorkbook wb = download.Download("Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownload_Template.xlsx", "Master/PartMasterMaintenance/SearchCheck", false, args);
+            return CreateResponse(wb, string.Format("PartMasterMaintenance_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+
         }
 
         private ActionResult CreateResponse(IWorkbook wb, string output)
@@ -600,5 +566,5 @@ namespace NSP.Controllers.Master
         }
     }
 
-    
+
 }
