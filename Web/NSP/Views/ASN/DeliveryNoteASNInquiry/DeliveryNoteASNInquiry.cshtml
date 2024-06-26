@@ -170,7 +170,7 @@ function doSearch(page) {
                             downloadKey[key] = data[key];
 
                         }
-                        params += data['manifest_no'] + ';' + data['manifest_item'] + '|';
+                        params += data['manifest_no'] + ';' + data['sub_manifest_no'] + '|';
                         downloadKeys.push(downloadKey);
                     }
                 });

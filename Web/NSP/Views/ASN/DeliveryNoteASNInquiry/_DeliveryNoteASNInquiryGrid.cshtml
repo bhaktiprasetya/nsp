@@ -69,12 +69,13 @@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Case No</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">PO No</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Manifest No</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Sub Manifest No</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Type</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px; display: block" class="text-center control-label _detail">Sub Manifest No</th>
+                        <th id="subManifestNoHeader" style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Type</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Supplier </th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Sub Supplier</th>
                         <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Supplier Name</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock</th>
+                        @*<th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Sub Manifest No</th>*@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">ASN No</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Route-Rit</th>
 
@@ -119,7 +120,7 @@
                                 <td style="width: 20px" class="text-center grid-checkbox-col">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
                                            data-MANIFEST_NO="@item.MANIFEST_NO" ,
-                                           data-MANIFEST_ITEM="@item.MANIFEST_ITEM"
+                                           data-SUB_MANIFEST_NO="@item.SUB_MANIFEST_NO"
                                            data-SearchType="@item.SearchType"
                                            onclick="doCheck(this)" />
                                 </td>
@@ -136,7 +137,7 @@
                                 <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
                                     @item.MANIFEST_NO
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _detail" style="word-wrap: break-word; display: block; width: 100px">
                                     @item.SUB_MANIFEST_NO
                                 </td>
                                 <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
@@ -155,6 +156,9 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.DOCK_CD
                                 </td>
+@*                                <td id="subManifestNoHeader" class="text-center _header" style="word-wrap: break-word; display: none; width: 65px">
+                                    @item.SUB_MANIFEST_NO
+                                </td>*@
                                 <td class="text-center _header" style="word-wrap: break-word; width: 100px">
                                     @item.ASN_NO
                                 </td>
