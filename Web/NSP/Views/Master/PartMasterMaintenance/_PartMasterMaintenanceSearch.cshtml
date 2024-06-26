@@ -154,10 +154,15 @@
 
             <div class="col-6 col-sm-6 col-md-6 text-right" style="margin-top: 5px;">
                 <div class="form-group-sm">
-                    <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
                     <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()" tabindex="6">Search</button>
+                    <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
                     <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetDownloading()" tabindex="6">Download</button>
                     <button id="btnSubmit" type="button" class="btn btn-primary btn-std" onclick="javascript:openUploadScreen()" tabindex="6">Upload</button>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-12 text-right" style="margin-top: 5px;">
+                <div class="form-group-sm">
+                    <a href="#" onclick="javascript:checkInternetDownloadingUpload()" style="margin: auto;">Download Template</a>
                 </div>
             </div>
         </div>
@@ -194,6 +199,16 @@
         if (navigator.onLine) {
             // Internet connection is available
             doDownload();
+        } else {
+            // No internet connection
+            $('#internetConnectionModalSearch').modal('show');
+        }
+    }
+
+    function checkInternetDownloadingUpload() {
+        if (navigator.onLine) {
+            // Internet connection is available
+            doDownloadUpload();
         } else {
             // No internet connection
             $('#internetConnectionModalSearch').modal('show');
