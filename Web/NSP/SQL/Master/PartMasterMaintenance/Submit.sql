@@ -7,7 +7,8 @@ AND source.SUPPLIER_PLANT_CD = target.SUPPLIER_PLANT_CD
 WHEN MATCHED THEN
     UPDATE SET target.PCK_TYPE = source.PCK_TYPE,
 		     target.KANBAN_NO = source.KANBAN_NO,
-		     target.RE_EXPORT_CD= source.RE_EXPORT_CD
+		     target.RE_EXPORT_CD= source.RE_EXPORT_CD,
+             target.MAINTAIN_STS= 'Y'
 WHEN NOT MATCHED THEN
     INSERT  ([PART_NO]
            ,[PART_NAME]
