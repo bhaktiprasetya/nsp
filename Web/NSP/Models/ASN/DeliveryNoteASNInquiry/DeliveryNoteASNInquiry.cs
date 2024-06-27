@@ -25,7 +25,8 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
         [DisplayName("ETD From/To")]
         public string ETD_FR { get; set; }
         public string ETD_TO { get; set; }
-        public string SEND_ASN_DT { get; set; }
+        public string SEND_DT_FR { get; set; }
+        public string SEND_DT_TO { get; set; }
         public string SEND_ASN_FLAG { get; set; }
         public string STATUS { get; set; }
         public string REF_NO { get; set; }
