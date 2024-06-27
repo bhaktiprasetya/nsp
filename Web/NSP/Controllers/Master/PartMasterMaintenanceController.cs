@@ -568,7 +568,7 @@ namespace NSP.Controllers.Master
                     List<PartMasterMaintenanceUpload> data = PartMasterMaintenanceRepository.Instance.SearchUpload(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
 
                     ViewData["Header"] = data;
-                    int count = PartMasterMaintenanceRepository.Instance.Count(param);
+                    int count = PartMasterMaintenanceRepository.Instance.CountUpload(param);
                     ViewData["Paging"] = new PagingModel(count, page, pageSize);
 
                     ViewData["CommonDate"] = Constant.FormatDate;

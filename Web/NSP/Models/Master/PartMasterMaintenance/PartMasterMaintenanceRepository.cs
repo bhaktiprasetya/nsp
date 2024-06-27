@@ -241,7 +241,20 @@ namespace NSP.Models.Master.PartMasterMaintenance
             return result;
         }
 
-
+        public int CountUpload(PartMasterMaintenanceSearch param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            int result;
+            try
+            {
+                result = db.SingleOrDefault<int>("Master/PartMasterMaintenance/UploadSearchCount");                 
+            }
+            finally
+            {
+                db.Close();
+            }
+            return result;
+        }
         public void UpdateLastSeq(PartMasterMaintenanceSearch param, string UserId)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();

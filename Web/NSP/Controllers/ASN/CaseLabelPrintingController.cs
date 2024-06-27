@@ -157,14 +157,18 @@ namespace NSP.Controllers.ASN
                     { "@QTY", System.Data.DbType.Int32, param.QTY },
                     { "@USER_ID", System.Data.DbType.AnsiString, UserName }
                 };*/
+
+                    var messages = MessageRepository.Instance.GetMessage("MNSPSTD101E");
+                    var message = messages.ToArray()[0];
+
                     string res = LockProcess.Instance.CheckLock(function_id, lock_reff);
                     if (res == "Failed")
-                        return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                        return ShowErrorMessages(message.MSG_ID + ": " + message.MSG_TEXT);
                     else if (res == "Success")
                     {
                         res = LockProcess.Instance.RegisterLock(function_id, username, lock_reff);
                         if (res == "Failed")
-                            return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                            return ShowErrorMessages(message.MSG_ID + ": " + message.MSG_TEXT);
                     }
 
                     ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabel.trdp"), "SP_ASN02_GenerateCaseLabel", null, reportParameters);

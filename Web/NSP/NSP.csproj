@@ -440,6 +440,7 @@
     <Content Include="SQL\Common\Transaction\ReleaseLock.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchCheck.sql" />
+    <Content Include="SQL\Master\PartMasterMaintenance\UploadSearchCount.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchNewUploadCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\Submit.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchNewUpload.sql" />

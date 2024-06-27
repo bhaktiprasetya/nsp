@@ -282,14 +282,18 @@ namespace NSP.Controllers.ASN
                         param.COMPANY_CD = Company;
                     }
 
+                    var messages = MessageRepository.Instance.GetMessage("MNSPSTD101E");
+                    var message = messages.ToArray()[0];
+
                     res = LockProcess.Instance.CheckLock(function_id, lock_reff);
                     if (res == "Failed")
-                        return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                        return ShowErrorMessages(message.MSG_ID + ": "+ message.MSG_TEXT);
                     else if (res == "Success")
                     {
                         res = LockProcess.Instance.RegisterLock(function_id, UserName, lock_reff);
                         if (res == "Failed")
-                            return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                            //return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                            return ShowErrorMessages(message.MSG_ID + ": " + message.MSG_TEXT);
                     }
 
                     string result = DeliveryNoteCreationRepository.Instance.SubmitASN(param, UserName);
@@ -460,21 +464,24 @@ namespace NSP.Controllers.ASN
             //{
             //    checkedData.COMPANY_CD = Company;
             //}
+            var messages = MessageRepository.Instance.GetMessage("MNSPSTD101E");
+            var message = messages.ToArray()[0];
+
             string res = LockProcess.Instance.CheckLock(function_id, lock_reff);
+            if (res == "Failed")
+                return ShowErrorMessages(message.MSG_ID + ": " + message.MSG_TEXT);
+            else if (res == "Success")
+            {
+                res = LockProcess.Instance.RegisterLock(function_id, UserName, lock_reff);
                 if (res == "Failed")
-                    return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
-                else if (res == "Success")
-                {
-                    res = LockProcess.Instance.RegisterLock(function_id, UserName, lock_reff);
-                    if (res == "Failed")
-                        return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
-                }
+                    return ShowErrorMessages(message.MSG_ID + ": " + message.MSG_TEXT);
+            }
 
             string result = DeliveryNoteCreationRepository.Instance.SubmitSubmanifest(checkedData, UserName);
             
             res = LockProcess.Instance.ReleaseLock(function_id, lock_reff);
             if (res == "Failed")
-                return ShowErrorMessages("MNSPSTD101E: The process cannot be started, there is currently a transaction in active ");
+                return ShowErrorMessages(message.MSG_ID + ": " + message.MSG_TEXT);
 
             if (result == "SUCCESS")
                 {
