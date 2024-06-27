@@ -12,8 +12,8 @@
         <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
     </div>*@
 @*<div id="uploadGrid">
-    @Html.Partial("_PartMasterMaintenanceUpload")
-</div>*@
+        @Html.Partial("_PartMasterMaintenanceUpload")
+    </div>*@
 <div id="datagrid">
     @Html.Partial("_PartMasterMaintenanceUploadGrid")
 </div>
@@ -51,6 +51,10 @@
                 if (fileInput.files.length > 0) {
                     var selectedFile = fileInput.files[0];
                     lblFileName.value = selectedFile.name;
+                    $('#uploadASN').removeClass('disabled');
+                } else {
+                    $('#uploadASN').addClass('btn-disable');
+                    $('#lblFileName').val('');
                 }
             });
 
@@ -103,17 +107,24 @@
                 processData: false,
                 success: function (resultMessage) {
                     $.disable_enable_button.enable();
+                    $('#uploadASN').addClass('disabled');
                     $.messagepanel.showContent(resultMessage);
                     //restartUpload();
                     $('#fileInput').val('');
+                    $('#lblFileName').val('');
                     //$('.custom-file-label').text('Choose file');
                 },
                 error: function (resultMessage) {
                     $.disable_enable_button.enable();
+                    $('#uploadASN').addClass('disabled');
                     $.messagepanel.showContent(resultMessage.responseText);
                     $('#fileInput').val('');
+                    $('#lblFileName').val('');
+                },
+                complete: function (result) {
+                    $.disable_enable_button.enable();
                 }
-            })
+            });
         }
 
         function downloadTemplate() {

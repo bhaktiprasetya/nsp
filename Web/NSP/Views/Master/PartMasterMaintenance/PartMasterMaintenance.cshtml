@@ -12,8 +12,8 @@
         <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
     </div>*@
 @*<div id="uploadGrid">
-    @Html.Partial("_PartMasterMaintenanceUpload")
-</div>*@
+        @Html.Partial("_PartMasterMaintenanceUpload")
+    </div>*@
 <div id="datagrid">
     @Html.Partial("_PartMasterMaintenanceGrid")
 </div>
@@ -32,6 +32,12 @@
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
 
     <script type="text/javascript">
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+
+            $("#btnDownload").attr("disabled", true);
+        })
 
         $(document).ready(function () {
             $.crud.doInitElement();
