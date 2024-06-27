@@ -64,4 +64,27 @@ WHERE A.PO_DT BETWEEN @ORDER_DT_FR
 		ISNULL(@PART_NO, '') = ''
 		OR B.PART_NO LIKE '%' + @PART_NO + '%'
 		)
-) A WHERE seq_no between @RowStart and @RowEnd order by seq_no asc
+) A WHERE seq_no between @RowStart and @RowEnd 
+
+Group by 
+     A.seq_no 
+    ,A.SUPPLIER_CD
+	,A.SUB_SUPP_CD
+	,A.PO_NO
+	,A.MANIFEST_NO
+	,A.MANIFEST_ITEM
+	,A.PART_NO
+	,A.PART_NAME
+	,A.DOCK_CD
+	,A.ORDER_TYPE
+	,A.ORDER_QTY
+	,A.DELIVERY_QTY
+	,A.REMAIN_QTY
+	,A.SUB_MANIFEST_NO
+	,A.ASN_NO
+	,A.CASE_NO
+	,A.PALLETIZE_CD
+	,A.DELIVERY_DT
+	,A.RECEIVED_DT
+	,A.SearchType
+order by seq_no asc
