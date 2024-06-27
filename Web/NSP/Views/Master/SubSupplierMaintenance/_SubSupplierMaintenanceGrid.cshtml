@@ -38,9 +38,9 @@
                    data-mobile-responsive="true">
                 <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
                     <tr class="text-center" style="border: none !important; padding: 0px !important;">
-@*                        <th style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col">
+                        <th style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col" hidden>
                             <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
-                        </th>*@
+                        </th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">GT-Sub Supplier CD</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Main Supp Code</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-centar control-label">Main Supp Plant</th>
@@ -60,9 +60,9 @@
                     <tr id="hiddenrow" class="d-none"></tr>
 
                     <tr id="templaterow" class="form-group form-group-xs">
-@*                        <td style="width: 20px" class="text-center grid-checkbox-col">
+                        <td style="width: 20px" class="text-center grid-checkbox-col"hidden>
                             <input type="checkbox" class="grid-checkbox grid-checkbox-body" onclick="doCheck(this)" />
-                        </td>*@
+                        </td>
                         <td style="width: 100px" id="row_col_2">
                             <div class="input-group">
                                 <div class="input-group">
@@ -125,11 +125,11 @@
                         foreach (var item in DataHeader)
                         {
                             <tr class="removed isrow" id="row-@item.SUB_SUPPLIER_CD">
-@*                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                <td style="width: 20px" class="text-center grid-checkbox-col" hidden>
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
                                            data-SUB_SUPPLIER_CD="@item.SUB_SUPPLIER_CD"
                                            onclick="doCheck(this)" />
-                                </td>*@
+                                </td>
                                 <td class="text-left" style="word-wrap: break-word; width: 65px">
                                     @item.SUB_SUPPLIER_CD
                                 </td>
