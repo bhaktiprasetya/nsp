@@ -174,7 +174,7 @@ function doSearch(page) {
                             downloadKey[key] = data[key];
 
                         }
-                        params += data['manifest_no'] + ';' + data['sub_manifest_no'] + '|';
+                        params += data['manifest_no'] + ';' + data['sub_manifest_no'] + ';' + data['case_no'] + '|';
                         downloadKeys.push(downloadKey);
                     }
                 });

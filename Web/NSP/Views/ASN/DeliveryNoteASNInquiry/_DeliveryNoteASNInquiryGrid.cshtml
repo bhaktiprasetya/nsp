@@ -69,13 +69,12 @@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Case No</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">PO No</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Manifest No</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px; display: block" class="text-center control-label _detail">Sub Manifest No</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Sub Manifest No</th>
                         <th id="subManifestNoHeader" style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Type</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Supplier </th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Sub Supplier</th>
                         <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Supplier Name</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock</th>
-                        @*<th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Sub Manifest No</th>*@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">ASN No</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Route-Rit</th>
 
@@ -119,8 +118,9 @@
 
                                 <td style="width: 20px" class="text-center grid-checkbox-col">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
-                                           data-MANIFEST_NO="@item.MANIFEST_NO" ,
-                                           data-SUB_MANIFEST_NO="@item.SUB_MANIFEST_NO"
+                                           data-MANIFEST_NO="@item.MANIFEST_NO" 
+                                           data-SUB_MANIFEST_NO="@item.SUB_MANIFEST_NO" 
+                                           data-CASE_NO="@item.CASE_NO"
                                            data-SearchType="@item.SearchType"
                                            onclick="doCheck(this)" />
                                 </td>
@@ -272,7 +272,7 @@
                                 <td style="width: 65px" class="actBtnGrid _header">
                                     <div class="actBtnDownload text-center">
 
-                                        <button type="button" class="btn btn-primary btn-std" id="btnDownloadGrid" cb="cb-@i" onclick="location.href='@Url.Action("Generate", "DeliveryNoteASNInquiry", new { ASN_NO = item.ASN_NO, MANIFEST_NO = item.MANIFEST_NO, SUB_MANIFEST_NO = item.SUB_MANIFEST_NO })';return false;">
+                                        <button type="button" class="btn btn-primary btn-std" id="btnDownloadGrid" cb="cb-@i" onclick="location.href='@Url.Action("Generate", "DeliveryNoteASNInquiry", new { ASN_NO = item.ASN_NO, MANIFEST_NO = item.MANIFEST_NO, SUB_MANIFEST_NO = item.SUB_MANIFEST_NO, CASE_NO = item.CASE_NO })';return false;">
                                             <i class="fas fa-download"></i>
                                         </button>
                                     </div>

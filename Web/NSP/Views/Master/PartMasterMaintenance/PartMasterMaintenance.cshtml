@@ -176,9 +176,12 @@
         }
 
         function Search(page) {
-            var SyncDt = document.getElementById("txtSyncDt").value;
-            var SendDt = document.getElementById("txtSendDt").value;
-
+            var SyncDtFr = document.getElementById("txtSyncDtFrom").value;
+            var SyncDtTo = document.getElementById("txtSyncDtTo").value;
+            var SendDtFr = document.getElementById("txtSendDtFrom").value;
+            var SendDtTo = document.getElementById("txtSendDtTo").value;
+            var SyncDt = SyncDtFr && SyncDtTo
+            var SendDt = SendDtFr && SendDtTo
             if (!SendDt && !SyncDt) {
                 $.messagepanel.show("MNSPASN007E: Send Date or Sync Date cannot be empty for search operation.");
             } else {
