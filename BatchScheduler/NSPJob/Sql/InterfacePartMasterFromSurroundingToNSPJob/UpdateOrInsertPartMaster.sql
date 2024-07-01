@@ -128,6 +128,7 @@ DECLARE @CREATE_DT DATETIME
 							PALLETIZE_CD
 							,CREATED_BY 
 							,CREATED_DT
+							,SYNC_DATE
 							)
 						VALUES (
 							@PART_NO,
@@ -147,6 +148,7 @@ DECLARE @CREATE_DT DATETIME
 							@PALLETIZE_CD
 							,@CREATE_BY
 							,@CREATE_DT
+							,GETDATE()
 							);
 
 					END
