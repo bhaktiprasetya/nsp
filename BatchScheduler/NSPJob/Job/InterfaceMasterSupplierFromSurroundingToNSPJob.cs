@@ -116,13 +116,25 @@ namespace NSPJob.Job
                             }
 
                         }
-                        if(ErrorFlag != 2)
+                        if (ErrorFlag != 2)
                         {
                             try
                             {
                                 sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/UpdateOrInsertMasterSupplier.sql"));//4
                                 sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
                                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Insert to Supplier Master" }, "Insert to Supplier Master", UserId);
+
+                                var sqlFailed = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceMasterSupplierFromSurroundingToNSPJob/GetFailedData.sql"));//4
+                                var failedData = sqlConnection.Query(sqlFailed, null, sqlTransaction);
+
+                                foreach (var data in failedData)
+                                {
+                                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Data Supplier Code: " + data.SUPPLIER_CD + " Not Found in Table TB_M_SUB_SUPPLIER" }, "Insert Supplier Master", UserId);//1
+                                }
+
+                                if (failedData.Any())
+                                    ErrorFlag = 2;
+
                                 sqlTransaction.Commit();
                             }
                             catch
@@ -130,7 +142,7 @@ namespace NSPJob.Job
                                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Data Not Found in Table TB_M_SUB_SUPPLIER" }, "Insert Supplier Master", UserId);//1
                                 ErrorFlag = 2;
                             }
-                            
+
                         }
                     }
                     else
@@ -143,10 +155,6 @@ namespace NSPJob.Job
                         ErrorFlag = 2;
                         //throw new InvalidOperationException("No Data to be Executed");
                     }
-
-
-
-                    
                 }
                 catch (Exception e)
                 {
@@ -179,7 +187,7 @@ namespace NSPJob.Job
                 }
                 else
                 {
-                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
                     DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
                 }
             }
