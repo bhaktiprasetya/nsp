@@ -75,7 +75,7 @@ IF EXISTS(SELECT (1) FROM TB_M_SUPPLIER A
 													   )
 								  SELECT B.SUPPLIER_NAME,
 										 B.SUPPLIER_CD,
-										 RIGHT(B.GT_SUPPLIER_CD,1),
+										 B.GT_SUPPLIER_PLANT_CD,
 										 C.SUPPLIER_CD,
 										 C.SUPPLIER_PLANT_CD,
 										 LEFT(B.GT_SUPPLIER_CD,4),
@@ -131,7 +131,7 @@ IF EXISTS(SELECT (1) FROM TB_M_SUPPLIER A
 												   )
 							  SELECT B.SUPPLIER_NAME,
 									 B.SUPPLIER_CD,
-									 RIGHT(B.GT_SUPPLIER_CD,1),
+									 B.GT_SUPPLIER_PLANT_CD,
 									 C.SUPPLIER_CD,
 									 C.SUPPLIER_PLANT_CD,
 									 LEFT(B.GT_SUPPLIER_CD,4),
