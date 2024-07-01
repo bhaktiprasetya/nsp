@@ -64,7 +64,8 @@ namespace NSP.Models.Master.SubSupplierMaintenance
                 {
                     dynamic args = new
                     {
-                        obj.SUB_SUPPLIER_CD
+                        obj.SUB_SUPPLIER_CD,
+                        obj.SUPPLIER_CD
                     };
 
                     db.Execute("Master/SubSupplierMaintenance/Delete", args);
