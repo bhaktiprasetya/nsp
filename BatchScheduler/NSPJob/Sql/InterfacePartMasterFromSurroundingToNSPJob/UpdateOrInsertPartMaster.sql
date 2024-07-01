@@ -106,6 +106,49 @@ DECLARE @CREATE_DT DATETIME
 						AND TBM.SUPPLIER_PLANT_CD =@GT_SUPPLIER_PLANT_CD
 						AND TBM.DOCK_CD = @RECEIVING_AREA_CD
 					END
+					ELSE
+					BEGIN
+						INSERT INTO  TB_M_PART_MASTER(
+								PART_NO,
+								PART_NAME,
+								COO,
+								SUPPLIER_CD,
+								SUPPLIER_PLANT_CD,
+								SUB_SUPPLIER_CD,
+								SUB_SUPPLIER_PLANT_CD,
+								KANBAN_QTY,
+								DOCK_CD,
+								DG_FLAG,
+								VALID_FROM,
+								VALID_TO,
+								CAR_FAMILY_CD,
+								LOCATION_GROUP_CD,
+								PALLETIZE_CD
+								,CREATED_BY 
+								,CREATED_DT
+								,SYNC_DATE
+								)
+							VALUES (
+								@PART_NO,
+								@PART_NAME,
+								@COUNTRY_ORIGIN_CD,
+								@GT_SUPPLIER_CD,
+								@GT_SUPPLIER_PLANT_CD,
+								@SUB_SUPPLIER_CD,
+								@SUB_SUPPLIER_PLANT_CD,
+								@KANBAN_QTY,
+								@RECEIVING_AREA_CD,
+								@DG_FLAG,
+								@VALID_FROM,
+								@VALID_TO,
+								@CAR_FAMILY_CD,
+								@LOCATION_NO,
+								@PALLETIZE_CD
+								,@CREATE_BY
+								,@CREATE_DT
+								,GETDATE()
+								);
+					END
 					
 					IF(SELECT COUNT(DISTINCT TBM.PART_NO) FROM TB_M_PART_MASTER TBM
 					WHERE TBM.PART_NO = @PART_NO) =0
