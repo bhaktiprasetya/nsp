@@ -95,10 +95,10 @@ IF EXISTS(SELECT (1) FROM TB_M_SUPPLIER A
 									 AND A.GT_SUPPLIER_CD IS NULL
 									 AND A.GT_SUPPLIER_PLANT_CD IS NULL
 					  END
-					  ELSE
-					  BEGIN
-						RAISERROR ('asdadasda',16,1);
-					  END
+					 -- ELSE
+					 -- BEGIN
+						--RAISERROR ('asdadasda',16,1);
+					 -- END
 			END
 	  END
   ELSE 
@@ -145,10 +145,10 @@ IF EXISTS(SELECT (1) FROM TB_M_SUPPLIER A
 									  AND LEFT(B.GT_SUPPLIER_CD,4)	   = C.SUPPLIER_CD
 									  AND C.SUB_SUPPLIER_CD            = RIGHT(B.GT_SUPPLIER_CD,1)
 					END
-					ELSE
-					BEGIN
-						RAISERROR ('asdadasda',16,1);
-					END
+					--ELSE
+					--BEGIN
+					--	RAISERROR ('asdadasda',16,1);
+					--END
 		END
 
 			     INSERT INTO TB_M_SUPPLIER(SUPPLIER_NAME,
