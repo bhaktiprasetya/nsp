@@ -105,6 +105,9 @@
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\GetProcurementControl.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\GetFailedData.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\InsertProcurementControl.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
