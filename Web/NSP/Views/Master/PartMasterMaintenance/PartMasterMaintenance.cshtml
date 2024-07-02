@@ -314,8 +314,12 @@
         function doDownload() {
             var download_parameter = {};
             /*debugger;*/
-            var SyncDt = document.getElementById("txtSyncDt").value;
-            var SendDt = document.getElementById("txtSendDt").value;
+            var txtSyncDtFrom = document.getElementById("txtSyncDtFrom").value;
+            var txtSyncDtTo = document.getElementById("txtSyncDtTo").value;
+            var SendDtFrom = document.getElementById("txtSendDtFrom").value;
+            var SendDtTo = document.getElementById("txtSendDtTo").value;
+            var SendDt = SendDtTo && SendDtFrom
+            var SyncDt = txtSyncDtFrom && txtSyncDtTo
 
             if (!SendDt && !SyncDt) {
                 $.messagepanel.show("MNSPASN007E: Send Date or Sync Date cannot be empty for search operation.");
@@ -348,23 +352,23 @@
                     });
                     download_parameter['Param'] = params;
                     download_parameter['SearchType'] = $('input[type=radio][name=SearchType]:checked').val();
-                    $.disable_enable_button.disable();
+                   /* $.disable_enable_button.disable();*/
                     $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Master.PartMasterMaintenanceController._DownloadCheck, "", null)',
                         {
                             data: download_parameter,
                             httpMethod: "POST",
                             successCallback: function (status) {
-                                $.disable_enable_button.enable();
+                               /* $.disable_enable_button.enable();*/
 
                             },
                             failCallback: function (status) {
-                                $.disable_enable_button.enable();
+                                /*$.disable_enable_button.enable();*/
                                 $("#messageContainer").empty();
                                 $("#messageContainer").html(status);
                             }
                         });
 
-                    $.disable_enable_button.enable();
+                    /*$.disable_enable_button.enable();*/
                 }
             }
         }
@@ -373,8 +377,12 @@
 
             var download_parameter = {};
             /*debugger;*/
-            var SyncDt = document.getElementById("txtSyncDt").value;
-            var SendDt = document.getElementById("txtSendDt").value;
+            var txtSyncDtFrom = document.getElementById("txtSyncDtFrom").value;
+            var txtSyncDtTo = document.getElementById("txtSyncDtTo").value;
+            var SendDtFrom = document.getElementById("txtSendDtFrom").value;
+            var SendDtTo = document.getElementById("txtSendDtTo").value;
+            var SendDt = SendDtTo && SendDtFrom
+            var SyncDt = txtSyncDtFrom && txtSyncDtTo
 
             if (!SendDt && !SyncDt) {
                 $.messagepanel.show("MNSPASN007E: Send Date or Sync Date cannot be empty for search operation.");

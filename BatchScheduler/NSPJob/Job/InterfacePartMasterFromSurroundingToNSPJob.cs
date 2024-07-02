@@ -20,6 +20,8 @@ namespace NSPJob.Job
         private string ProcessName = "Interface Part Master from Surrounding to NSP";
         private string JobType = "";
         int ErrorFlag = 0;
+        int rowData = 0;
+        int failedData = 0;
         private string ErrorMessage = "";
         int _chunkRowLimit = 4000;
 
@@ -99,6 +101,7 @@ namespace NSPJob.Job
                     foreach (DataTable tbl in dts)
                     {
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Insert Procurement Control", UserId);
+                        rowData = tbl.Rows.Count;
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_PROCUREMENT_CONTROL", columnMap);
                     }
 
@@ -107,17 +110,25 @@ namespace NSPJob.Job
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/InsertProcurementControl.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
 
+                    string sqlFailed = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetFailedData.sql"));
+                    failedData = (int)sqlConnection.ExecuteScalar(sqlFailed, null, sqlTransaction);
+
+                    var totalInsert = rowData - failedData;
+
                     sqlTransaction.Commit();
 
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Insert Procurement Control", UserId);
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Update/Insert TB_M_PART_MASTER" }, "Update/Insert TB_M_PART_MASTER", UserId);
 
                     sqlTransaction = sqlConnection.BeginTransaction();
+
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/UpdateOrInsertPartMaster.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
 
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update/Insert TB_M_PART_MASTER in NSP" }, "Update/Insert Part Master", UserId);
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update Send Flag Master TB_T_H0124_PROCUREMENT_CONTROL" }, "Update Send Flag Master", UserId);
+
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Record: " + rowData + ",Success: " + totalInsert + ",Error: " + failedData }, ProcessName, UserId);
 
                     sqlTransaction.Commit();
                 }
@@ -145,8 +156,14 @@ namespace NSPJob.Job
 
                 if (ErrorFlag == 0)
                 {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
-                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                    if (failedData > 0) {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
+                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                    }
+                    else {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
+                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
+                    }
                 }
                 else
                 {

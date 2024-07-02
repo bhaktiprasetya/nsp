@@ -56,7 +56,6 @@ namespace NSP.Controllers.ASN
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 3, ColumnDbField = "SUB_SUPP_CD", ColumnHeader = "Sub Supp Cd" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 4, ColumnDbField = "SUPPLIER_NAME", ColumnHeader = "Supplier Name" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock Code" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "SUB_MANIFEST_NO", ColumnHeader = "Sub Manifet No" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 6, ColumnDbField = "ASN_NO", ColumnHeader = "ASN No" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 7, ColumnDbField = "ROUTE_RATE", ColumnHeader = "Route-Ritt" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "CASE_DELIVERED", ColumnHeader = "Case Delivered" });

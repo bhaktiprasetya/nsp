@@ -63,6 +63,9 @@
 	<None Update="Sql\InterfaceMasterSupplierFromSurroundingToNSPJob\GetMasterSupplierControl.sql">
 		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	</None>
+	<None Update="Sql\InterfaceMasterSupplierFromSurroundingToNSPJob\GetFailedData.sql">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
 	<None Update="Sql\InterfaceMasterSupplierFromSurroundingToNSPJob\UpdateOrInsertMasterSupplier.sql">
 		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	</None>
@@ -103,6 +106,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\GetProcurementControl.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\GetFailedData.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\InsertProcurementControl.sql">
