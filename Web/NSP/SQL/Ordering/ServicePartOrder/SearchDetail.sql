@@ -1,6 +1,8 @@
-﻿select * from (
-SELECT ROW_NUMBER() OVER(ORDER BY B.MANIFEST_NO, B.MANIFEST_ITEM asc) AS seq_no 
-    ,CONCAT(A.SUPPLIER_CD,'-', A.SUPPLIER_PLANT) as SUPPLIER_CD
+﻿SELECT * FROM(
+SELECT ROW_NUMBER() OVER(ORDER BY MANIFEST_NO, MANIFEST_ITEM asc) AS seq_no ,
+* from (
+	SELECT DISTINCT
+    CONCAT(A.SUPPLIER_CD,'-', A.SUPPLIER_PLANT) as SUPPLIER_CD
 	,CONCAT(A.SUB_SUPP_CD,'-',A.SUB_SUPP_PLANT) as SUB_SUPP_CD
 	,B.PO_NO
 	,B.MANIFEST_NO
@@ -64,11 +66,9 @@ WHERE A.PO_DT BETWEEN @ORDER_DT_FR
 		ISNULL(@PART_NO, '') = ''
 		OR B.PART_NO LIKE '%' + @PART_NO + '%'
 		)
-) A WHERE seq_no between @RowStart and @RowEnd 
-
+) A 
 Group by 
-     A.seq_no 
-    ,A.SUPPLIER_CD
+     A.SUPPLIER_CD
 	,A.SUB_SUPP_CD
 	,A.PO_NO
 	,A.MANIFEST_NO
@@ -87,4 +87,8 @@ Group by
 	,A.DELIVERY_DT
 	,A.RECEIVED_DT
 	,A.SearchType
+
+) B
+WHERE seq_no between @RowStart and @RowEnd 
 order by seq_no asc
+
