@@ -178,7 +178,7 @@ namespace NSPJob.Job
             fileLength = memoryStreamTxt.Length;
 
             reader.Close();
-            reader.Dispose();
+
             if (data == string.Empty)
             {
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .txt", UserId);
@@ -225,7 +225,7 @@ namespace NSPJob.Job
             writer.Flush();
 
             reader.Close();
-            reader.Dispose();
+
             if (data == string.Empty)
             {
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"error data not found" }, "Generate .CTF", UserId);
