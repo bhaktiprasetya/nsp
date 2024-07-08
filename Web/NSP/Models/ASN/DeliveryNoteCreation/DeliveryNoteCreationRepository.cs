@@ -37,7 +37,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             {
                 dynamic args = new
                 {
-
+                    param.COMPANY_CD,
                     RowStart = rowStart,
                     RowEnd = rowEnd
                 };
@@ -253,8 +253,9 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             {
                 Result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNCreation/ASNSubmitManifest", new
                 {
-                    USER_ID
-                });
+                    USER_ID,
+                    SUPPLIER_ID = objs.COMPANY_CD
+                }) ;
             }
             finally
             {

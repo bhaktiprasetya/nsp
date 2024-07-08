@@ -286,7 +286,14 @@
                                     @item.DELIVERY_QTY
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 100px">
-                                    @item.DELIVERY_DT.ToString("yyyy/MM/dd")
+                                    @if (@item.DELIVERY_DT == null || @item.DELIVERY_DT.Date == Convert.ToDateTime("01/01/0001 00:00:00").Date)
+                                    {
+                                      
+                                    }
+                                    else
+                                    {
+                                        @item.DELIVERY_DT.ToString("yyyy/MM/dd");
+                                    }
                                 </td>
                                 <td class="text-center " style="word-wrap: break-word; width: 100px">
                                     @item.SUB_ROUTE_CD
