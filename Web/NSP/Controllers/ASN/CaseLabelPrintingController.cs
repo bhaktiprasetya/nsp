@@ -124,6 +124,10 @@ namespace NSP.Controllers.ASN
                         }
                     }
 
+                    if (param.QTY == "0") {
+                        return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD107E"));
+                    }
+
                     List<SystemMaster> sysQty = SystemMasterRepository.Instance.SearchSystemTypeAndCode("CASE_LABEL", "MAX_PRINT").ToList();
                     if (sysQty.Count > 0)
                     {
