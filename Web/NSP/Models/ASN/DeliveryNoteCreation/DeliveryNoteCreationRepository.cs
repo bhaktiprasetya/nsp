@@ -4,6 +4,7 @@ using NSP.Models.Common;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 using System.Linq;
+using System.Web.Routing;
 
 
 
@@ -233,7 +234,12 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                     {
                         obj.MANIFEST_NO,
                         obj.MANIFEST_ITEM,
-                        obj.PO_NO
+                        obj.PO_NO,
+                        obj.PART_NO,
+                        obj.CASE_NO,
+                        obj.ROUTE,
+                        obj.RIT,
+                        //obj.DELIVERY_DT
                     };
 
                     db.Execute("ASN/DeliveryNoteASNCreation/ASNDeleteRow", args);
