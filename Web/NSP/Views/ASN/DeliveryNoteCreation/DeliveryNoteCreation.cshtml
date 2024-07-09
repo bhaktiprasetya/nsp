@@ -236,6 +236,7 @@
                     $.messagepanel.showContent(response);
                 },
                 error: function (data) {
+                    doSearch(1);
                     $.messagepanel.showContent(data.responseText);
                 }
             });
