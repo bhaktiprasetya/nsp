@@ -333,26 +333,36 @@ namespace NSP.Controllers.ASN
 
             //if (ModelState.IsValid)
             //{
-                User currentUser = Lookup.Get<User>();
-                string UserName = currentUser.Username;
-                string Company = currentUser.Company.Id;
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username;
+            string Company = currentUser.Company.Id;
 
 
-                if (!UserName.Contains("admin") && Company != "1000")
-                {
-                    obj.COMPANY_CD = Company;
-                }
+            if (!UserName.Contains("admin") && Company != "1000")
+            {
+                obj.COMPANY_CD = Company;
+            }
 
-                string result = DeliveryNoteCreationRepository.Instance.SaveAdd(obj, UserName);
-                //string result = "SUCCESS";
-                if (result == "SUCCESS")
-                {
-                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
-                }
-                else
-                {
-                    return ShowErrorMessages(result);
-                }
+            if (obj.DELIVERY_QTY == 0)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD103E"));
+            }
+
+            if (obj.DELIVERY_DT.Date < DateTime.Now.Date)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD104E"));
+            }
+
+            string result = DeliveryNoteCreationRepository.Instance.SaveAdd(obj, UserName);
+            //string result = "SUCCESS";
+            if (result == "SUCCESS")
+            {
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+            }
+            else
+            {
+                return ShowErrorMessages(result);
+            }
             //}
             //else
             //{
