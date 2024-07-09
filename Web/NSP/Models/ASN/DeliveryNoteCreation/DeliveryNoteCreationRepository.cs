@@ -288,6 +288,26 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 db.Close();
             }
         }
+
+        public bool IsCaseNoActive(DeliveryNoteCreation param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            bool Result;
+            try
+            {
+                Result = db.SingleOrDefault<bool>("ASN/DeliveryNoteASNCreation/IsCaseNoActive",
+                new
+                {
+                    param.CASE_NO,
+                });
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
     }
         
 }

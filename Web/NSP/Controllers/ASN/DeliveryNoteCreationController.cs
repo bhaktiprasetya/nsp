@@ -353,6 +353,12 @@ namespace NSP.Controllers.ASN
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD104E"));
             }
 
+            bool IsCaseNoActive = DeliveryNoteCreationRepository.Instance.IsCaseNoActive(obj);
+
+            if (IsCaseNoActive) { 
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD105E"));
+            }
+
             string result = DeliveryNoteCreationRepository.Instance.SaveAdd(obj, UserName);
             //string result = "SUCCESS";
             if (result == "SUCCESS")

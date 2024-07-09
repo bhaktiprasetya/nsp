@@ -354,6 +354,7 @@
     <Content Include="Content\Bootstrap4\plugins\flatpickr\flatpickr.min.js" />
     <Content Include="Scripts\flatpickr.min.css" />
     <Content Include="Scripts\flatpickr.min.js" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoActive.sql" />
     <Content Include="SQL\Common\Transaction\GetLock.sql" />
     <Content Include="Configurations\Menu-DEV.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.dropdown.js" />
