@@ -254,7 +254,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 Result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNCreation/ASNSubmitManifest", new
                 {
                     USER_ID,
-                    SUPPLIER_ID = objs.COMPANY_CD
+                    SUPPLIER_CD = objs.COMPANY_CD
                 }) ;
             }
             finally

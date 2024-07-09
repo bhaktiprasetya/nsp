@@ -276,11 +276,12 @@ namespace NSP.Controllers.ASN
                     string UserName = currentUser.Username;
                     string Company = currentUser.Company.Id;
 
+                    param.COMPANY_CD = Company;
 
-                    if (!UserName.Contains("admin") && Company != "1000")
-                    {
-                        param.COMPANY_CD = Company;
-                    }
+                    //if (!UserName.Contains("admin") && Company != "1000")
+                    //{
+                    //    param.COMPANY_CD = Company;
+                    //}
 
                     var messages = MessageRepository.Instance.GetMessage("MNSPSTD101E");
                     var message = messages.ToArray()[0];
