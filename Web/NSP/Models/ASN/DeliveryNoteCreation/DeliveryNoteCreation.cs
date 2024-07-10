@@ -10,6 +10,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
 {
     public class DeliveryNoteCreation : BaseModel
     {
+        public string SEQ_NO { get; set; }
         public string MANIFEST_NO { get; set; }
         public string MANIFEST_ITEM { get; set; }
         public string PO_NO { get; set; }

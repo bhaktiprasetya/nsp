@@ -239,6 +239,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                         obj.CASE_NO,
                         obj.ROUTE,
                         obj.RIT,
+                        obj.SEQ_NO,
+                        obj.COMPANY_CD
                         //obj.DELIVERY_DT
                     };
 
