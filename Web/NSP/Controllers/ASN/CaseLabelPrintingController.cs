@@ -207,7 +207,7 @@ namespace NSP.Controllers.ASN
                     int counter = img.Counter();
 
 
-                    //CaseLabelPrintingRepository.Instance.UpdateLastSeq(param, UserName);
+                    CaseLabelPrintingRepository.Instance.UpdateLastSeq(param, UserName);
 
                     ViewData["FileName"] = outputFile;
                     ViewData["ImageFiles"] = img.ImageFiles();

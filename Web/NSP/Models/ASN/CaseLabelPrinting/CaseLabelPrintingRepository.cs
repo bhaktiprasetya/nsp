@@ -96,7 +96,7 @@ namespace NSP.Models.ASN.CaseLabelPrinting
                     param.SUPPLIER_CD,
                     param.QTY,
                     USER_ID = UserId,
-                    param.PALLETE_CD
+                    DOCK_CD = param.PALLETE_CD
                 });
             }
             finally
