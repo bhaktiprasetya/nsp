@@ -259,17 +259,18 @@ namespace NSPJob.Job
                     if (!isResult.MESSAGE_TEXT.ToLower().Contains("success"))
                     {
                         errorFound++;
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Error found : " + isResult.MESSAGE_TEXT +", PROCESS_ID : "+isResult.PROCESS_ID}, "Read data result from IFAST", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error found : " + isResult.MESSAGE_TEXT +", PROCESS_ID : "+isResult.PROCESS_ID}, "Read data result from IFAST", UserId);
                         
                         string updateFlag = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "TransferPostingToIFAST/UpdateFailedFlag.sql"));
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfuly Update Flag on TB_R_STOCK AND TB_R_TRANSFER_POSTING from NSP" }, "Update Flag", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error Update Flag on TB_R_STOCK AND TB_R_TRANSFER_POSTING from NSP" }, "Update Flag", UserId);
                         var update = sqlConnection.Execute(updateFlag, null, sqlTransaction);
                     }
                     else
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Send File CSV to IFAST Success, PROCESS_ID : "+isResult.PROCESS_ID }, "Send File CSV to IFAST", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Send File CSV to IFAST Success, PROCESS_ID : "+isResult.PROCESS_ID }, "Send File CSV to IFAST", UserId);
 
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error Update Flag on TB_R_STOCK AND TB_R_TRANSFER_POSTING from NSP" }, "Update Flag", UserId);
+                        
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfuly Update Flag on TB_R_STOCK AND TB_R_TRANSFER_POSTING from NSP" }, "Update Flag", UserId);
                         string updateFlag = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "TransferPostingToIFAST/UpdateFlag.sql"));
                         var update = sqlConnection.Execute(updateFlag, null, sqlTransaction);
                     }
