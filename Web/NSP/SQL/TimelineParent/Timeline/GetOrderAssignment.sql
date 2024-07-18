@@ -26,6 +26,6 @@ left join (select distinct try_convert(bigint, value) id from string_split(@IDLI
    on (NULLIF(@IDLIST, '') is null or v.id = roa.oa_id )
 WHERE (x.SUP IS NULL OR x.SUP = roa.SUPPCD)
  AND (x.RTE IS NULL OR roa.RTEGRPCD like '%' + x.RTE + '%')
- and ((x.DFR IS NULL AND x.DTO IS NULL) OR  roa.UNLOADSTRDATE between x.DFR AND x.DTO)
+ and ((x.DFR IS NULL AND x.DTO IS NULL) OR  (roa.UNLOADSTRDATE >= P.DFR AND roa.UNLOADSTRDATE <  DATEADD(DAY,1,P.DTO) AND roa.UNLOADENDDATE >= P.DFR AND roa.UNLOADENDDATE < DATEADD(DAY,1,P.DTO)))
  AND (NULLIF(@IDLIST,'') IS NULL OR v.id IS NOT NULL)
 ) A 
