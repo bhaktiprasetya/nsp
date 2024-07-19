@@ -430,6 +430,7 @@
 			,ASN_LAST_SEQ
 			,CREATED_BY
 			,CREATED_DT
+			,INITIAL_PALLETIZE
 			)
 		VALUES (
 			LEFT(@SUPPLIER_CD, 4)
@@ -438,6 +439,7 @@
 			,NULL
 			,@USER_ID
 			,GETDATE()
+			,LEFT(@DOCK_CD,1)
 			);
 	END
 	ELSE

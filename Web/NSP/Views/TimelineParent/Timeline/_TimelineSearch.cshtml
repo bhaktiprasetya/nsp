@@ -1,6 +1,6 @@
 @using NSP.Models.Common;
 @using NSP.Controllers;
-
+@using Toyota.Common.Credential
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
 
     <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -43,7 +43,7 @@
         <div class="row" id="TimelineUploadTempl">
             <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 "style="margin-top: 5px;">Upload</label>
+                    <label class="col-3 col-sm-3 col-md-3 " style="margin-top: 5px;">Upload</label>
                     <div class="input-group  col-9 col-sm-9 col-md-9">
                         <input type="text" class="form-control _search" id="lblFileName" data-name="file" tabindex="8" maxlength="10" readonly />
                         <input type="file" class="form-control-file d-none" id="fileInput" tabindex="9" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain" onchange="fileInputOnChange()">
@@ -57,13 +57,25 @@
             </div>
 
             <div class="col-12 col-sm-6 col-md-4 col-lg-4">
-                <div class="form-group row">
-
-                    <button type="button" class="btn btn-primary btn-std" onclick="doBrowse()" tabindex="10">Browse</button>
-                    <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
-                    <button type="button" class="btn btn-primary btn-std" onclick="doUpload()" tabindex="11">Upload</button>
-                    <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
-                </div>
+                @{
+                    User user = Html.Toyota().Page.User;
+                    if (user != null && user.Company.Id == "1000") {
+                        <div class="form-group row">
+                            <button type="button" class="btn btn-primary btn-std" onclick="doBrowse()" tabindex="10">Browse</button>
+                            <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+                            <button type="button" class="btn btn-primary btn-std" onclick="doUpload()" tabindex="11">Upload</button>
+                            <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+                        </div>
+                    }
+                    else { 
+                        <div class="form-group row">
+                            <button type="button" class="btn btn-primary btn-std disabled" onclick="doBrowse()" tabindex="10">Browse</button>
+                            <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+                            <button type="button" class="btn btn-primary btn-std disabled" onclick="doUpload()" tabindex="11">Upload</button>
+                            <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+                        </div>
+                    }
+                }
 
             </div>
         </div>
@@ -91,9 +103,9 @@
             <div class="form-group row">
                 <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 5px;">Arrival Date From*</label>
                 <div class="input-group col-6 col-sm-6 col-md-6 d-flex" style=" margin-left: -15PX;">
-                <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_FROM" tabindex="1" />
-                <label class="control-label mx-2" style="margin-top: 5px;">To</label>
-                <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_TO" tabindex="1" />
+                    <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_FROM" tabindex="1" />
+                    <label class="control-label mx-2" style="margin-top: 5px;">To</label>
+                    <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_TO" tabindex="1" />
                 </div>
             </div>
             <input type="hidden" class="_search" name="IDLIST" data-name="IDLIST" id="hiddenIDlist" />
