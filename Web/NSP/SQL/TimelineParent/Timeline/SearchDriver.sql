@@ -9,9 +9,8 @@ declare
 ,@@SUP_CD varchar(max) 
 ,@@SUPP_PLAN varchar(max)
 
-
-set @@SUP_CD = LEFT(@@SUPP,4)
-set @@SUPP_PLAN = RIGHT(@@SUPP,1)
+set @@SUP_CD = CASE WHEN LEN(@@SUPP) > 4 THEN LEFT(@@SUPP,4) else @@SUPP END
+set @@SUPP_PLAN =CASE WHEN LEN(@@SUPP) > 4 THEN RIGHT(@@SUPP,1) else  null END
 
 SELECT
     @@seqfr= ((@@page - 1) * @@lim)
@@ -30,7 +29,12 @@ where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME BETWEEN P.dfr AND P.
         ISNULL(@@SUP_CD, '') = ''
 		OR (
 			P.SUP_CD = D.LOGPTCD
-			AND P.SUPP_PLAN = D.PLANTCD
+			)
+		) 
+		AND (
+        ISNULL(@@SUPP_PLAN, '') = ''
+		OR (
+			 P.SUPP_PLAN = D.PLANTCD
 			)
 		) 
 		AND (
@@ -62,13 +66,19 @@ JOIN (
     , @@DTO DTO
     ) P ON 1=1
 where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME BETWEEN P.dfr AND P.dto)
- AND (
+		AND (
         ISNULL(@@SUP_CD, '') = ''
 		OR (
 			P.SUP_CD = D.LOGPTCD
-			AND P.SUPP_PLAN = D.PLANTCD
 			)
 		) 
+		AND (
+        ISNULL(@@SUPP_PLAN, '') = ''
+		OR (
+			 P.SUPP_PLAN = D.PLANTCD
+			)
+		) 
+
 		AND (
 		ISNULL(@@RTE, '') = ''
 		OR D.RTEGRPCD LIKE '%' + @@RTE + '%'

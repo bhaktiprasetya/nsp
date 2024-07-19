@@ -76,7 +76,7 @@ namespace NSP.Models.TimelineParent.Timeline
                 {
                     page = param.CurrentPage,
                     param.RowsPerPage,
-                    SUP = param.SUPPLIER_CD ?? "",
+                    SUP = param.SUPPLIER_CD ?? param.COMPANY_CD,
                     RTE = param.ROUTE_CD ?? "",
                     DFR = param.DATE_FROM??"",
                     DTO = param.DATE_TO??""
