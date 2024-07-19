@@ -29,8 +29,8 @@ JOIN (
 WHERE 	(
 		ISNULL(@@SUP_CD, '') = ''
 		OR (
-			P.SUP_CD = roa.SUPPCD
-			AND P.SUPP_PLAN = roa.SUPPPLANTCD
+			roa.SUPPCD = @@SUP_CD 
+			--AND P.SUPP_PLAN = roa.SUPPPLANTCD
 			)
 		) 
 		AND (
@@ -73,8 +73,8 @@ JOIN (
 WHERE (
 		ISNULL(@@SUP_CD, '') = ''
 		OR (
-			P.SUP_CD = roa.SUPPCD
-			AND P.SUPP_PLAN = roa.SUPPPLANTCD
+			roa.SUPPCD = @@SUP_CD 
+			--AND P.SUPP_PLAN = roa.SUPPPLANTCD
 			)
 		)
 		AND (

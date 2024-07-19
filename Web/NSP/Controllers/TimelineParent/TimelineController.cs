@@ -49,6 +49,7 @@ namespace NSP.Controllers.TimelineParent
             {
                 param.COMPANY_CD = Company;
             }
+
             int dataType = 0;
             int.TryParse(param.DATA_TYPE, out dataType);
 
@@ -118,7 +119,7 @@ namespace NSP.Controllers.TimelineParent
                 {
                     page = param.CurrentPage,                    
                     param.RowsPerPage,                    
-                    SUP = string.IsNullOrEmpty(param.SUPPLIER_CD) ? "" : param.SUPPLIER_CD.Substring(0,4),
+                    SUP = string.IsNullOrEmpty(param.SUPPLIER_CD) ? param.COMPANY_CD : param.SUPPLIER_CD.Substring(0,4),
                     RTE = param.ROUTE_CD ?? "",
                     DFR = param.DATE_FROM ?? "",
                     DTO = param.DATE_TO ?? "",
