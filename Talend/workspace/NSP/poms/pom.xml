@@ -16,6 +16,8 @@
     <module>jobs/process/NSP/nsp_inv05_spextosurrounding_0.1</module>
     <module>jobs/process/NSP/nsp_gr04_ippcstonsp_0.1</module>
     <module>jobs/process/NSP/nsp_rc02_surroundingtospex_0.1</module>
+    <module>jobs/process/NSP/nsp_pm01_nsppartmastertoippcs_0.1</module>
+    <module>jobs/process/NSP/nsp_mf01_nspforcasttoippcs_0.1</module>
   </modules>
   <properties>
     <talend.project.name>NSP</talend.project.name>

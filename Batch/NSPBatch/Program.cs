@@ -25,7 +25,7 @@ namespace NSPBatch
                     Console.WriteLine(param.Split('$').Length);
                 }
 
-                //if (args.Length == 0) args = new String[] { "TM02", "nsp.admin", "5", @"D:\FUJITSU\Excel\ISSUE\OrderAssignment_20240527-112649.xlsx" };
+                if (args.Length == 0) args = new String[] { "PartMasterMaintenanceUpload", "nsp.admin", "5", @"D:\FUJITSU\Excel\ISSUE\PartMasterMaintenance_20240722102132.xlsx" };
 
                 string batchId = GetValue(args, 0);
                 string userId = GetValue(args, 1);
