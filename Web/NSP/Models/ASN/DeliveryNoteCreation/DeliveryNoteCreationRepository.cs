@@ -347,6 +347,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 new
                 {
                     param.CASE_NO,
+                    param.PART_NO
                 });
 
             }
