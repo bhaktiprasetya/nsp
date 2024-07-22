@@ -327,6 +327,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 new
                 {
                     param.CASE_NO,
+                    param.PART_NO
                 });
 
             }
@@ -346,8 +347,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 Result = db.SingleOrDefault<bool>("ASN/DeliveryNoteASNCreation/IsCaseNoActive",
                 new
                 {
-                    param.CASE_NO,
-                    param.PART_NO
+                    param.CASE_NO
                 });
 
             }
