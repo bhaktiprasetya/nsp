@@ -137,7 +137,9 @@ namespace NSP.Models.Master.PartMasterMaintenance
                 {
                     dynamic args = new
                     {
-                        obj.PART_NO
+                        obj.PART_NO,
+                        obj.SUPPLIER_CD,
+                        obj.DOCK_CD
                     };
 
                     db.Execute("Master/PartMasterMaintenance/Delete", args);
