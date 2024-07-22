@@ -193,7 +193,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             string MANIFEST_ITEM = obj.MANIFEST_ITEM;
             string PO_NO = obj.PO_NO;
             int DELIVERY_QTY = obj.DELIVERY_QTY;
-            string DELIVERY_DT = obj.DELIVERY_DT.ToString();
+            string DELIVERY_DT = obj.DELIVERY_DT.ToString("yyyy/MM/dd");
             string RIT = obj.RIT;
             string RIT_ADDITIONAL = obj.RIT_ADDITIONAL;
             string CASE_NO = obj.CASE_NO;
@@ -295,6 +295,26 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             {
                 db.Close();
             }
+        }
+
+        public bool IsCaseNoExists(DeliveryNoteCreation param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            bool Result;
+            try
+            {
+                Result = db.SingleOrDefault<bool>("ASN/DeliveryNoteASNCreation/IsCaseNoExists",
+                new
+                {
+                    param.CASE_NO,
+                });
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
         }
 
         public bool IsCaseNoActive(DeliveryNoteCreation param)
