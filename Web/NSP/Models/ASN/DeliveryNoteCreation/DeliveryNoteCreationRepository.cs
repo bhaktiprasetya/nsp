@@ -317,6 +317,26 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             return Result;
         }
 
+        public bool IsPalletizeExists(DeliveryNoteCreation param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            bool Result;
+            try
+            {
+                Result = db.SingleOrDefault<bool>("ASN/DeliveryNoteASNCreation/IsPalletizeExists",
+                new
+                {
+                    param.CASE_NO,
+                });
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
         public bool IsCaseNoActive(DeliveryNoteCreation param)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();

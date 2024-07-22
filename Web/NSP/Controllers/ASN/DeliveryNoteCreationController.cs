@@ -365,6 +365,12 @@ namespace NSP.Controllers.ASN
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD105E"));
             }
 
+            bool IsPalletizeExist = DeliveryNoteCreationRepository.Instance.IsPalletizeExists(obj);
+            if (!IsPalletizeExist)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD112E"));
+            }
+
             string result = DeliveryNoteCreationRepository.Instance.SaveAdd(obj, UserName);
             //string result = "SUCCESS";
             if (result == "SUCCESS")
