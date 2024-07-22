@@ -353,6 +353,11 @@ namespace NSP.Controllers.ASN
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD104E"));
             }
 
+            if (string.IsNullOrEmpty(obj.CASE_NO))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD113E"));
+            }
+
             bool IsCaseNoExist = DeliveryNoteCreationRepository.Instance.IsCaseNoExists(obj);
             if (!IsCaseNoExist)
             {
