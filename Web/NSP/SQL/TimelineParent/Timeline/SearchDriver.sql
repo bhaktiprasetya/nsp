@@ -41,6 +41,7 @@ where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME BETWEEN P.dfr AND P.
 		ISNULL(@@RTE, '') = ''
 		OR D.RTEGRPCD LIKE '%' + @@RTE + '%'
 		)
+		AND (@TL_TYPE IS NULL OR D.TL_TYPE  = @TL_TYPE)
 select
   ROW_NUMBER() over(order by (select 1)) seq_no
 , @@tot [RowsCount]
@@ -83,6 +84,7 @@ where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME BETWEEN P.dfr AND P.
 		ISNULL(@@RTE, '') = ''
 		OR D.RTEGRPCD LIKE '%' + @@RTE + '%'
 		)
+		AND (@TL_TYPE IS NULL OR D.TL_TYPE  = @TL_TYPE)
   ORDER BY D.rtedate
  OFFSET @@SEQFR ROWS
  FETCH NEXT @@lim ROWS ONLY

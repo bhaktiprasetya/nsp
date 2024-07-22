@@ -25,6 +25,7 @@ namespace NSP.Models.TimelineParent.Timeline
         public string DATE_TO { get; set; }
         public string DATE_FROM { get; set; }
         public string IDLIST { get; set; }     
+        public string TL_TYPE { get; set; }     
     }
     
 }

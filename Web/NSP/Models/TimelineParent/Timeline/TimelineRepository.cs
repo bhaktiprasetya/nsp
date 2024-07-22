@@ -56,7 +56,8 @@ namespace NSP.Models.TimelineParent.Timeline
                         SUP=param.SUPPLIER_CD?? param.COMPANY_CD, 
                         RTE=param.ROUTE_CD??"",
                         DFR=param.DATE_FROM??"", 
-                        DTO=param.DATE_TO??""} );
+                        DTO=param.DATE_TO??"",
+                        param.TL_TYPE} );
             }
             finally
             {
@@ -79,7 +80,8 @@ namespace NSP.Models.TimelineParent.Timeline
                     SUP = param.SUPPLIER_CD ?? param.COMPANY_CD,
                     RTE = param.ROUTE_CD ?? "",
                     DFR = param.DATE_FROM??"",
-                    DTO = param.DATE_TO??""
+                    DTO = param.DATE_TO??"",
+                    param.TL_TYPE
                 });
             }
             finally

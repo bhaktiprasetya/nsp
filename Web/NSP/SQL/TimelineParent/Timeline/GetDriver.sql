@@ -39,4 +39,5 @@ AND (
 			@@SUPP_PLAN = D.PLANTCD
 		)
 	) 
+AND (@TL_TYPE IS NULL OR D.TL_TYPE  = @TL_TYPE)
 ) A 

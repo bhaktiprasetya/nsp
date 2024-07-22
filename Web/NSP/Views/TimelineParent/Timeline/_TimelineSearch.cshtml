@@ -81,10 +81,10 @@
         </div>
 
         <div id="searchCriteria" class="row">
-            <div class="col-12 col-sm-12 col-md-3 col-lg-4">
+            <div class="col-12 col-sm-12 col-md-4 col-lg-3">
                 <div class="form-group row">
                     <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 5px;">Supplier Code</label>
-                    <div class="input-group  col-8 col-sm-8 col-md-4">
+                    <div class="input-group col-8 col-sm-8 col-md-6">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
                             <option />
                         </select>
@@ -92,22 +92,37 @@
                 </div>
             </div>
 
-            <div class="form-group row">
-                <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 5px;">Route</label>
-                <div class="input-group  col-8 col-sm-8 col-md-4">
-                    <input type="text" class="form-control _search" id="txtRoute" data-name="ROUTE_CD" tabindex="6" maxlength="4" />
+            <div class="col-12 col-sm-12 col-md-4 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 5px;">Route</label>
+                    <div class="input-group  col-8 col-sm-8 col-md-6">
+                        <input type="text" class="form-control _search" id="txtRoute" data-name="ROUTE_CD" tabindex="6" maxlength="4" />
+                    </div>
                 </div>
             </div>
 
-
-            <div class="form-group row">
-                <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 5px;">Arrival Date From*</label>
-                <div class="input-group col-6 col-sm-6 col-md-6 d-flex" style=" margin-left: -15PX;">
-                    <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_FROM" tabindex="1" />
-                    <label class="control-label mx-2" style="margin-top: 5px;">To</label>
-                    <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_TO" tabindex="1" />
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 5px;">Tl Type</label>
+                    <div class="input-group col-8 col-sm-8 col-md-7">
+                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbTlType" data-name="TL_TYPE" data-dropdown-id="TL_TYPE" tabindex="4">
+                            <option />
+                        </select>
+                    </div>
                 </div>
             </div>
+
+            <div class="col-12 col-sm-12 col-md-4 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 4px">Arrival Date From*</label>
+                    <div class="input-group col-8 col-sm-8 col-md-8 d-flex">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_FROM" tabindex="3" style="flex: 1;" />
+                        <label class="control-label mx-2" style="margin-top: 5px;">To</label>
+                        <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_TO" tabindex="3" style="flex: 1; "  />
+                    </div>
+                </div>
+            </div>
+
             <input type="hidden" class="_search" name="IDLIST" data-name="IDLIST" id="hiddenIDlist" />
         </div>
 

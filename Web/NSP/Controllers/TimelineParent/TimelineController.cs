@@ -123,7 +123,8 @@ namespace NSP.Controllers.TimelineParent
                     RTE = param.ROUTE_CD ?? "",
                     DFR = param.DATE_FROM ?? "",
                     DTO = param.DATE_TO ?? "",
-                    param.IDLIST
+                    param.IDLIST,
+                    param.TL_TYPE
                 }); 
         }
 
