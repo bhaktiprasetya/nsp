@@ -30,9 +30,13 @@ WHERE 	(
 		ISNULL(@@SUP_CD, '') = ''
 		OR (
 			roa.SUPPCD = @@SUP_CD 
-			--AND P.SUPP_PLAN = roa.SUPPPLANTCD
 			)
 		) 
+		AND (ISNULL(@@SUPP_PLAN, '') = ''
+		OR (
+			roa.SUPPPLANTCD = @@SUPP_PLAN
+			)
+			)
 		AND (
 		ISNULL(@@RTE, '') = ''
 		OR roa.RTEGRPCD LIKE '%' + @@RTE + '%'
@@ -78,6 +82,11 @@ WHERE (
 			--AND P.SUPP_PLAN = roa.SUPPPLANTCD
 			)
 		)
+		AND (ISNULL(@@SUPP_PLAN, '') = ''
+		OR (
+			roa.SUPPPLANTCD = @@SUPP_PLAN
+			)
+			)
 		AND (
 		ISNULL(@@RTE, '') = ''
 		OR roa.RTEGRPCD LIKE '%' + @@RTE + '%'
