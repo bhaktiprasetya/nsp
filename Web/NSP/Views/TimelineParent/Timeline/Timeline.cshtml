@@ -91,6 +91,7 @@
 
     function doSearch(page) {
         $.crud.doSearch("@Url.Content(TimelineController._Search)", page, '', OnComplete);
+        $("#btnDownload").attr("disabled", false);
     }
 
     function doDownload() {
@@ -263,6 +264,7 @@ $(() => {
     $.crud.doInit();
     document.getElementById('rbDataType0').click();
     $.dropdown.getSupplier($("#cmbSupplierCd"));
+    $("#btnDownload").attr("disabled", true);
 });
     </script>
 
