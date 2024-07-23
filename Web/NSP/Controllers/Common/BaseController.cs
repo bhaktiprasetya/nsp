@@ -99,7 +99,7 @@ namespace NSP.Controllers.Common
             }
             string messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText, "Batch Queue Registration");
-            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, controllerName, GetCurrentUsername(), processId.ToString(), parameter,GetCurrentCompany());
+            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, controllerName, GetCurrentUsername(), processId.ToString(), parameter, GetCurrentCompany() == "1000" ? null : GetCurrentCompany());
             messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
 
@@ -119,7 +119,7 @@ namespace NSP.Controllers.Common
             //LogMonitoringRepository.Instance.StartLog(FunctionId, ModuleId, GetCurrentUsername());
             string messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText, "Batch Queue Registration");
-            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, BatchName, GetCurrentUsername(), processId.ToString(), parameter,GetCurrentCompany());
+            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, BatchName, GetCurrentUsername(), processId.ToString(), parameter, GetCurrentCompany() == "1000" ? null : GetCurrentCompany());
             messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
 
@@ -140,7 +140,7 @@ namespace NSP.Controllers.Common
 
             string messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText, "Batch Queue Registration");
-            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, BatchName, GetCurrentUsername(), processId.ToString(), parameter, GetCurrentCompany());
+            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, BatchName, GetCurrentUsername(), processId.ToString(), parameter, GetCurrentCompany() == "1000"? null : GetCurrentCompany());
             messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
         }
