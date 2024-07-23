@@ -12,7 +12,7 @@
 		</delete>
 
 		<select id="SubManifestUpload.Upload" parameterClass="SubManifestUploadDTO">
-			SP_ASN04_SubManifest_Upload #ProcessId#, #UserId# , #ErrFlag#, #Result#
+			SP_ASN04_SubManifest_Upload #ProcessId#, #UserId#, #SupplierId#, #ErrFlag#, #Result#
 		</select>
 	</statements>
 </sqlMap>

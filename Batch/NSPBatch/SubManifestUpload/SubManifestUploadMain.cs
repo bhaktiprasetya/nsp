@@ -34,7 +34,10 @@ namespace NSPBatch.SubManifestUpload
                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { reportBatchName }, "Start log", userId);
 
                 string filePath = reportParameters[3];
+                string company = reportParameters[4];
 
+                if (company == "1000")
+                    company = null;
 
                 CSTDMapper.Instance().Delete("SubManifestUpload.DeleteTemp", null);
 
