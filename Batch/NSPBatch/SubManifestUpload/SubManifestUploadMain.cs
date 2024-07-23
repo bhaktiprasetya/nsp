@@ -51,6 +51,7 @@ namespace NSPBatch.SubManifestUpload
                 SubManifestUploadDTO dto = new SubManifestUploadDTO();
                 dto.ProcessId = Int32.Parse(processId);
                 dto.UserId = userId;
+                dto.SupplierId = company;
                 CSTDMapper.Instance().QueryForList<string>("SubManifestUpload.Upload", dto);
 
                 //Console.WriteLine(dto.Result);
