@@ -23,7 +23,7 @@ namespace NSP.Models.Common
             }
         }
         #endregion
-        public string RegisterQueue(string functbatch, string functscreen, string username, string processid, string parameter)
+        public string RegisterQueue(string functbatch, string functscreen, string username, string processid, string parameter, string company)
         {
             string msg = "";
             IDBContext db = DatabaseManager.Instance.GetContext("ODB");
@@ -33,7 +33,8 @@ namespace NSP.Models.Common
                 FunctScreen = functscreen,
                 Username = username,
                 ProcessId = processid,
-                Parameter = parameter
+                Parameter = parameter,
+                Company = company
             });
             db.Close();
             msg = "DONE-" + processid;

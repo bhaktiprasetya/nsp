@@ -19,5 +19,6 @@ SELECT
 	,	@Username
 	,	NULL
 	--,   @Parameter
-	,	@FunctBatch + '#:#' + @Username  + '#:#' + @ProcessId + '#:#' + @Parameter + '#:#'
+	,@FunctBatch + '#:#' + @Username  + '#:#' + @ProcessId + '#:#' + @Parameter + '#:#' + @Company + '#:#'
+
 
