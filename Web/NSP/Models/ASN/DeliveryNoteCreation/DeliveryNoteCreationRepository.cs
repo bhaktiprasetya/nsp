@@ -67,7 +67,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                     param.DOCK_CD_SRC,
                     param.COMPANY_CD,
                     RowStart = rowStart,
-                    RowEnd = rowEnd
+                    RowEnd = rowEnd,
+                    PALLETIZE_CD = param.PALLETE_CD
                 };
 
                 Result = db.Fetch<DeliveryNoteCreationSubmanifest>("ASN/DeliveryNoteASNCreation/SubmanifestSearch", args);
@@ -111,7 +112,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                     param.PO_DATE_SRC,
                     param.ORDER_TYPE_SRC,
                     param.DOCK_CD_SRC,
-                    param.COMPANY_CD
+                    param.COMPANY_CD,
+                    PALLETIZE_CD = param.PALLETE_CD
                 });
 
             }
