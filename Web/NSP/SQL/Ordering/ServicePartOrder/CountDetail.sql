@@ -39,7 +39,7 @@ WHERE A.PO_DT BETWEEN @ORDER_DT_FR
 		)
 	AND (
 		ISNULL(@DOCK_CD, '') = ''
-		OR A.DOCK_CD = @DOCK_CD
+		OR A.DOCK_CD LIKE '%' + @DOCK_CD + '%'
 		)
 	AND (
 		ISNULL(@PART_NO, '') = ''
