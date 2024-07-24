@@ -1,20 +1,35 @@
 ﻿IF OBJECT_ID('TempDb..#TEMP') IS NOT NULL    
     DROP TABLE #TEMP;    
         
-CREATE TABLE #TEMP( 
-    MANIFEST_NO VARCHAR(50),    
-    SUB_MANIFEST_NO VARCHAR(50)
-); 
+CREATE TABLE #TEMP( MANIFEST_NO VARCHAR(80),
+						SUB_MANIFEST_NO VARCHAR(80))
+-- Temporary table to store split results
+DECLARE @@TempTable TABLE (
+    ID INT IDENTITY(1,1),
+    RowData VARCHAR(MAX)
+);
 
-INSERT INTO #TEMP 
-SELECT 
-    REVERSE(PARSENAME(REPLACE(REVERSE(value), ';', '.'), 1)) AS MANIFEST_NO,
-    REVERSE(PARSENAME(REPLACE(REVERSE(value), ';', '.'), 2)) AS SUB_MANIFEST_NO
-FROM (
-    SELECT *
-    FROM STRING_SPLIT(@DATA, '|')
-    WHERE value != ''
-) a;
+-- Insert split rows into the temporary table
+INSERT INTO @@TempTable (RowData)
+SELECT value
+FROM STRING_SPLIT(@DATA, '|')
+WHERE value IS NOT NULL and value != '';
+
+-- Split each row by ';' and insert into the final table
+WITH SplitCTE AS (
+    SELECT
+        ID,
+        value AS DataValue,
+        ROW_NUMBER() OVER (PARTITION BY ID ORDER BY (SELECT NULL)) AS rn
+    FROM @@TempTable
+    CROSS APPLY STRING_SPLIT(RowData, ';')
+)
+INSERT INTO #TEMP (MANIFEST_NO, SUB_MANIFEST_NO)
+SELECT
+    MAX(CASE WHEN rn = 1 THEN DataValue END) AS MANIFEST_NO,
+    MAX(CASE WHEN rn = 2 THEN DataValue END) AS SUB_MANIFEST_NO
+FROM SplitCTE
+GROUP BY ID;
 
 -- Perbaikan pada JOIN untuk memastikan filter pada SUB_MANIFEST_NO juga diterapkan
 SELECT 
