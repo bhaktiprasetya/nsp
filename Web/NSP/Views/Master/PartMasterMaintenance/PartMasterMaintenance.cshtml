@@ -37,6 +37,7 @@
             $.crud.doInit();
 
             $("#btnDownload").attr("disabled", true);
+            $("#btnEdit").attr("disabled", true);
         })
 
         $(document).ready(function () {
@@ -186,6 +187,8 @@
                 $.messagepanel.show("MNSPASN007E: Send Date or Sync Date cannot be empty for search operation.");
             } else {
                 doSearch(page);
+                $("#btnDownload").attr("disabled", false);
+                $("#btnEdit").attr("disabled", false);
             }
         }
         function doSearch(page) {
@@ -308,6 +311,68 @@
 
             } else if ($('#form-mode').val() == 'EDIT') {
                  $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.PartMasterMaintenanceController._SaveEdit)");
+            }
+        }
+
+        function doEditButton(){
+            if ($(".grid-checkbox-body:checked").length > 0) {
+
+
+                $.messagebox.show(
+                    "Save Data",
+                    "MVISSTD002C: Are you sure you want to proceed?",
+                    "INF",
+                    "CONFIRM",
+                    "doEditButtonProcess()",
+                    ""
+                );
+            }
+        }
+        function doEditButtonProcess() {
+            var download_parameter = {};
+            if ($(".grid-checkbox-body:checked").length > 0) {
+                var downloadKeys = [];
+                var params = '';
+                $(".grid-checkbox-body").each(function (i, obj) {
+                    if (obj.id != null && obj.id.length > 0 && obj.checked) {
+                        var downloadKey = {};
+                        var data = $(obj).data();
+                        for (var key in data) {
+                            downloadKey[key] = data[key];
+
+                        }
+                        params += data['part_no'] + ';'
+                            + data['supplier_cd'] + ';'
+                            + data['supplier_plant_cd'] + ';'
+                            + data['dock_cd']
+                            + '|';
+                        downloadKeys.push(downloadKey);
+                    }
+                });
+                download_parameter['Param'] = params;
+                download_parameter['SearchType'] = $('input[type=radio][name=SearchType]:checked').val();
+
+                var headers = {};
+                headers['__RequestVerificationToken'] = doGetToken();
+                $.progressbox.show("Save Data", "Saving Data onprogress . . .");
+                $.ajax({
+                    type: "POST",
+                    url: '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Master.PartMasterMaintenanceController._Edit, "", null)',
+                    headers: headers,
+                    data: JSON.stringify(download_parameter),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (res) {
+                        $.progressbox.hide();
+                        openUploadScreen();
+                        //$.messagepanel.showContent(res);
+                    },
+
+                    error: function (data) {
+                        $.progressbox.hide();
+                        $.messagepanel.showContent(data.responseText);
+                    }
+                });
+                $.progressbox.hide();
             }
         }
 

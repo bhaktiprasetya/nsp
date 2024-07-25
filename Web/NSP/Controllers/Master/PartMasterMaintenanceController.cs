@@ -32,6 +32,10 @@ using NSP.Models.Ordering.ServicePartOrder;
 using System.Runtime.Remoting.Contexts;
 using NPOI.SS.Formula.Functions;
 using NSP.Models.ASN.DeliveryNoteCreation;
+using Microsoft.SqlServer.Server;
+using System.Text.RegularExpressions;
+using Toyota.Common.Database;
+using Toyota.Common.Web.Platform;
 
 namespace NSP.Controllers.Master
 {
@@ -57,6 +61,7 @@ namespace NSP.Controllers.Master
         public const String _Submit = _PartMasterMaintenance + "Submit";
         public const String _DownloadTemplateUpload = _PartMasterMaintenance + "DownloadUploadTemplate";
         public const String _DownloadCheckUpload = _PartMasterMaintenance + "DownloadUploadCheck";
+        public const String _Edit = _PartMasterMaintenance + "Edit";
 
 
         private DownloadConfig dcSetting = new DownloadConfig();
@@ -615,7 +620,29 @@ namespace NSP.Controllers.Master
                 return ShowErrorMessages();
             }
         }
+
+        public ActionResult Edit(string Param, string SearchType)
+        {
+            try
+            {
+                dynamic args;
+                GetDownloadCheckParam(Param, out args);
+
+                IEnumerable<object> enumerable = null;
+                IDBContext context = DatabaseManager.Instance.GetContext();
+                string text = context.LoadSqlScript("Master/PartMasterMaintenance/EditCheck");
+
+                var result = context.Execute(text, args);
+
+                //int result = PartMasterMaintenanceRepository.Instance.SaveEditUpload(obj, GetCurrentUsername());
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+            }
+            catch (Exception ex)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
+            }
+           
+
+        }
     }
-
-
 }
