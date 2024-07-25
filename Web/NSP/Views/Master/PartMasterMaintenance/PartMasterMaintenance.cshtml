@@ -316,8 +316,6 @@
 
         function doEditButton(){
             if ($(".grid-checkbox-body:checked").length > 0) {
-
-
                 $.messagebox.show(
                     "Save Data",
                     "MVISSTD002C: Are you sure you want to proceed?",
@@ -326,6 +324,8 @@
                     "doEditButtonProcess()",
                     ""
                 );
+            } else {
+                $.messagepanel.show("MNSPSTD008E: At least one record should be selected for edit operation.");
             }
         }
         function doEditButtonProcess() {
