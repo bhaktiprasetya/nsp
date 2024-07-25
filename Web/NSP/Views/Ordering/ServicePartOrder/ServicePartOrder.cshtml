@@ -34,7 +34,7 @@
         $(document).ready(function () {
             $.crud.doInitElement();
             $.crud.doInit();
-            $("#btnDownload").hide();
+            $("#btnDownload").attr("disabled", true);
             $.dropdown.getSupplier($("#cmbSupplierCd"));
 
             $('input[type=radio][name=SearchType]').click(function () {
@@ -66,7 +66,6 @@
                 $('#dynamic-table tbody').empty();
                 $('#dynamic-table tbody').html('<tr class="removed text-center"><td colspan="20"> MNSPSTD006E : No Data Found</td></tr>');
 
-                $("#btnDownload").hide();
                 //$("._search").val('');
                 $("._search").trigger("chosen:updated");
                 });
@@ -107,6 +106,7 @@
                 $.messagepanel.show("MNSPASN007E: Order To cannot be empty for search operation.");
             } else {
                 $.crud.doSearch("@Url.Content(NSP.Controllers.Ordering.ServicePartOrderController._Search)", page, '', completeCallback)
+                $("#btnDownload").attr("disabled", false);
             }
         }
 
@@ -121,6 +121,11 @@
                         $("._detail").show();
                     }
         }
+
+        $('input[type=radio][name=SearchType]').click(function () {
+            $("#btnDownload").attr("disabled", true);
+        });
+
         function doClear() {
             location.reload();
 

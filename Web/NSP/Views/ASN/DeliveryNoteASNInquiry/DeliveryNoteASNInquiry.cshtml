@@ -34,7 +34,6 @@
         $(document).ready(function () {
             $.crud.doInitElement();
             $.crud.doInit();
-            $("#btnDownload").hide();
             $.dropdown.getSupplier($("#cmbSupplierCd"));
 
             $('input[type=radio][name=SearchType]').click(function () {
@@ -55,6 +54,8 @@
                         $("#cmbAsnFlag").val('');
                         $("#cmbStatus").val('');
                         $("#txtRefNo").val('');
+
+                        $("#btnDownload").attr("disabled", true);
                     }
                     else if (this.value == 'D') {
                         $("._header").hide();
@@ -70,12 +71,14 @@
                         $("#txtCreatedDt2").val('');
                         $("#txtRouteRate").val('');
                         $("#txtSubManifestNo").val('');
+
+                        $("#btnDownload").attr("disabled", true);
                     }
 
                 $('#dynamic-table tbody').empty();
                 $('#dynamic-table tbody').html('<tr class="removed text-center"><td colspan="22"> MNSPSTD006E : No Data Found</td></tr>');
 
-                $("#btnDownload").hide();
+                $("#btnDownload").attr("disabled", true);
                 /*$("._search").val('');*/
                 $("._search").trigger("chosen:updated");
                 });
@@ -128,6 +131,7 @@ function doSearch(page) {
     $.crud.doSearch("@Url.Content(NSP.Controllers.ASN.DeliveryNoteASNInquiryController._Search)", page, '', completeCallback)
         .done(function (response) {
             console.log('Search Response:', response);
+            $("#btnDownload").attr("disabled", false);
         })
         .fail(function (error) {
             console.error('Search Error:', error);
