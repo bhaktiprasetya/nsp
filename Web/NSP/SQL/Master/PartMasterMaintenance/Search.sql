@@ -36,11 +36,11 @@
                               AND A.SUPPLIER_PLANT_CD = B.SUPPLIER_PLANT_CD
                               AND ISNULL(A.SUB_SUPPLIER_CD, '') = ISNULL(B.SUB_SUPPLIER_CD, '')
                               AND ISNULL(A.SUB_SUPPLIER_PLANT_CD, '') = ISNULL(B.SUB_SUPPLIER_PLANT_CD, '')
-    WHERE 
+    WHERE 1=1 
+	--and a.PART_NO = '13041BZ010' 
         -- Filter for SYNC_DATE
-        (ISNULL(@START_SYNC_DT, '') = '' OR A.SYNC_DATE BETWEEN @START_SYNC_DT AND @END_SYNC_DT)
-        AND (ISNULL(@CHANGED_DT_FR, '') = '' OR A.CHANGED_DT >= @CHANGED_DT_FR)
-        AND (ISNULL(@CHANGED_DT_TO, '') = '' OR A.CHANGED_DT < DATEADD(DAY, 1, @CHANGED_DT_TO))
+        AND (ISNULL(@START_SYNC_DT, '') = '' OR A.SYNC_DATE >= @START_SYNC_DT  AND  A.SYNC_DATE< DATEADD(DAY,1, @END_SYNC_DT))
+	AND (ISNULL(@CHANGED_DT_FR, '') = '' OR A.CHANGED_DT >= @CHANGED_DT_FR AND A.CHANGED_DT < DATEADD(DAY, 1, @CHANGED_DT_TO))
         AND
         -- Filter for SEND DATE conditions
         (
@@ -63,10 +63,10 @@
                 AND ISNULL(@START_SEND_TO_SPEX_DT, '') = '' AND ISNULL(@END_SEND_TO_SPEX_DT, '') = ''
             )
         )
-        AND A.PART_NAME LIKE  '%'+@PART_NAME+'%'
-        AND A.PART_NO LIKE '%'+@PART_NO+'%'
-        AND A.LOCATION_GROUP_CD LIKE '%'+@LOCATION_GRP_CD+'%'
-        AND (A.CHANGED_BY LIKE '%'+@CHANGED_BY+'%' OR A.CHANGED_BY = @CHANGED_BY)
+        AND (ISNULL(@PART_NAME,'') = '' OR A.PART_NAME LIKE  '%'+@PART_NAME+'%')
+        AND (ISNULL(@PART_NO,'') = '' OR A.PART_NO LIKE '%'+@PART_NO+'%')
+        AND (ISNULL(@LOCATION_GRP_CD,'') = ''OR A.LOCATION_GROUP_CD LIKE '%'+@LOCATION_GRP_CD+'%')
+        AND (ISNULL(@CHANGED_BY,'') = '' OR A.CHANGED_BY LIKE '%'+@CHANGED_BY+'%')
         AND (ISNULL(@GT_SUPPLIER_CD, '') = '' OR B.GT_SUPPLIER_CD = @GT_SUPPLIER_CD)
         AND (ISNULL(@GT_SUPPLIER_PLANT_CD, '') = '' OR B.GT_SUPPLIER_PLANT_CD = @GT_SUPPLIER_PLANT_CD)
         AND (ISNULL(@SUPPLIER_CD, '') = '' OR A.SUPPLIER_CD = @SUPPLIER_CD)
@@ -92,13 +92,13 @@
             AND (ISNULL(@SUPPLIER_CD, '') = '' OR A.SUPPLIER_CD = @SUPPLIER_CD)
             AND (ISNULL(@SUPPLIER_PLANT_CD, '') = '' OR A.SUPPLIER_PLANT_CD = @SUPPLIER_PLANT_CD)
             AND (ISNULL(@PALLETIZE_CD, '') = '' OR A.PALLETIZE_CD = @PALLETIZE_CD)
-            AND A.LOCATION_GROUP_CD LIKE @LOCATION_GRP_CD
-            AND A.PART_NO LIKE @PART_NO
-            AND (A.CHANGED_BY LIKE @CHANGED_BY OR A.CHANGED_BY = @CHANGED_BY)
+             AND (ISNULL(@LOCATION_GRP_CD,'') = ''OR A.LOCATION_GROUP_CD LIKE '%'+@LOCATION_GRP_CD+'%')
+			 AND (ISNULL(@PART_NO,'') = '' OR A.PART_NO LIKE '%'+@PART_NO+'%')
+			 AND (ISNULL(@CHANGED_BY,'') = '' OR A.CHANGED_BY LIKE '%'+@CHANGED_BY+'%')
+			  AND (ISNULL(@PART_NAME,'') = '' OR A.PART_NAME LIKE  '%'+@PART_NAME+'%')
             AND (ISNULL(@MAINTAIN_STS, '') = '' OR A.MAINTAIN_STS = @MAINTAIN_STS OR 
             (@MAINTAIN_STS = 'N' AND (A.MAINTAIN_STS = '0' OR A.MAINTAIN_STS = 'N' OR A.MAINTAIN_STS IS NULL OR A.MAINTAIN_STS = ''))
             OR (@MAINTAIN_STS = 'Y' AND A.MAINTAIN_STS = 'Y'))
-            AND A.PART_NAME LIKE @PART_NAME
             AND (ISNULL(@CHANGED_DT_FR, '') = '' OR A.CHANGED_DT >= @CHANGED_DT_FR)
             AND (ISNULL(@CHANGED_DT_TO, '') = '' OR A.CHANGED_DT < DATEADD(DAY, 1, @CHANGED_DT_TO))
             AND (ISNULL(@VALID_DT_FROM, '') = '' OR A.VALID_FROM >= @VALID_DT_FROM)
@@ -106,7 +106,7 @@
             AND (ISNULL(@VALID_DT_TO, '') = '' OR A.VALID_TO >= @VALID_DT_TO)
             AND (ISNULL(@VALID_DT_TO, '') = '' OR A.VALID_TO < DATEADD(DAY, 1, @VALID_DT_TO))
             AND
-            -- Filter for SEND DATE conditions
+             --Filter for SEND DATE conditions
             (
                 (
                     (ISNULL(@START_SEND_TO_IFAST_DT, '') != '' AND ISNULL(@END_SEND_TO_IFAST_DT, '') != '')
