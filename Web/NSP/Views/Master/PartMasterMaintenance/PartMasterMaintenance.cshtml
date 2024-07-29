@@ -480,7 +480,12 @@
                                 downloadKey[key] = data[key];
 
                             }
-                            params += data['part_no'] + ';' + data['part_name'] + '|';
+                            params += data['part_no'] + ';'
+                                + data['supplier_cd'] + ';'
+                                + data['supplier_plant_cd'] + ';'
+                                + data['dock_cd'] + ';'
+                                + data['gt_supplier_cd']
+                                + '|';
                             downloadKeys.push(downloadKey);
                         }
                     });

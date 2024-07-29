@@ -379,6 +379,11 @@ namespace NSP.Models.Master.PartMasterMaintenance
             //    GT_SUPPLIER_PLANT_CD = obj.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
             //}
 
+            if (obj.SUB_SUPPLIER_CD == "-") { 
+                obj.SUB_SUPPLIER_CD = null;
+                SUB_SUPPLIER_CD = null;
+            }
+
             if (obj.SUPPLIER_CD != null && obj.SUPPLIER_CD != "")
             {
                 SUPPLIER_CD = obj.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
@@ -390,6 +395,7 @@ namespace NSP.Models.Master.PartMasterMaintenance
                 SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
                 SUB_SUPPLIER_PLANT_CD = obj.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
             }
+
             try
             {
                 dynamic args = new
