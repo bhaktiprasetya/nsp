@@ -1,4 +1,5 @@
-﻿using NSP.Models.ASN.DeliveryNoteASNInquiry;
+﻿using NPOI.SS.Formula.Functions;
+using NSP.Models.ASN.DeliveryNoteASNInquiry;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -61,61 +62,7 @@ namespace NSP.Models.Master.PartMasterMaintenance
             IList<PartMasterMaintenance> Result;
             try
             {
-                string GT_SUPPLIER_CD = "";
-                string GT_SUPPLIER_PLANT_CD = "";
-                string SUPPLIER_CD = "";
-                string SUPPLIER_PLANT_CD = "";
-                string SUB_SUPPLIER_CD = "";
-                string SUB_SUPPLIER_PLANT_CD = "";
-
-                if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
-                {
-                    GT_SUPPLIER_CD = param.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    GT_SUPPLIER_PLANT_CD = param.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-                if (param.SUPPLIER_CD != null && param.SUPPLIER_CD != "")
-                {
-                    SUPPLIER_CD = param.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    SUPPLIER_PLANT_CD = param.SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-                if (param.SUB_SUPPLIER_CD != null && param.SUB_SUPPLIER_CD != "")
-                {
-                    SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-
-                dynamic args = new
-                {
-                    RowStart = rowStart,
-                    RowEnd = rowEnd,
-                    CHANGED_DT_FR = param.CHANGED_DT_FR,
-                    CHANGED_DT_TO = param.CHANGED_DT_TO,
-                    VALID_DT_FROM = param.VALID_FROM_FR,
-                    VALID_DT_TO = param.VALID_FROM_TO,
-                    PALLETIZE_CD = param.PALLETIZE_CD,
-                    MAINTAIN_STS = param.MAINTAIN_STS,
-                    LOCATION_GRP_CD = param.LOCATION_GROUP_CD,
-                    PART_NAME = param.PART_NAME,
-                    PART_NO = param.PART_NO,
-                    SUPPLIER_CD = SUPPLIER_CD,
-                    SUPPLIER_PLANT_CD = SUPPLIER_PLANT_CD,
-                    SUB_SUPPLIER_CD = SUB_SUPPLIER_CD,
-                    SUB_SUPPLIER_PLANT_CD = SUB_SUPPLIER_PLANT_CD,
-                    GT_SUPPLIER_CD = GT_SUPPLIER_CD,
-                    GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
-                    CHANGED_BY = param.CHANGE_BY,
-                    param.START_SEND_TO_IPPCS_DT,
-                    param.END_SEND_TO_IPPCS_DT,
-                    param.START_SEND_TO_IFAST_DT,
-                    param.END_SEND_TO_IFAST_DT,
-                    param.START_SEND_TO_SPEX_DT,
-                    param.END_SEND_TO_SPEX_DT,
-                    param.START_SYNC_DT, // New start date parameter
-                    param.END_SYNC_DT // New end date parameter
-                };
+                dynamic args = SearchParam(param, rowStart, rowEnd);
 
                 Result = db.Fetch<PartMasterMaintenance>("Master/PartMasterMaintenance/Search", args);
             }
@@ -126,6 +73,65 @@ namespace NSP.Models.Master.PartMasterMaintenance
             return Result;
         }
 
+        private static dynamic SearchParam(PartMasterMaintenanceSearch param, long rowStart, long rowEnd)
+        {
+            string GT_SUPPLIER_CD = "";
+            string GT_SUPPLIER_PLANT_CD = "";
+            string SUPPLIER_CD = "";
+            string SUPPLIER_PLANT_CD = "";
+            string SUB_SUPPLIER_CD = "";
+            string SUB_SUPPLIER_PLANT_CD = "";
+
+            if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
+            {
+                GT_SUPPLIER_CD = param.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                GT_SUPPLIER_PLANT_CD = param.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
+            }
+
+            if (param.SUPPLIER_CD != null && param.SUPPLIER_CD != "")
+            {
+                SUPPLIER_CD = param.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUPPLIER_PLANT_CD = param.SUPPLIER_CD.Substring(5).Replace("-", "");
+            }
+
+            if (param.SUB_SUPPLIER_CD != null && param.SUB_SUPPLIER_CD != "")
+            {
+                SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
+            }
+
+
+            dynamic args = new
+            {
+                RowStart = rowStart,
+                RowEnd = rowEnd,
+                CHANGED_DT_FR = param.CHANGED_DT_FR,
+                CHANGED_DT_TO = param.CHANGED_DT_TO,
+                VALID_DT_FROM = param.VALID_FROM_FR,
+                VALID_DT_TO = param.VALID_FROM_TO,
+                PALLETIZE_CD = param.PALLETIZE_CD,
+                MAINTAIN_STS = param.MAINTAIN_STS,
+                LOCATION_GRP_CD = param.LOCATION_GROUP_CD,
+                PART_NAME = param.PART_NAME,
+                PART_NO = param.PART_NO,
+                SUPPLIER_CD = SUPPLIER_CD,
+                SUPPLIER_PLANT_CD = SUPPLIER_PLANT_CD,
+                SUB_SUPPLIER_CD = SUB_SUPPLIER_CD,
+                SUB_SUPPLIER_PLANT_CD = SUB_SUPPLIER_PLANT_CD,
+                GT_SUPPLIER_CD = GT_SUPPLIER_CD,
+                GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
+                CHANGED_BY = param.CHANGE_BY,
+                param.START_SEND_TO_IPPCS_DT,
+                param.END_SEND_TO_IPPCS_DT,
+                param.START_SEND_TO_IFAST_DT,
+                param.END_SEND_TO_IFAST_DT,
+                param.START_SEND_TO_SPEX_DT,
+                param.END_SEND_TO_SPEX_DT,
+                param.START_SYNC_DT, // New start date parameter
+                param.END_SYNC_DT // New end date parameter
+            };
+            return args;
+        }
 
         public void Delete(PartMasterMaintenance[] objs)
         {
@@ -182,59 +188,10 @@ namespace NSP.Models.Master.PartMasterMaintenance
             int result;
             try
             {
-                string GT_SUPPLIER_CD = "";
-                string GT_SUPPLIER_PLANT_CD = "";
-                string SUPPLIER_CD = "";
-                string SUPPLIER_PLANT_CD = "";
-                string SUB_SUPPLIER_CD = "";
-                string SUB_SUPPLIER_PLANT_CD = "";
-
-                if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
-                {
-                    GT_SUPPLIER_CD = param.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    GT_SUPPLIER_PLANT_CD = param.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-
-                if (param.SUPPLIER_CD != null && param.SUPPLIER_CD != "")
-                {
-                    SUPPLIER_CD = param.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                    SUPPLIER_PLANT_CD = param.SUPPLIER_CD.Substring(5).Replace("-", "");
-                }
-                if (param.SUB_SUPPLIER_CD != null && param.SUB_SUPPLIER_CD != "")
-                {
-                        SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                        SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", ""); 
-                }
+                dynamic args = SearchParam(param, 0, 0);
 
 
-                result = db.SingleOrDefault<int>("Master/PartMasterMaintenance/CountSearch",
-                   new
-                   {
-                       CHANGED_DT_FR = param.CHANGED_DT_FR,
-                       CHANGED_DT_TO = param.CHANGED_DT_TO,
-                       VALID_DT_FROM = param.VALID_FROM_FR,
-                       VALID_DT_TO = param.VALID_FROM_TO,
-                       PALLETIZE_CD = param.PALLETIZE_CD,
-                       MAINTAIN_STS = param.MAINTAIN_STS,
-                       LOCATION_GRP_CD = param.LOCATION_GROUP_CD,
-                       PART_NAME = param.PART_NAME,
-                       PART_NO = param.PART_NO,
-                       SUPPLIER_CD = SUPPLIER_CD,
-                       SUPPLIER_PLANT_CD = SUPPLIER_PLANT_CD,
-                       SUB_SUPPLIER_CD = SUB_SUPPLIER_CD,
-                       SUB_SUPPLIER_PLANT_CD = SUB_SUPPLIER_PLANT_CD,
-                       GT_SUPPLIER_CD = GT_SUPPLIER_CD,
-                       GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
-                       CHANGED_BY = param.CHANGE_BY,
-                       param.START_SEND_TO_IPPCS_DT,
-                       param.END_SEND_TO_IPPCS_DT,
-                       param.START_SEND_TO_IFAST_DT,
-                       param.END_SEND_TO_IFAST_DT,
-                       param.START_SEND_TO_SPEX_DT,
-                       param.END_SEND_TO_SPEX_DT,
-                       param.START_SYNC_DT, // New start date parameter
-                       param.END_SYNC_DT // New end date parameter
-            });
+                result = db.SingleOrDefault<int>("Master/PartMasterMaintenance/CountSearch", args);
             }
             finally
             {

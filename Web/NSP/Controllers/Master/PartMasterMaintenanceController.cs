@@ -333,8 +333,8 @@ namespace NSP.Controllers.Master
             string GT_SUPPLIER_PLANT_CD = "";
             string SUPPLIER_CD = "";
             string SUPPLIER_PLANT_CD = "";
-            string SUB_SUPPLIER_CD = ""; // Default to null
-            string SUB_SUPPLIER_PLANT_CD = ""; // Default to null
+            string SUB_SUPPLIER_CD = "";
+            string SUB_SUPPLIER_PLANT_CD = "";
 
             if (param.GT_SUPPLIER_CD != null && param.GT_SUPPLIER_CD != "")
             {
@@ -353,12 +353,8 @@ namespace NSP.Controllers.Master
                 SUB_SUPPLIER_CD = param.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
                 SUB_SUPPLIER_PLANT_CD = param.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
             }
-            param.START_SEND_TO_IFAST_DT = param.START_SEND_DATE;
-            param.END_SEND_TO_IFAST_DT = param.END_SEND_DATE;
-            param.START_SEND_TO_IPPCS_DT = param.START_SEND_DATE;
-            param.END_SEND_TO_IPPCS_DT = param.END_SEND_DATE;
-            param.START_SEND_TO_SPEX_DT = param.START_SEND_DATE;
-            param.END_SEND_TO_SPEX_DT = param.END_SEND_DATE;
+
+
             dynamic args = new
             {
                 CHANGED_DT_FR = param.CHANGED_DT_FR,
@@ -367,16 +363,16 @@ namespace NSP.Controllers.Master
                 VALID_DT_TO = param.VALID_FROM_TO,
                 PALLETIZE_CD = param.PALLETIZE_CD,
                 MAINTAIN_STS = param.MAINTAIN_STS,
-                LOCATION_GRP_CD = "%" + param.LOCATION_GROUP_CD + "%",
-                PART_NAME = "%" + param.PART_NAME + "%",
-                PART_NO = "%" + param.PART_NO + "%",
+                LOCATION_GRP_CD = param.LOCATION_GROUP_CD,
+                PART_NAME = param.PART_NAME,
+                PART_NO = param.PART_NO,
                 SUPPLIER_CD = SUPPLIER_CD,
                 SUPPLIER_PLANT_CD = SUPPLIER_PLANT_CD,
                 SUB_SUPPLIER_CD = SUB_SUPPLIER_CD,
                 SUB_SUPPLIER_PLANT_CD = SUB_SUPPLIER_PLANT_CD,
                 GT_SUPPLIER_CD = GT_SUPPLIER_CD,
                 GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
-                CHANGED_BY = "%" + param.CHANGE_BY + "%",
+                CHANGED_BY = param.CHANGE_BY,
                 param.START_SEND_TO_IPPCS_DT,
                 param.END_SEND_TO_IPPCS_DT,
                 param.START_SEND_TO_IFAST_DT,
