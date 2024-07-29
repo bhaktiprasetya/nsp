@@ -8,7 +8,10 @@ WHEN MATCHED THEN
     UPDATE SET target.PCK_TYPE = source.PCK_TYPE,
 		     target.KANBAN_NO = source.KANBAN_NO,
 		     target.RE_EXPORT_CD= source.RE_EXPORT_CD,
-             target.MAINTAIN_STS= 'Y'
+             target.MAINTAIN_STS= CASE WHEN  
+			 (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			 OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			 OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE 'N' END
 WHEN NOT MATCHED THEN
     INSERT  ([PART_NO]
            ,[PART_NAME]
@@ -72,15 +75,4 @@ WHEN NOT MATCHED THEN
            ,source.[CAR_FAMILY_CD]);
 
   DELETE FROM TB_T_PART_MASTER
-
---UPDATE TB_M_PART_MASTER
---   SET PCK_TYPE		   = B.PCK_TYPE,
---		     KANBAN_NO			   = B.KANBAN_NO,
---		     RE_EXPORT_CD			   = B.RE_EXPORT_CD
--- FROM TB_M_PART_MASTER A 
---   JOIN TB_T_PART_MASTER B 
---   ON B.PART_NO = A.PART_NO 
---  AND B.DOCK_CD  = A.DOCK_CD
---  AND B.SUPPLIER_CD = A.SUPPLIER_CD
---  AND B.SUPPLIER_PLANT_CD = A.SUPPLIER_PLANT_CD
 
