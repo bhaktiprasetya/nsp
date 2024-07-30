@@ -236,6 +236,7 @@
     }
 
     function doCheck(data) {
+        $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
         checkedChange();
     }
 
