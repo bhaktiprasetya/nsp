@@ -108,7 +108,14 @@ namespace NSPJob.Job
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Insert Procurement Control", UserId);
 
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/InsertProcurementControl.sql"));
-                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+
+                    var param = new
+                    {
+                        processId,
+                        UserId
+                    };
+
+                    sqlConnection.Execute(sqlStr, param, transaction: sqlTransaction);
 
                     string sqlFailed = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetFailedData.sql"));
                     failedData = (int)sqlConnection.ExecuteScalar(sqlFailed, null, sqlTransaction);
