@@ -129,11 +129,11 @@ namespace NSPJob.Job
                     sqlTransaction.Commit();
 
                     //02-aug-2024 - print log to dashboard for checking GT supplier
-                    List<Message> dtm = GetDataLog(processId);
-                    foreach (Message m in dtm)
-                    {
-                        Log.Info(context, $"{m.MSG_ID}: {m.MSG_TEXT}");
-                    }
+                    //List<Message> dtm = GetDataLog(processId);
+                    //foreach (Message m in dtm)
+                    //{
+                    //    Log.Info(context, $"{m.MSG_ID}: {m.MSG_TEXT}");
+                    //}
 
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Insert Procurement Control", UserId);
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Update/Insert TB_M_PART_MASTER" }, "Update/Insert TB_M_PART_MASTER", UserId);
