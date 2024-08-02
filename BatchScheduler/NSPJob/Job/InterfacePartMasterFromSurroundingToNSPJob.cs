@@ -6,6 +6,10 @@ using System.Data.SqlClient;
 using System.Data;
 using Oracle.ManagedDataAccess.Client;
 using Dapper;
+using NSPJob.Models.InterfaceDeliveryNoteASNtoSurrounding;
+using NSPJob.Models.DBArchivingAndPurging;
+using System.Numerics;
+
 
 namespace NSPJob.Job
 {
@@ -116,6 +120,13 @@ namespace NSPJob.Job
                     };
 
                     sqlConnection.Execute(sqlStr, param, transaction: sqlTransaction);
+
+                    //02-aug-2024 - print log to dashboard for checking GT supplier
+                    List<Message> dtm = GetDataLog(processId);
+                    foreach (Message m in dtm)
+                    {
+                        Log.Info(context, $"{m.MSG_ID}: {m.MSG_TEXT}");
+                    }
 
                     string sqlFailed = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetFailedData.sql"));
                     failedData = (int)sqlConnection.ExecuteScalar(sqlFailed, null, sqlTransaction);
@@ -273,6 +284,21 @@ namespace NSPJob.Job
                     bulkCopy.ColumnMappings.Add(map.Key, map.Value);
                 }
                 bulkCopy.WriteToServer(table, DataRowState.Added);
+            }
+        }
+
+        public List<Message> GetDataLog(int processId)
+        {
+            string sql = "select msg_id, msg_text from tb_r_log_d where loc = 'Checking GT Supplier' and process_id = "+ processId + " order by seq_no asc";
+
+            using (IDbConnection connection = new SqlConnection(_configuration.GetConnectionString("NSP")))
+            {
+                connection.Open();
+                List<Message> result = new List<Message>();
+                result = connection.Query<Message>(sql, commandType: CommandType.Text).ToList();
+                connection.Close();
+
+                return result;
             }
         }
 
