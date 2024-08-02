@@ -119,7 +119,7 @@ namespace NSPJob.Job
                         UserId
                     };
 
-                    sqlConnection.Execute(sqlStr, param, transaction: sqlTransaction);
+                    sqlConnection.Execute(sqlStr, param, transaction: sqlTransaction, commandTimeout: 1800);
 
                     string sqlFailed = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetFailedData.sql"));
                     failedData = (int)sqlConnection.ExecuteScalar(sqlFailed, null, sqlTransaction);
@@ -141,7 +141,7 @@ namespace NSPJob.Job
                     sqlTransaction = sqlConnection.BeginTransaction();
 
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/UpdateOrInsertPartMaster.sql"));
-                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout:1800);
 
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update/Insert TB_M_PART_MASTER in NSP" }, "Update/Insert Part Master", UserId);
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update Send Flag Master TB_T_H0124_PROCUREMENT_CONTROL" }, "Update Send Flag Master", UserId);
