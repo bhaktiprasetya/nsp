@@ -128,7 +128,7 @@ namespace NSP.Controllers.Master
                 try
                 {
                     obj.SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
-
+                    obj.SUPPLIER_NAME = obj.SUPPLIER_NAME.ToUpper();
 
                     string result = SubSupplierMaintenanceRepository.Instance.SaveAdd(obj, GetCurrentUsername());
                     if (result == "SUCCESS")
@@ -164,7 +164,7 @@ namespace NSP.Controllers.Master
                 try
                 {
                     obj.SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
-
+                    obj.SUPPLIER_NAME = obj.SUPPLIER_NAME.ToUpper();
 
                     int result = SubSupplierMaintenanceRepository.Instance.SaveEdit(obj, GetCurrentUsername());
                     return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));

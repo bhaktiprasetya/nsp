@@ -201,6 +201,7 @@
             } else if ($('#form-mode').val() == 'EDIT') {
                  $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._SaveEdit)");
             }
+            $.dropdown.populate('#cmbGTSubSupplierMaintenance', ';');
         }
 
     </script>
