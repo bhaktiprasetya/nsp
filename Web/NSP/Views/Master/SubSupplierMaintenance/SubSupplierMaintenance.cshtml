@@ -77,7 +77,7 @@
 
         function doDeleteGrid(obj) {
             $("#" + $(obj).attr("cb")).prop("checked", true);
-             $.crud.doDelete("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._Delete)");
+             this_doDelete("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._Delete)");
         }
 
 
@@ -196,13 +196,117 @@
         function doSave() {
             if ($('#form-mode').val() == 'ADD') {
 
-                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._SaveAdd)");
+                this_doSaveEdit("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._SaveAdd)");           
 
             } else if ($('#form-mode').val() == 'EDIT') {
-                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._SaveEdit)");
+                this_doSaveEdit("@Url.Content(NSP.Controllers.Master.SubSupplierMaintenanceController._SaveEdit)");
             }
-            $.dropdown.populate('#cmbGTSubSupplierMaintenance', ';');
         }
+
+        function this_doSaveEdit(url, moduleName = '') {
+            var dataMandatory = [];
+            $('._edit[data-mandatory*="EDIT"]').each(function (i, obj) {
+                dataMandatory.push('#' + $(obj).attr('id'));
+            });
+
+            //var isValid = $.crud.validateMandatory(dataMandatory);
+            //if (!isValid) return;
+
+            $.messagebox.show(
+                "Save Data",
+                "MVISSTD002C: Are you sure you want to proceed?",
+                "INF",
+                "CONFIRM",
+                "doSaveEditProcessLocal('" + url + "','" + moduleName + "')",
+                ""
+            );
+        }
+
+        function this_doSaveEdit(url, moduleName = '') {
+            var editParameter = {};
+            $('._edit' + moduleName).each(function (i, obj) {
+                editParameter[$(obj).data('name')] = $(obj).val();
+            });
+            var a = JSON.stringify(editParameter);
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $.progressbox.show("Save Data", "Saving Data onprogress . . .");
+            $.ajax({
+                type: "POST",
+                url: url,
+                headers: headers,
+                data: JSON.stringify(editParameter),
+                contentType: "application/json; charset=utf-8",
+                success: function (res) {
+                    $.progressbox.hide();
+                    let searchFunction = window["doSearch" + moduleName];
+                    searchFunction(1);
+                    $.messagepanel.showContent(res);
+                    $.dropdown.populate('#cmbGTSubSupplierMaintenance', ';');
+                },
+
+                error: function (data) {
+                    $.progressbox.hide();
+                    $.messagepanel.showContent(data.responseText);
+                }
+            });
+            $.progressbox.hide();
+        }
+
+        function this_doDelete(url) {
+            if ($(".grid-checkbox-body:checked").length == 0) {
+                $.messagepanel.show("MVISSTD008E:At least one record should be selected for delete operation");
+                return;
+            } else {
+                $.messagebox.show(
+                    "Delete Data",
+                    "MVISSTD001C: Are you sure you want to delete the record ?",
+                    "INF",
+                    "CONFIRM",          
+                    "this_doDeleteSelected('" + url + "')",
+                    "$.crud.doClearCheckBox()"
+                );
+
+            }
+        }
+
+        function this_doDeleteSelected(url) {
+            var deletedKeys = [];
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $(".grid-checkbox-body").each(function (i, obj) {
+                if (obj.id != null && obj.id.length > 0 && obj.checked) {
+                    var deletedKey = {};
+                    var data = $(obj).data();
+                    for (var key in data) {
+                        deletedKey[key] = data[key];
+                    }
+                    deletedKeys.push(deletedKey);
+                }
+            }
+            );
+            $.progressbox.show("Delete Data", "Delete Data onprogress . . .");
+            $.ajax({
+                type: "POST",
+                url: url,
+                headers: headers,
+                data: JSON.stringify(deletedKeys),
+                contentType: "application/json; charset=utf-8",
+                success: function (res) {
+                    $.progressbox.hide();
+                    doSearch(1);
+                    $.messagepanel.showContent(res);
+                    $.dropdown.populate('#cmbGTSubSupplierMaintenance', ';')
+                },
+                error: function (data) {
+                    $.progressbox.hide();
+                    $.messagepanel.showContent(data.responseText);
+
+                }
+            });
+            $.progressbox.hide();
+        }
+
 
     </script>
 }
