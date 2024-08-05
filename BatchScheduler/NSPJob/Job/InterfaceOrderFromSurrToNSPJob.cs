@@ -100,7 +100,7 @@ namespace NSPJob.Job
                     }
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Delete Insert to TB_T_B03_PO_DOMESTIC in NSP" }, "Get PO Domestic", UserId);
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/InsertPODomestic.sql"));
-                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout:1800);
 
                     sqlTransaction.Commit();
 
@@ -160,7 +160,7 @@ namespace NSPJob.Job
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Delete Insert to TB_T_B16_KANBAN_FILE in NSP" }, "Get Kanban File", UserId);
 
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/InsertKanbanFile.sql"));
-                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout:1800);
 
                     sqlTransaction.Commit();
 
@@ -199,7 +199,7 @@ namespace NSPJob.Job
 
                         sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/CallSPODS01.sql"));
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Exec SP_OD0S1_INTERFACE_DATA_FINAL_ORDER in NSP" }, "Exec SP_OD0S1_INTERFACE_DATA_FINAL_ORDER", UserId);
-                        var reader = sqlConnection.ExecuteReader(sqlStr, null, transaction: sqlTransaction);
+                        var reader = sqlConnection.ExecuteReader(sqlStr, null, transaction: sqlTransaction, commandTimeout:1800);
 
                         if (reader.Read())
                         {
