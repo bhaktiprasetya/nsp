@@ -27,7 +27,7 @@ namespace NSPJob.Job
         int rowData = 0;
         int failedData = 0;
         private string ErrorMessage = "";
-        int _chunkRowLimit = 4000;
+        int _chunkRowLimit = 10000;
 
         static string Dir = AppDomain.CurrentDomain.BaseDirectory + @"\Sql\";
 
@@ -99,13 +99,13 @@ namespace NSPJob.Job
 
                     sqlTransaction = sqlConnection.BeginTransaction();
                     IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_PROCUREMENT_CONTROL", columns);
-
+                    Log.Info(context, "Found Total Data : " + dts.Count()); 
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Get Procurement Control from Surrounding" }, "Get Procurement Control", UserId);
 
                     foreach (DataTable tbl in dts)
                     {
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Insert Procurement Control", UserId);
-                        rowData = tbl.Rows.Count;
+                        rowData += tbl.Rows.Count;
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_PROCUREMENT_CONTROL", columnMap);
                     }
 
@@ -129,11 +129,11 @@ namespace NSPJob.Job
                     sqlTransaction.Commit();
 
                     //02-aug-2024 - print log to dashboard for checking GT supplier
-                    //List<Message> dtm = GetDataLog(processId);
-                    //foreach (Message m in dtm)
-                    //{
-                    //    Log.Info(context, $"{m.MSG_ID}: {m.MSG_TEXT}");
-                    //}
+                    List<Message> dtm = GetDataLog(processId);
+                    foreach (Message m in dtm)
+                    {
+                        Log.Info(context, $"{m.MSG_ID}: {m.MSG_TEXT}");
+                    }
 
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Insert Procurement Control", UserId);
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Update/Insert TB_M_PART_MASTER" }, "Update/Insert TB_M_PART_MASTER", UserId);
@@ -295,7 +295,7 @@ namespace NSPJob.Job
             {
                 connection.Open();
                 List<Message> result = new List<Message>();
-                result = connection.Query<Message>(sql, commandType: CommandType.Text).ToList();
+                result = connection.Query<Message>(sql, commandType: CommandType.Text, commandTimeout:1800).ToList();
                 connection.Close();
 
             return result;
