@@ -99,7 +99,7 @@ namespace NSPJob.Job
 
                     sqlTransaction = sqlConnection.BeginTransaction();
                     IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_PROCUREMENT_CONTROL", columns);
-                    Log.Info(context, "Found Total Data : " + dts.Count()); 
+                    //Log.Info(context, "Found Total Data : " + dts.Count()); 
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Get Procurement Control from Surrounding" }, "Get Procurement Control", UserId);
 
                     foreach (DataTable tbl in dts)
