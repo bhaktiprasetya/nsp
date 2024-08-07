@@ -520,6 +520,7 @@
     <Content Include="Templates\Download\TimelineParent\TimeLine\Driver.xlsx" />
     <Content Include="Templates\Download\TimelineParent\TimeLine\OrderAssignment.xlsx" />
     <Content Include="Templates\Download\Master\PartMasterMaintenance\PartMasterMaintenanceDownloadUpload_Template.xlsx" />
+    <Content Include="Templates\Download\LogMonitoring\LogDetail_template.xlsx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\TransferPosting\StockInquiry\StockInquiry.cshtml" />

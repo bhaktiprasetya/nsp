@@ -121,6 +121,8 @@
                 textField.attr("data-mandatory", "EDIT");
                 textField.attr("maxlength", "4");
                 textField.attr("size", "4");
+                textField.attr("style", "text-transform:uppercase;");
+                textField.attr("autocomplete", "off");
                 textField.val(this.value);
                 //textField.on("input", function (e) {
                 //    var newValue = e.target.value.replace(/[^1-9]/g, '');
