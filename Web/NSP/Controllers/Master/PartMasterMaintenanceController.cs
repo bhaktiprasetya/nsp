@@ -228,7 +228,9 @@ namespace NSP.Controllers.Master
                 try
                 {
                     obj.SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
-
+                    obj.KANBAN_NO = obj.KANBAN_NO?.ToUpper().Trim();
+                    obj.PCK_TYPE = obj.PCK_TYPE?.ToUpper().Trim();
+                    obj.RE_EXPORT_CD = obj.RE_EXPORT_CD?.ToUpper().Trim();
 
                     string result = PartMasterMaintenanceRepository.Instance.SaveAdd(obj, GetCurrentUsername());
                     if (result == "SUCCESS")
@@ -267,7 +269,9 @@ namespace NSP.Controllers.Master
                     obj.SUPPLIER_CD = obj.SUPPLIER_CD.Trim();
                     obj.PART_NO = obj.PART_NO.Trim();
                     obj.DOCK_CD = obj.DOCK_CD.Trim();
-
+                    obj.KANBAN_NO = obj.KANBAN_NO?.ToUpper().Trim();
+                    obj.PCK_TYPE = obj.PCK_TYPE?.ToUpper().Trim();
+                    obj.RE_EXPORT_CD = obj.RE_EXPORT_CD?.ToUpper().Trim();
 
                     int result = PartMasterMaintenanceRepository.Instance.SaveEdit(obj, GetCurrentUsername());
                     return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
@@ -594,10 +598,13 @@ namespace NSP.Controllers.Master
             {
                 try
                 {
-                    obj.SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Trim();
-                    obj.SUPPLIER_CD = obj.SUPPLIER_CD.Trim();
+                    obj.SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD?.Trim();
+                    obj.SUPPLIER_CD = obj.SUPPLIER_CD?.Trim();
                     obj.PART_NO = obj.PART_NO.Trim();
                     obj.DOCK_CD = obj.DOCK_CD.Trim();
+                    obj.KANBAN_NO = obj.KANBAN_NO?.ToUpper().Trim();
+                    obj.PCK_TYPE = obj.PCK_TYPE?.ToUpper().Trim();
+                    obj.RE_EXPORT_CD = obj.RE_EXPORT_CD?.ToUpper().Trim();
 
 
                     int result = PartMasterMaintenanceRepository.Instance.SaveEditUpload(obj, GetCurrentUsername());

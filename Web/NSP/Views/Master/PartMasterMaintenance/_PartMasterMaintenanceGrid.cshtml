@@ -108,7 +108,8 @@
                         </td>
                         <td style="width: 120px" class="text-left" id="row_col_7">
                             <div class="input-group">
-                                <input type="text" class="form-control _add _edit" id="txtReExportCd" data-name="RE_EXPORT_CD" data-enabled="ADD EDIT" />
+                                <input type="text" class="form-control _add _edit" id="txtReExportCd" data-name="RE_EXPORT_CD" data-enabled="ADD EDIT" 
+                                 style="text-transform: uppercase;"/>
                             </div>
                         </td>
                         <td style="width: 150px" class="" id="row_col_8">
@@ -128,7 +129,8 @@
                         </td>
                         <td style="width: 150px" class="" id="row_col_8">
                             <div class="input-group">
-                                <input type="text" class="form-control _add _edit" id="txtPckType" data-name="PCK_TYPE" data-enabled="ADD EDIT" />
+                                <input type="text" class="form-control _add _edit" id="txtPckType" data-name="PCK_TYPE" data-enabled="ADD EDIT" 
+                                 style="text-transform: uppercase;"/>
                             </div>
                         </td>
                         <td style="width: 150px" class="" id="row_col_8">
@@ -138,7 +140,8 @@
                         </td>
                         <td style="width: 150px" class="" id="row_col_8">
                             <div class="input-group">
-                                <input type="text" class="form-control _add _edit" id="txtKanbanNo" data-name="KANBAN_NO" data-enabled="ADD EDIT" />
+                                <input type="text" class="form-control _add _edit" id="txtKanbanNo" data-name="KANBAN_NO" data-enabled="ADD EDIT" 
+                                  style="text-transform: uppercase;"/>
                             </div>
                         </td>
                         <td style="width: 150px" class="" id="row_col_8">
@@ -306,14 +309,15 @@
                                     @item.DG_FLAG
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
-                                    @if (item.SYNC_DATE != null)
+                                    @*@if (item.SYNC_DATE != null)
                                     {
                                         @Convert.ToDateTime(item.SYNC_DATE).ToString(CommonDate);
                                     }
                                     else
                                     {
                                         @item.SYNC_DATE;
-                                    }
+                                    }*@
+                                    @item.SYNC_DATE;
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.MAINTAIN_STS
@@ -322,53 +326,57 @@
                                     @item.SEND_TO_IFAST_FLAG
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
-                                    @if (item.SEND_TO_IFAST_DT != null)
+                                    @*@if (item.SEND_TO_IFAST_DT != null)
                                     {
                                         @Convert.ToDateTime(item.SEND_TO_IFAST_DT).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
                                         @item.SEND_TO_IFAST_DT;
-                                    }
+                                    }*@
+                                    item.SEND_TO_IFAST_DT;
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.SEND_TO_IPPCS_FLAG
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
-                                    @if (item.SEND_TO_IPPCS_DT != null)
+                                    @*@if (item.SEND_TO_IPPCS_DT != null)
                                     {
                                         @Convert.ToDateTime(item.SEND_TO_IPPCS_DT).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
                                         @item.SEND_TO_IPPCS_DT;
-                                    }
+                                    }*@
+                                    @item.SEND_TO_IPPCS_DT;
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.SEND_TO_SPEX_FLAG
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
-                                    @if (item.SEND_TO_SPEX_DT != null)
+                                    @*@if (item.SEND_TO_SPEX_DT != null)
                                     {
                                         @Convert.ToDateTime(item.SEND_TO_SPEX_DT).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
                                         @item.SEND_TO_SPEX_DT;
-                                    }
+                                    }*@
+                                    @item.SEND_TO_SPEX_DT;
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.CHANGED_BY
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
-                                    @if (item.CHANGED_DT != null)
+                                    @*@if (item.CHANGED_DT != null)
                                     {
                                         @Convert.ToDateTime(item.CHANGED_DT).ToString("yyyy-MM-dd");
                                     }
                                     else
                                     {
                                         @item.CHANGED_DT;
-                                    }
+                                    }*@
+                                    @item.CHANGED_DT;
                                 </td>
                                 @*<td style="width: 100px" class="actBtnGrid">
                                     <div class="actBtnEditDelete text-center">

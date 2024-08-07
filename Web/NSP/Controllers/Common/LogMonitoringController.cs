@@ -1,4 +1,5 @@
-﻿using NSP.Common;
+﻿using NPOI.SS.UserModel;
+using NSP.Common;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
 using NSP.Models.Common;
@@ -7,9 +8,14 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.ServiceModel.Syndication;
 using System.Web.Mvc;
+using System.Web.UI;
+using System.Web.UI.WebControls.WebParts;
+using TDKUtility;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace NSP.Controllers.Common
 {
@@ -28,6 +34,8 @@ namespace NSP.Controllers.Common
         public const String _DownloadReport = _LogMonitoring + "DownloadReport";
         public const String _GetMessage = _LogMonitoring + "GetMessage";
         public const String _GetStatusLog = _LogMonitoring + "GetStatusLog";
+        private DownloadConfig dcHeader = new DownloadConfig();
+        private DownloadConfig dcDetail = new DownloadConfig();
 
         protected override void Startup()
         {
@@ -141,6 +149,17 @@ namespace NSP.Controllers.Common
                 throw new RefererException();
             }
 
+        }
+
+        public LogMonitoringController()
+        {
+            dcDetail.Header.StartRow = 2;
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "Seq. No" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 2, ColumnDbField = "ERR_DT", ColumnHeader = "Message Date Time<" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 3, ColumnDbField = "LOC", ColumnHeader = "Location" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 4, ColumnDbField = "MSG_TYPE", ColumnHeader = "Message Type" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "MSG_ID", ColumnHeader = "Message ID" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 6, ColumnDbField = "MSG_TEXT", ColumnHeader = "Message Detail" });
         }
 
         public ActionResult Clear()
@@ -297,7 +316,11 @@ namespace NSP.Controllers.Common
                 param.msgType
 
             };
-            return Download(downloadConfig, "LogDetail_" + param.processId, "Common/LogMonitoring/SearchDownload", true, args);
+            StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcDetail);
+
+            IWorkbook wb = download.Download("Download/LogMonitoring/LogDetail_template.xlsx", "Common/LogMonitoring/SearchDownload", true, args);
+            return CreateResponse(wb, string.Format("LogDetail_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+            //return Download(downloadConfig, "LogDetail_" + param.processId, "Common/LogMonitoring/SearchDownload", true, args);
         }
 
         public ActionResult DownloadHeader(LogHeader param)
@@ -316,6 +339,19 @@ namespace NSP.Controllers.Common
                 Type = ""
             };
             return Download(downloadConfig, "LogHeader" + param.processId, "Common/LogMonitoring/DownloadHeader", true, args);
+        }
+
+        private ActionResult CreateResponse(IWorkbook wb, string output)
+        {
+            using (var exportData = new MemoryStream())
+            {
+                wb.Write(exportData);
+                //string saveAsFileName = string.Format("ServicePartOrder_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now);
+                byte[] bytes = exportData.ToArray();
+                wb.Close();
+                Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", output);
+            }
         }
 
         public ActionResult DownloadReport(string ModulNm, string FileName)
