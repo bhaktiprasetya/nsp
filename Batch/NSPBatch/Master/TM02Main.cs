@@ -113,11 +113,25 @@ namespace NSPBatch.Master
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                       , new string[] { "Error Found : TL Type Length > 2 : " + detail[0] }, "Basic Validation", userId);
                 }
+
+                if (string.IsNullOrEmpty(detail[1]))//RTEGRPCD
+                {
+                    cError++;
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                       , new string[] { "Error Found : Mandatory column can not be empty RTEGRPCD : " + detail[1] }, "Basic Validation", userId);
+                }
+
                 if (!string.IsNullOrEmpty(detail[1]) && detail[1].Length > 4) //RTEGRPCD
                 {
                     cError++;
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                        , new string[] { "Error Found : Route Length > 4 : " + detail[1] }, "Basic Validation", userId);
+                }
+                if (string.IsNullOrEmpty(detail[2]))//RUNSEQ
+                {
+                    cError++;
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                       , new string[] { "Error Found : Mandatory column can not be empty RUNSEQ : " + detail[2] }, "Basic Validation", userId);
                 }
                 if (!string.IsNullOrEmpty(detail[2]))//RUNSEQ
                 {
@@ -127,6 +141,12 @@ namespace NSPBatch.Master
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                       , new string[] { "Error Found : Invalid Numeric Value Rit  : " + detail[2] }, "Basic Validation", userId);
                     }
+                }
+                if (string.IsNullOrEmpty(detail[3]))//RTEDATE
+                {
+                    cError++;
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                       , new string[] { "Error Found : Mandatory column can not be empty RTEDATE : " + detail[3] }, "Basic Validation", userId);
                 }
                 //RTEDATE
                 if (!string.IsNullOrEmpty(detail[3]))
@@ -139,20 +159,41 @@ namespace NSPBatch.Master
                       , new string[] { "Error Found : Invalid Date Format Route Date : " + detail[3] }, "Basic Validation", userId);
                     }
                 }
-                
+                if (string.IsNullOrEmpty(detail[4]))//RCVCOMPDOCKCD
+                {
+                    cError++;
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                       , new string[] { "Error Found : Mandatory column can not be empty RCVCOMPDOCKCD : " + detail[4] }, "Basic Validation", userId);
+                }
+
                 if (!string.IsNullOrEmpty(detail[4]) && detail[4].Length > 4)//RCVCOMPDOCKCD
                 {
                     cError++;
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                        , new string[] { "Error Found : Rcv Dock Cd Length > 4 : " + detail[4] }, "Basic Validation", userId);
                 }
-                
+
+                if (string.IsNullOrEmpty(detail[5]))//SUPPCD
+                {
+                    cError++;
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                       , new string[] { "Error Found : Mandatory column can not be empty SUPPCD : " + detail[5] }, "Basic Validation", userId);
+                }
+
                 if (!string.IsNullOrEmpty(detail[5]) && detail[5].Length > 15)//SUPPCD
                 {
                     cError++;
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                         , new string[] { "Error Found : Supp Cd Length > 15 : " + detail[5] }, "Basic Validation", userId);
                 }
+
+                if (string.IsNullOrEmpty(detail[6]))//SUPPPLANTCD
+                {
+                    cError++;
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                       , new string[] { "Error Found : Mandatory column can not be empty SUPPPLANTCD : " + detail[6] }, "Basic Validation", userId);
+                }
+
                 if (!string.IsNullOrEmpty(detail[6]) && detail[6].Length > 10)//SUPPPLANTCD
                 {
                     cError++;
@@ -237,7 +278,15 @@ namespace NSPBatch.Master
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                       , new string[] { "Error Found : Invalid Date DORDATE: " + detail[14] }, "Basic Validation", userId);
                     }
-                }//ORDDATE
+                }
+
+                if (string.IsNullOrEmpty(detail[15]))//ORDDATE
+                {
+                    cError++;
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                       , new string[] { "Error Found : Mandatory column can not be empty ORDDATE : " + detail[15] }, "Basic Validation", userId);
+                }
+                //ORDDATE
                 if (!string.IsNullOrEmpty(detail[15]))
                 {
                     DateTime temp;
@@ -247,7 +296,14 @@ namespace NSPBatch.Master
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                       , new string[] { "Error Found : Invalid Date ORDDATE: " + detail[15] }, "Basic Validation", userId);
                     }
-                }//ORDSEQ
+                }
+                if (string.IsNullOrEmpty(detail[16]))//ORDSEQ
+                {
+                    cError++;
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                       , new string[] { "Error Found : Mandatory column can not be empty ORDDATE : " + detail[16] }, "Basic Validation", userId);
+                }
+                //ORDSEQ
                 if (!string.IsNullOrEmpty(detail[16]))
                 {
                     if (!int.TryParse(detail[16], out int value))
