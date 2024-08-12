@@ -89,7 +89,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:7Mg30oeadSNIQsFQVk2MlHeshHl+ms9DsuuhNmpI" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:J3eVlWFv9QNHh4JcFJXQ2w08xM/LxGXw0SyTEhk9" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -124,7 +124,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:TTPqMxC9v8ctncKNtgWlgyKzWBEM1IbwIjJc5Yi0" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:G9kTl0Xn7OJKWdwF0nON7tA6LiKIt+SrWyaR06sP" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -170,7 +170,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SPEX_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.SPEX_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.SPEX_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:RtCEG0XZkWNtGnk/atopPlEF5PLhuTV5MJjqOraKzGBh8Uf2ddXzsupesGwKBfLfwNgWGg=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:A5/OHdhma68FMb+vmNdKWtXvg4kiGBuvCRc0gd2NiZfZuITdNYmTQmDmupRxd2AQMTXGYQ=="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -199,13 +199,13 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="context.SURR_DB_Database" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SURR_DB_Schema"/>
     <elementParameter field="TEXT" name="USER" value="context.SURR_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ko8L9ppaKBKGWaDpOrxacKUpPk7Pi3C1ueAsuiinVBULj1mMezq9HHjdos5RgnaBqyYJqQ=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ARhR0K+qbuV3W8JUBvtoYki2FW79TJU6q4W4uLq97YvL2TuCEbqQUmA5R5cFGLQjl6BVXQ=="/>
     <elementParameter field="CHECK" name="USE_SSL" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_TRUSTSERVER_TRUSTSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:4IvBvx2QBYhGQn9VzIxYOXIHa6IIA2U/VLoN2wAN" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:cr1GXLmt4hu8TlwdkXIV20oqeQlbKwNJJAmOo1aH" show="false"/>
     <elementParameter field="CHECK" name="NEED_CLIENT_AUTH" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_KEYSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:jt0isQdV3eeIzdT7zA2ya30G0N1uYNglKo0ReBW7" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:Z1A78P9KVv4i95v/RZReyTuMl8Q3H0R2xIsq26uJ" show="false"/>
     <elementParameter field="CHECK" name="DISABLE_CBC_PROTECTION" value="true" show="false"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
@@ -260,13 +260,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:BAoP5YsnyzUV5gkNIOahc80EaMO4DNbAzZklY0+r" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:tV+MYCa/EZDmX3SHE0evh3ZF4jHdp04nHOwd5Vjq" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;&#xD;&#xA;DECLARE @CONTAINER_NO_BYAIR VARCHAR(MAX)&#xD;&#xA;DECLARE @CONTAINER_NO_BYSEA VARCHAR(MAX)&#xD;&#xA;DECLARE @COMPANY_PLANE_LINE_CD_BY_AIR VARCHAR(MAX)&#xD;&#xA;DECLARE @COMPANY_PLANE_LINE_CD_BY_SEA VARCHAR(MAX)&#xD;&#xA;DECLARE @CASE_TYPE_BY_AIR VARCHAR(MAX)&#xD;&#xA;DECLARE @CASE_TYPE_BY_SEA VARCHAR(MAX)&#xD;&#xA;&#xD;&#xA;SELECT @CONTAINER_NO_BYAIR = SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CONTAINER_NO_BYAIR'&#xD;&#xA;SELECT @CONTAINER_NO_BYSEA = SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CONTAINER_NO_BYSEA'&#xD;&#xA;SELECT @COMPANY_PLANE_LINE_CD_BY_AIR = SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'COMPANY_PLANE_LINE_CD_BY_AIR'&#xD;&#xA;SELECT @COMPANY_PLANE_LINE_CD_BY_SEA = SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'COMPANY_PLANE_LINE_CD_BY_SEA'&#xD;&#xA;SELECT @CASE_TYPE_BY_AIR = SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CASE_TYPE_BY_AIR'&#xD;&#xA;SELECT @CASE_TYPE_BY_SEA = SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CASE_TYPE_BY_SEA'&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;SELECT &#xD;&#xA;LEFT(CUSTOMER_CD,5) BUYER_CD,&#xD;&#xA;RIGHT(CUSTOMER_CD, 2) PD_CD,&#xD;&#xA;CASE WHEN ORDER_TRANSPORTATION_CD = '1' THEN @CONTAINER_NO_BYAIR WHEN ORDER_TRANSPORTATION_CD = '2' THEN @CONTAINER_NO_BYSEA ELSE 'BLANK' END CONTAINER_NO,&#xD;&#xA;CAST ('1900-01-01 00:00:00' AS date) VANNING_DATE,&#xD;&#xA;SHIPPING_CASE_NO  CASE_NO,&#xD;&#xA;CASE_GROSS_WEIGHT,&#xD;&#xA;CASE_NET_WEIGHT,&#xD;&#xA;CASE_OUTER_VOLUME CASE_MEASUREMENT, &#xD;&#xA;DANGEROUS_GOOD_CLASS CASE_DANGER_FLAG,&#xD;&#xA;CASE WHEN ORDER_TRANSPORTATION_CD = '1' THEN @CASE_TYPE_BY_AIR WHEN ORDER_TRANSPORTATION_CD = '2' THEN @CASE_TYPE_BY_SEA ELSE 'BLANK' END CASE_TYPE,&#xD;&#xA;CASE_OUTER_LENGTH CASE_LENGTH,&#xD;&#xA;CASE_OUTER_WIDTH CASE_WIDTH,&#xD;&#xA;CASE_OUTER_GROSS_HEIGHT CASE_HEIGHT,&#xD;&#xA;ORDER_TRANSPORTATION_CD TRANSPORT_CD,&#xD;&#xA;MEASUREMENTS_UPDATE_DT  CASE_PACKAGE_DT,&#xD;&#xA;NULL CASE_PACKAGE_TYPE,&#xD;&#xA;NULL INVOICE_NO,&#xD;&#xA;NULL INVOICE_DT,&#xD;&#xA;NULL VANNING_NO,&#xD;&#xA;'TMMIN' PACKING_COMPANY,&#xD;&#xA;CASE WHEN ORDER_TRANSPORTATION_CD = '1' THEN @COMPANY_PLANE_LINE_CD_BY_AIR WHEN ORDER_TRANSPORTATION_CD = '2' THEN @COMPANY_PLANE_LINE_CD_BY_SEA ELSE 'BLANK' END COMPANY_PLANT_LINE_CODE,&#xD;&#xA;NULL SHIPPING_INSTRUCTION_NO,&#xD;&#xA;NULL PICKUP_DATE,&#xD;&#xA;NULL VANNING_LABEL,&#xD;&#xA;CREATE_DT PREPARED_DT,&#xD;&#xA;CREATE_BY PREPARED_BY,&#xD;&#xA;LEFT(CUSTOMER_CD,5) CASE_DESTINATION,&#xD;&#xA;CREATE_DT CASE_DESTINATION_DT,&#xD;&#xA;CREATE_BY CASE_DESTINATION_BY,&#xD;&#xA;'CLOSE' PROCESS_STS,&#xD;&#xA;MEASUREMENTS_UPDATE_DT  PROCESS_STS_DT,&#xD;&#xA;NULL PROCESS_STS_BY,&#xD;&#xA;MEASUREMENTS_UPDATE_DT  CASE_OPEN_DT,&#xD;&#xA;CREATE_BY CASE_OPEN_BY,&#xD;&#xA;NULL CASE_ACTIVE_DT,&#xD;&#xA;NULL CASE_ACTIVE_BY,&#xD;&#xA;MEASUREMENTS_UPDATE_DT CASE_FILL_DT,&#xD;&#xA;CREATE_BY CASE_FILL_BY,&#xD;&#xA;MEASUREMENTS_UPDATE_DT CASE_CLOSED_DT,&#xD;&#xA;CREATE_BY CASE_CLOSED_BY,&#xD;&#xA;NULL CASE_VANNING_DT,&#xD;&#xA;NULL CASE_VANNING_BY,&#xD;&#xA;NULL CASE_CANCEL_DT,&#xD;&#xA;NULL CASE_CANCEL_BY,&#xD;&#xA;NULL CASE_DELETE_DT,&#xD;&#xA;NULL CASE_DELETE_BY,&#xD;&#xA;NULL CASE_CRIPPLE_DT,&#xD;&#xA;NULL CASE_CRIPPLE_BY,&#xD;&#xA;NULL PLANT_LINE_CD,&#xD;&#xA;CREATE_BY LOCKED_BY,&#xD;&#xA;'CLOSE' DEVICE_MODE,&#xD;&#xA;NULL DEVICE_FILL_MODE,&#xD;&#xA;CREATE_DT CREATED_DT,&#xD;&#xA;CREATE_BY CREATED_BY,&#xD;&#xA;UPDATE_DT CHANGED_DT,&#xD;&#xA;UPDATE_BY CHANGED_BY&#xD;&#xA;FROM SPEX.TB_T_E08_PACKING_COMPLETION_DATA&#xD;&#xA;&quot;&#xD;&#xA;&#xD;&#xA;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;&#xD;&#xA;DECLARE @CONTAINER_NO_BYAIR VARCHAR(MAX)&#xD;&#xA;DECLARE @CONTAINER_NO_BYSEA VARCHAR(MAX)&#xD;&#xA;DECLARE @COMPANY_PLANE_LINE_CD_BY_AIR VARCHAR(MAX)&#xD;&#xA;DECLARE @COMPANY_PLANE_LINE_CD_BY_SEA VARCHAR(MAX)&#xD;&#xA;DECLARE @CASE_TYPE_BY_AIR VARCHAR(MAX)&#xD;&#xA;DECLARE @CASE_TYPE_BY_SEA VARCHAR(MAX)&#xD;&#xA;&#xD;&#xA;SELECT @CONTAINER_NO_BYAIR = CASE WHEN SYSTEM_VALUE = '' OR SYSTEM_VALUE = NULL THEN '-' ELSE SYSTEM_VALUE END FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CONTAINER_NO_BYAIR'&#xD;&#xA;SELECT @CONTAINER_NO_BYSEA = CASE WHEN SYSTEM_VALUE = '' OR SYSTEM_VALUE = NULL THEN '-' ELSE SYSTEM_VALUE END FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CONTAINER_NO_BYSEA'&#xD;&#xA;SELECT @COMPANY_PLANE_LINE_CD_BY_AIR = CASE WHEN SYSTEM_VALUE = '' OR SYSTEM_VALUE = NULL THEN '-' ELSE SYSTEM_VALUE END FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'COMPANY_PLANE_LINE_CD_BY_AIR'&#xD;&#xA;SELECT @COMPANY_PLANE_LINE_CD_BY_SEA = CASE WHEN SYSTEM_VALUE = '' OR SYSTEM_VALUE = NULL THEN '-' ELSE SYSTEM_VALUE END FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'COMPANY_PLANE_LINE_CD_BY_SEA'&#xD;&#xA;SELECT @CASE_TYPE_BY_AIR = CASE WHEN SYSTEM_VALUE = '' OR SYSTEM_VALUE = NULL THEN '-' ELSE SYSTEM_VALUE END FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CASE_TYPE_BY_AIR'&#xD;&#xA;SELECT @CASE_TYPE_BY_SEA = CASE WHEN SYSTEM_VALUE = '' OR SYSTEM_VALUE = NULL THEN '-' ELSE SYSTEM_VALUE END FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CASE_TYPE_BY_SEA'&#xD;&#xA;&#xD;&#xA;SELECT &#xD;&#xA;LEFT(CUSTOMER_CD,5) BUYER_CD,&#xD;&#xA;RIGHT(CUSTOMER_CD, 2) PD_CD,&#xD;&#xA;CASE WHEN ORDER_TRANSPORTATION_CD = '1' THEN @CONTAINER_NO_BYAIR WHEN ORDER_TRANSPORTATION_CD = '2' THEN @CONTAINER_NO_BYSEA ELSE 'BLANK' END CONTAINER_NO,&#xD;&#xA;CAST ('1900-01-01 00:00:00' AS date) VANNING_DATE,&#xD;&#xA;SHIPPING_CASE_NO  CASE_NO,&#xD;&#xA;CASE_GROSS_WEIGHT,&#xD;&#xA;CASE_NET_WEIGHT,&#xD;&#xA;CASE_OUTER_VOLUME CASE_MEASUREMENT, &#xD;&#xA;DANGEROUS_GOOD_CLASS CASE_DANGER_FLAG,&#xD;&#xA;CASE WHEN ORDER_TRANSPORTATION_CD = '1' THEN @CASE_TYPE_BY_AIR WHEN ORDER_TRANSPORTATION_CD = '2' THEN @CASE_TYPE_BY_SEA ELSE 'BLANK' END CASE_TYPE,&#xD;&#xA;CASE_OUTER_LENGTH CASE_LENGTH,&#xD;&#xA;CASE_OUTER_WIDTH CASE_WIDTH,&#xD;&#xA;CASE_OUTER_GROSS_HEIGHT CASE_HEIGHT,&#xD;&#xA;ORDER_TRANSPORTATION_CD TRANSPORT_CD,&#xD;&#xA;MEASUREMENTS_UPDATE_DT  CASE_PACKAGE_DT,&#xD;&#xA;NULL CASE_PACKAGE_TYPE,&#xD;&#xA;NULL INVOICE_NO,&#xD;&#xA;NULL INVOICE_DT,&#xD;&#xA;NULL VANNING_NO,&#xD;&#xA;'TMMIN' PACKING_COMPANY,&#xD;&#xA;CASE WHEN ORDER_TRANSPORTATION_CD = '1' THEN @COMPANY_PLANE_LINE_CD_BY_AIR WHEN ORDER_TRANSPORTATION_CD = '2' THEN @COMPANY_PLANE_LINE_CD_BY_SEA ELSE 'BLANK' END COMPANY_PLANT_LINE_CODE,&#xD;&#xA;NULL SHIPPING_INSTRUCTION_NO,&#xD;&#xA;NULL PICKUP_DATE,&#xD;&#xA;NULL VANNING_LABEL,&#xD;&#xA;CREATE_DT PREPARED_DT,&#xD;&#xA;CREATE_BY PREPARED_BY,&#xD;&#xA;LEFT(CUSTOMER_CD,5) CASE_DESTINATION,&#xD;&#xA;CREATE_DT CASE_DESTINATION_DT,&#xD;&#xA;CREATE_BY CASE_DESTINATION_BY,&#xD;&#xA;'CLOSE' PROCESS_STS,&#xD;&#xA;MEASUREMENTS_UPDATE_DT  PROCESS_STS_DT,&#xD;&#xA;NULL PROCESS_STS_BY,&#xD;&#xA;MEASUREMENTS_UPDATE_DT  CASE_OPEN_DT,&#xD;&#xA;CREATE_BY CASE_OPEN_BY,&#xD;&#xA;NULL CASE_ACTIVE_DT,&#xD;&#xA;NULL CASE_ACTIVE_BY,&#xD;&#xA;MEASUREMENTS_UPDATE_DT CASE_FILL_DT,&#xD;&#xA;CREATE_BY CASE_FILL_BY,&#xD;&#xA;MEASUREMENTS_UPDATE_DT CASE_CLOSED_DT,&#xD;&#xA;CREATE_BY CASE_CLOSED_BY,&#xD;&#xA;NULL CASE_VANNING_DT,&#xD;&#xA;NULL CASE_VANNING_BY,&#xD;&#xA;NULL CASE_CANCEL_DT,&#xD;&#xA;NULL CASE_CANCEL_BY,&#xD;&#xA;NULL CASE_DELETE_DT,&#xD;&#xA;NULL CASE_DELETE_BY,&#xD;&#xA;NULL CASE_CRIPPLE_DT,&#xD;&#xA;NULL CASE_CRIPPLE_BY,&#xD;&#xA;NULL PLANT_LINE_CD,&#xD;&#xA;CREATE_BY LOCKED_BY,&#xD;&#xA;'CLOSE' DEVICE_MODE,&#xD;&#xA;NULL DEVICE_FILL_MODE,&#xD;&#xA;CREATE_DT CREATED_DT,&#xD;&#xA;CREATE_BY CREATED_BY,&#xD;&#xA;UPDATE_DT CHANGED_DT,&#xD;&#xA;UPDATE_BY CHANGED_BY&#xD;&#xA;FROM SPEX.TB_T_E08_PACKING_COMPLETION_DATA&#xD;&#xA;&quot;&#xD;&#xA;&#xD;&#xA;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -1191,7 +1191,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:JpA3z3sIJK17Qa2avZsBfG5zG5eeXUGMC8kwvMBl" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:DIrwq6pecjU4kJhkZmXeG8PhBYnLOhp4v0SPNGlK" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_READYCARGO_CASE&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -1829,13 +1829,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:8n06g+Td6Eiz1pmexorrnScms7FFLb5BVfcW6W3+" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:cxUQCIINAd0wPa8OdU9+vHzEo3GSpHqFr4Cq7J9/" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;&#xD;&#xA;DECLARE @CONTAINER_NO_BYAIR VARCHAR(MAX)&#xD;&#xA;DECLARE @CONTAINER_NO_BYSEA VARCHAR(MAX)&#xD;&#xA;&#xD;&#xA;SELECT @CONTAINER_NO_BYAIR = SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CONTAINER_NO_BYAIR'&#xD;&#xA;SELECT @CONTAINER_NO_BYSEA = SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CONTAINER_NO_BYSEA'&#xD;&#xA;&#xD;&#xA;SELECT &#xD;&#xA;LEFT(CUSTOMER_CD,5) BUYER_CD,&#xD;&#xA;RIGHT(CUSTOMER_CD, 2) PD_CD,&#xD;&#xA;CASE WHEN ORDER_TRANSPORTATION_CD = '1' THEN @CONTAINER_NO_BYAIR WHEN ORDER_TRANSPORTATION_CD = '2' THEN @CONTAINER_NO_BYSEA ELSE 'BLANK' END CONTAINER_NO,&#xD;&#xA;CAST('1900-01-01 00:00:00' AS DATETIME) VANNING_DATE,&#xD;&#xA;SHIPPING_CASE_NO  CASE_NO,&#xD;&#xA;CUSTOMER_ORDER_NO ORDER_NO,&#xD;&#xA;TOPAS_ORDER_TYPE  ORDER_TYPE,&#xD;&#xA;ORDER_ITEM_NO ITEM_NO ,&#xD;&#xA;ORDER_PNO PART_NO,&#xD;&#xA;PICKING_QTY PART_QTY,&#xD;&#xA;PART_NAME ,&#xD;&#xA;NULL TAM_INVOICE,&#xD;&#xA;EXPORT_HS_CD HS_NO,&#xD;&#xA;NULL CAR_FAMILY_CODE,&#xD;&#xA;NULL SERIES,&#xD;&#xA;MONTH(MEASUREMENTS_UPDATE_DT) PACKING_MONTH,&#xD;&#xA;NULL LOT_PXP,&#xD;&#xA;ITEMS_GROSS_WEIGHT PART_GROSS_WEIGHT,&#xD;&#xA;NULL PART_NET_WEIGHT,&#xD;&#xA;NULL PART_MEASUREMENT,&#xD;&#xA;DANGEROUS_GOOD_CLASS PART_DANGER_FLAG,&#xD;&#xA;NULL PACKAGE_DATE,&#xD;&#xA;NULL PACKAGE_TYPE,&#xD;&#xA;NULL TARIFF_CODE,&#xD;&#xA;NULL COUNTRY_OF_ORIGIN_CODE,&#xD;&#xA;NULL ZONE_CODE,&#xD;&#xA;NULL DEALER_CODE,&#xD;&#xA;ORDER_DATE ORDER_DATE,&#xD;&#xA;NULL DELIVERY_NOTE,&#xD;&#xA;NULL DIST_COLUMN,&#xD;&#xA;NULL INVOICE_NO,&#xD;&#xA;NULL INVOICE_DT,&#xD;&#xA;NULL VANNING_NO,&#xD;&#xA;'TMMIN' PACKING_COMPANY,&#xD;&#xA;CREATE_DT CREATED_DT,&#xD;&#xA;CREATE_BY CREATED_BY,&#xD;&#xA;UPDATE_DT CHANGED_DT,&#xD;&#xA;UPDATE_BY CHANGED_BY&#xD;&#xA;FROM SPEX.TB_T_E08_PACKING_COMPLETION_DATA&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;&#xD;&#xA;DECLARE @CONTAINER_NO_BYAIR VARCHAR(MAX)&#xD;&#xA;DECLARE @CONTAINER_NO_BYSEA VARCHAR(MAX)&#xD;&#xA;&#xD;&#xA;SELECT @CONTAINER_NO_BYAIR = CASE WHEN SYSTEM_VALUE = '' OR SYSTEM_VALUE = NULL THEN '-' ELSE SYSTEM_VALUE END FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CONTAINER_NO_BYAIR'&#xD;&#xA;SELECT @CONTAINER_NO_BYSEA = CASE WHEN SYSTEM_VALUE = '' OR SYSTEM_VALUE = NULL THEN '-' ELSE SYSTEM_VALUE END FROM TB_M_SYSTEM WHERE SYSTEM_TYPE= 'RC03_PACKING_PART' AND SYSTEM_CD = 'CONTAINER_NO_BYSEA'&#xD;&#xA;&#xD;&#xA;SELECT &#xD;&#xA;LEFT(CUSTOMER_CD,5) BUYER_CD,&#xD;&#xA;RIGHT(CUSTOMER_CD, 2) PD_CD,&#xD;&#xA;CASE WHEN ORDER_TRANSPORTATION_CD = '1' THEN @CONTAINER_NO_BYAIR WHEN ORDER_TRANSPORTATION_CD = '2' THEN @CONTAINER_NO_BYSEA ELSE 'BLANK' END CONTAINER_NO,&#xD;&#xA;CAST('1900-01-01 00:00:00' AS DATETIME) VANNING_DATE,&#xD;&#xA;SHIPPING_CASE_NO  CASE_NO,&#xD;&#xA;CUSTOMER_ORDER_NO ORDER_NO,&#xD;&#xA;TOPAS_ORDER_TYPE  ORDER_TYPE,&#xD;&#xA;ORDER_ITEM_NO ITEM_NO ,&#xD;&#xA;ORDER_PNO PART_NO,&#xD;&#xA;PICKING_QTY PART_QTY,&#xD;&#xA;PART_NAME ,&#xD;&#xA;NULL TAM_INVOICE,&#xD;&#xA;EXPORT_HS_CD HS_NO,&#xD;&#xA;NULL CAR_FAMILY_CODE,&#xD;&#xA;NULL SERIES,&#xD;&#xA;MONTH(MEASUREMENTS_UPDATE_DT) PACKING_MONTH,&#xD;&#xA;NULL LOT_PXP,&#xD;&#xA;ITEMS_GROSS_WEIGHT PART_GROSS_WEIGHT,&#xD;&#xA;NULL PART_NET_WEIGHT,&#xD;&#xA;NULL PART_MEASUREMENT,&#xD;&#xA;DANGEROUS_GOOD_CLASS PART_DANGER_FLAG,&#xD;&#xA;NULL PACKAGE_DATE,&#xD;&#xA;NULL PACKAGE_TYPE,&#xD;&#xA;NULL TARIFF_CODE,&#xD;&#xA;NULL COUNTRY_OF_ORIGIN_CODE,&#xD;&#xA;NULL ZONE_CODE,&#xD;&#xA;NULL DEALER_CODE,&#xD;&#xA;ORDER_DATE ORDER_DATE,&#xD;&#xA;NULL DELIVERY_NOTE,&#xD;&#xA;NULL DIST_COLUMN,&#xD;&#xA;NULL INVOICE_NO,&#xD;&#xA;NULL INVOICE_DT,&#xD;&#xA;NULL VANNING_NO,&#xD;&#xA;'TMMIN' PACKING_COMPANY,&#xD;&#xA;CREATE_DT CREATED_DT,&#xD;&#xA;CREATE_BY CREATED_BY,&#xD;&#xA;UPDATE_DT CHANGED_DT,&#xD;&#xA;UPDATE_BY CHANGED_BY&#xD;&#xA;FROM SPEX.TB_T_E08_PACKING_COMPLETION_DATA&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -2348,7 +2348,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:KtfF2BW74s77tQs/NyQlvgQ5YeIUfVnnVo9kPj5L" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:bgfcyktAJyNS057cUQJ0ONcHlMdRFWh26Mioahm+" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_READYCARGO_PART&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -2951,7 +2951,7 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ngPZciHujiVxFbx8YcfNXNZ9qDh36o0lJMyV9Vub" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:KtOLqkrEWbv/3v2VXF/V19UKVbD4fMA8TsG5gdL6" show="false"/>
     <elementParameter field="TEXT" name="JDBC_URL" value="&quot;jdbc:oracle:oci:/@talend&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_E08_PACKING_COMPLETION_DATA&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -3237,7 +3237,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:HA19cycU0Z/6RJnzdWefNczgWqY7ujHve00+f1vS" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:gT3JDwyLDqgBVl20BmZovSRHNn+cPqC7Q1jlGQVB" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;##TB_T_E08_PACKING_COMPLETION_DATA&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="CLEAR"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -3861,7 +3861,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ro6T0yLcsByR5RKshidpnVDYADAlSNG3FsQUJ2U4" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:UGKfH1C07BtBEtqOk28dxmnxVznW0zmGZy2dW+d4" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -3899,7 +3899,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:bzc9X2aIPKLZZxG/WEdLEfb6TkjAOsZk219b9Ezd" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:h+IKuiwDpV12YMtHUtzrueJbAv8U1ZyutgUnV1pp" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -3937,7 +3937,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:kdrxO/CT7B5ycuRpMUdFTBl/4FrT2lXWBMXilbnZ" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:u29Ubhm45RAuGo4dmOEZNafk+S1sPLfoQpOTgtqa" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -4216,7 +4216,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Zo7VQf1d1vo1/+Ds8hUZuv0GR6/ek6gOH0EB8Df5" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:izvqb7L8klBtHgAwDjFtus8b6PTnwXFvNkOpaKJr" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E08_PACKING_COMPLETION_DATA&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="CLEAR"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
