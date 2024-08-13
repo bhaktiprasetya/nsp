@@ -82,11 +82,13 @@ namespace NSPBatch.Master
             catch (Exception e)
             {
                 processSts = CSTDDBLogUtil.FinishSystemError;
-                string pesan = e.Error("TM01Upload", string.Join("\r\n", lo));
-                log.Error(pesan, e);
-                if (string.IsNullOrEmpty(lastErrid)) lastErrid = "MNSPSTD013E";
-                CSTDDBLogUtil.CreateLogDetail(con, processId, lastErrid, new string[] { "Driver data", pesan }, Word.BANG, userId);
-                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD100E", new string[] { reportBatchName }, Word.BANG, userId);
+                //string pesan = e.Error("TM01Upload", string.Join("\r\n", lo));
+                //log.Error(pesan, e);
+                //if (string.IsNullOrEmpty(lastErrid)) lastErrid = "MNSPSTD013E";
+                //CSTDDBLogUtil.CreateLogDetail(con, processId, lastErrid, new string[] { "Driver data", pesan }, Word.BANG, userId);
+                //CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD100E", new string[] { reportBatchName }, Word.BANG, userId);
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { e.Message }, "TM01_Upload", userId);
+                CSTDDBLogUtil.CreateFinishLog(con, reportBatchName, processId, processSts, reportBatchName, userId);
             }
             finally
             {
