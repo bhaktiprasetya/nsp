@@ -89,7 +89,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:7VbBjya+kwNM30k3z+jz8OF0gLfD2RfFx/ozzcCG" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:V32sb6T/aOFybOWn9mK3ERTvedXWv/jXnZyCu+pt" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -124,7 +124,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:eRAr/jIIATPa3wEJ8ZUyg1j+HEPa6EVcIs2SFMUb" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:u4YyjLtysoxB+aKqYj+OpL5DcV3mLPXFZ4oM3kik" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -170,7 +170,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SPEX_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.SPEX_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.SPEX_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:hBOeGYSrTH784OXpQYx0K3OaspmuyiNCmU51b6io51GdvH2uq1kflWj8pT5M4AkJHItDXw=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:VblanGTdXT0OJttanV54H78gtJmgcO55fLldWXJDR1ePzR9mvVOvA58qCGNaajb7ho7GOQ=="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -199,13 +199,13 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="context.SURR_DB_Database" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SURR_DB_Schema"/>
     <elementParameter field="TEXT" name="USER" value="context.SURR_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:yHRGBBaMsiZn/BKs49RPkfDZ9+4GHOYKpCcLsYPOdG/ds2hWPxZKrZkXZrfBV9N+3AS/hQ=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:TpXcnV+mHuF1m8TMg1BFynVnXu6fk2CBKhNjGjVk77eoHFtLa3MxLoxwLOWdMDfx2NjQsg=="/>
     <elementParameter field="CHECK" name="USE_SSL" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_TRUSTSERVER_TRUSTSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:tbQY11mDO6RWbXSoMTAeSvuHYO9sQWFwpkQjU1Pl" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:K0udCxAXDSCIl9kPsFsGEPkfq4X/1G6QIY1UDJol" show="false"/>
     <elementParameter field="CHECK" name="NEED_CLIENT_AUTH" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_KEYSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:RMXsrSc7nb9c6Fw6Z9VBfMLUnVgIImnCYvHyqmXz" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:67faDEcoMCcII1s+E/Bm8PqKcMeiZDMu0dSRlVr2" show="false"/>
     <elementParameter field="CHECK" name="DISABLE_CBC_PROTECTION" value="true" show="false"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
@@ -244,13 +244,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:zHMCbKo3n0j+WEI7ff1ghlsflkhmJkXSyCaBXU0M" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:xX6dXhHmBAa1N54qPRkU2Kg8cdyqlOtnhjqwFhj8" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;SELECT TOP 1&#xD;&#xA;A.INVOICE_NO  INVOICE_NO&#xD;&#xA;,'98072'  SELLER_CD&#xD;&#xA;,NULL  SELLER_ABB&#xD;&#xA;,A.INVOICE_NO  SELLER_INVOICE_NO&#xD;&#xA;,A.INVOICE_DT  INVOICE_DT&#xD;&#xA;,NULL  SENDING_DT_TIME&#xD;&#xA;,C.TRANSPORT_CD  TRANSPORTATION_CD&#xD;&#xA;,B.CURRENCY  CURRENCY_CD&#xD;&#xA;,NULL  SOLD_TO_1&#xD;&#xA;,NULL  SOLD_TO_2&#xD;&#xA;,NULL  SOLD_TO_3&#xD;&#xA;,NULL  SOLD_TO_4&#xD;&#xA;,NULL  SOLD_TO_5&#xD;&#xA;,NULL  NOTIFY_PARTY_1&#xD;&#xA;,NULL  NOTIFY_PARTY_2&#xD;&#xA;,NULL  NOTIFY_PARTY_3&#xD;&#xA;,NULL  NOTIFY_PARTY_4&#xD;&#xA;,NULL  NOTIFY_PARTY_5&#xD;&#xA;,NULL  NOTIFY_PARTY_6&#xD;&#xA;,NULL  NOTIFY_PARTY_7&#xD;&#xA;,NULL  POL_PORT_NAME&#xD;&#xA;,NULL  POL_COUNTRY_NAME&#xD;&#xA;,NULL  POD_PORT_NAME&#xD;&#xA;,NULL  POD_TO_COUNTRY_NAME&#xD;&#xA;,A.VESSEL_NAME  VESSEL_NAME&#xD;&#xA;,A.FEEDER_VOYAGE  VOYAGE_NAME&#xD;&#xA;,NULL  TRANSHIPMENT_AT&#xD;&#xA;,NULL  ETA&#xD;&#xA;,NULL  PAYMENT_TERM_1&#xD;&#xA;,NULL  PAYMENT_TERM_2&#xD;&#xA;,NULL  PAYMENT_TERM_3&#xD;&#xA;,NULL  PAYMENT_TERM_4&#xD;&#xA;,NULL  PAYMENT_TERM_5&#xD;&#xA;,NULL  PRICE_TERM_CD&#xD;&#xA;,A.ETD  ETD_DT&#xD;&#xA;,NULL  MAWB_NO&#xD;&#xA;,NULL  HAWB_NO&#xD;&#xA;,NULL  SHIPMENT_TYPE&#xD;&#xA;,NULL  NO_OF_CONTAINER_40FTS&#xD;&#xA;,NULL  NO_OF_CONTAINER_20FT&#xD;&#xA;,NULL  NO_OF_CONTAINER_40FTH&#xD;&#xA;,NULL  NO_OF_CONTAINER_45FTS&#xD;&#xA;,NULL  NO_OF_CONTAINER_30FTS&#xD;&#xA;,NULL  NO_OF_CONTAINER_10FTS&#xD;&#xA;,NULL  GOODS_DESC_1&#xD;&#xA;,NULL  GOODS_DESC_2&#xD;&#xA;,NULL  GOODS_DESC_3&#xD;&#xA;,NULL  GOODS_DESC_4&#xD;&#xA;,NULL  GOODS_DESC_5&#xD;&#xA;,A.FOB_AMOUNT  FOB_AMOUNT&#xD;&#xA;,A.BYAIR_FREIGHT  FREIGHT_AMOUNT&#xD;&#xA;,A.BYAIR_INSURANCE  INSURANCE_AMOUNT&#xD;&#xA;,A.TOTAL_AMOUNT  TOTAL_AMOUNT&#xD;&#xA;,NULL  GRAND_TOTAL&#xD;&#xA;,A.GROSS_WEIGHT  GROSS_WEIGHT&#xD;&#xA;,A.NET_WEIGHT  NET_WEIGHT&#xD;&#xA;,A.MEASUREMENT  MEASUREMENT&#xD;&#xA;,NULL  NO_OF_CASE&#xD;&#xA;,A.TOTAL_QTY  QTY&#xD;&#xA;,NULL  MARKS_NOS_1&#xD;&#xA;,NULL  MARKS_NOS_2&#xD;&#xA;,NULL  MARKS_NOS_3&#xD;&#xA;,NULL  MARKS_NOS_4&#xD;&#xA;,NULL  RECEIVING_DT&#xD;&#xA;,NULL  DETAIL_ENTRY_STATUS&#xD;&#xA;,NULL  SENT_TO_G_TOPAS&#xD;&#xA;,NULL  SOLD_TO_CD&#xD;&#xA;,NULL  PAYMENT_TERM_CD&#xD;&#xA;,NULL  SEND_TO_IXOS_1&#xD;&#xA;,NULL  SEND_TO_IXOS_2&#xD;&#xA;,NULL  DIRECT_FLAG&#xD;&#xA;,NULL  VOYAGE_NO&#xD;&#xA;,NULL  SHIPMENT_FLAG&#xD;&#xA;,NULL  MONTH_END_PERIOD&#xD;&#xA;,NULL  DOC_TO_BE_EXPORTED&#xD;&#xA;,A.CREATED_DT  CREATE_DT&#xD;&#xA;,'SYSTEM'  CREATE_BY&#xD;&#xA;,A.CHANGED_DT  UPDATE_DT&#xD;&#xA;,'SYSTEM'  UPDATE_BY&#xD;&#xA;,NULL  SENDING_SHIPMENT_DT_TIME&#xD;&#xA;,NULL  SENT_SHIPMENT_TO_G_TOPAS&#xD;&#xA;,NULL  SHIPPING_CO_NAME&#xD;&#xA;,NULL  EXPORT_ENTRY_NO&#xD;&#xA;,NULL  ENTRY_NO_FOB_AMT_THB&#xD;&#xA;,NULL  EXPORT_EXCHANGE_RATE&#xD;&#xA;,NULL  CUT_BL_EXP_STATUS&#xD;&#xA;,NULL  ENTRY_NO_EXPORT_DT&#xD;&#xA;,NULL  CUT_BL_DOC_NO&#xD;&#xA;,NULL  ENTRY_NO_FOB_AMT_USD&#xD;&#xA;,NULL  CUT_BL_GENERATE_ID&#xD;&#xA;,NULL  UNUSED_FLAG&#xD;&#xA;FROM SPEX.TB_R_INVOICE_HEADER A&#xD;&#xA;JOIN SPEX.TB_R_INVOICE_DETAIL B ON A.INVOICE_NO = B.INVOICE_NO AND A.INVOICE_DT = B.INVOICE_DT AND A.TRANSPORT_CD = B.TRANSPORT_CD&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CONT C ON A.INVOICE_NO = C.INVOICE_NO AND A.INVOICE_DT = C.INVOICE_DT&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CASE D ON A.INVOICE_NO = D.INVOICE_NO AND A.INVOICE_DT = D.INVOICE_DT&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_PART E ON A.INVOICE_NO = D.INVOICE_NO AND A.INVOICE_DT = E.INVOICE_DT&#xD;&#xA;JOIN SPEX.TB_R_VANNING F ON C.CONTAINER_NO =F.CONTAINER_NO &#x9;&#xD;&#xA;WHERE A.SEND_EXPORT_INVOICE_FLAG = 'N' OR A.SEND_EXPORT_INVOICE_FLAG IS NULL OR A.SEND_EXPORT_INVOICE_FLAG = ''&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;SELECT&#xD;&#xA;A.INVOICE_NO  INVOICE_NO&#xD;&#xA;,'98072'  SELLER_CD&#xD;&#xA;,NULL  SELLER_ABB&#xD;&#xA;,A.INVOICE_NO  SELLER_INVOICE_NO&#xD;&#xA;,A.INVOICE_DT  INVOICE_DT&#xD;&#xA;,NULL  SENDING_DT_TIME&#xD;&#xA;,CT.TRANSPORT_CD  TRANSPORTATION_CD&#xD;&#xA;,ID.CURRENCY  CURRENCY_CD&#xD;&#xA;,NULL  SOLD_TO_1&#xD;&#xA;,NULL  SOLD_TO_2&#xD;&#xA;,NULL  SOLD_TO_3&#xD;&#xA;,NULL  SOLD_TO_4&#xD;&#xA;,NULL  SOLD_TO_5&#xD;&#xA;,NULL  NOTIFY_PARTY_1&#xD;&#xA;,NULL  NOTIFY_PARTY_2&#xD;&#xA;,NULL  NOTIFY_PARTY_3&#xD;&#xA;,NULL  NOTIFY_PARTY_4&#xD;&#xA;,NULL  NOTIFY_PARTY_5&#xD;&#xA;,NULL  NOTIFY_PARTY_6&#xD;&#xA;,NULL  NOTIFY_PARTY_7&#xD;&#xA;,NULL  POL_PORT_NAME&#xD;&#xA;,NULL  POL_COUNTRY_NAME&#xD;&#xA;,NULL  POD_PORT_NAME&#xD;&#xA;,NULL  POD_TO_COUNTRY_NAME&#xD;&#xA;,A.VESSEL_NAME  VESSEL_NAME&#xD;&#xA;,A.FEEDER_VOYAGE  VOYAGE_NAME&#xD;&#xA;,NULL  TRANSHIPMENT_AT&#xD;&#xA;,NULL  ETA&#xD;&#xA;,NULL  PAYMENT_TERM_1&#xD;&#xA;,NULL  PAYMENT_TERM_2&#xD;&#xA;,NULL  PAYMENT_TERM_3&#xD;&#xA;,NULL  PAYMENT_TERM_4&#xD;&#xA;,NULL  PAYMENT_TERM_5&#xD;&#xA;,NULL  PRICE_TERM_CD&#xD;&#xA;,A.ETD  ETD_DT&#xD;&#xA;,NULL  MAWB_NO&#xD;&#xA;,NULL  HAWB_NO&#xD;&#xA;,NULL  SHIPMENT_TYPE&#xD;&#xA;,NULL  NO_OF_CONTAINER_40FTS&#xD;&#xA;,NULL  NO_OF_CONTAINER_20FT&#xD;&#xA;,NULL  NO_OF_CONTAINER_40FTH&#xD;&#xA;,NULL  NO_OF_CONTAINER_45FTS&#xD;&#xA;,NULL  NO_OF_CONTAINER_30FTS&#xD;&#xA;,NULL  NO_OF_CONTAINER_10FTS&#xD;&#xA;,NULL  GOODS_DESC_1&#xD;&#xA;,NULL  GOODS_DESC_2&#xD;&#xA;,NULL  GOODS_DESC_3&#xD;&#xA;,NULL  GOODS_DESC_4&#xD;&#xA;,NULL  GOODS_DESC_5&#xD;&#xA;,A.FOB_AMOUNT  FOB_AMOUNT&#xD;&#xA;,A.BYAIR_FREIGHT  FREIGHT_AMOUNT&#xD;&#xA;,A.BYAIR_INSURANCE  INSURANCE_AMOUNT&#xD;&#xA;,A.TOTAL_AMOUNT  TOTAL_AMOUNT&#xD;&#xA;,NULL  GRAND_TOTAL&#xD;&#xA;,A.GROSS_WEIGHT  GROSS_WEIGHT&#xD;&#xA;,A.NET_WEIGHT  NET_WEIGHT&#xD;&#xA;,A.MEASUREMENT  MEASUREMENT&#xD;&#xA;,NULL  NO_OF_CASE&#xD;&#xA;,A.TOTAL_QTY  QTY&#xD;&#xA;,NULL  MARKS_NOS_1&#xD;&#xA;,NULL  MARKS_NOS_2&#xD;&#xA;,NULL  MARKS_NOS_3&#xD;&#xA;,NULL  MARKS_NOS_4&#xD;&#xA;,NULL  RECEIVING_DT&#xD;&#xA;,NULL  DETAIL_ENTRY_STATUS&#xD;&#xA;,NULL  SENT_TO_G_TOPAS&#xD;&#xA;,NULL  SOLD_TO_CD&#xD;&#xA;,NULL  PAYMENT_TERM_CD&#xD;&#xA;,NULL  SEND_TO_IXOS_1&#xD;&#xA;,NULL  SEND_TO_IXOS_2&#xD;&#xA;,NULL  DIRECT_FLAG&#xD;&#xA;,NULL  VOYAGE_NO&#xD;&#xA;,NULL  SHIPMENT_FLAG&#xD;&#xA;,NULL  MONTH_END_PERIOD&#xD;&#xA;,NULL  DOC_TO_BE_EXPORTED&#xD;&#xA;,A.CREATED_DT  CREATE_DT&#xD;&#xA;,'SYSTEM'  CREATE_BY&#xD;&#xA;,A.CHANGED_DT  UPDATE_DT&#xD;&#xA;,'SYSTEM'  UPDATE_BY&#xD;&#xA;,NULL  SENDING_SHIPMENT_DT_TIME&#xD;&#xA;,NULL  SENT_SHIPMENT_TO_G_TOPAS&#xD;&#xA;,NULL  SHIPPING_CO_NAME&#xD;&#xA;,NULL  EXPORT_ENTRY_NO&#xD;&#xA;,NULL  ENTRY_NO_FOB_AMT_THB&#xD;&#xA;,NULL  EXPORT_EXCHANGE_RATE&#xD;&#xA;,NULL  CUT_BL_EXP_STATUS&#xD;&#xA;,NULL  ENTRY_NO_EXPORT_DT&#xD;&#xA;,NULL  CUT_BL_DOC_NO&#xD;&#xA;,NULL  ENTRY_NO_FOB_AMT_USD&#xD;&#xA;,NULL  CUT_BL_GENERATE_ID&#xD;&#xA;,NULL  UNUSED_FLAG&#xD;&#xA;FROM SPEX.TB_R_INVOICE_HEADER A&#xD;&#xA;JOIN SPEX.TB_R_INVOICE_DETAIL ID &#xD;&#xA;ON A.INVOICE_NO = ID.INVOICE_NO AND A.INVOICE_DT = ID.INVOICE_DT AND A.TRANSPORT_CD = ID.TRANSPORT_CD AND A.BUYER_CD = ID.BUYER_CODE&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CONT CT ON A.INVOICE_NO = CT.INVOICE_NO AND A.INVOICE_DT = CT.INVOICE_DT AND A.TRANSPORT_CD = CT.TRANSPORT_CD AND ID.BUYER_CODE = CT.BUYER_CD AND ID.BUYER_PD = CT.PD_CD&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CASE CS ON A.INVOICE_NO = CS.INVOICE_NO AND A.INVOICE_DT = CS.INVOICE_DT AND A.PACKING_COMPANY = CS.PACKING_COMPANY AND CS.CONTAINER_NO = CT.CONTAINER_NO  AND CS.CASE_NO = ID.CASE_NO&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_PART PART ON A.INVOICE_NO = PART.INVOICE_NO AND A.INVOICE_DT = PART.INVOICE_DT AND PART.CONTAINER_NO = CT.CONTAINER_NO AND ID.VANNING_DT = PART.VANNING_DATE AND ID.PART_NO = PART.PART_NO AND CS.CASE_NO = PART.CASE_NO AND ID.BUYER_CODE = PART.BUYER_CD AND ID.BUYER_PD = PART.PD_CD&#xD;&#xA;JOIN SPEX.TB_R_VANNING VANN ON CT.CONTAINER_NO =VANN.CONTAINER_NO AND A.PACKING_COMPANY = VANN.PACKING_COMPANY AND A.TRANSPORT_CD = VANN.TRANSPORTATION_CD and Ct.CONTAINER_TYPE = VANN.CONTAINER_TYPE AND CT.CONTAINER_SIZE = VANN.CONTAINER_SIZE AND ID.SEAL_NO = VANN.SEALNO&#xD;&#xA;WHERE 1=1 &#x9;&#xD;&#xA;AND SEND_INV_TMAP_STATUS = 'Y' &#xD;&#xA;AND A.SEND_EXPORT_INVOICE_FLAG = 'N' OR A.SEND_EXPORT_INVOICE_FLAG IS NULL OR A.SEND_EXPORT_INVOICE_FLAG = ''&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -1703,7 +1703,7 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TABLESCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:F/FrKuzmSthYycIYrnWj9EFQWYl37aDqBNtLGeRG" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:FsT39JmqNre3S3ODpqeTVrXqIHGR4NYGJirr4LnN" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_EM_EXPORT_INVOICE_H&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="LABEL" name="NOTE" value="Warning : this component configuration will automatically generate a commit before data insert/update/delete" show="false"/>
@@ -2822,7 +2822,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:yiA825xYGj7hCqwN5giNX+95fYs++xQFjm/5Sdwc" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:MSL7zgQcfSB9BUC4YMoEbEmDaOMjTpoo/lRpiiLV" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_INVOICE_HEADER&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -3042,7 +3042,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:4V98woEfZ4fJAVVanmotyCQRrS3gwkaNLZyu7/n2" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:3qD6CNr86UZgSVFK12nKUqkBZhgwYhmicJGGkl78" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_INVOICE_HEADER&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -3145,7 +3145,7 @@
       <column comment="" defaultValue="Y" key="false" length="-1" name="SEND_EXPORT_INVOICE_FLAG" nullable="true" pattern="" precision="-1" sourceType="" type="id_Character" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <nodeData xsi:type="TalendMapper:MapperData">
-      <uiProperties shellMaximized="true"/>
+      <uiProperties/>
       <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
       <outputTables sizeState="INTERMEDIATE" name="copyOfUpdatedData_2">
         <mapperTableEntries name="INVOICE_DT" expression="row14.INVOICE_DT " type="id_Date"/>
@@ -3260,7 +3260,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:1OJOr4MstdH72Cf0MCPgF7HcIvPrOM43Z0q7KXtG" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:gDhfR41nUjRvON3gSoGq1+oUKrl25CmValeK9UHm" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_INVOICE_HEADER&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -3345,13 +3345,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:slpuk7fs6eaq8deKeeLRed6Pi2CvWgIh8VSDYDvY" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:RbniS98MHZOCxxeW4GrnIpcGYWwHQB6NYsktMj92" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;&#xD;&#xA;SELECT DISTINCT&#xD;&#xA;ID.INVOICE_DT  INVOICE_DT&#xD;&#xA;,ID.INVOICE_NO  INVOICE_NO&#xD;&#xA;,CS.BUYER_CD  BUYER_CD&#xD;&#xA;,CS.PD_CD  PD_CD&#xD;&#xA;,NULL  BUYER_ABB&#xD;&#xA;,CS.CASE_NO  CASE_NO&#xD;&#xA;,PART.CASE_TYPE  CASE_TYPE&#xD;&#xA;,ID.ORDER_NO  ORDER_NO&#xD;&#xA;,PART.ORDER_DATE  ORDER_DT&#xD;&#xA;,NULL  TAX&#xD;&#xA;,ID.ITEM_NO  ITEM_NO&#xD;&#xA;,ID.PART_NAME  PART_NAME&#xD;&#xA;,ID.INVOICE_QTY  QTY&#xD;&#xA;,ID.UNIT_PRICE  FOB_PRICE&#xD;&#xA;,ID.AMOUNT  FOB_AMOUNT&#xD;&#xA;,PART.PART_NET_WEIGHT  NET_WEIGHT&#xD;&#xA;,PART.TARIFF_CODE  TRF_CD&#xD;&#xA;,PART.COUNTRY_OF_ORIGIN_CODE  COUNTRY_OF_ORIGIN&#xD;&#xA;,VANN.DELIVERY_NOTE  DELIVERY_NOTE_NO&#xD;&#xA;,NULL REMARK&#xD;&#xA;,CS.CASE_NET_WEIGHT  CASE_NET_WEIGHT&#xD;&#xA;,CS.CASE_GROSS_WEIGHT  CASE_GROSS_WEIGHT&#xD;&#xA;,CS.CASE_MEASUREMENT  CASE_M3&#xD;&#xA;,NULL CASE_DIMENSION&#xD;&#xA;,NULL QTY_UNIT&#xD;&#xA;,NULL WEIGHT_UNIT&#xD;&#xA;,NULL LANDED_COST&#xD;&#xA;,PART.CONTAINER_NO  CONTAINER_NO&#xD;&#xA;,PART.PART_DANGER_FLAG  DANGEROUS_GOODS_CLASS&#xD;&#xA;,NULL  UN_NO&#xD;&#xA;,CT.CONTAINER_TYPE  CONTAINER_TYPE&#xD;&#xA;,CS.CASE_GROSS_WEIGHT  GROSS_WEIGHT&#xD;&#xA;,PART.PART_MEASUREMENT  CM3&#xD;&#xA;,NULL  NO_OF_CASE&#xD;&#xA;,ID.PART_NO  PART_NO&#xD;&#xA;,CS.PD_CD  DEPOT_CD&#xD;&#xA;,'A' MAKER_CD&#xD;&#xA;,ID.CREATED_DT  CREATE_DT&#xD;&#xA;,'SYSTEM'  CREATE_BY&#xD;&#xA;,ID.CHANGED_DT  UPDATE_DT&#xD;&#xA;,'SYSTEM' UPDATE_BY&#xD;&#xA;,NULL  IPO_FLAG&#xD;&#xA;,NULL  CUT_BL_QTY&#xD;&#xA;,NULL  EXP_MATCH_QTY&#xD;&#xA;,NULL  EXP_MATCH_REMAIN_QTY&#xD;&#xA;FROM SPEX.TB_R_INVOICE_HEADER A&#xD;&#xA;JOIN SPEX.TB_R_INVOICE_DETAIL ID &#xD;&#xA;ON A.INVOICE_NO = ID.INVOICE_NO AND A.INVOICE_DT = ID.INVOICE_DT AND A.TRANSPORT_CD = ID.TRANSPORT_CD AND A.BUYER_CD = ID.BUYER_CODE&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CONT CT ON A.INVOICE_NO = CT.INVOICE_NO AND A.INVOICE_DT = CT.INVOICE_DT AND A.TRANSPORT_CD = CT.TRANSPORT_CD AND ID.BUYER_CODE = CT.BUYER_CD AND ID.BUYER_PD = CT.PD_CD&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CASE CS ON A.INVOICE_NO = CS.INVOICE_NO AND A.INVOICE_DT = CS.INVOICE_DT AND A.PACKING_COMPANY = CS.PACKING_COMPANY AND CS.CONTAINER_NO = CT.CONTAINER_NO  AND CS.CASE_NO = ID.CASE_NO&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_PART PART ON A.INVOICE_NO = PART.INVOICE_NO AND A.INVOICE_DT = PART.INVOICE_DT AND PART.CONTAINER_NO = CT.CONTAINER_NO AND ID.VANNING_DT = PART.VANNING_DATE AND ID.PART_NO = PART.PART_NO AND CS.CASE_NO = PART.CASE_NO AND ID.BUYER_CODE = PART.BUYER_CD AND ID.BUYER_PD = PART.PD_CD&#xD;&#xA;JOIN SPEX.TB_R_VANNING VANN ON CT.CONTAINER_NO =VANN.CONTAINER_NO AND A.PACKING_COMPANY = VANN.PACKING_COMPANY AND A.TRANSPORT_CD = VANN.TRANSPORTATION_CD and Ct.CONTAINER_TYPE = VANN.CONTAINER_TYPE AND CT.CONTAINER_SIZE = VANN.CONTAINER_SIZE AND ID.SEAL_NO = VANN.SEALNO&#xD;&#xA;WHERE 1=1 &#xD;&#xA;AND (ID.SEND_EXPORT_INVOICE_FLAG = 'N' OR ID.SEND_EXPORT_INVOICE_FLAG IS NULL OR ID.SEND_EXPORT_INVOICE_FLAG = '')&#xD;&#xA;--AND ID.INVOICE_NO NOT IN (SELECT INVOICE_NO FROM ##TB_T_FAILED_DATA WITH (NOLOCK))&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;&#xD;&#xA;SELECT DISTINCT&#xD;&#xA;ID.INVOICE_DT  INVOICE_DT&#xD;&#xA;,ID.INVOICE_NO  INVOICE_NO&#xD;&#xA;,CS.BUYER_CD  BUYER_CD&#xD;&#xA;,CS.PD_CD  PD_CD&#xD;&#xA;,NULL  BUYER_ABB&#xD;&#xA;,CS.CASE_NO  CASE_NO&#xD;&#xA;,PART.CASE_TYPE  CASE_TYPE&#xD;&#xA;,ID.ORDER_NO  ORDER_NO&#xD;&#xA;,PART.ORDER_DATE  ORDER_DT&#xD;&#xA;,NULL  TAX&#xD;&#xA;,ID.ITEM_NO  ITEM_NO&#xD;&#xA;,ID.PART_NAME  PART_NAME&#xD;&#xA;,ID.INVOICE_QTY  QTY&#xD;&#xA;,ID.UNIT_PRICE  FOB_PRICE&#xD;&#xA;,ID.AMOUNT  FOB_AMOUNT&#xD;&#xA;,PART.PART_NET_WEIGHT  NET_WEIGHT&#xD;&#xA;,PART.TARIFF_CODE  TRF_CD&#xD;&#xA;,PART.COUNTRY_OF_ORIGIN_CODE  COUNTRY_OF_ORIGIN&#xD;&#xA;,VANN.DELIVERY_NOTE  DELIVERY_NOTE_NO&#xD;&#xA;,NULL REMARK&#xD;&#xA;,CS.CASE_NET_WEIGHT  CASE_NET_WEIGHT&#xD;&#xA;,CS.CASE_GROSS_WEIGHT  CASE_GROSS_WEIGHT&#xD;&#xA;,CS.CASE_MEASUREMENT  CASE_M3&#xD;&#xA;,NULL CASE_DIMENSION&#xD;&#xA;,NULL QTY_UNIT&#xD;&#xA;,NULL WEIGHT_UNIT&#xD;&#xA;,NULL LANDED_COST&#xD;&#xA;,PART.CONTAINER_NO  CONTAINER_NO&#xD;&#xA;,PART.PART_DANGER_FLAG  DANGEROUS_GOODS_CLASS&#xD;&#xA;,NULL  UN_NO&#xD;&#xA;,CT.CONTAINER_TYPE  CONTAINER_TYPE&#xD;&#xA;,CS.CASE_GROSS_WEIGHT  GROSS_WEIGHT&#xD;&#xA;,PART.PART_MEASUREMENT  CM3&#xD;&#xA;,NULL  NO_OF_CASE&#xD;&#xA;,ID.PART_NO  PART_NO&#xD;&#xA;,CS.PD_CD  DEPOT_CD&#xD;&#xA;,'A' MAKER_CD&#xD;&#xA;,ID.CREATED_DT  CREATE_DT&#xD;&#xA;,'SYSTEM'  CREATE_BY&#xD;&#xA;,ID.CHANGED_DT  UPDATE_DT&#xD;&#xA;,'SYSTEM' UPDATE_BY&#xD;&#xA;,NULL  IPO_FLAG&#xD;&#xA;,NULL  CUT_BL_QTY&#xD;&#xA;,NULL  EXP_MATCH_QTY&#xD;&#xA;,NULL  EXP_MATCH_REMAIN_QTY&#xD;&#xA;FROM SPEX.TB_R_INVOICE_HEADER A&#xD;&#xA;JOIN SPEX.TB_R_INVOICE_DETAIL ID &#xD;&#xA;ON A.INVOICE_NO = ID.INVOICE_NO AND A.INVOICE_DT = ID.INVOICE_DT AND A.TRANSPORT_CD = ID.TRANSPORT_CD AND A.BUYER_CD = ID.BUYER_CODE&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CONT CT ON A.INVOICE_NO = CT.INVOICE_NO AND A.INVOICE_DT = CT.INVOICE_DT AND A.TRANSPORT_CD = CT.TRANSPORT_CD AND ID.BUYER_CODE = CT.BUYER_CD AND ID.BUYER_PD = CT.PD_CD&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CASE CS ON A.INVOICE_NO = CS.INVOICE_NO AND A.INVOICE_DT = CS.INVOICE_DT AND A.PACKING_COMPANY = CS.PACKING_COMPANY AND CS.CONTAINER_NO = CT.CONTAINER_NO  AND CS.CASE_NO = ID.CASE_NO&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_PART PART ON A.INVOICE_NO = PART.INVOICE_NO AND A.INVOICE_DT = PART.INVOICE_DT AND PART.CONTAINER_NO = CT.CONTAINER_NO AND ID.VANNING_DT = PART.VANNING_DATE AND ID.PART_NO = PART.PART_NO AND CS.CASE_NO = PART.CASE_NO AND ID.BUYER_CODE = PART.BUYER_CD AND ID.BUYER_PD = PART.PD_CD&#xD;&#xA;JOIN SPEX.TB_R_VANNING VANN ON CT.CONTAINER_NO =VANN.CONTAINER_NO AND A.PACKING_COMPANY = VANN.PACKING_COMPANY AND A.TRANSPORT_CD = VANN.TRANSPORTATION_CD and Ct.CONTAINER_TYPE = VANN.CONTAINER_TYPE AND CT.CONTAINER_SIZE = VANN.CONTAINER_SIZE AND ID.SEAL_NO = VANN.SEALNO&#xD;&#xA;WHERE 1=1 &#xD;&#xA;AND SEND_INV_TMAP_STATUS = 'Y' &#xD;&#xA;AND (A.SEND_EXPORT_INVOICE_FLAG = 'N' OR A.SEND_EXPORT_INVOICE_FLAG IS NULL OR A.SEND_EXPORT_INVOICE_FLAG = ''&#x9;)&#x9;&#xD;&#xA;AND (ID.SEND_EXPORT_INVOICE_FLAG = 'N' OR ID.SEND_EXPORT_INVOICE_FLAG IS NULL OR ID.SEND_EXPORT_INVOICE_FLAG = '')&#xD;&#xA;--AND ID.INVOICE_NO NOT IN (SELECT INVOICE_NO FROM ##TB_T_FAILED_DATA WITH (NOLOCK))&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -4114,7 +4114,7 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TABLESCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:2NgYUgLZ/cdtamjSzz87YmiHAerxEucXSq7iHJOk" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:z4KV64mpoII6RZyy/587SrfHCtgluUUVEqQ+CJg1" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_EM_EXPORT_INVOICE_D&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="LABEL" name="NOTE" value="Warning : this component configuration will automatically generate a commit before data insert/update/delete" show="false"/>
@@ -4496,7 +4496,7 @@
       <column comment="" defaultValue="Y" key="false" length="-1" name="SEND_EXPORT_INVOICE_FLAG" nullable="true" pattern="" precision="-1" sourceType="" type="id_Character" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <nodeData xsi:type="TalendMapper:MapperData">
-      <uiProperties shellMaximized="true"/>
+      <uiProperties/>
       <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
       <outputTables sizeState="INTERMEDIATE" name="UpdatedData">
         <mapperTableEntries name="INVOICE_NO" expression="row2.INVOICE_NO " type="id_String"/>
@@ -4568,7 +4568,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:SNbcvPFx7qFLnJqrfMer050nk1tN8Ij/tiGmTLk9" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:CGsxRoQa9WH2ep2I7WpOINb86tQ+1yG4KgmIuo78" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_INVOICE_DETAIL&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -4852,7 +4852,7 @@
       <column comment="" defaultValue="Y" key="false" length="-1" name="SEND_EXPORT_INVOICE_FLAG" nullable="true" pattern="" precision="-1" sourceType="" type="id_Character" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <nodeData xsi:type="TalendMapper:MapperData">
-      <uiProperties shellMaximized="true"/>
+      <uiProperties/>
       <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
       <outputTables sizeState="INTERMEDIATE" name="copyOfUpdatedData_1">
         <mapperTableEntries name="INVOICE_NO" expression="row11.INVOICE_NO " type="id_String"/>
@@ -4941,7 +4941,7 @@
       <column comment="" defaultValue="Y" key="false" length="-1" name="SEND_EXPORT_INVOICE_FLAG" nullable="true" pattern="" precision="-1" sourceType="" type="id_Character" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <nodeData xsi:type="TalendMapper:MapperData">
-      <uiProperties shellMaximized="true"/>
+      <uiProperties/>
       <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
       <outputTables sizeState="INTERMEDIATE" name="copyOfcopyOfUpdatedData_1">
         <mapperTableEntries name="INVOICE_NO" expression="row13.INVOICE_NO " type="id_String"/>
@@ -5015,7 +5015,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:zQThDzt178euyD1tjhay4ecOAzTzFtCuv0RvmrR7" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:KGE26uDpEl3V2yIdbyMByLo7Uc+AXuqwrJj8/zE3" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_INVOICE_DETAIL&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -5121,7 +5121,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:8iXbBwZtUJLmI+ntrWhXb4Q+W3eJCyVF9d+ckkx7" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:zwCsjChByDINEnZqRrluvN0geJ17OKS8aPNScprF" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_INVOICE_HEADER&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -5248,6 +5248,544 @@
       <column comment="" key="false" length="-1" name="CHANGED_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="CHANGED_BY" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" defaultValue="Y" key="false" length="-1" name="SEND_EXPORT_INVOICE_FLAG" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_Character" originalLength="-1" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMSSqlInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="640" posY="192">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_2" show="false"/>
+    <elementParameter field="CHECK" name="ACTIVATE" value="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
+    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:4TMqIhBcuT3RqWRt9NrIC1VZF94FCEuI8GBX3Zcz" show="false"/>
+    <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT [INVOICE_NO]&#xD;&#xA;      ,[INVOICE_DT]&#xD;&#xA;      ,[BUYER_NAME]&#xD;&#xA;      ,[ADDRESS_01]&#xD;&#xA;      ,[ADDRESS_02]&#xD;&#xA;      ,[ADDRESS_03]&#xD;&#xA;      ,[ADDRESS_04]&#xD;&#xA;      ,[PORT_OF_LOADING]&#xD;&#xA;      ,[PORT_OF_DISCHARGE]&#xD;&#xA;      ,[VESSEL_NAME]&#xD;&#xA;      ,[FEEDER_VOYAGE]&#xD;&#xA;      ,[ETD]&#xD;&#xA;      ,[PAYMENT_TERM_01]&#xD;&#xA;      ,[PAYMENT_TERM_02]&#xD;&#xA;      ,[SPC_INST_01]&#xD;&#xA;      ,[SPC_INST_02]&#xD;&#xA;      ,[SPC_INST_03]&#xD;&#xA;      ,[SPC_INST_04]&#xD;&#xA;      ,[SPC_INST_05]&#xD;&#xA;      ,[TOTAL_QTY]&#xD;&#xA;      ,[FOB_AMOUNT]&#xD;&#xA;      ,[FREIGHT]&#xD;&#xA;      ,[INSURANCE_AMOUNT]&#xD;&#xA;      ,[PRICE_TERM_DESCR]&#xD;&#xA;      ,[TOTAL_AMOUNT]&#xD;&#xA;      ,[TOTAL_CASE]&#xD;&#xA;      ,[GROSS_WEIGHT]&#xD;&#xA;      ,[NET_WEIGHT]&#xD;&#xA;      ,[MEASUREMENT]&#xD;&#xA;      ,[KODE_SERI_KPJ]&#xD;&#xA;      ,[RATE]&#xD;&#xA;      ,[HARGA_JUAL]&#xD;&#xA;      ,[PACKING_COMPANY]&#xD;&#xA;      ,[SEND_INV_TMAP_STATUS]&#xD;&#xA;      ,[SEND_SHIP_TMAP_STATUS]&#xD;&#xA;      ,[SEND_INV_TAM_STATUS]&#xD;&#xA;      ,[GOOD_ISSUE_STATUS]&#xD;&#xA;      ,[GOOD_ISSUE_SALES_DOC]&#xD;&#xA;      ,[GOOD_ISSUE_PROCESS_DT]&#xD;&#xA;      ,[GOOD_ISSUE_POSTING_DT]&#xD;&#xA;      ,[GOOD_ISSUE_PRICING_DT]&#xD;&#xA;      ,[GOOD_ISSUE_BASELINE_DT]&#xD;&#xA;      ,[GOOD_ISSUE_DOCUMENT_DT]&#xD;&#xA;      ,[TRANSPORT_CD]&#xD;&#xA;      ,[BUYER_CD]&#xD;&#xA;      ,[TOTAL_CONTAINER]&#xD;&#xA;      ,[TOTAL_ITEM]&#xD;&#xA;      ,[PEB_REGISTER_NO]&#xD;&#xA;      ,[PEB_REGISTER_DT]&#xD;&#xA;      ,[BYAIR_DHLAWB_NO]&#xD;&#xA;      ,[SI_NO]&#xD;&#xA;      ,[BYAIR_FA]&#xD;&#xA;      ,[BYAIR_DGCARGO]&#xD;&#xA;      ,[COUNTRY]&#xD;&#xA;      ,[BYAIR_TRANS]&#xD;&#xA;      ,[VANNING_NO]&#xD;&#xA;      ,[BYAIR_VANNING_DT]&#xD;&#xA;      ,[BYAIR_PAYMENT_TERM]&#xD;&#xA;      ,[BYAIR_PRICE_TERM]&#xD;&#xA;      ,[BYAIR_CORRECTION]&#xD;&#xA;      ,[BYAIR_FREIGHT]&#xD;&#xA;      ,[BYAIR_INSURANCE]&#xD;&#xA;      ,[SIGNATURE]&#xD;&#xA;      ,[BYAIR_FLIGHT]&#xD;&#xA;      ,[DEPARTURE_ABOUT_1]&#xD;&#xA;      ,[BYAIR_CONNECTING_FLIGHT]&#xD;&#xA;      ,[DEPARTURE_ABOUT_2]&#xD;&#xA;      ,[CREATED_BY]&#xD;&#xA;      ,[CREATED_DT]&#xD;&#xA;      ,[CHANGED_BY]&#xD;&#xA;      ,[CHANGED_DT]&#xD;&#xA;      ,[SERVICE_FLAG]&#xD;&#xA;      ,[SEND_INVOICE_TOSURR_FLAG]&#xD;&#xA;      ,[SEND_INVOICE_TOSURR_DT]&#xD;&#xA;      ,[SEND_SHIPMENT_TOSURR_FLAG]&#xD;&#xA;      ,[SEND_SHIPMENT_TOSURR_DT]&#xD;&#xA;      ,[SEND_EXPORT_INVOICE_FLAG]&#xD;&#xA;  FROM [SPEX_DB].[spex].[TB_R_INVOICE_HEADER] &#xD;&#xA;  WHERE SEND_INV_TMAP_STATUS = 'Y' &#xD;&#xA;  AND (SEND_EXPORT_INVOICE_FLAG IS NULL OR SEND_EXPORT_INVOICE_FLAG = '' OR SEND_EXPORT_INVOICE_FLAG = 'N')&#xD;&#xA;&quot;"/>
+    <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
+    <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="MAPPING_TYPE" name="MAPPING" value="id_MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;noDatetimeStringSync=true&quot;" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
+    <elementParameter field="CHECK" name="TRIM_ALL_COLUMN" value="false"/>
+    <elementParameter field="TABLE" name="TRIM_COLUMN">
+      <elementValue elementRef="SCHEMA_COLUMN" value="INVOICE_NO"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SELLER_CD"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SELLER_ABB"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SELLER_INVOICE_NO"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="INVOICE_DT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SENDING_DT_TIME"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="TRANSPORTATION_CD"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CURRENCY_CD"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SOLD_TO_1"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SOLD_TO_2"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SOLD_TO_3"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SOLD_TO_4"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SOLD_TO_5"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NOTIFY_PARTY_1"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NOTIFY_PARTY_2"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NOTIFY_PARTY_3"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NOTIFY_PARTY_4"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NOTIFY_PARTY_5"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NOTIFY_PARTY_6"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NOTIFY_PARTY_7"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="POL_PORT_NAME"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="POL_COUNTRY_NAME"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="POD_PORT_NAME"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="POD_TO_COUNTRY_NAME"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="VESSEL_NAME"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="VOYAGE_NAME"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="TRANSHIPMENT_AT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="ETA"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PAYMENT_TERM_1"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PAYMENT_TERM_2"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PAYMENT_TERM_3"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PAYMENT_TERM_4"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PAYMENT_TERM_5"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PRICE_TERM_CD"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="ETD_DT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="MAWB_NO"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="HAWB_NO"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SHIPMENT_TYPE"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NO_OF_CONTAINER_40FTS"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NO_OF_CONTAINER_20FT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NO_OF_CONTAINER_40FTH"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NO_OF_CONTAINER_45FTS"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NO_OF_CONTAINER_30FTS"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NO_OF_CONTAINER_10FTS"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="GOODS_DESC_1"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="GOODS_DESC_2"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="GOODS_DESC_3"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="GOODS_DESC_4"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="GOODS_DESC_5"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="FOB_AMOUNT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="FREIGHT_AMOUNT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="INSURANCE_AMOUNT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="TOTAL_AMOUNT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="GRAND_TOTAL"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="GROSS_WEIGHT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NET_WEIGHT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="MEASUREMENT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="NO_OF_CASE"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="QTY"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="MARKS_NOS_1"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="MARKS_NOS_2"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="MARKS_NOS_3"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="MARKS_NOS_4"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="RECEIVING_DT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="DETAIL_ENTRY_STATUS"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SENT_TO_G_TOPAS"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SOLD_TO_CD"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PAYMENT_TERM_CD"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SEND_TO_IXOS_1"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SEND_TO_IXOS_2"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="DIRECT_FLAG"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="VOYAGE_NO"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SHIPMENT_FLAG"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="MONTH_END_PERIOD"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="DOC_TO_BE_EXPORTED"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CREATE_DT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CREATE_BY"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="UPDATE_DT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="UPDATE_BY"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SENDING_SHIPMENT_DT_TIME"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SENT_SHIPMENT_TO_G_TOPAS"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="SHIPPING_CO_NAME"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="EXPORT_ENTRY_NO"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="ENTRY_NO_FOB_AMT_THB"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="EXPORT_EXCHANGE_RATE"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CUT_BL_EXP_STATUS"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="ENTRY_NO_EXPORT_DT"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CUT_BL_DOC_NO"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="ENTRY_NO_FOB_AMT_USD"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="CUT_BL_GENERATE_ID"/>
+      <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="UNUSED_FLAG"/>
+      <elementValue elementRef="TRIM" value="false"/>
+    </elementParameter>
+    <elementParameter field="TEXT" name="LABEL" value="GetAppPoolInvoice"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <metadata connector="FLOW" name="tDBInput_2">
+      <column comment="" key="false" length="-1" name="INVOICE_NO" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="7" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SELLER_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="5" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SELLER_ABB" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="5" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SELLER_INVOICE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="INVOICE_DT" nullable="false" pattern=" &quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SENDING_DT_TIME" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="TRANSPORTATION_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CURRENCY_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="3" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SOLD_TO_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SOLD_TO_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SOLD_TO_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SOLD_TO_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SOLD_TO_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="NOTIFY_PARTY_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="NOTIFY_PARTY_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="75" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="NOTIFY_PARTY_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="NOTIFY_PARTY_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="NOTIFY_PARTY_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1151" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="NOTIFY_PARTY_6" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="NOTIFY_PARTY_7" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="POL_PORT_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="POL_COUNTRY_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="36" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="POD_PORT_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="POD_TO_COUNTRY_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="36" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="VESSEL_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="VOYAGE_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="TRANSHIPMENT_AT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ETA" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PAYMENT_TERM_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PAYMENT_TERM_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PAYMENT_TERM_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="68" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PAYMENT_TERM_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PAYMENT_TERM_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PRICE_TERM_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="3" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ETD_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="MAWB_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="HAWB_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SHIPMENT_TYPE" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="3" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="NO_OF_CONTAINER_40FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="NO_OF_CONTAINER_20FT" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="NO_OF_CONTAINER_40FTH" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="NO_OF_CONTAINER_45FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="NO_OF_CONTAINER_30FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="NO_OF_CONTAINER_10FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="GOODS_DESC_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="34" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="GOODS_DESC_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="GOODS_DESC_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="GOODS_DESC_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="GOODS_DESC_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="FOB_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="FREIGHT_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="INSURANCE_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="TOTAL_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="16" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="GRAND_TOTAL" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="GROSS_WEIGHT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="NET_WEIGHT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="7" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="MEASUREMENT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="12" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="NO_OF_CASE" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="5" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="QTY" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="6" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="MARKS_NOS_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="MARKS_NOS_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="MARKS_NOS_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="MARKS_NOS_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="RECEIVING_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DETAIL_ENTRY_STATUS" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SENT_TO_G_TOPAS" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SOLD_TO_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="7" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PAYMENT_TERM_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="2" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SEND_TO_IXOS_1" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SEND_TO_IXOS_2" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DIRECT_FLAG" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="VOYAGE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SHIPMENT_FLAG" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="MONTH_END_PERIOD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="6" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="DOC_TO_BE_EXPORTED" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CREATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CREATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="8" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="UPDATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="UPDATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="8" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SENDING_SHIPMENT_DT_TIME" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SENT_SHIPMENT_TO_G_TOPAS" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SHIPPING_CO_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="EXPORT_ENTRY_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="ENTRY_NO_FOB_AMT_THB" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="18" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="EXPORT_EXCHANGE_RATE" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="11" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CUT_BL_EXP_STATUS" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ENTRY_NO_EXPORT_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CUT_BL_DOC_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="8" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="-1" name="ENTRY_NO_FOB_AMT_USD" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CUT_BL_GENERATE_ID" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="UNUSED_FLAG" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMSSqlOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="800" posY="192">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBOutput_9" show="false"/>
+    <elementParameter field="CHECK" name="ACTIVATE" value="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:XtTt1Ht1liwQwQQaVcgLTKfCgImVtlMd5KpnmIiP" show="false"/>
+    <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_S_INVOICE_HEADER&quot;"/>
+    <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="CLEAR"/>
+    <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
+    <elementParameter field="CLOSED_LIST" name="DATA_ACTION" value="INSERT"/>
+    <elementParameter field="LABEL" name="NOTE" value="NOTE: batch size must be less than or equal to total number of parameter markers divided by number of columns" show="false"/>
+    <elementParameter field="CHECK" name="SPECIFY_IDENTITY_FIELD" value="false" show="false"/>
+    <elementParameter field="COLUMN_LIST" name="IDENTITY_FIELD" value="" show="false"/>
+    <elementParameter field="TEXT" name="START_VALUE" value="1" show="false"/>
+    <elementParameter field="TEXT" name="STEP" value="1" show="false"/>
+    <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
+    <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false"/>
+    <elementParameter field="MAPPING_TYPE" name="MAPPING" value="id_MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="USE_ALTERNATE_SCHEMA" value="false"/>
+    <elementParameter field="TEXT" name="ALTERNATE_SCHEMA" value="&quot;&quot;" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
+    <elementParameter field="TEXT" name="COMMIT_EVERY" value="10000" show="false"/>
+    <elementParameter field="TABLE" name="ADD_COLS"/>
+    <elementParameter field="CHECK" name="USE_FIELD_OPTIONS" value="false"/>
+    <elementParameter field="TABLE" name="FIELD_OPTIONS" show="false"/>
+    <elementParameter field="CHECK" name="IGNORE_DATE_OUTOF_RANGE" value="false"/>
+    <elementParameter field="CHECK" name="ENABLE_DEBUG_MODE" value="false"/>
+    <elementParameter field="CHECK" name="SUPPORT_NULL_WHERE" value="false"/>
+    <elementParameter field="CHECK" name="USE_BATCH_SIZE" value="true"/>
+    <elementParameter field="TEXT" name="BATCH_SIZE" value="10000"/>
+    <elementParameter field="TEXT" name="LABEL" value="Insert to Staging"/>
+    <metadata connector="FLOW" name="tDBOutput_9">
+      <column comment="" key="true" length="15" name="INVOICE_NO" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="7" usefulColumn="true"/>
+      <column comment="" key="false" length="5" name="SELLER_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="5" usefulColumn="true"/>
+      <column comment="" key="false" length="5" name="SELLER_ABB" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="5" usefulColumn="true"/>
+      <column comment="" key="false" length="15" name="SELLER_INVOICE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="true" length="-1" name="INVOICE_DT" nullable="false" pattern=" &quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SENDING_DT_TIME" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="TRANSPORTATION_CD" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="3" name="CURRENCY_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="3" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="75" name="NOTIFY_PARTY_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="75" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="151" name="NOTIFY_PARTY_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1151" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_6" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_7" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="POL_PORT_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="36" name="POL_COUNTRY_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="36" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="POD_PORT_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="36" name="POD_TO_COUNTRY_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="36" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="VESSEL_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="VOYAGE_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="15" name="TRANSHIPMENT_AT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ETA" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="PAYMENT_TERM_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="PAYMENT_TERM_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="68" name="PAYMENT_TERM_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="68" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="PAYMENT_TERM_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="PAYMENT_TERM_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="3" name="PRICE_TERM_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="3" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ETD_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="MAWB_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="HAWB_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="3" name="SHIPMENT_TYPE" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="3" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_40FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_20FT" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_40FTH" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_45FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_30FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_10FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" key="false" length="34" name="GOODS_DESC_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="34" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="GOODS_DESC_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="GOODS_DESC_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="GOODS_DESC_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="GOODS_DESC_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="FOB_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="FREIGHT_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="INSURANCE_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="16" name="TOTAL_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="16" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="GRAND_TOTAL" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="GROSS_WEIGHT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="7" name="NET_WEIGHT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="7" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="12" name="MEASUREMENT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="12" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="5" name="NO_OF_CASE" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="5" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="6" name="QTY" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="6" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="MARKS_NOS_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="MARKS_NOS_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="MARKS_NOS_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="MARKS_NOS_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="RECEIVING_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="15" name="DETAIL_ENTRY_STATUS" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="SENT_TO_G_TOPAS" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="7" name="SOLD_TO_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="7" usefulColumn="true"/>
+      <column comment="" key="false" length="2" name="PAYMENT_TERM_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="2" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SEND_TO_IXOS_1" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SEND_TO_IXOS_2" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="DIRECT_FLAG" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="VOYAGE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="SHIPMENT_FLAG" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="6" name="MONTH_END_PERIOD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="6" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="DOC_TO_BE_EXPORTED" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CREATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="8" name="CREATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="8" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="UPDATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="8" name="UPDATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="8" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SENDING_SHIPMENT_DT_TIME" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="SENT_SHIPMENT_TO_G_TOPAS" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="SHIPPING_CO_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="EXPORT_ENTRY_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="18" name="ENTRY_NO_FOB_AMT_THB" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="18" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="11" name="EXPORT_EXCHANGE_RATE" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="11" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="CUT_BL_EXP_STATUS" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ENTRY_NO_EXPORT_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="8" name="CUT_BL_DOC_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="8" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="ENTRY_NO_FOB_AMT_USD" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="15" name="CUT_BL_GENERATE_ID" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="UNUSED_FLAG" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+    </metadata>
+    <metadata connector="REJECT" name="REJECT">
+      <column comment="" key="true" length="15" name="INVOICE_NO" nullable="false" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="7" usefulColumn="true"/>
+      <column comment="" key="false" length="5" name="SELLER_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="5" usefulColumn="true"/>
+      <column comment="" key="false" length="5" name="SELLER_ABB" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="5" usefulColumn="true"/>
+      <column comment="" key="false" length="15" name="SELLER_INVOICE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="true" length="-1" name="INVOICE_DT" nullable="false" pattern=" &quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SENDING_DT_TIME" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="TRANSPORTATION_CD" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="3" name="CURRENCY_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="3" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="SOLD_TO_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="75" name="NOTIFY_PARTY_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="75" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="151" name="NOTIFY_PARTY_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1151" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_6" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="NOTIFY_PARTY_7" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="POL_PORT_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="36" name="POL_COUNTRY_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="36" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="POD_PORT_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="36" name="POD_TO_COUNTRY_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="36" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="VESSEL_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="VOYAGE_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="15" name="TRANSHIPMENT_AT" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ETA" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="PAYMENT_TERM_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="PAYMENT_TERM_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="68" name="PAYMENT_TERM_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="68" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="PAYMENT_TERM_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="50" name="PAYMENT_TERM_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="50" usefulColumn="true"/>
+      <column comment="" key="false" length="3" name="PRICE_TERM_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="3" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ETD_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="MAWB_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="HAWB_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="3" name="SHIPMENT_TYPE" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="3" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_40FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_20FT" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_40FTH" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_45FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_30FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="2" name="NO_OF_CONTAINER_10FTS" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="2" usefulColumn="true"/>
+      <column comment="" key="false" length="34" name="GOODS_DESC_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="34" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="GOODS_DESC_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="GOODS_DESC_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="GOODS_DESC_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="GOODS_DESC_5" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="FOB_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="FREIGHT_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="INSURANCE_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="16" name="TOTAL_AMOUNT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="16" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="GRAND_TOTAL" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="GROSS_WEIGHT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="7" name="NET_WEIGHT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="7" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="12" name="MEASUREMENT" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="12" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="5" name="NO_OF_CASE" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="5" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="6" name="QTY" nullable="true" pattern="" precision="-1" sourceType="INT" type="id_Integer" originalLength="6" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="MARKS_NOS_1" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="MARKS_NOS_2" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="MARKS_NOS_3" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="30" name="MARKS_NOS_4" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="RECEIVING_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="15" name="DETAIL_ENTRY_STATUS" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="SENT_TO_G_TOPAS" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="7" name="SOLD_TO_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="7" usefulColumn="true"/>
+      <column comment="" key="false" length="2" name="PAYMENT_TERM_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="2" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SEND_TO_IXOS_1" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SEND_TO_IXOS_2" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="DIRECT_FLAG" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="VOYAGE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="SHIPMENT_FLAG" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="6" name="MONTH_END_PERIOD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="6" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="DOC_TO_BE_EXPORTED" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="CREATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="8" name="CREATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="8" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="UPDATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="8" name="UPDATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="8" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="SENDING_SHIPMENT_DT_TIME" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="SENT_SHIPMENT_TO_G_TOPAS" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="SHIPPING_CO_NAME" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="20" name="EXPORT_ENTRY_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="18" name="ENTRY_NO_FOB_AMT_THB" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="18" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="11" name="EXPORT_EXCHANGE_RATE" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="11" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="CUT_BL_EXP_STATUS" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ENTRY_NO_EXPORT_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATE" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="8" name="CUT_BL_DOC_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="8" usefulColumn="true"/>
+      <column comment="" defaultValue="" key="false" length="15" name="ENTRY_NO_FOB_AMT_USD" nullable="true" pattern="" precision="-1" sourceType="DECIMAL" type="id_BigDecimal" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="15" name="CUT_BL_GENERATE_ID" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="15" usefulColumn="true"/>
+      <column comment="" key="false" length="1" name="UNUSED_FLAG" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="1" usefulColumn="true"/>
+      <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tPrejob_1" offsetLabelX="0" offsetLabelY="0" source="tPrejob_1" target="tDBConnection_1">
@@ -5395,6 +5933,11 @@
   <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBCommit_2" offsetLabelX="0" offsetLabelY="0" source="tDBCommit_2" target="tDBCommit_1">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="OnComponentOk7" show="false"/>
   </connection>
+  <connection connectorName="FLOW" label="row15" lineStyle="0" metaname="tDBInput_2" offsetLabelX="0" offsetLabelY="0" source="tDBInput_2" target="tDBOutput_9">
+    <elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false"/>
+    <elementParameter field="CHECK" name="ACTIVATE" value="false" show="false"/>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row15" show="false"/>
+  </connection>
   <subjob>
     <elementParameter field="CHECK" name="SHOW_SUBJOB_TITLE" value="true" show="false"/>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPrejob_1" show="false"/>
@@ -5444,6 +5987,11 @@
   </subjob>
   <subjob>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBCommit_1" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_2" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="92;131;150" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_COLOR" value="207;226;236"/>
   </subjob>
