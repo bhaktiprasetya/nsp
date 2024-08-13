@@ -24,7 +24,7 @@ JOIN (
     , @@DFR DFR
     , @@DTO DTO
     ) P ON 1=1
-where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME BETWEEN P.dfr AND P.dto)
+where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME >= CAST(P.dfr AS DATE) AND D.ARRVDATETIME < DATEADD(DAY,1, CAST(P.dto AS DATE)))
         AND (
         ISNULL(@@SUP_CD, '') = ''
 		OR (
@@ -66,7 +66,7 @@ JOIN (
     , @@DFR DFR
     , @@DTO DTO
     ) P ON 1=1
-where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME BETWEEN P.dfr AND P.dto)
+where ((P.dfr IS NULL AND P.dto IS NULL) OR  D.ARRVDATETIME >= CAST(P.dfr AS DATE) AND D.ARRVDATETIME < DATEADD(DAY,1,CAST(P.dto AS DATE)))
 		AND (
         ISNULL(@@SUP_CD, '') = ''
 		OR (
