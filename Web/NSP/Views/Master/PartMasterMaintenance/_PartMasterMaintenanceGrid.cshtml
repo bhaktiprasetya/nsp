@@ -241,6 +241,7 @@
                                            data-SUPPLIER_CD="@item.SUPPLIER_CD"
                                            data-DOCK_CD="@item.DOCK_CD"
                                            data-GT_SUPPLIER_CD="@item.GT_SUPPLIER_CD"
+                                           data-VALID_FROM="@item.VALID_FROM"
                                            onclick="doCheck(this)" />
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
@@ -270,21 +271,21 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.VALID_FROM != null)
                                     {
-                                        @Convert.ToDateTime(item.VALID_FROM).ToString("yyyy-MM-dd");
+                                        @Convert.ToDateTime(item.VALID_FROM).ToString("yyyy-MM-dd")
                                     }
                                     else
                                     {
-                                        @item.VALID_FROM;
+                                        @item.VALID_FROM
                                     }
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @if (item.VALID_TO != null)
                                     {
-                                        @Convert.ToDateTime(item.VALID_TO).ToString("yyyy-MM-dd");
+                                        @Convert.ToDateTime(item.VALID_TO).ToString("yyyy-MM-dd")
                                     }
                                     else
                                     {
-                                        @item.VALID_TO;
+                                        @item.VALID_TO
                                     }
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
@@ -317,7 +318,7 @@
                                     {
                                         @item.SYNC_DATE;
                                     }*@
-                                    @item.SYNC_DATE;
+                                    @item.SYNC_DATE
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.MAINTAIN_STS
@@ -334,7 +335,7 @@
                                     {
                                         @item.SEND_TO_IFAST_DT;
                                     }*@
-                                    item.SEND_TO_IFAST_DT;
+                                    @item.SEND_TO_IFAST_DT
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.SEND_TO_IPPCS_FLAG
@@ -348,7 +349,7 @@
                                     {
                                         @item.SEND_TO_IPPCS_DT;
                                     }*@
-                                    @item.SEND_TO_IPPCS_DT;
+                                    @item.SEND_TO_IPPCS_DT
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.SEND_TO_SPEX_FLAG
@@ -362,7 +363,7 @@
                                     {
                                         @item.SEND_TO_SPEX_DT;
                                     }*@
-                                    @item.SEND_TO_SPEX_DT;
+                                    @item.SEND_TO_SPEX_DT
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.CHANGED_BY
@@ -376,7 +377,7 @@
                                     {
                                         @item.CHANGED_DT;
                                     }*@
-                                    @item.CHANGED_DT;
+                                    @item.CHANGED_DT
                                 </td>
                                 @*<td style="width: 100px" class="actBtnGrid">
                                     <div class="actBtnEditDelete text-center">

@@ -511,13 +511,22 @@ namespace NSP.Controllers.Master
             string Company = currentUser.Company.Id;
 
 
+            IList<PartMasterMaintenanceSumbit> Result;
             //if (!UserName.Contains("admin") && Company != "1000")
             //{
             //    param.COMPANY_CD = Company;
             //}
 
-            string result = PartMasterMaintenanceRepository.Instance.Submit(null, UserName);
-            if (result == "SUCCESS")
+            List<string> result = new List<string>();
+
+            Result = PartMasterMaintenanceRepository.Instance.Submit(null, UserName);
+
+            foreach (var s in Result) {
+                result.Add(s.MSG_TEXT);
+            }
+            
+
+            if (Result.FirstOrDefault().MSG_STS == "SUCCESS")
             {
                 return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Submit data" }));
             }
@@ -536,6 +545,8 @@ namespace NSP.Controllers.Master
 
         public ActionResult CancelUploadData()
         {
+            PartMasterMaintenanceRepository.Instance.DeleteAll();
+            //added UT incidentlist
             Initialize();
             Settings.Title = "Part Master Maintenance";
             return View("PartMasterMaintenance");

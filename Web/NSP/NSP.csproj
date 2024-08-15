@@ -441,6 +441,7 @@
     <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
     <Content Include="SQL\Common\Transaction\AddLock.sql" />
     <Content Include="SQL\Common\Transaction\ReleaseLock.sql" />
+    <Content Include="SQL\Master\PartMasterMaintenance\DeleteAll.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\EditCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchCheck.sql" />

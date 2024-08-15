@@ -2,6 +2,7 @@
 
 using NSP.Common.Validation;
 using NSP.Commons.Models;
+using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace NSP.Models.Master.PartMasterMaintenance
@@ -121,4 +122,11 @@ namespace NSP.Models.Master.PartMasterMaintenance
         public string file { get; set; }
 
     }
+
+    public class PartMasterMaintenanceSumbit : BaseModel
+    {
+        public string MSG_TEXT { get; set; }
+        public string MSG_STS { get; set; }
+    }
+
 }

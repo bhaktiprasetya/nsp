@@ -418,7 +418,15 @@
         }
 
         function doCancelUpload() {
-            window.location.href = '@Url.Action("CancelUploadData" , "PartMasterMaintenance")';
+            $.messagebox.show(
+                "Save Data",
+                "MVISSTD002C: Are you sure you want to proceed?",
+                "INF",
+                "CONFIRM",
+                "window.location.href = '@Url.Action("CancelUploadData" , "PartMasterMaintenance")'",
+                ""
+            );
+
         }
 
         function doSubmit() {
