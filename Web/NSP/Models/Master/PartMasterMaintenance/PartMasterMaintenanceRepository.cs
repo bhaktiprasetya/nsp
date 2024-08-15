@@ -1,5 +1,6 @@
 ﻿using NPOI.SS.Formula.Functions;
 using NSP.Models.ASN.DeliveryNoteASNInquiry;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -150,6 +151,20 @@ namespace NSP.Models.Master.PartMasterMaintenance
 
                     db.Execute("Master/PartMasterMaintenance/Delete", args);
                 }
+            }
+            finally
+            {
+                db.Close();
+            }
+        }
+
+        public void DeleteAll()
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+
+            try
+            {
+                db.Execute("Master/PartMasterMaintenance/DeleteAll");
             }
             finally
             {
@@ -377,10 +392,10 @@ namespace NSP.Models.Master.PartMasterMaintenance
             return result;
         }
 
-        public string Submit(PartMasterMaintenanceUpload param, string user_id)
+        public IList<PartMasterMaintenanceSumbit> Submit(PartMasterMaintenanceSumbit param, string user_id)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
-            string Result = "";
+            IList<PartMasterMaintenanceSumbit> result;
             try
             {
                 //Result = db.SingleOrDefault<string>("Master/PartMasterMaintenance/Submit", new
@@ -393,22 +408,22 @@ namespace NSP.Models.Master.PartMasterMaintenance
                     //obj.SUPPLIER_NAME,
                     USER_ID = user_id
                 };
-                int result = db.Execute("Master/PartMasterMaintenance/Submit", args);
-                if(result != 0)
-                {
-                    Result = "SUCCESS";
-                }
-                else
-                {
-                    Result = "FAILED";
-                }
+                result = db.Fetch<PartMasterMaintenanceSumbit>("Master/PartMasterMaintenance/Submit", args);
+                //if (result[0] == "SUCCESS")
+                //{
+                //    Result = "SUCCESS";
+                //}
+                //else
+                //{
+                //    Result = "FAILED";
+                //}
             }
             finally
             {
                 db.Close();
             }
 
-            return Result;
+            return result;
         }
 
 
