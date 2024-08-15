@@ -33,6 +33,9 @@
     <None Update="Sql\InterfaceCalendarFromSurrToNSPJob\InsertCalendar.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\InterfaceDDDFromSurrToNSP\GetFailedData.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\InterfaceDeliveryNoteASNtoSurrounding\GetASN.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>	
@@ -52,6 +55,18 @@
 		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </None>
 	  <None Update="Sql\InterfaceMasterSupplierFromSurroundingToNSPJob\GetFailedData.sql">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+	  <None Update="Sql\InterfaceDDDFromSurrToNSP\CreateDDDTempTable.sql">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+	  <None Update="Sql\InterfaceDDDFromSurrToNSP\GetDDD.sql">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+	  <None Update="Sql\InterfaceDDDFromSurrToNSP\UpdateDDD.sql">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+	  <None Update="Sql\InterfaceDDDFromSurrToNSP\InsertDDD.sql">
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </None>
 	  <None Update="Sql\InterfaceOrderFromSurrToNSP\CallSPODS01.sql">
