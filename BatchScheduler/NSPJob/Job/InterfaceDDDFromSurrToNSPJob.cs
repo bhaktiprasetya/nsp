@@ -72,7 +72,7 @@ namespace NSPJob.Job
             {
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Interface DDD From Surr To NSP" }, "Start Log", UserId);
-                Log.Info(context, "Process Id : " + processId.ToString());
+                Log.Info(context, "Process Ids : " + processId.ToString());
 
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get DDD from Surrounding" }, "Get DDD", UserId);
 
