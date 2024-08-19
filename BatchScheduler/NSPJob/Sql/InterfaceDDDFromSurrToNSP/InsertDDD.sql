@@ -1,5 +1,5 @@
 ﻿-- Delete data already Y
-DELETE FROM TB_T_H0260_DDD_INFO_DETAIL WHERE SEND_TO_NSP = 'Y';
+DELETE FROM TB_T_H0260_DDD_INFO_DETAIL 
 
 MERGE INTO [TB_T_H0260_DDD_INFO_DETAIL] AS target
 USING ##TB_T_H0260_DDD_INFO_DETAIL AS source
@@ -9,49 +9,49 @@ ON (target.[PO_NO] = source.[PO_NO] AND
 	target.[MAKER_CD] = source.[MAKER_CD] AND
 	target.[DIVISION_NO] = source.[DIVISION_NO]
    )
-WHEN MATCHED THEN
-    UPDATE SET
-        target.[DELIVERED_PART_NO] = source.[DELIVERED_PART_NO],
-        target.[RECEIVING_COMPLETION_QTY] = source.[RECEIVING_COMPLETION_QTY],
-        target.[DDD_ADJUSTMENT_DT] = source.[DDD_ADJUSTMENT_DT],
-        target.[ADJUSTED_DELIVERY_QTY] = source.[ADJUSTED_DELIVERY_QTY],
-        target.[ACTUAL_DELIVERY_DT] = source.[ACTUAL_DELIVERY_DT],
-        target.[ACTUAL_DELIVERY_QTY] = source.[ACTUAL_DELIVERY_QTY],
-        target.[ESTIMATE_TIME_OF_DEPARTURE] = source.[ESTIMATE_TIME_OF_DEPARTURE],
-        target.[ESTIMATE_TIME_OF_ARRIVAL] = source.[ESTIMATE_TIME_OF_ARRIVAL],
-        target.[POSS_PEPLY_STATUS_FLAG] = source.[POSS_PEPLY_STATUS_FLAG],
-        target.[BO_REPLY_STATUS_FLAG] = source.[BO_REPLY_STATUS_FLAG],
-        target.[SUPP_INV_REPLY_STATUS_FLAG] = source.[SUPP_INV_REPLY_STATUS_FLAG],
-        target.[DATA_ADJUSTMENT_CD] = source.[DATA_ADJUSTMENT_CD],
-        target.[SUPPLIER_INVOICE_NO] = source.[SUPPLIER_INVOICE_NO],
-        target.[PO_TYPE] = source.[PO_TYPE],
-        target.[PO_TRANSPORTATION_CD] = source.[PO_TRANSPORTATION_CD],
-        target.[DIRECT_DELIVERY_CD] = source.[DIRECT_DELIVERY_CD],
-        target.[DIRECT_DELIVERY_FLAG] = source.[DIRECT_DELIVERY_FLAG],
-        target.[PREVIOUS_DDD_ADJUSTMENT_DT] = source.[PREVIOUS_DDD_ADJUSTMENT_DT],
-        target.[DDD_ADJUSTMENT_QTY] = source.[DDD_ADJUSTMENT_QTY],
-        target.[SUPPLIER_CD] = source.[SUPPLIER_CD],
-        target.[SCHEDULED_DELIVERY_DT] = source.[SCHEDULED_DELIVERY_DT],
-        target.[VESSEL_DEPARTURE_DT] = source.[VESSEL_DEPARTURE_DT],
-        target.[ORIGINAL_ETD] = source.[ORIGINAL_ETD],
-        target.[ADJ_DDD_ONTIME_DELIVERY_PACES] = source.[ADJ_DDD_ONTIME_DELIVERY_PACES],
-        target.[CROSS_DOCK_FLAG] = source.[CROSS_DOCK_FLAG],
-        target.[OO_EXCEPTION_FLAG] = source.[OO_EXCEPTION_FLAG],
-        target.[CUSTOMER_CD] = source.[CUSTOMER_CD],
-        target.[CUSTOMER_ORDER_NO] = source.[CUSTOMER_ORDER_NO],
-        target.[ORDER_DT] = source.[ORDER_DT],
-        target.[ORDER_TIME] = source.[ORDER_TIME],
-        target.[DETAILED_ITEM_NO] = source.[DETAILED_ITEM_NO],
-        target.[DESTINATION_CD] = source.[DESTINATION_CD],
-        target.[SERIAL_NO_CARD_NO] = source.[SERIAL_NO_CARD_NO],
-        target.[REGISTRANT_ID] = source.[REGISTRANT_ID],
-        target.[UPDATE_JOB_ID] = source.[UPDATE_JOB_ID],
-        target.[UPDATE_OPERATION_ID] = source.[UPDATE_OPERATION_ID],
-        target.[INTF_UPDATE_DT] = source.[INTF_UPDATE_DT],
-        target.[CREATE_DT] = source.[CREATE_DT],
-        target.[CREATE_BY] = source.[CREATE_BY],
-        target.[UPDATE_DT] = source.[UPDATE_DT],
-        target.[UPDATE_BY] = source.[UPDATE_BY]
+--WHEN MATCHED THEN
+--    UPDATE SET
+--        target.[DELIVERED_PART_NO] = source.[DELIVERED_PART_NO],
+--        target.[RECEIVING_COMPLETION_QTY] = source.[RECEIVING_COMPLETION_QTY],
+--        target.[DDD_ADJUSTMENT_DT] = source.[DDD_ADJUSTMENT_DT],
+--        target.[ADJUSTED_DELIVERY_QTY] = source.[ADJUSTED_DELIVERY_QTY],
+--        target.[ACTUAL_DELIVERY_DT] = source.[ACTUAL_DELIVERY_DT],
+--        target.[ACTUAL_DELIVERY_QTY] = source.[ACTUAL_DELIVERY_QTY],
+--        target.[ESTIMATE_TIME_OF_DEPARTURE] = source.[ESTIMATE_TIME_OF_DEPARTURE],
+--        target.[ESTIMATE_TIME_OF_ARRIVAL] = source.[ESTIMATE_TIME_OF_ARRIVAL],
+--        target.[POSS_PEPLY_STATUS_FLAG] = source.[POSS_PEPLY_STATUS_FLAG],
+--        target.[BO_REPLY_STATUS_FLAG] = source.[BO_REPLY_STATUS_FLAG],
+--        target.[SUPP_INV_REPLY_STATUS_FLAG] = source.[SUPP_INV_REPLY_STATUS_FLAG],
+--        target.[DATA_ADJUSTMENT_CD] = source.[DATA_ADJUSTMENT_CD],
+--        target.[SUPPLIER_INVOICE_NO] = source.[SUPPLIER_INVOICE_NO],
+--        target.[PO_TYPE] = source.[PO_TYPE],
+--        target.[PO_TRANSPORTATION_CD] = source.[PO_TRANSPORTATION_CD],
+--        target.[DIRECT_DELIVERY_CD] = source.[DIRECT_DELIVERY_CD],
+--        target.[DIRECT_DELIVERY_FLAG] = source.[DIRECT_DELIVERY_FLAG],
+--        target.[PREVIOUS_DDD_ADJUSTMENT_DT] = source.[PREVIOUS_DDD_ADJUSTMENT_DT],
+--        target.[DDD_ADJUSTMENT_QTY] = source.[DDD_ADJUSTMENT_QTY],
+--        target.[SUPPLIER_CD] = source.[SUPPLIER_CD],
+--        target.[SCHEDULED_DELIVERY_DT] = source.[SCHEDULED_DELIVERY_DT],
+--        target.[VESSEL_DEPARTURE_DT] = source.[VESSEL_DEPARTURE_DT],
+--        target.[ORIGINAL_ETD] = source.[ORIGINAL_ETD],
+--        target.[ADJ_DDD_ONTIME_DELIVERY_PACES] = source.[ADJ_DDD_ONTIME_DELIVERY_PACES],
+--        target.[CROSS_DOCK_FLAG] = source.[CROSS_DOCK_FLAG],
+--        target.[OO_EXCEPTION_FLAG] = source.[OO_EXCEPTION_FLAG],
+--        target.[CUSTOMER_CD] = source.[CUSTOMER_CD],
+--        target.[CUSTOMER_ORDER_NO] = source.[CUSTOMER_ORDER_NO],
+--        target.[ORDER_DT] = source.[ORDER_DT],
+--        target.[ORDER_TIME] = source.[ORDER_TIME],
+--        target.[DETAILED_ITEM_NO] = source.[DETAILED_ITEM_NO],
+--        target.[DESTINATION_CD] = source.[DESTINATION_CD],
+--        target.[SERIAL_NO_CARD_NO] = source.[SERIAL_NO_CARD_NO],
+--        target.[REGISTRANT_ID] = source.[REGISTRANT_ID],
+--        target.[UPDATE_JOB_ID] = source.[UPDATE_JOB_ID],
+--        target.[UPDATE_OPERATION_ID] = source.[UPDATE_OPERATION_ID],
+--        target.[INTF_UPDATE_DT] = source.[INTF_UPDATE_DT],
+--        target.[CREATE_DT] = source.[CREATE_DT],
+--        target.[CREATE_BY] = source.[CREATE_BY],
+--        target.[UPDATE_DT] = source.[UPDATE_DT],
+--        target.[UPDATE_BY] = source.[UPDATE_BY]
 WHEN NOT MATCHED THEN
     INSERT ([PO_NO], 
 	[PO_ITEM_NO], 
@@ -96,8 +96,7 @@ WHEN NOT MATCHED THEN
 	[CREATE_DT],
 	[CREATE_BY], 
 	[UPDATE_DT], 
-	[UPDATE_BY],
-	[SEND_TO_NSP])
+	[UPDATE_BY])
 VALUES (source.[PO_NO],
 	source.[PO_ITEM_NO],
 	source.[DEPOT_NO],
@@ -143,5 +142,4 @@ VALUES (source.[PO_NO],
 	source.[CREATE_DT],
 	source.[CREATE_BY],
 	source.[UPDATE_DT],
-	source.[UPDATE_BY],
-	'N');
+	source.[UPDATE_BY]);
