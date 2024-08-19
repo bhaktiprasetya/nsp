@@ -159,6 +159,7 @@ namespace NSPJob.Job
                     //DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
                     //DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Interface Forecast from Surrounding to NSP is ended with error." }, "End Log", UserId);
+                    DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "1");
                 }
             }
             catch (Exception e)

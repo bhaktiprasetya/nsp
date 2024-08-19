@@ -8,15 +8,15 @@
         ,@@DOCK_CD varchar(max)
         ,@@MSG_STS varchar(max) = 'SUCCESS'
 
-DROP TABLE IF EXISTS LIST_MSG_ERR
-CREATE TABLE LIST_MSG_ERR (
+DROP TABLE IF EXISTS ##LIST_MSG_ERR
+CREATE TABLE ##LIST_MSG_ERR (
 	PART_NO varchar(max)
    ,SUPPLIER_CD varchar(max)
    ,SUPPLIER_PLANT_CD varchar(max)       
    ,DOCK_CD varchar(max)
    ,MSG_TEXT varchar(max)
    ,MSG_STS varchar(max)
-)
+)   
 
 DECLARE cursor_name CURSOR FOR      
     SELECT  PART_NO,        
@@ -25,7 +25,7 @@ DECLARE cursor_name CURSOR FOR
             DOCK_CD      
     FROM TB_T_PART_MASTER TM
 	WHERE 
-	GETDATE() BETWEEN CAST(TM.VALID_FROM AS DATE) AND CAST(TM.VALID_TO AS DATE);    
+	GETDATE() > CAST(TM.VALID_TO AS DATE);    
     OPEN cursor_name;      
           
     FETCH NEXT FROM cursor_name INTO      
@@ -42,7 +42,7 @@ DECLARE cursor_name CURSOR FOR
 		set @@MSG = REPLACE('MNSPSTD013E :' + @@MSG,'{0}','Part No. '+@@PART_NO+', Supplier cd '+@@SUPPLIER_CD
 		+', Supplier plant cd '+ @@SUPPLIER_PLANT_CD +', Dock cd '+@@DOCK_CD+' is not actived'
 		)
-		INSERT INTO LIST_MSG_ERR(PART_NO, SUPPLIER_CD, SUPPLIER_PLANT_CD, DOCK_CD, MSG_TEXT, MSG_STS) VALUES(@@PART_NO,  
+		INSERT INTO ##LIST_MSG_ERR(PART_NO, SUPPLIER_CD, SUPPLIER_PLANT_CD, DOCK_CD, MSG_TEXT, MSG_STS) VALUES(@@PART_NO,  
                     @@SUPPLIER_CD,      
                     @@SUPPLIER_PLANT_CD,           
                     @@DOCK_CD,
@@ -63,18 +63,17 @@ DECLARE cursor_name CURSOR FOR
 
 
 
-SET @@COUNT = (SELECT COUNT(*) FROM LIST_MSG_ERR)
-
+SET @@COUNT = (SELECT COUNT(*) FROM ##LIST_MSG_ERR)
 
 IF @@COUNT > 0 
 BEGIN
-	SELECT MSG_TEXT FROM LIST_MSG_ERR
+	SELECT MSG_TEXT, MSG_STS FROM ##LIST_MSG_ERR
 	return;
 END
 ELSE
 BEGIN
 	SET @@MSG_STS = 'SUCCESS'
-	INSERT INTO LIST_MSG_ERR(PART_NO, SUPPLIER_CD, SUPPLIER_PLANT_CD, DOCK_CD, MSG_TEXT, MSG_STS) VALUES(@@PART_NO,  
+	INSERT INTO ##LIST_MSG_ERR(PART_NO, SUPPLIER_CD, SUPPLIER_PLANT_CD, DOCK_CD, MSG_TEXT, MSG_STS) VALUES(@@PART_NO,  
                 @@SUPPLIER_CD,      
                 @@SUPPLIER_PLANT_CD,           
                 @@DOCK_CD,
@@ -86,10 +85,13 @@ BEGIN
     AND source.DOCK_CD  = target.DOCK_CD
     AND source.SUPPLIER_CD = target.SUPPLIER_CD
     AND source.SUPPLIER_PLANT_CD = target.SUPPLIER_PLANT_CD
+    AND source.VALID_FROM = target.VALID_FROM
     WHEN MATCHED THEN
         UPDATE SET target.PCK_TYPE = source.PCK_TYPE,
 		         target.KANBAN_NO = source.KANBAN_NO,
 		         target.RE_EXPORT_CD= source.RE_EXPORT_CD,
+                 target.CHANGED_DT= GETDATE(),
+                 target.CHANGED_BY= @USER_ID,
                  target.MAINTAIN_STS= CASE WHEN  
 			     (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
 			     OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
@@ -158,7 +160,6 @@ BEGIN
 
     DELETE FROM TB_T_PART_MASTER
 
+    SELECT MSG_TEXT, MSG_STS FROM ##LIST_MSG_ERR
+    RETURN;
 END
-
-
-SELECT MSG_TEXT FROM LIST_MSG_ERR
