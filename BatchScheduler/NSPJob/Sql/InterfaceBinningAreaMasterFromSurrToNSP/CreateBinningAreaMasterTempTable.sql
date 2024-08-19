@@ -1,0 +1,19 @@
+﻿
+DROP TABLE IF EXISTS ##TB_T_DOCK;
+CREATE TABLE ##TB_T_DOCK(
+	[DOCK_CD] [varchar](2) NULL,
+	[LOCATION_GROUP_CD] [varchar](2) NULL,
+	[PALLETIZE_CD] [varchar](2) NULL,
+	[DOCK_VALID_START] [datetime] NULL,
+	[DOCK_VALID_END] [datetime] NULL,
+	[SYNC_DT] [datetime] NULL,
+	[CREATED_DT] [datetime] NULL,
+	[CREATED_BY] [varchar](20) NULL,
+	[CHANGED_DT] [datetime] NULL,
+	[CHANGED_BY] [varchar](20) NULL,
+	[MAINTAIN_STS] [varchar](2) NULL,
+	[INITIAL_PALLETIZE] [varchar](1) NULL,
+	[OCCUPATIONAL_FIELD_CD] [varchar](2) NULL,
+	[BINNING_INSTRUCTION_AREA_CD] [VARCHAR] (3) NULL,
+	[RECEIVING_STANDARD_LT] [VARCHAR] (3) NULL
+	)

@@ -24,6 +24,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\InsertMBinningAreaMaster.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\InterfaceCalendarFromSurrToNSPJob\CreateMasterCalendarTempTable.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -31,6 +34,21 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Sql\InterfaceCalendarFromSurrToNSPJob\InsertCalendar.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\CreateBinningAreaMasterTempTable.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\GetBinningAreaMaster.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\GetFailedData.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\InsertTBinningAreaMaster.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\UpdateDDD.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Sql\InterfaceDDDFromSurrToNSP\GetFailedData.sql">
