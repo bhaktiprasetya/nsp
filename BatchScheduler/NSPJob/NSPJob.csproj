@@ -48,9 +48,6 @@
     <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\InsertTBinningAreaMaster.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\UpdateDDD.sql">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="Sql\InterfaceDDDFromSurrToNSP\GetFailedData.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
