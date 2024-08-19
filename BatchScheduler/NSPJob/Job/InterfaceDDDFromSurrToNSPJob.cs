@@ -110,13 +110,13 @@ namespace NSPJob.Job
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceDDDFromSurrToNSP/UpdateDDD.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 1800);
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Summary" }, "Summary", UserId);
-                    string sqlFailed = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceDDDFromSurrToNSP/GetFailedData.sql"));
-                    failedData = (int)sqlConnection.ExecuteScalar(sqlFailed, null, sqlTransaction, commandTimeout: 180);
+                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Summary" }, "Summary", UserId);
+                    //string sqlFailed = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceDDDFromSurrToNSP/GetFailedData.sql"));
+                    //failedData = (int)sqlConnection.ExecuteScalar(sqlFailed, null, sqlTransaction, commandTimeout: 180);
 
-                    var totalInsert = rowData - failedData;
+                    //var totalInsert = rowData - failedData;
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Total Record: " + rowData + ",Total Success: " + totalInsert + ",Total Error: " + failedData }, ProcessName, UserId);
+                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Total Record: " + rowData + ",Total Success: " + totalInsert + ",Total Error: " + failedData }, ProcessName, UserId);
 
                     sqlTransaction.Commit();
                 }
