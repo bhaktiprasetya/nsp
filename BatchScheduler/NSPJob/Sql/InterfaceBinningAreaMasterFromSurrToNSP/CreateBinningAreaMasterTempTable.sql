@@ -2,7 +2,7 @@
 DROP TABLE IF EXISTS ##TB_T_DOCK;
 CREATE TABLE ##TB_T_DOCK(
 	[DOCK_CD] [varchar](2) NULL,
-	[LOCATION_GROUP_CD] [varchar](2) NULL,
+	[LOCATION_GROUP_CD] [varchar](10) NULL,
 	[PALLETIZE_CD] [varchar](2) NULL,
 	[DOCK_VALID_START] [datetime] NULL,
 	[DOCK_VALID_END] [datetime] NULL,

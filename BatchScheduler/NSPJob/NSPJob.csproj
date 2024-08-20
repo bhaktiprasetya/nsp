@@ -24,6 +24,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\GetTempData.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\InterfaceBinningAreaMasterFromSurrToNSP\InsertMBinningAreaMaster.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

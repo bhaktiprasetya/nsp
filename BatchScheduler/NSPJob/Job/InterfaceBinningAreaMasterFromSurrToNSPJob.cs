@@ -106,6 +106,19 @@ namespace NSPJob.Job
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceBinningAreaMasterFromSurrToNSP/InsertTBinningAreaMaster.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 1800);
 
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Validate Data" }, "Insert Binning Area Master", UserId);
+                    sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceBinningAreaMasterFromSurrToNSP/GetTempData.sql"));
+                    var vData = sqlConnection.Query(sqlStr, transaction: sqlTransaction, commandTimeout: 1800);
+
+                    foreach (var item in vData)
+                    {
+                        if (item.LOCATION_GROUP_CD.Length > 2)
+                        {
+                            DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Found : LOCATION_GROUP_CD length > 2" }, "Insert Binning Area Master", UserId);
+                            ErrorFlag++;
+                        }
+                    }
+
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_M_DOCK in NSP" }, "Insert Binning Area Master", UserId);
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceBinningAreaMasterFromSurrToNSP/InsertMBinningAreaMaster.sql"));
                     sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 1800);
@@ -117,7 +130,7 @@ namespace NSPJob.Job
 
                     var totalInsert = rowData - failedData;
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Total Record: " + rowData + ",Success: " + totalInsert }, ProcessName, UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Total Record: " + rowData + ",Success: " + totalInsert +",Error: " + failedData }, ProcessName, UserId);
 
                     sqlTransaction.Commit();
                 }
