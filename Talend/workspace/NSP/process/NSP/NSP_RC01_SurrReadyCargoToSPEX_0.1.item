@@ -89,7 +89,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:v0NqDp9yWOFUMLly8Uh6BgWnY7b5BlwWuKuPb/V0" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:6cmTIgAmQxKyCtCNxLL4PTt8T8cM5fpFad0F+fRq" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -124,7 +124,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:bouz20NsK3aaFZ7ouVDWz+1Y6z7Bq0pydNnsCBFD" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:7JdPqyhBzzjIiZjpDtGTGblUZDQuODeWVLnqgBkI" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -170,7 +170,7 @@
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SPEX_DB_Schema"/>
     <elementParameter field="TEXT" name="DBNAME" value="context.SPEX_DB_Database"/>
     <elementParameter field="TEXT" name="USER" value="context.SPEX_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:AlVlSSdeB+szDAzwGeQ5To6HfjvYpubfcx8CNFQPagBKt+GeUFFrNStXZslx5hI4U+HJDQ=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:yZngPj2kEzaWhod8ddC0G8bvMaaXO1tKeAYSVUX4JpCL8IX996L3Nb6epJ6leKksgNXHrg=="/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;"/>
@@ -199,13 +199,13 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="context.SURR_DB_Database" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="context.SURR_DB_Schema"/>
     <elementParameter field="TEXT" name="USER" value="context.SURR_DB_Username"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:rTHK/vYu+bc/0jDwrdTrqQnXqlNVI5CyOfIPWWtcHCvMBkzYEqf7E8tA4yS+UdEtaIIzOA=="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Q1PnJnZefZYyQutkLgKRFuKOPm0p41bj7ROlKa1glMsXZOCU3anPrbR0aPvj+G0GfIKHFA=="/>
     <elementParameter field="CHECK" name="USE_SSL" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_TRUSTSERVER_TRUSTSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:kCNWGEfDBGl4TyJpLjKV2vJOFDg8FaN7ujaDkIHx" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_TRUSTSERVER_PASSWORD" value="enc:system.encryption.key.v1:7cR7TxMliFNqT2MpSCYRAqCfp/a24kaDjzd60eLY" show="false"/>
     <elementParameter field="CHECK" name="NEED_CLIENT_AUTH" value="false" show="false"/>
     <elementParameter field="FILE" name="SSL_KEYSTORE" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:wiwR/axebM7Wzbhkh8em58MYSe4setodqQWI/bgt" show="false"/>
+    <elementParameter field="PASSWORD" name="SSL_KEYSTORE_PASSWORD" value="enc:system.encryption.key.v1:betiQIcHdZ3vYrKd/NhbpBQxFCmetxXr8cEydl7h" show="false"/>
     <elementParameter field="CHECK" name="DISABLE_CBC_PROTECTION" value="true" show="false"/>
     <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
     <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
@@ -263,7 +263,7 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:KQncyY2uvACTzSQP/Ox5rVo0Q6OLLkHtPFlJ3gsL" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:jOjAiItw7xpYN2iAFWT7ssqdETWQhn6qKCxgDXzJ" show="false"/>
     <elementParameter field="TEXT" name="JDBC_URL" value="&quot;jdbc:oracle:oci:/@talend&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_E01_DELIVERY_NOTE&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -591,7 +591,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:fgGdUzuCXTumLYGkB1HziJYT0KO48Z9ooyZ7TAxO" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:s9LV7ZalwmtcXiioaz3sGwOO0uBGUnnsYRS7kxM5" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;##TB_T_E01_DELIVERY_NOTE&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="CLEAR"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -1313,7 +1313,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Ex55PjlXE25QlN5ce5yvXYzJzjewuT5m5f5xEQ5+" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:P/5MuwBQINIR8mrup3ZwchD47/cyhNeHQDmqq6ak" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -1351,7 +1351,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:nDNvXIpJFtI81zQmZ9P/ehOVYxFdh7btALdc938O" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:AgtY+ivhRYeG41AGf9edIp6J9THGt2bESyQbN316" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -1672,7 +1672,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:3HF3FfPYomPUz+5xGjwM8G06uCTKsTrZ7j+Ac8c0" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Ss4CsIqsGLKQPw+PEjGQJIHsQ8tHxoWJnVgY0hcf" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E01_DELIVERY_NOTE&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -2169,12 +2169,12 @@
       <elementValue elementRef="SCHEMA_COLUMN" value="PROCESS_FLAG_RC01"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PROCESS_FLAG_RC02"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
     </elementParameter>
     <elementParameter field="CHECK" name="IGNORE_DATE_OUTOF_RANGE" value="false"/>
@@ -2394,7 +2394,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:1O2FIuS1n74GTaLp6o61CesyVzKTdYSpiMpKlhQ5" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:gENVHlY570PFqMW195eJf11UU6qDujObrBRhyA6k" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -2432,7 +2432,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:RA39YNuv5d1MH18329LsHb58ydN3akyUBlbJZpYc" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:zHMdnNj5qsfeftqQp5rKPJqlsPrIrJWeJ7pYo6Yf" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -2470,7 +2470,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:+5ciiP4o2TtgIiSz/cXokkSo+zKF8kvDe630JmEj" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:hS1H/KZhPdN868Kse/3M70GKOWCYuHlQnc9oEXmF" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -2511,7 +2511,7 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:s8SQTcYfcU+kqvSzMvHqRotPQaphRxtubAICddq+" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:K2zoCRmQErBRhjx5XCWdjMKpbZqSsPUQ4yJBD1a+" show="false"/>
     <elementParameter field="TEXT" name="JDBC_URL" value="&quot;jdbc:oracle:oci:/@talend&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_E07_OVERSEAS_PACKING&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -2593,7 +2593,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:wZzlT6qlPJuw9nv1WUEuaVBVs4xzo3oKWrXw97Dh" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:lE2+W4G0MRPrccWWlLwpZ+dE0qWm9TC5EbqMGHk4" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;##TB_T_E07_OVERSEAS_PACKING&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="CLEAR"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -2744,7 +2744,7 @@
     <elementParameter field="TEXT" name="LOCAL_SERVICE_NAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:BWVdywPbAWQvKnosd8a06od3JW6SjpvLtyjIvxDg" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:LZiodSJL8+OFZw2NTab2zgESgb1o5UEDvzRW9VQX" show="false"/>
     <elementParameter field="TEXT" name="JDBC_URL" value="&quot;jdbc:oracle:oci:/@talend&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_M_H0134_KATASHIKI&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
@@ -2823,7 +2823,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:q5NvO8U75MvNuC4jxUs5RnTrdWVUOqfYFm5PQMMC" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:FaxudKHQI/3+AsVvpV+0B0MmpzqRZeNZ/CMsNKPy" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;##TB_T_H0134_KATASHIKI&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="CLEAR"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -2964,7 +2964,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:gzRS+/5RNjOnrEdMUNC7X1qAttqBvB+8n9VLViPw" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Q4jGXRMg2aaOK+EB2BJ2Z+AVuDLmHti7FB3pAiRv" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -3039,7 +3039,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:MJS/K4Pwld2zy5Sq23amtI+LF2kMMRu33/OTetkK" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:QZn3vwva6SzJmWBU8IVtTFs6QWZDIme18f25oxPs" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E07_OVERSEAS_PACKING&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -3076,7 +3076,7 @@
       <elementValue elementRef="SCHEMA_COLUMN" value="SHIPPING_CASE_NO"/>
       <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="ORDER_TRANS_CD"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
@@ -3187,7 +3187,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:HHZn/Aj3lNFS+IMkwYIB9SWjBYqXHE/r70Ps/R+L" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:EwIT+qg8UrrLGuzBz8S+MKHVfRS+PgXuwv3fLYCY" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_H0134_KATASHIKI&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -3259,7 +3259,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Sg4wZt5oYFMFKZMl4LDl37UBRHjpUkkNAaXiNYPK" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:mCbjau7BNXZ+R4BTfshf9HD8MAOY/E1+jITAnkug" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_H0134_KATASHIKI&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -3400,13 +3400,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:gQSqfDvmFiUKTUAlaAJ0xafLWaBTU32OWnM5E0IY" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:JoPREuLrXqWSM7dxfJmnoEDaR8bCVmT5Czx2IqXJ" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;SELECT &#xD;&#xA;BUYER_CD = LEFT(DEL.CUSTOMER_CD,5),&#xD;&#xA;PD_CD = RIGHT(DEL.CUSTOMER_CD,2),&#xD;&#xA;CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO,&#xD;&#xA;VANNING_DATE = DEL.SHIPPING_DT,&#xD;&#xA;CASE_NO = DEL.SHIPPING_CASE_NO,&#xD;&#xA;CASE_GROSS_WEIGHT = DEL.CASE_GROSS_WEIGHT,&#xD;&#xA;CASE_NET_WEIGHT = DEL.CASE_NET_WEIGHT,&#xD;&#xA;CASE_MEASUREMENT = DEL.CASE_OUTER_VOL,&#xD;&#xA;CASE_DANGER_FLAG = DEL.DANGEROUS_GOODS_CLASS,&#xD;&#xA;CASE_TYPE = OVS.SHIPPING_CASE_CD,&#xD;&#xA;CASE_LENGTH = DEL.CASE_OUTER_LENGTH,&#xD;&#xA;CASE_WIDTH = DEL.CASE_OUTER_WIDTH,&#xD;&#xA;CASE_HEIGHT = CASE_OUTER_GROSS_HEIGHT,&#xD;&#xA;TRANSPORT_CD = DEL.ORDER_TRANSPORTATION_CD,&#xD;&#xA;CASE_PACKAGE_TYPE =DEL.TYPE_OF_PACKING,&#xD;&#xA;INVOICE_NO = NULL,&#xD;&#xA;INVOICE_DT = NULL,&#xD;&#xA;VANNING_NO = '',&#xD;&#xA;PACKING_COMPANY ='TMMIN',&#xD;&#xA;COMPANY_PLANT_LINE_CODE ='807B',&#xD;&#xA;SHIPPING_INSTRUCTION_NO = VANN.SHIP_INSTRUCT_NO,&#xD;&#xA;PICKUP_DATE = NULL,&#xD;&#xA;VANNING_LABEL = VANN.VANNING_LABEL,&#xD;&#xA;PREPARED_DT = DEL.CREATE_DT,&#xD;&#xA;PREPARED_BY = DEL.CREATE_BY,&#xD;&#xA;CASE_DESTINATION = LEFT(DEL.CUSTOMER_CD,5),&#xD;&#xA;CASE_DESTINATION_DT = DEL.CREATE_DT,&#xD;&#xA;CASE_DESTINATION_BY = DEL.CREATE_BY,&#xD;&#xA;PROCESS_STS = 'CLOSE',&#xD;&#xA;CASE_ACTIVE_DT = NULL,&#xD;&#xA;CASE_ACTIVE_BY = NULL,&#xD;&#xA;CASE_VANNING_DT = NULL,&#xD;&#xA;CASE_VANNING_BY = NULL,&#xD;&#xA;CASE_CANCEL_DT = NULL,&#xD;&#xA;CASE_CANCEL_BY = NULL,&#xD;&#xA;CASE_DELETE_DT = NULL,&#xD;&#xA;CASE_DELETE_BY = NULL,&#xD;&#xA;CASE_CRIPPLE_DT = NULL,&#xD;&#xA;CASE_CRIPPLE_BY = NULL,&#xD;&#xA;PLANT_LINE_CD = NULL,&#xD;&#xA;DEVICE_MODE = 'CLOSE',&#xD;&#xA;DEVICE_FILL_MODE = NULL,&#xD;&#xA;CREATED_BY = DEL.CREATE_BY,&#xD;&#xA;CREATED_DT = DEL.CREATE_DT,&#xD;&#xA;CHANGED_BY = DEL.UPDATE_BY,&#xD;&#xA;CHANGED_DT = DEL.UPDATE_DT,&#xD;&#xA;DEL.DEPOT_CD,&#xD;&#xA;DEL.PICKING_CYCLE_NO,&#xD;&#xA;DEL.PICKING_CYCLE_ITEM_NO,&#xD;&#xA;KAT.PART_NO,&#xD;&#xA;KAT.MAKER_CD,&#xD;&#xA;KAT.CAR_FAMILY_CD,&#xD;&#xA;KAT.TOP6_DIGITS_KATASHIKI&#xD;&#xA;FROM SPEX.TB_T_E01_DELIVERY_NOTE DEL&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CASE CARGOCASE ON DEL.SHIPPING_CASE_NO = CARGOCASE.CASE_NO&#xD;&#xA;and (CAST(DEL.SHIPPING_DT AS DATE)= CARGOCASE.CASE_PACKAGE_DT OR CAST(DATEADD(DAY,1,DEL.SHIPPING_DT) AS DATE) = CARGOCASE.CASE_PACKAGE_DT)&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_PART PART ON (CAST(DEL.SHIPPING_DT AS DATE) = PART.PACKAGE_DATE OR CAST(DATEADD(DAY,1,DEL.SHIPPING_DT) AS DATE)= PART.PACKAGE_DATE)&#xD;&#xA;AND DEL.SHIPPING_CASE_NO = PART.CASE_NO AND DEL.ORDER_ITEM_NO = PART.ORDER_NO &#xD;&#xA;AND DEL.ORDER_PART_NO = PART.PART_NO&#xD;&#xA;JOIN SPEX.TB_T_H0134_KATASHIKI KAT ON DEL.ORDER_PART_NO = KAT.PART_NO AND PART.CAR_FAMILY_CODE = KAT.CAR_FAMILY_CD&#xD;&#xA;JOIN SPEX.TB_T_E07_OVERSEAS_PACKING OVS ON DEL.SHIPPING_CASE_NO = OVS.SHIPPING_CASE_NO&#xD;&#xA;JOIN SPEX.TB_R_VANNING VANN ON VANN.CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO AND CAST(VANN.VANNING_CLOSE_DT AS DATE) = CAST(DEL.SHIPPING_DT AS DATE)&#xD;&#xA;WHERE 1=1&#xD;&#xA;AND VANN.VANNING_STS = 'CLOSE' &#xD;&#xA;AND PROCESS_FLAG_RC02 = 'Y'&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;&#xD;&#xA;SELECT &#xD;&#xA;BUYER_CD = LEFT(DEL.CUSTOMER_CD,5),&#xD;&#xA;PD_CD = RIGHT(DEL.CUSTOMER_CD,2),&#xD;&#xA;CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO,&#xD;&#xA;VANNING_DATE = DEL.SHIPPING_DT,&#xD;&#xA;CASE_NO = DEL.SHIPPING_CASE_NO,&#xD;&#xA;CASE_GROSS_WEIGHT = DEL.CASE_GROSS_WEIGHT,&#xD;&#xA;CASE_NET_WEIGHT = DEL.CASE_NET_WEIGHT,&#xD;&#xA;CASE_MEASUREMENT = DEL.CASE_OUTER_VOL,&#xD;&#xA;CASE_DANGER_FLAG = DEL.DANGEROUS_GOODS_CLASS,&#xD;&#xA;CASE_TYPE = OVS.SHIPPING_CASE_CD,&#xD;&#xA;CASE_LENGTH = DEL.CASE_OUTER_LENGTH,&#xD;&#xA;CASE_WIDTH = DEL.CASE_OUTER_WIDTH,&#xD;&#xA;CASE_HEIGHT = CASE_OUTER_GROSS_HEIGHT,&#xD;&#xA;TRANSPORT_CD = DEL.ORDER_TRANSPORTATION_CD,&#xD;&#xA;CASE_PACKAGE_TYPE =DEL.TYPE_OF_PACKING,&#xD;&#xA;INVOICE_NO = NULL,&#xD;&#xA;INVOICE_DT = NULL,&#xD;&#xA;VANNING_NO = '',&#xD;&#xA;PACKING_COMPANY ='TMMIN',&#xD;&#xA;COMPANY_PLANT_LINE_CODE ='807B',&#xD;&#xA;SHIPPING_INSTRUCTION_NO = VANN.SHIP_INSTRUCT_NO,&#xD;&#xA;PICKUP_DATE = NULL,&#xD;&#xA;VANNING_LABEL = VANN.VANNING_LABEL,&#xD;&#xA;PREPARED_DT = CAST(DEL.CREATE_DT AS DATE),&#xD;&#xA;PREPARED_BY = DEL.CREATE_BY,&#xD;&#xA;CASE_DESTINATION = LEFT(DEL.CUSTOMER_CD,5),&#xD;&#xA;CASE_DESTINATION_DT = DEL.CREATE_DT,&#xD;&#xA;CASE_DESTINATION_BY = DEL.CREATE_BY,&#xD;&#xA;PROCESS_STS = 'CLOSE',&#xD;&#xA;CASE_ACTIVE_DT = NULL,&#xD;&#xA;CASE_ACTIVE_BY = NULL,&#xD;&#xA;CASE_VANNING_DT = NULL,&#xD;&#xA;CASE_VANNING_BY = NULL,&#xD;&#xA;CASE_CANCEL_DT = NULL,&#xD;&#xA;CASE_CANCEL_BY = NULL,&#xD;&#xA;CASE_DELETE_DT = NULL,&#xD;&#xA;CASE_DELETE_BY = NULL,&#xD;&#xA;CASE_CRIPPLE_DT = NULL,&#xD;&#xA;CASE_CRIPPLE_BY = NULL,&#xD;&#xA;PLANT_LINE_CD = NULL,&#xD;&#xA;DEVICE_MODE = 'CLOSE',&#xD;&#xA;DEVICE_FILL_MODE = NULL,&#xD;&#xA;CREATED_BY = DEL.CREATE_BY,&#xD;&#xA;CREATED_DT = DEL.CREATE_DT,&#xD;&#xA;CHANGED_BY = DEL.UPDATE_BY,&#xD;&#xA;CHANGED_DT = DEL.UPDATE_DT,&#xD;&#xA;DEL.DEPOT_CD,&#xD;&#xA;DEL.PICKING_CYCLE_NO,&#xD;&#xA;DEL.PICKING_CYCLE_ITEM_NO,&#xD;&#xA;KAT.PART_NO,&#xD;&#xA;KAT.MAKER_CD,&#xD;&#xA;KAT.CAR_FAMILY_CD,&#xD;&#xA;KAT.TOP6_DIGITS_KATASHIKI&#xD;&#xA;FROM SPEX.TB_T_E01_DELIVERY_NOTE DEL&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CASE CARGOCASE ON DEL.SHIPPING_CASE_NO = CARGOCASE.CASE_NO&#xD;&#xA;and (CAST(DEL.SHIPPING_DT AS DATE)= CARGOCASE.CASE_PACKAGE_DT OR CAST(DATEADD(DAY,1,DEL.SHIPPING_DT) AS DATE) = CARGOCASE.CASE_PACKAGE_DT)&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_PART PART ON (CAST(DEL.SHIPPING_DT AS DATE) = PART.PACKAGE_DATE OR CAST(DATEADD(DAY,1,DEL.SHIPPING_DT) AS DATE)= PART.PACKAGE_DATE)&#xD;&#xA;AND DEL.SHIPPING_CASE_NO = PART.CASE_NO AND DEL.ORDER_ITEM_NO = PART.ORDER_NO &#xD;&#xA;AND DEL.ORDER_PART_NO = PART.PART_NO&#xD;&#xA;JOIN SPEX.TB_T_H0134_KATASHIKI KAT ON DEL.ORDER_PART_NO = KAT.PART_NO AND PART.CAR_FAMILY_CODE = KAT.CAR_FAMILY_CD&#xD;&#xA;JOIN SPEX.TB_T_E07_OVERSEAS_PACKING OVS ON DEL.SHIPPING_CASE_NO = OVS.SHIPPING_CASE_NO&#xD;&#xA;JOIN SPEX.TB_R_VANNING VANN ON VANN.CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO AND CAST(VANN.VANNING_CLOSE_DT AS DATE) = CAST(DEL.SHIPPING_DT AS DATE)&#xD;&#xA;WHERE 1=1&#xD;&#xA;AND VANN.VANNING_STS = 'CLOSE' &#xD;&#xA;AND PROCESS_FLAG_RC02 = 'Y'&#xD;&#xA;AND CAST(CARGOCASE.VANNING_DATE AS DATE) = CAST ('1900-01-01' AS DATE)&#xD;&#xA;AND (CARGOCASE.CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO OR CARGOCASE.CONTAINER_NO = 'DUMMY_BYSEA')&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -4099,7 +4099,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:5YQitQK+PTn2mcSILQEvv0bKdqdbDj08B9mOMYzT" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:bP9LfUXANypZ62iG7oKEaAEqBwj+dTnxbujiAwFZ" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_READYCARGO_CASE&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -4124,12 +4124,12 @@
     <elementParameter field="CHECK" name="USE_FIELD_OPTIONS" value="true"/>
     <elementParameter field="TABLE" name="FIELD_OPTIONS">
       <elementValue elementRef="SCHEMA_COLUMN" value="BUYER_CD"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PD_CD"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
@@ -4139,9 +4139,9 @@
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="VANNING_DATE"/>
-      <elementValue elementRef="UPDATE_KEY" value="true"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CASE_NO"/>
       <elementValue elementRef="UPDATE_KEY" value="true"/>
@@ -4239,9 +4239,9 @@
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PREPARED_DT"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PREPARED_BY"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
@@ -4830,7 +4830,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:EYVY2yC9IFHNTW7lAnRFKESfww0Iud9InlUHGXmP" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ElWlOqNcP72nKqQ8pTz4PkWnOhOtHWwU4bjNM79K" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E01_DELIVERY_NOTE&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -4922,7 +4922,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:k0mxwT8k231y5DPc1LqJxgVT4dHc6K6nI4j6Uq9S" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:kTSgZRcBbwJIxn8p4520bjXCW7sspzu4tKlQHxbu" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E07_OVERSEAS_PACKING&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -4947,7 +4947,7 @@
     <elementParameter field="CHECK" name="USE_FIELD_OPTIONS" value="true"/>
     <elementParameter field="TABLE" name="FIELD_OPTIONS">
       <elementValue elementRef="SCHEMA_COLUMN" value="SHIPPING_CASE_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
@@ -4969,7 +4969,7 @@
       <elementValue elementRef="SCHEMA_COLUMN" value="FLAG_RC01"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
     </elementParameter>
     <elementParameter field="CHECK" name="IGNORE_DATE_OUTOF_RANGE" value="false"/>
@@ -5007,7 +5007,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:HHh6LHzz4nWk27eSL1GxsSwg/i5vwfzd3nqGMfAp" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:UV2nI28kBdY+yjM+sWnflXFDaBoGc5AqAC7YW9uf" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_H0134_KATASHIKI&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -5106,7 +5106,7 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:w29XkwPxpa2V/9ltUPrUopJZbZeyLYKtyTsQ9dBk" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:uc8B3kjf/CtRdA8gBRTZ4keKKYxxu7QLzWlV8IRY" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -5541,11 +5541,11 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Mf4FXIhxHYE4v6+jwHmKgsGIpRXgv3cQimfDz9pn" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:AluKJwmNnZjz8/5LWtJ9s92avMnJahn1lMsQx3XU" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_READYCARGO_CONT&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
-    <elementParameter field="CLOSED_LIST" name="DATA_ACTION" value="INSERT"/>
+    <elementParameter field="CLOSED_LIST" name="DATA_ACTION" value="INSERT_IF_NOT_EXIST"/>
     <elementParameter field="LABEL" name="NOTE" value="NOTE: batch size must be less than or equal to total number of parameter markers divided by number of columns" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_IDENTITY_FIELD" value="false" show="false"/>
     <elementParameter field="COLUMN_LIST" name="IDENTITY_FIELD" value="BUYER_CD" show="false"/>
@@ -5566,119 +5566,119 @@
     <elementParameter field="CHECK" name="USE_FIELD_OPTIONS" value="true"/>
     <elementParameter field="TABLE" name="FIELD_OPTIONS">
       <elementValue elementRef="SCHEMA_COLUMN" value="BUYER_CD"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PD_CD"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="TRANSPORT_CD"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CONTAINER_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="SEAL_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CONTAINER_SIZE"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CONTAINER_TYPE"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="VANNING_DT"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="DIST_FD_CODE"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CURRENCY_CODE"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="SHIPPING_COUNTRY_CODE"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="SENDER_CODE"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="NO_OF_PACKAGE"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="INVOICE_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="INVOICE_DT"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="VANNING_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PACKING_COMPANY"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="SHIPPING_INSTRUCTION_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_BY"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CREATED_DT"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_BY"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CHANGED_DT"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="VANNING_LABEL"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="DEPOT_CD"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
@@ -5724,8 +5724,8 @@
     <elementParameter field="CHECK" name="IGNORE_DATE_OUTOF_RANGE" value="false"/>
     <elementParameter field="CHECK" name="ENABLE_DEBUG_MODE" value="false"/>
     <elementParameter field="CHECK" name="SUPPORT_NULL_WHERE" value="false"/>
-    <elementParameter field="CHECK" name="USE_BATCH_SIZE" value="true"/>
-    <elementParameter field="TEXT" name="BATCH_SIZE" value="10000"/>
+    <elementParameter field="CHECK" name="USE_BATCH_SIZE" value="true" show="false"/>
+    <elementParameter field="TEXT" name="BATCH_SIZE" value="10000" show="false"/>
     <elementParameter field="TEXT" name="LABEL" value="Insert Cargo Cont"/>
     <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
     <metadata connector="FLOW" name="tDBOutput_13">
@@ -5898,98 +5898,6 @@
       </inputTables>
     </nodeData>
   </node>
-  <node componentName="tMSSqlOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="928" posY="992">
-    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBOutput_14" show="false"/>
-    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
-    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
-    <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
-    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
-    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
-    <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
-    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
-    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:FUdE68ujTjNINIRS2HDidTLstu8XBWyDwTngNf/z" show="false"/>
-    <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E01_DELIVERY_NOTE&quot;"/>
-    <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
-    <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
-    <elementParameter field="CLOSED_LIST" name="DATA_ACTION" value="UPDATE"/>
-    <elementParameter field="LABEL" name="NOTE" value="NOTE: batch size must be less than or equal to total number of parameter markers divided by number of columns" show="false"/>
-    <elementParameter field="CHECK" name="SPECIFY_IDENTITY_FIELD" value="false" show="false"/>
-    <elementParameter field="COLUMN_LIST" name="IDENTITY_FIELD" value="DEPOT_CD" show="false"/>
-    <elementParameter field="TEXT" name="START_VALUE" value="1" show="false"/>
-    <elementParameter field="TEXT" name="STEP" value="1" show="false"/>
-    <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
-    <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
-    <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
-    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false"/>
-    <elementParameter field="MAPPING_TYPE" name="MAPPING" value="id_MSSQL" show="false"/>
-    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
-    <elementParameter field="CHECK" name="USE_ALTERNATE_SCHEMA" value="false"/>
-    <elementParameter field="TEXT" name="ALTERNATE_SCHEMA" value="&quot;&quot;" show="false"/>
-    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
-    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
-    <elementParameter field="TEXT" name="COMMIT_EVERY" value="10000" show="false"/>
-    <elementParameter field="TABLE" name="ADD_COLS"/>
-    <elementParameter field="CHECK" name="USE_FIELD_OPTIONS" value="true"/>
-    <elementParameter field="TABLE" name="FIELD_OPTIONS">
-      <elementValue elementRef="SCHEMA_COLUMN" value="DEPOT_CD"/>
-      <elementValue elementRef="UPDATE_KEY" value="true"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="false"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PICKING_CYCLE_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="true"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="false"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PICKING_CYCLE_ITEM_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="true"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="false"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="UPDATE_BY"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="UPDATE_DT"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="PROCESS_FLAG_RC01"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
-    </elementParameter>
-    <elementParameter field="CHECK" name="IGNORE_DATE_OUTOF_RANGE" value="false"/>
-    <elementParameter field="CHECK" name="ENABLE_DEBUG_MODE" value="false"/>
-    <elementParameter field="CHECK" name="SUPPORT_NULL_WHERE" value="false"/>
-    <elementParameter field="CHECK" name="USE_BATCH_SIZE" value="true"/>
-    <elementParameter field="TEXT" name="BATCH_SIZE" value="10000"/>
-    <elementParameter field="TEXT" name="LABEL" value="Update Flag Delivery Note"/>
-    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
-    <metadata connector="FLOW" name="tDBOutput_14">
-      <column comment="" key="false" length="-1" name="DEPOT_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PICKING_CYCLE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PICKING_CYCLE_ITEM_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="UPDATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="UPDATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="Y" key="false" length="-1" name="PROCESS_FLAG_RC01" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_Character" originalLength="-1" usefulColumn="true"/>
-    </metadata>
-    <metadata connector="REJECT" name="REJECT">
-      <column comment="" key="false" length="-1" name="DEPOT_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PICKING_CYCLE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="PICKING_CYCLE_ITEM_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="UPDATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="UPDATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
-      <column comment="" defaultValue="Y" key="false" length="-1" name="PROCESS_FLAG_RC01" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_Character" originalLength="-1" usefulColumn="true"/>
-      <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-      <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
-    </metadata>
-  </node>
   <node componentName="tMSSqlOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="928" posY="1088">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBOutput_15" show="false"/>
     <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
@@ -6001,7 +5909,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ViU+H9t9oVXuHB1MbhLUvG7Y0K+cYLh1x2PqVb4v" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:dpvHmmtPrchnnVxQz0oKS55/ThZ9hDpabdgNFfor" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E07_OVERSEAS_PACKING&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -6046,9 +5954,9 @@
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="SHIPPING_CASE_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
     </elementParameter>
     <elementParameter field="CHECK" name="IGNORE_DATE_OUTOF_RANGE" value="false"/>
@@ -6207,7 +6115,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:TSpil0YkzpSUSkmo0mMuJAzhgvnXyjL3KUglwH3x" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ir0buj0tb7nnnbIoSAthfT44y3Abc362gO7kg0gl" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_H0134_KATASHIKI&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -6295,6 +6203,98 @@
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
+  <node componentName="tMSSqlOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="928" posY="992">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBOutput_14" show="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="CLOSED_LIST" name="DRIVER" value="JTDS" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;1433&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:deKelzLbF0mm7F9sNjYRXtNtjcBmLEkpFc27qICz" show="false"/>
+    <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E01_DELIVERY_NOTE&quot;"/>
+    <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
+    <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
+    <elementParameter field="CLOSED_LIST" name="DATA_ACTION" value="UPDATE"/>
+    <elementParameter field="LABEL" name="NOTE" value="NOTE: batch size must be less than or equal to total number of parameter markers divided by number of columns" show="false"/>
+    <elementParameter field="CHECK" name="SPECIFY_IDENTITY_FIELD" value="false" show="false"/>
+    <elementParameter field="COLUMN_LIST" name="IDENTITY_FIELD" value="DEPOT_CD" show="false"/>
+    <elementParameter field="TEXT" name="START_VALUE" value="1" show="false"/>
+    <elementParameter field="TEXT" name="STEP" value="1" show="false"/>
+    <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
+    <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false"/>
+    <elementParameter field="MAPPING_TYPE" name="MAPPING" value="id_MSSQL" show="false"/>
+    <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="USE_ALTERNATE_SCHEMA" value="false"/>
+    <elementParameter field="TEXT" name="ALTERNATE_SCHEMA" value="&quot;&quot;" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;ISO-8859-15&quot;" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15"/>
+    <elementParameter field="TEXT" name="COMMIT_EVERY" value="10000" show="false"/>
+    <elementParameter field="TABLE" name="ADD_COLS"/>
+    <elementParameter field="CHECK" name="USE_FIELD_OPTIONS" value="true"/>
+    <elementParameter field="TABLE" name="FIELD_OPTIONS">
+      <elementValue elementRef="SCHEMA_COLUMN" value="DEPOT_CD"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PICKING_CYCLE_NO"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PICKING_CYCLE_ITEM_NO"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="UPDATE_BY"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="UPDATE_DT"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="PROCESS_FLAG_RC01"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="DELETE_KEY" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="INSERTABLE" value="true"/>
+    </elementParameter>
+    <elementParameter field="CHECK" name="IGNORE_DATE_OUTOF_RANGE" value="false"/>
+    <elementParameter field="CHECK" name="ENABLE_DEBUG_MODE" value="false"/>
+    <elementParameter field="CHECK" name="SUPPORT_NULL_WHERE" value="false"/>
+    <elementParameter field="CHECK" name="USE_BATCH_SIZE" value="true"/>
+    <elementParameter field="TEXT" name="BATCH_SIZE" value="10000"/>
+    <elementParameter field="TEXT" name="LABEL" value="Update Flag Delivery Note"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <metadata connector="FLOW" name="tDBOutput_14">
+      <column comment="" key="false" length="-1" name="DEPOT_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PICKING_CYCLE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PICKING_CYCLE_ITEM_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="UPDATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="UPDATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" defaultValue="Y" key="false" length="-1" name="PROCESS_FLAG_RC01" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_Character" originalLength="-1" usefulColumn="true"/>
+    </metadata>
+    <metadata connector="REJECT" name="REJECT">
+      <column comment="" key="false" length="-1" name="DEPOT_CD" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PICKING_CYCLE_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="PICKING_CYCLE_ITEM_NO" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="UPDATE_BY" nullable="true" pattern="" precision="-1" sourceType="VARCHAR" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="UPDATE_DT" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="-1" sourceType="DATETIME" type="id_Date" originalLength="-1" usefulColumn="true"/>
+      <column comment="" defaultValue="Y" key="false" length="-1" name="PROCESS_FLAG_RC01" nullable="true" pattern="" precision="-1" sourceType="CHAR" type="id_Character" originalLength="-1" usefulColumn="true"/>
+      <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+    </metadata>
+  </node>
   <node componentName="tMSSqlInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="256" posY="1664">
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_1" show="false"/>
     <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
@@ -6306,13 +6306,13 @@
     <elementParameter field="TEXT" name="DB_SCHEMA" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Nzko/XpWIU5if7TwuTDn47Iu2uF1I5HaXZ26/EKU" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Vc7uTRsipvFdLMn82TAssOntd7a1IAJ5PqBlnG/o" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;SELECT &#xD;&#xA;BUYER_CD = LEFT(DEL.CUSTOMER_CD,5),&#xD;&#xA;PD_CD = RIGHT(DEL.CUSTOMER_CD,2),&#xD;&#xA;CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO,&#xD;&#xA;VANNING_DATE = DEL.SHIPPING_DT,&#xD;&#xA;CASE_NO = DEL.SHIPPING_CASE_NO,&#xD;&#xA;ORDER_NO = DEL.CUSTOMER_ORDER_NO,&#xD;&#xA;ORDER_TYPE = DEL.TOPAS_ORDER_TYPE,&#xD;&#xA;ITEM_NO = DEL.ORDER_ITEM_NO,&#xD;&#xA;PART_NO = DEL.ORDER_PART_NO,&#xD;&#xA;PART_QTY = DEL.PICKING_QTY,&#xD;&#xA;PART_NAME = DEL.PART_NAME,&#xD;&#xA;TAM_INVOICE = NULL,&#xD;&#xA;HS_NO = DEL.EXPORT_HS_CD,&#xD;&#xA;CAR_FAMILY_CODE = KAT.CAR_FAMILY_CD,&#xD;&#xA;SERIES = NULL,&#xD;&#xA;PACKING_MONTH = CONCAT(YEAR(DEL.SHIPPING_DT),MONTH(DEL.SHIPPING_DT)),&#xD;&#xA;PART_PRIVILEDGE = NULL,&#xD;&#xA;LOT_PXP = NULL,&#xD;&#xA;PART_GROSS_WEIGHT = DEL.ACTUAL_GROSS_WEIGHT,&#xD;&#xA;PART_NET_WEIGHT =  DEL.NET_WEIGHT,&#xD;&#xA;PART_MEASUREMENT = NULL,&#xD;&#xA;PART_DANGER_FLAG = DEL.DANGEROUS_GOODS_CLASS,&#xD;&#xA;PACKAGE_DATE = NULL,&#xD;&#xA;PACKAGE_TYPE = NULL,&#xD;&#xA;TARIFF_CODE = NULL,&#xD;&#xA;COUNTRY_OF_ORIGIN_CODE = NULL,&#xD;&#xA;ZONE_CODE = NULL,&#xD;&#xA;DEALER_CODE = NULL,&#xD;&#xA;ORDER_DATE = DEL.ORDER_DT,&#xD;&#xA;DELIVERY_NOTE = DEL.DELIVERY_NOTE_NO,&#xD;&#xA;DIST_COLUMN =NULL,&#xD;&#xA;INVOICE_NO =NULL,&#xD;&#xA;INVOICE_DT =NULL,&#xD;&#xA;VANNING_NO = '',&#xD;&#xA;PACKING_COMPANY = VANN.PACKING_COMPANY,&#xD;&#xA;CREATED_BY = DEL.CREATE_BY,&#xD;&#xA;CREATED_DT = DEL.CREATE_DT,&#xD;&#xA;CHANGED_BY = DEL.UPDATE_BY,&#xD;&#xA;CHANGED_DT = DEL.UPDATE_DT,&#xD;&#xA;CASE_TYPE = OVS.SHIPPING_CASE_CD,&#xD;&#xA;PREPARED_DT = DEL.CREATE_DT,&#xD;&#xA;VANNING_LABEL = VANN.VANNING_LABEL,&#xD;&#xA;DEL.DEPOT_CD,&#xD;&#xA;DEL.PICKING_CYCLE_NO,&#xD;&#xA;DEL.PICKING_CYCLE_ITEM_NO,&#xD;&#xA;KAT.PART_NO KAT_PARTNO,&#xD;&#xA;KAT.MAKER_CD,&#xD;&#xA;KAT.TOP6_DIGITS_KATASHIKI&#xD;&#xA;FROM SPEX.TB_T_E01_DELIVERY_NOTE DEL&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CASE CARGOCASE ON DEL.SHIPPING_CASE_NO = CARGOCASE.CASE_NO&#xD;&#xA;and (CAST(DEL.SHIPPING_DT AS DATE)= CARGOCASE.CASE_PACKAGE_DT OR CAST(DATEADD(DAY,1,DEL.SHIPPING_DT) AS DATE) = CARGOCASE.CASE_PACKAGE_DT)&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_PART PART ON (CAST(DEL.SHIPPING_DT AS DATE) = PART.PACKAGE_DATE OR CAST(DATEADD(DAY,1,DEL.SHIPPING_DT) AS DATE)= PART.PACKAGE_DATE)&#xD;&#xA;AND DEL.SHIPPING_CASE_NO = PART.CASE_NO AND DEL.ORDER_ITEM_NO = PART.ORDER_NO &#xD;&#xA;AND DEL.ORDER_PART_NO = PART.PART_NO&#xD;&#xA;JOIN SPEX.TB_T_H0134_KATASHIKI KAT ON DEL.ORDER_PART_NO = KAT.PART_NO AND PART.CAR_FAMILY_CODE = KAT.CAR_FAMILY_CD&#xD;&#xA;JOIN SPEX.TB_T_E07_OVERSEAS_PACKING OVS ON DEL.SHIPPING_CASE_NO = OVS.SHIPPING_CASE_NO&#xD;&#xA;JOIN SPEX.TB_R_VANNING VANN ON VANN.CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO AND CAST(VANN.VANNING_CLOSE_DT AS DATE) = CAST(DEL.SHIPPING_DT AS DATE)&#xD;&#xA;WHERE 1=1&#xD;&#xA;AND VANN.VANNING_STS = 'CLOSE' &#xD;&#xA;AND PROCESS_FLAG_RC02 = 'Y'&#xD;&#xA;&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;&#xD;&#xA;SELECT &#xD;&#xA;BUYER_CD = LEFT(DEL.CUSTOMER_CD,5),&#xD;&#xA;PD_CD = RIGHT(DEL.CUSTOMER_CD,2),&#xD;&#xA;CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO,&#xD;&#xA;VANNING_DATE = DEL.SHIPPING_DT,&#xD;&#xA;CASE_NO = DEL.SHIPPING_CASE_NO,&#xD;&#xA;ORDER_NO = DEL.CUSTOMER_ORDER_NO,&#xD;&#xA;ORDER_TYPE = DEL.TOPAS_ORDER_TYPE,&#xD;&#xA;ITEM_NO = DEL.ORDER_ITEM_NO,&#xD;&#xA;PART_NO = DEL.ORDER_PART_NO,&#xD;&#xA;PART_QTY = DEL.PICKING_QTY,&#xD;&#xA;PART_NAME = DEL.PART_NAME,&#xD;&#xA;TAM_INVOICE = NULL,&#xD;&#xA;HS_NO = DEL.EXPORT_HS_CD,&#xD;&#xA;CAR_FAMILY_CODE = KAT.CAR_FAMILY_CD,&#xD;&#xA;SERIES = NULL,&#xD;&#xA;PACKING_MONTH = CONCAT(YEAR(DEL.SHIPPING_DT),MONTH(DEL.SHIPPING_DT)),&#xD;&#xA;PART_PRIVILEDGE = NULL,&#xD;&#xA;LOT_PXP = NULL,&#xD;&#xA;PART_GROSS_WEIGHT = DEL.ACTUAL_GROSS_WEIGHT,&#xD;&#xA;PART_NET_WEIGHT =  DEL.NET_WEIGHT,&#xD;&#xA;PART_MEASUREMENT = NULL,&#xD;&#xA;PART_DANGER_FLAG = DEL.DANGEROUS_GOODS_CLASS,&#xD;&#xA;PACKAGE_DATE = NULL,&#xD;&#xA;PACKAGE_TYPE = NULL,&#xD;&#xA;TARIFF_CODE = NULL,&#xD;&#xA;COUNTRY_OF_ORIGIN_CODE = NULL,&#xD;&#xA;ZONE_CODE = NULL,&#xD;&#xA;DEALER_CODE = NULL,&#xD;&#xA;ORDER_DATE = DEL.ORDER_DT,&#xD;&#xA;DELIVERY_NOTE = DEL.DELIVERY_NOTE_NO,&#xD;&#xA;DIST_COLUMN =NULL,&#xD;&#xA;INVOICE_NO =NULL,&#xD;&#xA;INVOICE_DT =NULL,&#xD;&#xA;VANNING_NO = '',&#xD;&#xA;PACKING_COMPANY = VANN.PACKING_COMPANY,&#xD;&#xA;CREATED_BY = DEL.CREATE_BY,&#xD;&#xA;CREATED_DT = DEL.CREATE_DT,&#xD;&#xA;CHANGED_BY = DEL.UPDATE_BY,&#xD;&#xA;CHANGED_DT = DEL.UPDATE_DT,&#xD;&#xA;CASE_TYPE = OVS.SHIPPING_CASE_CD,&#xD;&#xA;PREPARED_DT = DEL.CREATE_DT,&#xD;&#xA;VANNING_LABEL = VANN.VANNING_LABEL,&#xD;&#xA;DEL.DEPOT_CD,&#xD;&#xA;DEL.PICKING_CYCLE_NO,&#xD;&#xA;DEL.PICKING_CYCLE_ITEM_NO,&#xD;&#xA;KAT.PART_NO KAT_PARTNO,&#xD;&#xA;KAT.MAKER_CD,&#xD;&#xA;KAT.TOP6_DIGITS_KATASHIKI&#xD;&#xA;FROM SPEX.TB_T_E01_DELIVERY_NOTE DEL&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_CASE CARGOCASE ON DEL.SHIPPING_CASE_NO = CARGOCASE.CASE_NO&#xD;&#xA;and (CAST(DEL.SHIPPING_DT AS DATE)= CARGOCASE.CASE_PACKAGE_DT OR CAST(DATEADD(DAY,1,DEL.SHIPPING_DT) AS DATE) = CARGOCASE.CASE_PACKAGE_DT)&#xD;&#xA;JOIN SPEX.TB_R_READYCARGO_PART PART ON (CAST(DEL.SHIPPING_DT AS DATE) = PART.PACKAGE_DATE OR CAST(DATEADD(DAY,1,DEL.SHIPPING_DT) AS DATE)= PART.PACKAGE_DATE)&#xD;&#xA;AND DEL.SHIPPING_CASE_NO = PART.CASE_NO AND DEL.ORDER_ITEM_NO = PART.ORDER_NO &#xD;&#xA;AND DEL.ORDER_PART_NO = PART.PART_NO&#xD;&#xA;JOIN SPEX.TB_T_H0134_KATASHIKI KAT ON DEL.ORDER_PART_NO = KAT.PART_NO AND PART.CAR_FAMILY_CODE = KAT.CAR_FAMILY_CD&#xD;&#xA;JOIN SPEX.TB_T_E07_OVERSEAS_PACKING OVS ON DEL.SHIPPING_CASE_NO = OVS.SHIPPING_CASE_NO&#xD;&#xA;JOIN SPEX.TB_R_VANNING VANN ON VANN.CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO AND CAST(VANN.VANNING_CLOSE_DT AS DATE) = CAST(DEL.SHIPPING_DT AS DATE)&#xD;&#xA;WHERE 1=1&#xD;&#xA;AND VANN.VANNING_STS = 'CLOSE' &#xD;&#xA;AND PROCESS_FLAG_RC02 = 'Y'&#xD;&#xA;AND CAST(CARGOCASE.VANNING_DATE AS DATE) = CAST ('1900-01-01' AS DATE)&#xD;&#xA;AND (PART.CONTAINER_NO = DEL.SHIPPING_CONTAINER_NO OR PART.CONTAINER_NO = 'DUMMY_BYSEA')&#xD;&#xA;&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime" show="false"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false" show="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -6945,7 +6945,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:0yvlLfSe/u6gsVzBSS7hVZJzPezK/QXgF6M/qI6s" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:5YyMLEuCXxuFBLjxdjHtKTtW0zVt8cm411uvAhhH" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_R_READYCARGO_PART&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -6972,32 +6972,32 @@
       <elementValue elementRef="SCHEMA_COLUMN" value="BUYER_CD"/>
       <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PD_CD"/>
       <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CONTAINER_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="true"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="VANNING_DATE"/>
-      <elementValue elementRef="UPDATE_KEY" value="true"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="CASE_NO"/>
       <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="ORDER_NO"/>
       <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="ORDER_TYPE"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
@@ -7007,12 +7007,12 @@
       <elementValue elementRef="SCHEMA_COLUMN" value="ITEM_NO"/>
       <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PART_NO"/>
       <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PART_QTY"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
@@ -7045,9 +7045,9 @@
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PACKING_MONTH"/>
-      <elementValue elementRef="UPDATE_KEY" value="true"/>
+      <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
+      <elementValue elementRef="UPDATABLE" value="false"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PART_PRIVILEDGE"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
@@ -7072,7 +7072,7 @@
       <elementValue elementRef="SCHEMA_COLUMN" value="PART_MEASUREMENT"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="false"/>
+      <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="PART_DANGER_FLAG"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
@@ -7449,7 +7449,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:85Eeshdod4BSwmYlmar66T+N5GkxW++IYQLm1Gkw" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:gwgA8yUFt9oj7FzS3C4O6sHbqkfIV67upCwgGCY/" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E07_OVERSEAS_PACKING&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -7494,7 +7494,7 @@
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="SHIPPING_CASE_NO"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
+      <elementValue elementRef="UPDATE_KEY" value="true"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
@@ -7706,7 +7706,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:cyb5vwx1A7wf/2NVRgmXgJh5XSvunjVN1qvzQWlR" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:7dikIchi6wv6wpdbRxTOHYtgIZGu0k9vHPPrHQek" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_H0134_KATASHIKI&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -7805,7 +7805,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="TYPE" value="MSSQL" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:aQB3aarhtFVoeufPq40tHMA4oQ/7ALxBGU7pnWGh" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:KI8KIlYOVftNT9nqJkBFmhFVCRMrNlVogQIcNJ9b" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;TB_T_E01_DELIVERY_NOTE&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CHECK" name="IDENTITY_INSERT" value="false"/>
@@ -8174,13 +8174,13 @@
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="copyOfUpdateKatashiki_0" show="false"/>
   </connection>
   <subjob>
-    <elementParameter field="CHECK" name="SHOW_SUBJOB_TITLE" value="true" show="false"/>
+    <elementParameter field="CHECK" name="SHOW_SUBJOB_TITLE" value="true"/>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPrejob_1" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="230;100;0"/>
     <elementParameter field="COLOR" name="SUBJOB_COLOR" value="255;220;180"/>
   </subjob>
   <subjob>
-    <elementParameter field="CHECK" name="SHOW_SUBJOB_TITLE" value="true" show="false"/>
+    <elementParameter field="CHECK" name="SHOW_SUBJOB_TITLE" value="true"/>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPostjob_1" show="false"/>
     <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="230;100;0"/>
     <elementParameter field="COLOR" name="SUBJOB_COLOR" value="255;220;180"/>
