@@ -464,16 +464,16 @@ namespace NSP.Controllers.Ordering
 
         private static string AlignRight(string input,int length) {
             if (string.IsNullOrEmpty(input)) 
-                return string.Empty.PadRight(length);
+                return string.Empty;//string.Empty.PadRight(length);
 
-            return input.PadRight(length);
+            return input;//input.PadRight(length);
         } 
         
         private static string AlignLeft(string input,int length) {
             if (string.IsNullOrEmpty(input)) 
-                return string.Empty.PadLeft(length);
+                return string.Empty;//string.Empty.PadLeft(length);
 
-            return input.PadLeft(length);
+            return input;//input.PadLeft(length);
         }
 
         static string AlignCenter(string input, int length)
