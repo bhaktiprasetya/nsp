@@ -283,6 +283,7 @@ namespace NSP.Controllers.ASN
                 IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
                 {
                     { "MANIFESTNO", MANIFEST_NO },
+                    { "SUBMANIFESTNO", SUB_MANIFEST_NO },
                     { "USERID", UserName }
                 };
 

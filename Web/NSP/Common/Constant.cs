@@ -75,6 +75,7 @@ namespace NSP.Common
             private const int DEFAULT_DATE_LENGTH = 23;
             private const int DEFAULT_QTY_LENGTH = 18;
             public const int TAB = 4;
+            public const int DATA_TAB = 1;
             public const int MANIFEST_NO = 16;
             public const int SUB_SUPP_CD = 6;
             public const int SUB_SUPP_PLANT = 1;

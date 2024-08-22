@@ -353,7 +353,7 @@ namespace NSP.Controllers.Ordering
 
         private static string MappingTemplate(ServicePartOrder data, string templateContent)
         {
-            templateContent = templateContent.Replace("|", AlignRight("",Constant.Length.TAB));
+            templateContent = templateContent.Replace("|", "\t");
             templateContent = templateContent.Replace("{0}", AlignRight(data.MANIFEST_NO,Constant.Length.MANIFEST_NO));
             templateContent = templateContent.Replace("{1}", AlignRight(data.SUB_SUPP_CD,Constant.Length.SUB_SUPP_CD));
             templateContent = templateContent.Replace("{2}", AlignRight(data.SUB_SUPP_PLANT, Constant.Length.SUB_SUPP_PLANT));
