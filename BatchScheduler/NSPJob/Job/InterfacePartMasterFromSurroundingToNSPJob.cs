@@ -85,6 +85,16 @@ namespace NSPJob.Job
                     columnMap.Add(new KeyValuePair<string, string>(column, column));
                 }
 
+                string sqlStr2 = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetProcurentControlByPart.sql"));
+                string[] columns2 = "PART_NO, EXIST_PART_ON_GT_PART, EXIST_PART_ON_STORAGE, EXIST_LOCATION_ON_BINNING, EXIST_PART_ON_KATASHIKI".Split(",");
+                IList<KeyValuePair<string, string>> columnMap2 = new List<KeyValuePair<string, string>>();
+
+                foreach (string column2 in columns2)
+                {
+                    columnMap2.Add(new KeyValuePair<string, string>(column2, column2));
+                }
+
+
                 SqlConnection sqlConnection = null;
                 SqlTransaction sqlTransaction = null;
 
@@ -97,6 +107,11 @@ namespace NSPJob.Job
                     SqlCommand command = new SqlCommand(sql, sqlConnection);
                     command.ExecuteNonQuery();
 
+                    string sql2 = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/CreatePartNotExistTempTable.sql"));
+
+                    SqlCommand command2 = new SqlCommand(sql2, sqlConnection);
+                    command2.ExecuteNonQuery();
+
                     sqlTransaction = sqlConnection.BeginTransaction();
                     IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_PROCUREMENT_CONTROL", columns);
                     //Log.Info(context, "Found Total Data : " + dts.Count()); 
@@ -107,6 +122,15 @@ namespace NSPJob.Job
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert {tbl.Rows.Count} records to Temp Table in NSP" }, "Insert Procurement Control", UserId);
                         rowData += tbl.Rows.Count;
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_PROCUREMENT_CONTROL", columnMap);
+                    }
+
+                    IEnumerable<DataTable> dts2 = GetData(sqlStr, "##TEMP_PART_NOTEXIST", columns);
+                    //Log.Info(context, "Found Total Data : " + dts.Count()); 
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Get Procurement Control from Surrounding" }, "Get Procurement Control", UserId);
+
+                    foreach (DataTable tbl2 in dts2)
+                    {
+                        WriteChunkData(sqlConnection, sqlTransaction, tbl2, "##TEMP_PART_NOTEXIST", columnMap2);
                     }
 
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Insert Procurement Control", UserId);

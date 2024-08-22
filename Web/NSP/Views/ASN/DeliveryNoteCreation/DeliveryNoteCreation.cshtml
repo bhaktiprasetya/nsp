@@ -45,6 +45,7 @@
                 //$("#cmbRit").empty();
                 deliveryDate = $(this).val();
                 route = $("input[data-name='ROUTE']").val();
+                dockcd = $("input[data-name='DOCK_CD']").val();
 
                 console.log("delDate:" + deliveryDate);
                 console.log("route:" + route);
@@ -293,7 +294,7 @@
                     headers: headers,
                     async: false,
                     contentType: "application/json; charset=utf-8",
-                    data: JSON.stringify({ DELIVERY_DT: deliveryDate, ROUTE: route }),
+                    data: JSON.stringify({ DELIVERY_DT: deliveryDate, ROUTE: route, DOCK_CD: dockcd }),
                     dataType: "json",
                     success: function (data) {
                         $(obj).empty();

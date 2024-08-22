@@ -547,14 +547,14 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        public JsonResult GetRitGridDropdown(string DELIVERY_DT, string ROUTE)
+        public JsonResult GetRitGridDropdown(string DELIVERY_DT, string ROUTE, string DOCK_CD)
         {
             User currentUser = Lookup.Get<User>();
             //string UserName = currentUser.Username;
             string Company = currentUser.Company.Id;
             if (Company == "1000") Company = null;
 
-            return Json(DeliveryNoteCreationRepository.Instance.GetCaseRitDropdown(DELIVERY_DT, ROUTE, Company));
+            return Json(DeliveryNoteCreationRepository.Instance.GetCaseRitDropdown(DELIVERY_DT, ROUTE, Company, DOCK_CD));
         }
         #endregion
     }
