@@ -135,10 +135,16 @@
     <None Update="Sql\InterfaceOrderPartFromNSPToADM\UpdateFlagPRADOM.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\CreatePartNotExistTempTable.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\CreateProcurementControlTempTable.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\GetFailedData.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\GetProcurentControlByPart.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Sql\InterfacePartMasterFromSurroundingToNSPJob\GetProcurementControl.sql">

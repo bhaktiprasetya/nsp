@@ -54,7 +54,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         }
         public IList<DeliveryNoteCreationSubmanifest> Search(DeliveryNoteCreationSubmanifestSearch param, long rowStart, long rowEnd)
         {
-            
+
             IDBContext db = DatabaseManager.Instance.GetContext();
             IList<DeliveryNoteCreationSubmanifest> Result;
             try
@@ -263,7 +263,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 {
                     USER_ID,
                     SUPPLIER_CD = objs.COMPANY_CD
-                }) ;
+                });
             }
             finally
             {
@@ -273,7 +273,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             return Result;
         }
 
-          
+
 
         public void DeleteAllRow(DeliveryNoteCreation[] objs)
         {
@@ -358,5 +358,5 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             return Result;
         }
     }
-        
+
 }
