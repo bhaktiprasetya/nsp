@@ -479,12 +479,12 @@ namespace NSP.Controllers.Ordering
         static string AlignCenter(string input, int length)
         {
             if (string.IsNullOrEmpty(input))
-                return string.Empty.PadRight(length);
+                return string.Empty;//.PadRight(length);
 
             int padding = length - input.Length;
             int leftPadding = padding / 2;
             int rightPadding = padding - leftPadding;
-            return input.PadLeft(input.Length + leftPadding).PadRight(length);
+            return input; // input.PadLeft(input.Length + leftPadding).PadRight(length);
         }
 
         private ActionResult CreateResponse(IWorkbook wb, string output)
