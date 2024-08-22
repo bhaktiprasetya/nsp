@@ -44,6 +44,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
         public string DOCK_CD { get; set; }
         public string TOTAL_QTY { get; set; }
         public int ORDER_QTY { get; set; }
+        public int ORDER_PLAN_QTY_LOT { get; set; }
         public string DELIVERY_QTY { get; set; }
         public string RECEIVED_QTY { get; set; }
         public string REMAIN_QTY { get; set; }

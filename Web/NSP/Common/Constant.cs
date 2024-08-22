@@ -106,6 +106,7 @@ namespace NSP.Common
             public const int SND_X_PLANT_CD = DEFAULT_LENGTH;
             public const int SND_X_SHIPPING_DOCK_CD = DEFAULT_LENGTH;
             public const int SND_X_DOCK_ARRIVAL_DT = DEFAULT_DATE_LENGTH;
+            public const int RECEIVE_DT = DEFAULT_DATE_LENGTH;
             public const int SND_X_DOCK_DEPART_DT = DEFAULT_DATE_LENGTH;
             public const int SND_X_DOCK_ROUTE_GRP_CD = DEFAULT_LENGTH;
             public const int SND_X_DOCK_SEQ_NO = DEFAULT_LENGTH;
@@ -149,6 +150,7 @@ namespace NSP.Common
             public const int BOX_NO = DEFAULT_LENGTH;
             public const int CONT_SNO = DEFAULT_LENGTH;
             public const int PROCESS_TYPE = DEFAULT_LENGTH;
+            public const int SUPPLIER_CD = DEFAULT_LENGTH;
             public const int EKBS_FLAG = DEFAULT_LENGTH;
             public const int EKBS_DT = DEFAULT_DATE_LENGTH;
             public const int RECEIVE_PLANT_NAME = 30;
@@ -164,6 +166,7 @@ namespace NSP.Common
             public const int MOD_DST_CD = 4;
             public const int CASE_NO = 9;
             public const int ORDER_QTY = DEFAULT_QTY_LENGTH;
+            public const int ORDER_PLAN_QTY_LOT = DEFAULT_QTY_LENGTH;
             public const int CHANGED_DT = DEFAULT_DATE_LENGTH;
             public const int CHANGED_BY = 20;
             public const int CREATED_DT = DEFAULT_DATE_LENGTH;
