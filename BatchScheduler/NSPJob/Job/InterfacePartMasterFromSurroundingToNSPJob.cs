@@ -86,7 +86,7 @@ namespace NSPJob.Job
                 }
 
                 string sqlStr2 = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetProcurentControlByPart.sql"));
-                string[] columns2 = "PART_NO, EXIST_PART_ON_GT_PART, EXIST_PART_ON_STORAGE, EXIST_LOCATION_ON_BINNING, EXIST_PART_ON_KATASHIKI".Split(",");
+                string[] columns2 = "PART_NO,EXIST_PART_ON_GT_PART,EXIST_PART_ON_STORAGE,EXIST_LOCATION_ON_BINNING,EXIST_PART_ON_KATASHIKI".Split(",");
                 IList<KeyValuePair<string, string>> columnMap2 = new List<KeyValuePair<string, string>>();
 
                 foreach (string column2 in columns2)
@@ -124,7 +124,7 @@ namespace NSPJob.Job
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "##TEMP_PROCUREMENT_CONTROL", columnMap);
                     }
 
-                    IEnumerable<DataTable> dts2 = GetData(sqlStr, "##TEMP_PART_NOTEXIST", columns);
+                    IEnumerable<DataTable> dts2 = GetData(sqlStr2, "##TEMP_PART_NOTEXIST", columns2);
                     //Log.Info(context, "Found Total Data : " + dts.Count()); 
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Successfully Get Procurement Control from Surrounding" }, "Get Procurement Control", UserId);
 
@@ -148,7 +148,7 @@ namespace NSPJob.Job
                     string sqlFailed = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetFailedData.sql"));
                     failedData = (int)sqlConnection.ExecuteScalar(sqlFailed, null, sqlTransaction);
 
-                    var totalInsert = rowData - failedData;
+                    var totalInsert = Math.Max(0, (rowData - failedData));
 
                     sqlTransaction.Commit();
 
@@ -159,20 +159,23 @@ namespace NSPJob.Job
                         Log.Info(context, $"{m.MSG_ID}: {m.MSG_TEXT}");
                     }
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Insert Procurement Control", UserId);
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Update/Insert TB_M_PART_MASTER" }, "Update/Insert TB_M_PART_MASTER", UserId);
+                    if (rowData > 0)
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_T_H0124_PROCUREMENT_CONTROL in NSP" }, "Insert Procurement Control", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Update/Insert TB_M_PART_MASTER" }, "Update/Insert TB_M_PART_MASTER", UserId);
 
-                    sqlTransaction = sqlConnection.BeginTransaction();
+                        sqlTransaction = sqlConnection.BeginTransaction();
 
-                    sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/UpdateOrInsertPartMaster.sql"));
-                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout:1800);
+                        sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/UpdateOrInsertPartMaster.sql"));
+                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 1800);
 
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update/Insert TB_M_PART_MASTER in NSP" }, "Update/Insert Part Master", UserId);
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update Send Flag Master TB_T_H0124_PROCUREMENT_CONTROL" }, "Update Send Flag Master", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update/Insert TB_M_PART_MASTER in NSP" }, "Update/Insert Part Master", UserId);
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update Send Flag Master TB_T_H0124_PROCUREMENT_CONTROL" }, "Update Send Flag Master", UserId);
 
+                        sqlTransaction.Commit();
+                    }
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Record: " + rowData + ",Success: " + totalInsert + ",Error: " + failedData }, ProcessName, UserId);
-
-                    sqlTransaction.Commit();
+                    
                 }
                 catch (Exception e)
                 {
