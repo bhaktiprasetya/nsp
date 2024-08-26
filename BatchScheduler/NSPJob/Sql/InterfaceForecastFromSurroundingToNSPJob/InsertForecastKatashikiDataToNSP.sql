@@ -1,3 +1,52 @@
+DECLARE
+@@PROCESS_LOC  VARCHAR(MAX),               
+@@MSG_ID VARCHAR(20),                
+@@MSG_TXT VARCHAR(MAX),
+@@MSG_TYPE  VARCHAR(1) = 'E',
+@@NR_ERR INT = NULL 
+
+IF NOT EXISTS(SELECT 1 FROM #TEMP_TB_T_H0252_PRELIMINARY_CAL A
+WHERE A.DT_REQUEST_MONTH = CONCAT(YEAR(GETDATE()),FORMAT(DATEADD(month, 1,(GETDATE())),'MM'))
+)
+BEGIN
+   
+   SET @@PROCESS_LOC = 'Checking Request Month';                
+   SET @@MSG_ID = 'MNSPSTD013E'; 
+   SET @@MSG_TXT = '';  
+   
+   EXEC [Sp_Common_GetMessage] @@MSG_ID, @@MSG_TXT OUTPUT, @@MSG_TYPE OUTPUT, @@NR_ERR OUTPUT          
+   INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])          
+   SELECT DISTINCT      
+    @processId,           
+    @UserId,           
+    ROW_NUMBER() OVER (ORDER BY @processId) + (SELECT MAX(SEQ_NO) FROM TB_R_LOG_D WHERE PROCESS_ID = @processId),           
+    GETDATE(),           
+    @@PROCESS_LOC,           
+    @@MSG_ID,           
+    @@MSG_TYPE,          
+    REPLACE(@@MSG_TXT,'{0}', 'Request month = '+ CONCAT(YEAR(GETDATE()),FORMAT(DATEADD(month, 1,(GETDATE())),'MM')) +' not exist')	
+END
+ELSE
+BEGIN
+   
+   SET @@PROCESS_LOC = 'Checking Request Month';                
+   SET @@MSG_ID = 'MNSPSTD013I'; 
+   SET @@MSG_TXT = '';  
+   
+   EXEC [Sp_Common_GetMessage] @@MSG_ID, @@MSG_TXT OUTPUT, @@MSG_TYPE OUTPUT, @@NR_ERR OUTPUT          
+   INSERT INTO TB_R_LOG_D ([PROCESS_ID],[USER_ID],[SEQ_NO],[ERR_DT],[LOC],[MSG_ID],[MSG_TYPE],[MSG_TEXT])          
+   SELECT DISTINCT      
+    @processId,           
+    @UserId,           
+    ROW_NUMBER() OVER (ORDER BY @processId) + (SELECT MAX(SEQ_NO) FROM TB_R_LOG_D WHERE PROCESS_ID = @processId),           
+    GETDATE(),           
+    @@PROCESS_LOC,           
+    @@MSG_ID,           
+    @@MSG_TYPE,          
+    REPLACE(@@MSG_TXT,'{0}', 'Request month = '+ CONCAT(YEAR(GETDATE()),FORMAT(DATEADD(month, 1,(GETDATE())),'MM')) +' exist')	
+END
+
+
 DELETE FROM TB_T_H0252_PRELIMINARY_CAL
 INSERT INTO TB_T_H0252_PRELIMINARY_CAL
            (MAKER_CD
