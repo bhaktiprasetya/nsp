@@ -294,10 +294,21 @@ namespace NSP.Controllers.Ordering
                 string templateContent = sr.ReadToEnd();
                 string newContent = string.Empty;
                 var modifiedStream = new MemoryStream();
+
+                var fd = data.First();
+                string header = setHeader(
+                    fd.SUPPLIER_CODE,
+                    fd.SUPPLIER_PLANT_CD,
+                    fd.PO_DT.ToString("yyyyMMdd"),
+                    data.Count().ToString(),
+                    "{supp_cd}{supp_plant_cd}{order_rel_dt}{jml}|{serial}");
+
                 foreach (var item in data)
                 {
                     newContent += MappingTemplate(item, templateContent).Replace(Environment.NewLine, "") + Environment.NewLine;
                 }
+
+                newContent = header + "\n" + newContent;
 
                 IDictionary<string, object> reportParameters = new Dictionary<string, object>
                 {
@@ -351,6 +362,15 @@ namespace NSP.Controllers.Ordering
             }
         }
 
+        private string setHeader(string sUPPLIER_CD, string sUPPLIER_PLANT_CD, string rel_date, string jml,string templateContent)
+        {
+            return templateContent.Replace("{supp_cd}", sUPPLIER_CD)
+                .Replace("{supp_plant_cd}", sUPPLIER_PLANT_CD)
+                .Replace("{order_rel_dt}", rel_date)
+                .Replace("{jml}", jml)
+                .Replace("{serial}", new Random().Next(1000000).ToString().PadRight(7, '0'));
+        }
+
         private static string MappingTemplate(ServicePartOrder data, string templateContent)
         {
             templateContent = templateContent.Replace("|", "\t");
@@ -367,7 +387,7 @@ namespace NSP.Controllers.Ordering
             templateContent = templateContent.Replace("{10}", AlignRight(data.PART_NO, Constant.Length.PART_NO));
             templateContent = templateContent.Replace("{11}", AlignRight(data.KANBAN_PRINT_ADDRESS, Constant.Length.KANBAN_PRINT_ADDRESS));//data.SHIPPING_DT.HasValue ? AlignCenter(data.SHIPPING_DT.Value.ToString(), Constant.Length.SHIPPING_DT) : AlignCenter(string.Empty, Constant.Length.SHIPPING_DT));
             templateContent = templateContent.Replace("{12}", AlignRight(data.ORDER_TYPE, Constant.Length.ORDER_TYPE));
-            templateContent = templateContent.Replace("{13}", data.ORDER_RELEASE_DT.HasValue ? AlignCenter(data.ORDER_RELEASE_DT.Value.ToString(), Constant.Length.ORDER_RELEASE_DT) : AlignCenter(string.Empty, Constant.Length.ORDER_RELEASE_DT));
+            templateContent = templateContent.Replace("{13}", data.ORDER_RELEASE_DT.HasValue ? AlignCenter(data.ORDER_RELEASE_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.ORDER_RELEASE_DT) : AlignCenter(string.Empty, Constant.Length.ORDER_RELEASE_DT));
             templateContent = templateContent.Replace("{14}", AlignRight(data.KANBAN_NO, Constant.Length.KANBAN_NO));
             templateContent = templateContent.Replace("{15}", AlignLeft(data.QTY_PER_CONTAINER.ToString(), Constant.Length.QTY_PER_CONTAINER));
             templateContent = templateContent.Replace("{16}", AlignLeft(data.ORDER_QTY.ToString(), Constant.Length.ORDER_QTY));
@@ -378,34 +398,34 @@ namespace NSP.Controllers.Ordering
             templateContent = templateContent.Replace("{21}", AlignRight(data.SUB_SUPP_NAME, Constant.Length.SUB_SUPP_NAME));
             templateContent = templateContent.Replace("{22}", AlignRight(data.PART_NAME, Constant.Length.PART_NAME));
             templateContent = templateContent.Replace("{23}", AlignRight(data.ORDER_MODE, Constant.Length.ORDER_MODE));
-            templateContent = templateContent.Replace("{24}", data.SHIPPING_DT.HasValue ? AlignCenter(data.SHIPPING_DT.Value.ToString(), Constant.Length.SHIPPING_DT) : AlignCenter(string.Empty, Constant.Length.SHIPPING_DT));
+            templateContent = templateContent.Replace("{24}", data.SHIPPING_DT.HasValue ? AlignCenter(data.SHIPPING_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.SHIPPING_DT) : AlignCenter(string.Empty, Constant.Length.SHIPPING_DT));
             templateContent = templateContent.Replace("{25}", AlignRight(null, 1));
             templateContent = templateContent.Replace("{26}", AlignRight(data.P_LANE_CD, Constant.Length.P_LANE_CD));
             templateContent = templateContent.Replace("{27}", AlignRight(data.P_LANE_SEQ, Constant.Length.P_LANE_SEQ));
-            templateContent = templateContent.Replace("{28}", data.P_LANE_DT.HasValue ? AlignCenter(data.P_LANE_DT.Value.ToString(), Constant.Length.P_LANE_DT) : AlignCenter(string.Empty, Constant.Length.P_LANE_DT));
+            templateContent = templateContent.Replace("{28}", data.P_LANE_DT.HasValue ? AlignCenter(data.P_LANE_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.P_LANE_DT) : AlignCenter(string.Empty, Constant.Length.P_LANE_DT));
             templateContent = templateContent.Replace("{29}", AlignRight(data.SUB_ROUTE_CD, Constant.Length.SUB_ROUTE_CD));
             templateContent = templateContent.Replace("{30}", AlignRight(data.SUB_ROUTE_SEQ, Constant.Length.SUB_ROUTE_SEQ));
-            templateContent = templateContent.Replace("{31}", data.SUB_ROUTE_DT.HasValue ? AlignCenter(data.SUB_ROUTE_DT.Value.ToString(), Constant.Length.SUB_ROUTE_DT) : AlignCenter(string.Empty, Constant.Length.SUB_ROUTE_DT));
+            templateContent = templateContent.Replace("{31}", data.SUB_ROUTE_DT.HasValue ? AlignCenter(data.SUB_ROUTE_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.SUB_ROUTE_DT) : AlignCenter(string.Empty, Constant.Length.SUB_ROUTE_DT));
             templateContent = templateContent.Replace("{32}", AlignRight(data.FST_X_DOC_CD, Constant.Length.FST_X_DOC_CD));
             templateContent = templateContent.Replace("{33}", AlignRight(data.FST_X_PLANT_CD, Constant.Length.FST_X_PLANT_CD));
             templateContent = templateContent.Replace("{34}", AlignRight(data.FST_X_SHIPPING_DOCK_CD, Constant.Length.FST_X_SHIPPING_DOCK_CD));
-            templateContent = templateContent.Replace("{35}", data.FST_X_DOCK_ARRIVAL_DT.HasValue ? AlignCenter(data.FST_X_DOCK_ARRIVAL_DT.Value.ToString(), Constant.Length.FST_X_DOCK_ARRIVAL_DT) : AlignCenter(string.Empty, Constant.Length.FST_X_DOCK_ARRIVAL_DT));
-            templateContent = templateContent.Replace("{36}", data.FST_X_DOCK_DEPART_DT.HasValue ? AlignCenter(data.FST_X_DOCK_DEPART_DT.Value.ToString(), Constant.Length.FST_X_DOCK_DEPART_DT) : AlignCenter(string.Empty, Constant.Length.FST_X_DOCK_DEPART_DT));
+            templateContent = templateContent.Replace("{35}", data.FST_X_DOCK_ARRIVAL_DT.HasValue ? AlignCenter(data.FST_X_DOCK_ARRIVAL_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.FST_X_DOCK_ARRIVAL_DT) : AlignCenter(string.Empty, Constant.Length.FST_X_DOCK_ARRIVAL_DT));
+            templateContent = templateContent.Replace("{36}", data.FST_X_DOCK_DEPART_DT.HasValue ? AlignCenter(data.FST_X_DOCK_DEPART_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.FST_X_DOCK_DEPART_DT) : AlignCenter(string.Empty, Constant.Length.FST_X_DOCK_DEPART_DT));
             templateContent = templateContent.Replace("{37}", AlignRight(data.FST_X_DOCK_ROUTE_GRP_CD, Constant.Length.FST_X_DOCK_ROUTE_GRP_CD));
             templateContent = templateContent.Replace("{38}", AlignRight(data.FST_X_DOCK_SEQ_NO, Constant.Length.FST_X_DOCK_SEQ_NO));
-            templateContent = templateContent.Replace("{39}", data.FST_X_ROUTE_DT.HasValue ? AlignCenter(data.FST_X_ROUTE_DT.Value.ToString(), Constant.Length.FST_X_ROUTE_DT) : AlignCenter(string.Empty, Constant.Length.FST_X_ROUTE_DT));
+            templateContent = templateContent.Replace("{39}", data.FST_X_ROUTE_DT.HasValue ? AlignCenter(data.FST_X_ROUTE_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.FST_X_ROUTE_DT) : AlignCenter(string.Empty, Constant.Length.FST_X_ROUTE_DT));
             templateContent = templateContent.Replace("{40}", AlignRight(data.SND_X_DOC_CD, Constant.Length.SND_X_DOC_CD));
             templateContent = templateContent.Replace("{41}", AlignRight(data.SND_X_PLANT_CD, Constant.Length.SND_X_PLANT_CD));
             templateContent = templateContent.Replace("{42}", AlignRight(data.SND_X_SHIPPING_DOCK_CD, Constant.Length.SND_X_SHIPPING_DOCK_CD));
-            templateContent = templateContent.Replace("{43}", data.SND_X_DOCK_ARRIVAL_DT.HasValue ? AlignCenter(data.SND_X_DOCK_ARRIVAL_DT.Value.ToString(), Constant.Length.SND_X_DOCK_ARRIVAL_DT) : AlignCenter(string.Empty, Constant.Length.SND_X_DOCK_ARRIVAL_DT));
-            templateContent = templateContent.Replace("{44}", data.SND_X_DOCK_DEPART_DT.HasValue ? AlignCenter(data.SND_X_DOCK_DEPART_DT.Value.ToString(), Constant.Length.SND_X_DOCK_DEPART_DT) : AlignCenter(string.Empty, Constant.Length.SND_X_DOCK_DEPART_DT));
+            templateContent = templateContent.Replace("{43}", data.SND_X_DOCK_ARRIVAL_DT.HasValue ? AlignCenter(data.SND_X_DOCK_ARRIVAL_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.SND_X_DOCK_ARRIVAL_DT) : AlignCenter(string.Empty, Constant.Length.SND_X_DOCK_ARRIVAL_DT));
+            templateContent = templateContent.Replace("{44}", data.SND_X_DOCK_DEPART_DT.HasValue ? AlignCenter(data.SND_X_DOCK_DEPART_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.SND_X_DOCK_DEPART_DT) : AlignCenter(string.Empty, Constant.Length.SND_X_DOCK_DEPART_DT));
             templateContent = templateContent.Replace("{45}", AlignRight(data.SND_X_DOCK_ROUTE_GRP_CD, Constant.Length.SND_X_DOCK_ROUTE_GRP_CD));
             templateContent = templateContent.Replace("{46}", AlignRight(data.SND_X_DOCK_SEQ_NO, Constant.Length.SND_X_DOCK_SEQ_NO));
             templateContent = templateContent.Replace("{47}", AlignRight(data.TRD_X_DOC_CD, Constant.Length.TRD_X_DOC_CD));
             templateContent = templateContent.Replace("{48}", AlignRight(data.TRD_X_PLANT_CD, Constant.Length.TRD_X_PLANT_CD));
             templateContent = templateContent.Replace("{49}", AlignRight(data.TRD_X_SHIPPING_DOCK_CD, Constant.Length.TRD_X_SHIPPING_DOCK_CD));
-            templateContent = templateContent.Replace("{50}", data.SND_X_DOCK_ARRIVAL_DT.HasValue ? AlignCenter(data.SND_X_DOCK_ARRIVAL_DT.Value.ToString(), Constant.Length.SND_X_DOCK_ARRIVAL_DT) : AlignCenter(string.Empty, Constant.Length.SND_X_DOCK_ARRIVAL_DT));
-            templateContent = templateContent.Replace("{51}", data.SND_X_DOCK_DEPART_DT.HasValue ? AlignCenter(data.SND_X_DOCK_DEPART_DT.Value.ToString(), Constant.Length.SND_X_DOCK_DEPART_DT) : AlignCenter(string.Empty, Constant.Length.SND_X_DOCK_DEPART_DT));
+            templateContent = templateContent.Replace("{50}", data.SND_X_DOCK_ARRIVAL_DT.HasValue ? AlignCenter(data.SND_X_DOCK_ARRIVAL_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.SND_X_DOCK_ARRIVAL_DT) : AlignCenter(string.Empty, Constant.Length.SND_X_DOCK_ARRIVAL_DT));
+            templateContent = templateContent.Replace("{51}", data.SND_X_DOCK_DEPART_DT.HasValue ? AlignCenter(data.SND_X_DOCK_DEPART_DT.Value.ToString("yyyy-MM-dd"), Constant.Length.SND_X_DOCK_DEPART_DT) : AlignCenter(string.Empty, Constant.Length.SND_X_DOCK_DEPART_DT));
             templateContent = templateContent.Replace("{52}", AlignRight(null, 1));
             templateContent = templateContent.Replace("{53}", AlignRight(data.TRD_X_DOCK_SEQ_NO, Constant.Length.TRD_X_DOCK_SEQ_NO));
             templateContent = templateContent.Replace("{54}", AlignRight(null, 1));
