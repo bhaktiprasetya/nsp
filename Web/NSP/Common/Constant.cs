@@ -86,6 +86,7 @@ namespace NSP.Common
             public const int RE_EXPORT_CD = DEFAULT_LENGTH;
             public const int ORDER_TYPE = 1;
             public const int ORDER_RELEASE_DT = DEFAULT_DATE_LENGTH;
+            public const int PO_DT = DEFAULT_DATE_LENGTH;
             public const int SHIPPING_DT = 10;
             public const int ARRIVAL_PLAN_DT = DEFAULT_DATE_LENGTH;
             public const int P_LANE_CD = 10;
