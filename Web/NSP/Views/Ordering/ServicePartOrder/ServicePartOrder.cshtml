@@ -181,10 +181,13 @@
 
         }
 
-        function doDownloadGrid(manifestNo,poNumber) {
+        function doDownloadGrid(manifestNo,poNumber,poDate,suppCd,suppPlantCd) {
             var download_parameter = {};
             download_parameter['ManifestNo'] = manifestNo;
             download_parameter['PoNumber'] = poNumber;
+            download_parameter['PoDate'] = poDate;
+            download_parameter['SuppCd'] = suppCd;
+            download_parameter['SuppPlantCd'] = suppPlantCd;
             $.disable_enable_button.disable();
                 $.fileDownload('@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Ordering.ServicePartOrderController._DownloadTxt, "", null)',
                     {

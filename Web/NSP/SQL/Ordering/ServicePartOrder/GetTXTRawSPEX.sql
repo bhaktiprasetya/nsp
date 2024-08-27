@@ -1,0 +1,1 @@
+﻿EXEC GET_SPEXOrderRAWData_2 @ManifestNo, @OrderDate, @SuppCd, @SuppPlantCd

@@ -97,24 +97,31 @@ namespace NSPJob.Job
                     IEnumerable<DataTable> dts = GetData(sqlStr, "#TEMP_TB_T_H0252_PRELIMINARY_CAL", columns);//3
                     rowData = dts.Count();
 
+                    var param = new
+                    {
+                        processId,
+                        UserId
+                    };
+
                     foreach (DataTable tbl in dts)
                     {
                         //DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { $"Insert {tbl.Rows.Count} records to TB_T_H0252_PRELIMINARY_CAL" }, "Batch is ended with success", UserId);//3a
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "#TEMP_TB_T_H0252_PRELIMINARY_CAL", columnMap);
+                        rowData += tbl.Rows.Count;
                     }
 
                     if(rowData > 0)
                     {
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Insert Data Forecast and Katashiki to NSP" }, "Insert Data Forecast and Katashiki From Surrounding", UserId);//1
                         sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceForecastFromSurroundingToNSPJob/InsertForecastKatashikiDataToNSP.sql"));//4
-                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                        sqlConnection.Execute(sqlStr, param, transaction: sqlTransaction, commandTimeout: 1800);
                         sqlTransaction.Commit();
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { $"Insert {rowData} records to TB_T_H0252_PRELIMINARY_CAL" }, "Batch is ended with success", UserId);//3a
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { $"Insert {Math.Max(0, (rowData - 1))} records to TB_T_H0252_PRELIMINARY_CAL" }, "Batch is ended with success", UserId);//3a
                     }
                     else
                     {
                         sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceForecastFromSurroundingToNSPJob/InsertForecastKatashikiDataToNSP.sql"));//4
-                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                        sqlConnection.Execute(sqlStr, param, transaction: sqlTransaction, commandTimeout: 1800);
                         sqlTransaction.Commit();
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Get Data Forecast and Katashiki From Surrounding" }, "Get Master Data", UserId);//1
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Executing Insert Data Forecast" }, "Insert Data Forecast and Katashiki to NSP", UserId);//1

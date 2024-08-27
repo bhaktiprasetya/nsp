@@ -48,7 +48,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
         public string DELIVERY_QTY { get; set; }
         public string RECEIVED_QTY { get; set; }
         public string REMAIN_QTY { get; set; }
-        public DateTime PO_DT { get; set; }
+        public DateTime? PO_DT { get; set; }
         public string ARRIVAL_PLAN_DT { get; set; }
         public string STATUS { get; set; }
         public string ORDER_TYPE { get; set; }

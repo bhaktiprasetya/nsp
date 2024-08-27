@@ -152,6 +152,23 @@ namespace NSP.Models.Ordering.ServicePartOrder
             return Result;
         }
 
+        public IEnumerable<SPEXDailyOrderRAWData> DownloadSPEXDailyOrderRAWData(string ManifestNo, string OrderDate, 
+            string SuppCd, string SuppPlantCd)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IEnumerable<SPEXDailyOrderRAWData> Result;
+            try
+            {
+                Result = db.Fetch<SPEXDailyOrderRAWData>("Ordering/ServicePartOrder/GetTXTRawSPEX", 
+                    new { ManifestNo, OrderDate, SuppCd, SuppPlantCd});
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
 
     }
 }

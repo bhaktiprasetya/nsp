@@ -342,6 +342,7 @@
     <Compile Include="Models\Common\SystemMasterRepository.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrder.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrderRepository.cs" />
+    <Compile Include="Models\Ordering\ServicePartOrder\SPEXDailyOrderRAWData.cs" />
     <Compile Include="Models\TimelineParent\Timeline\TimelineData.cs" />
     <Compile Include="Models\TimelineParent\Timeline\TimelineDriver.cs" />
     <Compile Include="Models\TimelineParent\Timeline\TimelineOrderAssignment.cs" />
@@ -459,6 +460,7 @@
     <Content Include="SQL\Master\PartMasterMaintenance\Search.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\CountDetail.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\CountHeader.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\GetTXTRawSPEX.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchDetailCheck.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchDetail.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\DownloadTxt.sql" />
