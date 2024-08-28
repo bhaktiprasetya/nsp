@@ -219,7 +219,7 @@ namespace NSP.Controllers.ASN
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
-
+                param.CREATED_BY = UserName;
 
                 if (!UserName.Contains("admin") && Company != "1000")
                 {
