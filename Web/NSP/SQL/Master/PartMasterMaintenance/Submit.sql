@@ -94,25 +94,25 @@ BEGIN
                  target.CHANGED_BY = @USER_ID,
                  target.SEND_TO_IFAST_DT =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
 			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
-			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE '' END
-                 target.SEND_TO_IFAST_FLAG = CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE source.SEND_TO_IFAST_DT END
+                 ,target.SEND_TO_IFAST_FLAG = CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
 			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
-			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE '' END
-                 target.SEND_TO_SPEX_DT =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
-			         OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
-			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE '' END
-                 target.SEND_TO_SPEX_FLAG =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE source.SEND_TO_IFAST_FLAG END
+                 ,target.SEND_TO_SPEX_DT =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
 			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
-			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE '' END
-                 target.SEND_TO_IPPCS_DT =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE source.SEND_TO_SPEX_DT END
+                 ,target.SEND_TO_SPEX_FLAG =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
 			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
-			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE '' END
-                 target.SEND_TO_IPPCS_FLAG =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE source.SEND_TO_SPEX_FLAG END
+                 ,target.SEND_TO_IPPCS_DT =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
 			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
-			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE '' END
-                 target.MAINTAIN_STS = CASE WHEN  (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE source.SEND_TO_IPPCS_DT END
+                 ,target.SEND_TO_IPPCS_FLAG =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
 			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
-			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE '' END
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE source.SEND_TO_IPPCS_FLAG END
+                 ,target.MAINTAIN_STS = CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE NULL END
     WHEN NOT MATCHED THEN
         INSERT  ([PART_NO]
                ,[PART_NAME]

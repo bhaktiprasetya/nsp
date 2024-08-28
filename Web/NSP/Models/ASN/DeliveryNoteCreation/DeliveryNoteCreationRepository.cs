@@ -39,6 +39,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 dynamic args = new
                 {
                     param.COMPANY_CD,
+                    param.CREATED_BY,
                     RowStart = rowStart,
                     RowEnd = rowEnd
                 };
