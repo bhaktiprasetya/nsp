@@ -37,6 +37,7 @@
             $.crud.doInitElement();
             $.crud.doInit();
             searchUpload(1);
+            $('#btnDeleteUploadPart').addClass('disabled');
 
             //$("#rbSearchTypeH").prop("checked", true).trigger("click");;
 
@@ -148,10 +149,14 @@
         }
 
         function checkedChange() {
+            $('#btnDeleteUploadPart').addClass('disabled');
             $("#tblDetail tbody .isrow").each(function (i, row) {
                 if ($(row).find(".grid-checkbox-body").prop("checked")) {
                     $('#btnDelete').removeAttr('disabled');
+                    //$('#btnDeleteUploadPart').removeAttr('disabled
+                    $('#btnDeleteUploadPart').removeClass('disabled');
                 }
+
             });
         }
 
@@ -495,6 +500,56 @@
 
         $.disable_enable_button.enable();
     }
+
+}
+
+        function doDeleteUpload() {
+            var download_parameter = {};
+            debugger;
+            if ($(".grid-checkbox-body:checked").length == 0) {
+                //$.messagepanel.show("MVISSTD008E:At least one record should be selected for delete operation");
+            } else {
+                var downloadKeys = [];
+                var params = '';
+                $(".grid-checkbox-body").each(function (i, obj) {
+                    if (obj.id != null && obj.id.length > 0 && obj.checked) {
+                        var downloadKey = {};
+                        var data = $(obj).data();
+                        for (var key in data) {
+                            downloadKey[key] = data[key];
+
+                        }
+                        params += data['part_no'] + ';'
+                            + data['supplier_cd'] + ';'
+                            + data['dock_cd'] + ';'
+                            + '|';
+                        downloadKeys.push(downloadKey);
+                    }
+                });
+                download_parameter['Param'] = params;
+                download_parameter['SearchType'] = $('input[type=radio][name=SearchType]:checked').val();
+                var headers = {};
+                headers['__RequestVerificationToken'] = doGetToken();
+                $.progressbox.show("Delete Data", "Delete Data onprogress . . .");
+                $.ajax({
+                    type: "POST",
+                    url: '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Master.PartMasterMaintenanceController._DeleteCheck, "", null)',
+                    headers: headers,
+                    data: JSON.stringify(download_parameter),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (res) {
+                        $.progressbox.hide();
+                        openUploadScreen();
+                        //$.messagepanel.showContent(res);
+                    },
+
+                    error: function (data) {
+                        $.progressbox.hide();
+                        $.messagepanel.showContent(data.responseText);
+                    }
+                });
+                $.progressbox.hide();
+            }
 
 }
 

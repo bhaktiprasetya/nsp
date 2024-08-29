@@ -20,39 +20,39 @@
 
 <div class="row" style="margin-top:10px">
     <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+        <div id="tblDetail" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
             <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
                    data-mobile-responsive="true">
                 <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
                     <tr class="text-center" style="border: none !important; padding: 0px !important;">
-                        <th rowspan="2" style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col" hidden>
+                        <th rowspan="2" style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col">
                             <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
                         </th>
-                        <th rowspan="2"style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Part No</th>
-                        <th rowspan="2"style="width: 180px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Part Name</th>
-                        <th rowspan="2"style="width: 40px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">COO</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">GT Supp Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Main Supp Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sub-Supp Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Re Export Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Car Family Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Valid From</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Valid To</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pack Type</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pcs/ Kanban</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Kanban No</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Loc Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Palletize Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DG Flag</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sync Date</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Maintain Sts</th>
+                        <th rowspan="2" style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Part No</th>
+                        <th rowspan="2" style="width: 180px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Part Name</th>
+                        <th rowspan="2" style="width: 40px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">COO</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">GT Supp Code</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Main Supp Code</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sub-Supp Code</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Re Export Code</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Car Family Code</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Valid From</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Valid To</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pack Type</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pcs/ Kanban</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Kanban No</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Loc Code</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Palletize Code</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock Code</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DG Flag</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sync Date</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Maintain Sts</th>
                         <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">IFAST</th>
                         <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">IPPCS</th>
                         <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">SPEX</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change By</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change Date</th>
-                        <th rowspan="2"style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Action</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change By</th>
+                        <th rowspan="2" style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change Date</th>
+                        <th rowspan="2" style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Action</th>
 
                     </tr>
                     <tr>
@@ -71,7 +71,7 @@
                     <tr id="hiddenrow" class="d-none"></tr>
 
                     <tr id="templaterow" class="form-group form-group-xs">
-                        <td style="width: 20px" class="text-center grid-checkbox-col" hidden>
+                        <td style="width: 20px" class="text-center grid-checkbox-col">
                             <input type="checkbox" class="grid-checkbox grid-checkbox-body" onclick="doCheck(this)" />
                         </td>
                         <td style="width: 120px" id="row_col_1">
@@ -234,7 +234,7 @@
                         foreach (var item in DataHeader)
                         {
                             <tr class="removed isrow" id="row-@item.SUB_SUPPLIER_CD">
-                                <td style="width: 20px" class="text-center grid-checkbox-col" hidden>
+                                <td style="width: 20px" class="text-center grid-checkbox-col">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
                                            data-SUB_SUPPLIER_CD="@item.SUB_SUPPLIER_CD"
                                            data-PART_NO="@item.PART_NO"

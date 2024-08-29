@@ -62,6 +62,7 @@ namespace NSP.Controllers.Master
         public const String _DownloadTemplateUpload = _PartMasterMaintenance + "DownloadUploadTemplate";
         public const String _DownloadCheckUpload = _PartMasterMaintenance + "DownloadUploadCheck";
         public const String _Edit = _PartMasterMaintenance + "Edit";
+        public const String _DeleteCheck = _PartMasterMaintenance + "DeleteCheck";
 
 
         private DownloadConfig dcSetting = new DownloadConfig();
@@ -655,8 +656,27 @@ namespace NSP.Controllers.Master
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
             }
-           
+        }
 
+        public ActionResult DeleteCheck(string Param)
+        {
+            try
+            {
+                dynamic args = new
+                {
+                    DATA = Param
+                };
+
+                IDBContext context = DatabaseManager.Instance.GetContext();
+                string text = context.LoadSqlScript("Master/PartMasterMaintenance/DeleteCheck");
+
+                var result = context.Execute(text, args);
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Delete data" }));
+            }
+            catch (Exception ex)
+            {
+                return ShowErrorMessages(ex.Message);
+            }
         }
     }
 }

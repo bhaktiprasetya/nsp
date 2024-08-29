@@ -407,6 +407,9 @@
     <Content Include="Report\Kanban.trdp" />
     <Content Include="Report\DeliveryNote.trdp" />
     <Content Include="Report\SupplierManifest.trdp" />
+    <Content Include="Report\SupplierManifestNoBorder.trdp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <None Include="Scripts\jquery-3.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.1.js" />
     <Content Include="Scripts\jquery-3.7.1.min.js" />
@@ -444,6 +447,7 @@
     <Content Include="SQL\Common\Transaction\AddLock.sql" />
     <Content Include="SQL\Common\Transaction\ReleaseLock.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\DeleteAll.sql" />
+    <Content Include="SQL\Master\PartMasterMaintenance\DeleteCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\EditCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchCheck.sql" />
