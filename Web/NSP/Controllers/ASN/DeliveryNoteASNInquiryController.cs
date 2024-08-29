@@ -18,6 +18,8 @@ using Toyota.Common.Credential;
 using Toyota.Common.Download;
 using System.Web.Services.Description;
 using System.IO.Compression;
+using iTextSharp.text;
+using Toyota.Common;
 
 namespace NSP.Controllers.ASN
 {
@@ -274,26 +276,34 @@ namespace NSP.Controllers.ASN
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
 
+                IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
+                {
+                    { "ASNNO", ASN_NO },
+                    { "MANIFESTNO", MANIFEST_NO },
+                    { "SUBMANIFESTNO", SUB_MANIFEST_NO },
+                    { "USERID", UserName }
+                };
+
+                List<DeliveryNoteASN> data = DeliveryNoteASNInquiryRepository.Instance.GetSubManifestNoByASNO(ASN_NO).ToList();
+
+                List<RenderingResult> listResult2 = new List<RenderingResult>();
+                foreach (DeliveryNoteASN dts in data) {
+                    ReportSource rpt2 = ReportUtil.CreateReport(Server.MapPath("~/Report/SupplierManifest.trdp"), "Sp_ASN08_GenerateSupplierManifest", null, reportParameters2);
+                    ReportProcessor reportProcess2 = new ReportProcessor();
+                    RenderingResult result2 = reportProcess2.RenderReport("pdf", rpt2, null);
+                    listResult2.Add(result2);
+                }
+
+                //listResult2.OrderBy();
                 IDictionary<string, object> reportParameters = new Dictionary<string, object>
                 {
                     { "ASNNO", ASN_NO },
                     { "USERID", UserName }
                 };
 
-                IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
-                {
-                    { "MANIFESTNO", MANIFEST_NO },
-                    { "SUBMANIFESTNO", SUB_MANIFEST_NO },
-                    { "USERID", UserName }
-                };
-
                 ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/DeliveryNote.trdp"), "Sp_ASN07_GenerateDeliveryNote", null, reportParameters);
                 ReportProcessor reportProcess = new ReportProcessor();
                 RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
-
-                ReportSource rpt2 = ReportUtil.CreateReport(Server.MapPath("~/Report/SupplierManifest.trdp"), "Sp_ASN08_GenerateSupplierManifest", null, reportParameters2);
-                ReportProcessor reportProcess2 = new ReportProcessor();
-                RenderingResult result2 = reportProcess2.RenderReport("pdf", rpt2, null);
 
                 var zipMemoryStream = new MemoryStream();
                 using (var archive = new ZipArchive(zipMemoryStream, ZipArchiveMode.Create, true))
@@ -304,10 +314,15 @@ namespace NSP.Controllers.ASN
                         entryStream.Write(result.DocumentBytes, 0, result.DocumentBytes.Length);
                     }
 
-                    var entry2 = archive.CreateEntry(string.Format(SUB_MANIFEST_NO + ".pdf"));
-                    using (Stream entryStream = entry2.Open())
+                    int i = 0;
+                    foreach (RenderingResult res in listResult2)
                     {
-                        entryStream.Write(result2.DocumentBytes, 0, result2.DocumentBytes.Length);
+                        var entry2 = archive.CreateEntry(string.Format(data[i].SUB_MANIFEST_NO + ".pdf"));
+                        using (Stream entryStream = entry2.Open())
+                        {
+                            entryStream.Write(res.DocumentBytes, 0, res.DocumentBytes.Length);
+                        }
+                        i++;
                     }
                 }
 

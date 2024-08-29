@@ -148,11 +148,21 @@ namespace NSPJob.Job
             {
                 if (sqlTransaction != null)
                 {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
                     if (sqlTransaction != null)
                     {
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Transfer Data to IFAST", UserId);
                         sqlTransaction.Rollback();
+                    }
+
+                    if (e.Message.Contains("404"))
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"FTP not Found" }, "Error 404", UserId);
+                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "3");
+                    }
+                    else
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
+                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "3");
                     }
 
                     isJobSuccess = false;

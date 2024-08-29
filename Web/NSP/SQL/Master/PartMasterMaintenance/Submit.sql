@@ -40,7 +40,7 @@ DECLARE cursor_name CURSOR FOR
 		SET @@MSG_STS = 'ERROR'
    		set @@MSG = (select MSG_TEXT from TB_M_MESSAGE where MSG_ID = 'MNSPSTD013E')
 		set @@MSG = REPLACE('MNSPSTD013E :' + @@MSG,'{0}','Part No. '+@@PART_NO+', Supplier cd '+@@SUPPLIER_CD
-		+', Supplier plant cd '+ @@SUPPLIER_PLANT_CD +', Dock cd '+@@DOCK_CD+' is not actived'
+		+', Supplier plant cd '+ @@SUPPLIER_PLANT_CD +', Dock cd '+@@DOCK_CD+' is expired'
 		)
 		INSERT INTO ##LIST_MSG_ERR(PART_NO, SUPPLIER_CD, SUPPLIER_PLANT_CD, DOCK_CD, MSG_TEXT, MSG_STS) VALUES(@@PART_NO,  
                     @@SUPPLIER_CD,      
@@ -90,12 +90,33 @@ BEGIN
         UPDATE SET target.PCK_TYPE = source.PCK_TYPE,
 		         target.KANBAN_NO = source.KANBAN_NO,
 		         target.RE_EXPORT_CD= source.RE_EXPORT_CD,
-                 target.CHANGED_DT= GETDATE(),
-                 target.CHANGED_BY= @USER_ID,
-                 target.MAINTAIN_STS= CASE WHEN  
-			     (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
-			     OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
-			     OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE 'N' END
+                 target.CHANGED_DT = CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN GETDATE() ELSE target.CHANGED_DT END
+                 ,target.CHANGED_BY = CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN @USER_ID ELSE target.CHANGED_BY END
+                 ,target.SEND_TO_IFAST_DT =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE target.SEND_TO_IFAST_DT END
+                 ,target.SEND_TO_IFAST_FLAG = CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE target.SEND_TO_IFAST_FLAG END
+                 ,target.SEND_TO_SPEX_DT =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE target.SEND_TO_SPEX_DT END
+                 ,target.SEND_TO_SPEX_FLAG =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE target.SEND_TO_SPEX_FLAG END
+                 ,target.SEND_TO_IPPCS_DT =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE target.SEND_TO_IPPCS_DT END
+                 ,target.SEND_TO_IPPCS_FLAG =  CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN NULL ELSE target.SEND_TO_IPPCS_FLAG END
+                 ,target.MAINTAIN_STS = CASE WHEN (source.PCK_TYPE IS NOT NULL AND source.PCK_TYPE  <> '')
+			        OR (source.KANBAN_NO IS NOT NULL AND source.KANBAN_NO  <> '')
+			        OR (source.RE_EXPORT_CD IS NOT NULL AND source.RE_EXPORT_CD  <> '') THEN 'Y' ELSE NULL END
     WHEN NOT MATCHED THEN
         INSERT  ([PART_NO]
                ,[PART_NAME]

@@ -94,6 +94,27 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
             return Result;
         }
 
+        public IList<DeliveryNoteASN> GetSubManifestNoByASNO(string ASN_NO)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IList<DeliveryNoteASN> Result;
+            try
+            {
+                    dynamic args = new
+                    {
+                        ASN_NO = ASN_NO,
+                    };
+
+                    Result = db.Fetch<DeliveryNoteASN>("ASN/DeliveryNoteASNInquiry/GetSubManifestNoByASNO", args);
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
+
         public int Count(DeliveryNoteASNSearch param)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
