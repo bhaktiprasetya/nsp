@@ -358,6 +358,7 @@
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsPalletizeExists.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoExists.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoActive.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\GetSubManifestNoByASNO.sql" />
     <Content Include="SQL\Common\Transaction\GetLock.sql" />
     <Content Include="Configurations\Menu-DEV.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.dropdown.js" />
