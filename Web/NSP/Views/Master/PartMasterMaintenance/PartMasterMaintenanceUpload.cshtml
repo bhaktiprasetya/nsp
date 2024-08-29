@@ -353,6 +353,7 @@
         function doEditGrid(obj) {
             $("#tblDetail tbody .isrow").each(function (i, row) {
                 $(row).find(".grid-checkbox-body").prop("checked", false);
+                $('#btnDeleteUploadPart').addClass('disabled');
             });
             $("#" + $(obj).attr("cb")).prop("checked", true);
             $("#actBtnSaveCan").show();
