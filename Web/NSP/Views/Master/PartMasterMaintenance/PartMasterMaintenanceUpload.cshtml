@@ -505,6 +505,18 @@
 }
 
         function doDeleteUpload() {
+            $.messagebox.show(
+                "Delete Data",
+                "MVISSTD001C: Are you sure you want to delete the record ?",
+                "INF",
+                "CONFIRM",
+                "doDeleteUploadProcess()",
+                ""
+            );
+        }
+       
+
+        function doDeleteUploadProcess() {
             var download_parameter = {};
             debugger;
             if ($(".grid-checkbox-body:checked").length == 0) {
@@ -540,7 +552,7 @@
                     contentType: "application/json; charset=utf-8",
                     success: function (res) {
                         $.progressbox.hide();
-                        openUploadScreen();
+                        searchUpload(1);
                         //$.messagepanel.showContent(res);
                     },
 
