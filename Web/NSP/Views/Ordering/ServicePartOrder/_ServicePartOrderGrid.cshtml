@@ -187,13 +187,13 @@
                                     }
                                 </td>
                                 <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
-                                    @if (item.RECEIVED_DT != null)
+                                    @if (item.DELIVERY_DT_ACTUAL != null)
                                     {
-                                        @Convert.ToDateTime(item.RECEIVED_DT).ToString(CommonDate);
+                                        @Convert.ToDateTime(item.DELIVERY_DT_ACTUAL).ToString(CommonDate);
                                     }
                                     else
                                     {
-                                        @item.RECEIVED_DT;
+                                        @item.DELIVERY_DT_ACTUAL;
                                     }
                                 </td>
                                 <td class="text-center _header" style="word-wrap: break-word; width: 80px">
