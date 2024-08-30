@@ -279,6 +279,7 @@ namespace NSP.Controllers.ASN
                 List<DeliveryNoteASN> data = DeliveryNoteASNInquiryRepository.Instance.GetSubManifestNoByASNO(ASN_NO).ToList();
 
                 List<RenderingResult> listResult2 = new List<RenderingResult>();
+                List<RenderingResult> listResult3 = new List<RenderingResult>();
                 foreach (DeliveryNoteASN dts in data) {
                     IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
                     {
@@ -293,6 +294,23 @@ namespace NSP.Controllers.ASN
                     ReportProcessor reportProcess2 = new ReportProcessor();
                     RenderingResult result2 = reportProcess2.RenderReport("pdf", rpt2, null);
                     listResult2.Add(result2);
+                }
+
+                foreach (DeliveryNoteASN dts in data)
+                {
+                    IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
+                    {
+                        { "ASNNO", ASN_NO },
+                        { "MANIFESTNO", MANIFEST_NO },
+                        { "SUBMANIFESTNO", dts.SUB_MANIFEST_NO },
+                        { "USERID", UserName }
+                    };
+
+
+                    ReportSource rpt3 = ReportUtil.CreateReport(Server.MapPath("~/Report/SupplierManifestNoBorder.trdp"), "Sp_ASN08_GenerateSupplierManifest", null, reportParameters2);
+                    ReportProcessor reportProcess3 = new ReportProcessor();
+                    RenderingResult result3 = reportProcess3.RenderReport("pdf", rpt3, null);
+                    listResult3.Add(result3);
                 }
 
                 //listResult2.OrderBy();
@@ -320,6 +338,17 @@ namespace NSP.Controllers.ASN
                     {
                         var entry2 = archive.CreateEntry(string.Format(data[i].SUB_MANIFEST_NO + ".pdf"));
                         using (Stream entryStream = entry2.Open())
+                        {
+                            entryStream.Write(res.DocumentBytes, 0, res.DocumentBytes.Length);
+                        }
+                        i++;
+                    }
+
+                    i = 0;
+                    foreach (RenderingResult res in listResult3)
+                    {
+                        var entry3 = archive.CreateEntry(string.Format("PrePrinted_"+data[i].SUB_MANIFEST_NO + ".pdf"));
+                        using (Stream entryStream = entry3.Open())
                         {
                             entryStream.Write(res.DocumentBytes, 0, res.DocumentBytes.Length);
                         }
