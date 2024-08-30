@@ -276,18 +276,19 @@ namespace NSP.Controllers.ASN
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
 
-                IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
-                {
-                    { "ASNNO", ASN_NO },
-                    { "MANIFESTNO", MANIFEST_NO },
-                    { "SUBMANIFESTNO", SUB_MANIFEST_NO },
-                    { "USERID", UserName }
-                };
-
                 List<DeliveryNoteASN> data = DeliveryNoteASNInquiryRepository.Instance.GetSubManifestNoByASNO(ASN_NO).ToList();
 
                 List<RenderingResult> listResult2 = new List<RenderingResult>();
                 foreach (DeliveryNoteASN dts in data) {
+                    IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
+                    {
+                        { "ASNNO", ASN_NO },
+                        { "MANIFESTNO", MANIFEST_NO },
+                        { "SUBMANIFESTNO", dts.SUB_MANIFEST_NO },
+                        { "USERID", UserName }
+                    };
+
+
                     ReportSource rpt2 = ReportUtil.CreateReport(Server.MapPath("~/Report/SupplierManifest.trdp"), "Sp_ASN08_GenerateSupplierManifest", null, reportParameters2);
                     ReportProcessor reportProcess2 = new ReportProcessor();
                     RenderingResult result2 = reportProcess2.RenderReport("pdf", rpt2, null);
