@@ -134,7 +134,7 @@ select count(1) from
                 )
                 OR (
                     (ISNULL(@START_SEND_TO_SPEX_DT, '') != '' AND ISNULL(@END_SEND_TO_SPEX_DT, '') != '')
-                    AND (CAST(A.SEND_TO_SPEX_DT AS DATE) >= CAST(@START_SEND_TO_SPEX_DT AS AS DATE) AND CAST( A.SEND_TO_SPEX_DT AS DATE) <= CAST(@END_SEND_TO_SPEX_DT AS DATE))
+                    AND (CAST(A.SEND_TO_SPEX_DT AS DATE) >= CAST(@START_SEND_TO_SPEX_DT AS DATE) AND CAST( A.SEND_TO_SPEX_DT AS DATE) <= CAST(@END_SEND_TO_SPEX_DT AS DATE))
                 )
                 OR (
                     -- Ensure SEND DATE is not used if none of the above conditions are met
