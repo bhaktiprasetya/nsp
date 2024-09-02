@@ -78,7 +78,7 @@ namespace NSP.Controllers.Ordering
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "REMAIN_QTY", ColumnHeader = "Remain Qty" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "PO_DT", ColumnHeader = "Order Date" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "DELIVERY_DT", ColumnHeader = "ETD Date Ori" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "DELIVERY_DT_ACTUAL", ColumnHeader = "Received Complete Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "RECEIVED_DT", ColumnHeader = "Received Complete Date" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "STATUS", ColumnHeader = "Status" });
 
             dcDetail.Header.StartRow = 2;
@@ -100,7 +100,7 @@ namespace NSP.Controllers.Ordering
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "CASE_NO", ColumnHeader = "Case No" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "DELIVERY_DT", ColumnHeader = "Delivery Date" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "RECEIVED_DT", ColumnHeader = "Received Date" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "DELIVERY_DT_ACTUAL", ColumnHeader = "Delivery Date Actual" });
         }
 
         [HttpPost]
