@@ -31,6 +31,7 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
         public string STATUS { get; set; }
         public string REF_NO { get; set; }
         public string SUB_MANIFEST_NO { get; set; }
+        public string SUB_MANIFEST_NO_H { get; set; }
     }
     public class DeliveryNoteASN: BaseModel
     {  //header

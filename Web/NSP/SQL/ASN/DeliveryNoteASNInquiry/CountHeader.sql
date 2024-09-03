@@ -25,3 +25,4 @@ AND (
       AND (ISNULL(@REF_NO, '') = ''
            OR A.SUPP_REFF_1 LIKE '%' + @REF_NO + '%'
            OR A.SUPP_REFF_2 LIKE '%' + @REF_NO + '%')
+    AND (ISNULL(@SUB_MANIFEST_NO_H, '') = '' OR A.SUB_MANIFEST_NO LIKE '%' + @SUB_MANIFEST_NO_H + '%')

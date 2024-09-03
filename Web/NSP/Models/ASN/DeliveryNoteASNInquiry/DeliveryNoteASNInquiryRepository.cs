@@ -53,6 +53,7 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                         param.COMPANY_CD,
                         param.ROUTE_RATE,
                         param.REF_NO,
+                        param.SUB_MANIFEST_NO_H,
                         RowStart = rowStart,
                         RowEnd = rowEnd
 
@@ -139,7 +140,8 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                        param.SEND_ASN_FLAG,
                        param.REF_NO,
                        param.COMPANY_CD,
-                       param.ROUTE_RATE
+                       param.ROUTE_RATE,
+                       param.SUB_MANIFEST_NO_H
                    });
                 }
                 else if (param.SearchType == "D")
