@@ -51,6 +51,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string DOCK_CD_SRC { get; set; }
         public string MANIFEST_NO { get; set; }
         public string WHERE { get; set; }
+        public string PALLETIZE_CD_SRC { get; set; }
     }
 
     public class DeliveryNoteCreationSubmanifest : BaseModel
@@ -77,8 +78,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string REF_1 { get; set; }
         public string REF_2 { get; set; }
         public string SUB_ROUTE_CD { get; set; }
-
-
+        public string PALLETIZE_CD { get; set; }
 
     }
 
