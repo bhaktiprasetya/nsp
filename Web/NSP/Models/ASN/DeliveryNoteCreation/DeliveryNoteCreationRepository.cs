@@ -65,7 +65,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                     param.MANIFEST_NO_SRC,
                     param.PO_DATE_SRC,
                     param.ORDER_TYPE_SRC,
-                    param.DOCK_CD_SRC,
+                    param.PALLETIZE_CD_SRC,
                     param.COMPANY_CD,
                     RowStart = rowStart,
                     RowEnd = rowEnd
@@ -111,7 +111,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                     param.MANIFEST_NO_SRC,
                     param.PO_DATE_SRC,
                     param.ORDER_TYPE_SRC,
-                    param.DOCK_CD_SRC,
+                    param.PALLETIZE_CD_SRC,
                     param.COMPANY_CD
                 });
 
@@ -198,7 +198,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             string DELIVERY_DT = obj.DELIVERY_DT.ToString("yyyy/MM/dd");
             string RIT = obj.RIT;
             string RIT_ADDITIONAL = obj.RIT_ADDITIONAL;
-            string CASE_NO = obj.CASE_NO;
+            string CASE_NO = obj.CASE_NO.ToUpper();
             string SUPP_REFF_1 = obj.SUPP_REFF_1;
             string SUPP_REFF_2 = obj.SUPP_REFF_2;
             try
