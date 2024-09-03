@@ -59,21 +59,22 @@ namespace NSP.Controllers.ASN
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 4, ColumnDbField = "SUPPLIER_NAME", ColumnHeader = "Supplier Name" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 5, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock Code" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 6, ColumnDbField = "ASN_NO", ColumnHeader = "ASN No" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 7, ColumnDbField = "ROUTE_RATE", ColumnHeader = "Route-Ritt" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "CASE_DELIVERED", ColumnHeader = "Case Delivered" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "ITEM_DELIVERED", ColumnHeader = "Item Delivered" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "QTY_DELIVERED", ColumnHeader = "Qty Delivered" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "CASE_RECEIVED", ColumnHeader = "Case Received" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "ITEM_RECEIVED", ColumnHeader = "Item Received" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "QTY_RECEIVED", ColumnHeader = "Qty Received" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "SUPP_REFF_1", ColumnHeader = "Reff 1" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SUPP_REFF_2", ColumnHeader = "Reff 2" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "DELIVERY_DT_ADJUST", ColumnHeader = "Delivery Date (ADJ)" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "COMPLETE_DT", ColumnHeader = "Complete Date" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "STATUS", ColumnHeader = "Status" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "SEND_ASN_DT", ColumnHeader = "Send ASN Date" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "SEND_ASN_FLAG", ColumnHeader = "Send ASN Flag" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 21, ColumnDbField = "_CREATED_DT", ColumnHeader = "Created Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 7, ColumnDbField = "SUB_MANIFEST_NO", ColumnHeader = "Sub Manifest No" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "ROUTE_RATE", ColumnHeader = "Route-Ritt" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "CASE_DELIVERED", ColumnHeader = "Case Delivered" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "ITEM_DELIVERED", ColumnHeader = "Item Delivered" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "QTY_DELIVERED", ColumnHeader = "Qty Delivered" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "CASE_RECEIVED", ColumnHeader = "Case Received" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "ITEM_RECEIVED", ColumnHeader = "Item Received" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "QTY_RECEIVED", ColumnHeader = "Qty Received" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SUPP_REFF_1", ColumnHeader = "Reff 1" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "SUPP_REFF_2", ColumnHeader = "Reff 2" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "DELIVERY_DT_ADJUST", ColumnHeader = "Delivery Date (ADJ)" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "COMPLETE_DT", ColumnHeader = "Complete Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "STATUS", ColumnHeader = "Status" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "SEND_ASN_DT", ColumnHeader = "Send ASN Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 21, ColumnDbField = "SEND_ASN_FLAG", ColumnHeader = "Send ASN Flag" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 22, ColumnDbField = "_CREATED_DT", ColumnHeader = "Created Date" });
 
             dcDetail.Header.StartRow = 2;
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "No" });
@@ -87,7 +88,7 @@ namespace NSP.Controllers.ASN
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "SUB_SUPP_CD", ColumnHeader = "Sub Supp Cd" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock Code" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "ROUTE_RATE", ColumnHeader = "Route Rit" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "MANIFEST_ITEM", ColumnHeader = "Item No" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "MANIFEST_ITEM", ColumnHeader = "Manifest Item No" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "PART_NO", ColumnHeader = "Part No" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "DELIVERY_QTY", ColumnHeader = "Delivery Qty" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "PO_DT", ColumnHeader = "Order Date" });
@@ -183,7 +184,8 @@ namespace NSP.Controllers.ASN
                         param.SEND_ASN_FLAG,
                         param.COMPANY_CD,
                         param.ROUTE_RATE,
-                        param.REF_NO
+                        param.REF_NO,
+                        param.SUB_MANIFEST_NO_H
                     };
                     IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Header.xlsx", "ASN/DeliveryNoteASNInquiry/SearchHeader", true, args);
                     //IWorkbook wb = download.Download( "ASN/DeliveryNoteASNInquiry/SearchHeader", true, args);

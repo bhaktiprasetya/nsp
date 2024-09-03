@@ -21,7 +21,8 @@ SELECT
            A.SUPP_REFF_1,
            A.SUPP_REFF_2,
 		   _CREATED_DT,
-           SearchType
+           SearchType,
+           SUB_MANIFEST_NO
 FROM (
     SELECT 
            CONCAT(A.SUPPLIER_CD, '-', A.SUPPLIER_PLANT) AS SUPPLIER_CD,
@@ -44,7 +45,8 @@ FROM (
            A.SUPP_REFF_1,
            A.SUPP_REFF_2,
            CAST(A.CREATED_DT AS DATE) AS _CREATED_DT,
-           'H' AS SearchType
+           'H' AS SearchType,
+           A.SUB_MANIFEST_NO
     FROM TB_R_DAILY_ORDER_MANIFEST A WITH (NOLOCK)
     LEFT JOIN TB_M_SUPPLIER B WITH (NOLOCK) ON A.SUPPLIER_CD = B.SUPPLIER_CD
                                          AND A.SUPPLIER_PLANT = B.SUPPLIER_PLANT_CD
@@ -73,6 +75,7 @@ AND (
       AND (ISNULL(@REF_NO, '') = ''
            OR A.SUPP_REFF_1 LIKE '%' + @REF_NO + '%'
            OR A.SUPP_REFF_2 LIKE '%' + @REF_NO + '%')
+    AND (ISNULL(@SUB_MANIFEST_NO_H, '') = '' OR A.SUB_MANIFEST_NO LIKE '%' + @SUB_MANIFEST_NO_H + '%')
 ) A
 GROUP BY		   
 		SUPPLIER_CD,
@@ -89,7 +92,8 @@ GROUP BY
         A.SUPP_REFF_2,
         [STATUS],
         A._CREATED_DT,
-		SearchType
+		SearchType,
+        SUB_MANIFEST_NO
 ) B
 
 WHERE seq_no BETWEEN @RowStart AND @RowEnd

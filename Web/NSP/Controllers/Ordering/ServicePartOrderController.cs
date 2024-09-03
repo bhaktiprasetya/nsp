@@ -92,14 +92,14 @@ namespace NSP.Controllers.Ordering
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "PART_NAME", ColumnHeader = "Part Name" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "ORDER_TYPE", ColumnHeader = "Order Type" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "ORDER_QTY", ColumnHeader = "Order Qty" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "DELIVERY_QTY", ColumnHeader = "Delivery Qty" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "DELIVERY_DT", ColumnHeader = "ETD (Ori)" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "ORDER_QTY", ColumnHeader = "Order Qty" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "REMAIN_QTY", ColumnHeader = "Remian Qty" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "SUB_MANIFEST_NO", ColumnHeader = "Sub Manifest No" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "ASN_NO", ColumnHeader = "ASN No" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "CASE_NO", ColumnHeader = "Case No" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "DELIVERY_DT", ColumnHeader = "Delivery Date" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "DELIVERY_QTY", ColumnHeader = "Delivery Qty" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "DELIVERY_DT_ACTUAL", ColumnHeader = "Delivery Date Actual" });
         }
 
