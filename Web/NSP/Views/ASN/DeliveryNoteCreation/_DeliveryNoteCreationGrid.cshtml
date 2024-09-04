@@ -79,10 +79,9 @@
                             <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkAll" onclick="doCheckAll(this)" />
                         </th>
 
-
+                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">PO No.</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Manifest No </th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Item No.</th>
-                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">PO No.</th>
                         <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Order Type</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part No.</th> @*5*@
                         <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part Name</th>
@@ -255,17 +254,15 @@
                                            data-SEQ_NO="@item.SEQ_NO"
                                            onclick="doCheck(this)" />
                                 </td>
+                                <td class="text-left " style="word-wrap: break-word; width: 75px">
+                                    @item.PO_NO
+                                </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.MANIFEST_NO
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 75px">
                                     @item.MANIFEST_ITEM
                                 </td>
-
-                                <td class="text-left " style="word-wrap: break-word; width: 75px">
-                                    @item.PO_NO
-                                </td>
-
                                 <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.ORDER_TYPE
                                 </td>
@@ -294,7 +291,7 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @if (@item.DELIVERY_DT == null || @item.DELIVERY_DT.Date == Convert.ToDateTime("01/01/0001 00:00:00").Date)
                                     {
-                                      
+
                                     }
                                     else
                                     {
