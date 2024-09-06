@@ -115,6 +115,7 @@ namespace NSPJob.Job
                     }
                     else
                     {
+                        sqlTransaction.Commit();
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Error Update Success Send Flag" }, "Update Success Send Flag", UserId);
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
                         DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
