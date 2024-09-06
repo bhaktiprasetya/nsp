@@ -285,6 +285,7 @@
     <Compile Include="Controllers\Common\ErrorHandlerController.cs" />
     <Compile Include="Controllers\Common\SystemMasterMaintenanceController.cs" />
     <Compile Include="Controllers\DefaultController.cs" />
+    <Compile Include="Controllers\Forecast\ForecastInquiryController.cs" />
     <Compile Include="Controllers\LoginValidateController.cs" />
     <Compile Include="Controllers\Ordering\ServicePartOrderController.cs" />
     <Compile Include="Controllers\OtpController.cs" />
@@ -307,6 +308,8 @@
     <Compile Include="Models\Common\BaseResult.cs" />
     <Compile Include="Models\Common\ComboboxModel.cs" />
     <Compile Include="Models\Common\LockProcess.cs" />
+    <Compile Include="Models\Forecast\ForecastInquiry\ForecastInquiry.cs" />
+    <Compile Include="Models\Forecast\ForecastInquiry\ForecastInquiryRepository.cs" />
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenance.cs" />
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenanceRepository.cs" />
     <Compile Include="Models\Master\PartMasterMaintenance\PartMasterMaintenance.cs" />
@@ -446,6 +449,9 @@
     <Content Include="SQL\Common\SystemMasterMaintenance\Download.sql" />
     <Content Include="SQL\Common\Transaction\AddLock.sql" />
     <Content Include="SQL\Common\Transaction\ReleaseLock.sql" />
+    <Content Include="SQL\Forecast\ForecastInquiry\Count.sql" />
+    <Content Include="SQL\Forecast\ForecastInquiry\Search.sql" />
+    <Content Include="SQL\Forecast\ForecastInquiry\SearchCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\DeleteAll.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\DeleteCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
@@ -529,6 +535,10 @@
     <Content Include="Templates\Download\TimelineParent\TimeLine\OrderAssignment.xlsx" />
     <Content Include="Templates\Download\Master\PartMasterMaintenance\PartMasterMaintenanceDownloadUpload_Template.xlsx" />
     <Content Include="Templates\Download\LogMonitoring\LogDetail_template.xlsx" />
+    <Content Include="Views\Forecast\ForecastInquiry\ForecastInquiry.cshtml" />
+    <Content Include="Views\Forecast\ForecastInquiry\_ForecastInquiryGrid.cshtml" />
+    <Content Include="Views\Forecast\ForecastInquiry\_ForecastInquirySearch.cshtml" />
+    <Content Include="Templates\Download\Forecast\ForecastInquiry\ForecastInquiry.xlsx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\TransferPosting\StockInquiry\StockInquiry.cshtml" />

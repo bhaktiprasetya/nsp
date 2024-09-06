@@ -41,4 +41,8 @@
 		</menu-item>
 
 	</menu-item>
+	<menu-item Id="Forecast" Enabled="True" Visible="True" Url="#" Text="Forecast" Description="Forecast" Glyph="cubes">
+		<menu-item Id="ForecastInquiry" Enabled="True" Visible="True" Url="Forecast/ForecastInquiry" Text="Forecast Inquiry" Description="Forecast Inquiry" Glyph="file">
+		</menu-item>
+	</menu-item>
 </menu>

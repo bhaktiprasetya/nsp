@@ -22,7 +22,7 @@
     URL = Url.Content(URL);
 
     // Ubah urutan menu di sini
-    var newOrder = new List<string> { "Dashboard", "Ordering", "ASN", "Transfer Posting", "Timeline", "Master", "Common" };
+    var newOrder = new List<string> { "Dashboard", "Ordering", "ASN", "Transfer Posting", "Timeline", "Master", "Forecast", "Common" };
     menuList = new MenuList(menuList.OrderBy(m => newOrder.Contains(m.Text) ? newOrder.IndexOf(m.Text) : int.MaxValue).ToList());
 }
 
