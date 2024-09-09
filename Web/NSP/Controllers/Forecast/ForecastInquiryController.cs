@@ -145,9 +145,9 @@ namespace NSP.Controllers.Forecast
             dc.Detail.Add(new DetailConfig { ColumnNo = 102, ColumnDbField = "DUMMY", ColumnHeader = "DUMMY" });
             dc.Detail.Add(new DetailConfig { ColumnNo = 103, ColumnDbField = "TERM", ColumnHeader = "TERM" });
             dc.Detail.Add(new DetailConfig { ColumnNo = 104, ColumnDbField = "CREATED_BY", ColumnHeader = "CREATED_BY" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 105, ColumnDbField = "CREATED_DT", ColumnHeader = "CREATED_DT" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 105, ColumnDbField = "CREATED_DT_STR", ColumnHeader = "CREATED_DT" });
             dc.Detail.Add(new DetailConfig { ColumnNo = 106, ColumnDbField = "CHANGED_BY", ColumnHeader = "CHANGED_BY" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 107, ColumnDbField = "CHANGED_DT", ColumnHeader = "CHANGED_DT" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 107, ColumnDbField = "CHANGED_DT_STR", ColumnHeader = "CHANGED_DT" });
         }
 
         [HttpPost]
@@ -161,12 +161,7 @@ namespace NSP.Controllers.Forecast
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
-
-
-                if (!UserName.Contains("admin") && Company != "1000")
-                {
-                    param.COMPANY_CD = Company;
-                }
+                param.COMPANY_CD = Company;
 
                 bool IsvalidSupplier = true;
                 if (IsvalidSupplier == false)
@@ -210,16 +205,15 @@ namespace NSP.Controllers.Forecast
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
-                if (!UserName.Contains("admin") && Company != "1000")
-                {
-                    param.COMPANY_CD = Company;
-                }
+                param.COMPANY_CD = Company;
+
                 StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dc);
                 dynamic args = new
                 {
                     param.SUPPLIER_CD,
                     param.DOCK_CD,
-                    param.PART_NO
+                    param.PART_NO,
+                    param.COMPANY_CD
                 };
                 IWorkbook wb = download.Download("Download/Forecast/ForecastInquiry/ForecastInquiry.xlsx", "Forecast/ForecastInquiry/Search", true, args);
                 return CreateResponse(wb, string.Format("ForecastInquiry_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));

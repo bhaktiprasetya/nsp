@@ -39,6 +39,7 @@ namespace NSP.Models.Forecast.ForecastInquiry
                     param.SUPPLIER_CD,
                     param.DOCK_CD,
                     param.PART_NO,
+                    param.COMPANY_CD,
                     RowStart = rowStart,
                     RowEnd = rowEnd
 
@@ -64,7 +65,8 @@ namespace NSP.Models.Forecast.ForecastInquiry
                 {
                     param.SUPPLIER_CD,
                     param.DOCK_CD,
-                    param.PART_NO
+                    param.PART_NO,
+                    param.COMPANY_CD,
                 });
             }
             finally
