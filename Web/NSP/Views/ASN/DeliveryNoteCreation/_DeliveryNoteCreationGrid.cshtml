@@ -113,12 +113,12 @@
 
                         <td style="width: 75px " id="row_col_6">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtSupplierCd" data-name="SUPPLIER_CD" data-enabled="EDIT" data-mandatory="EDIT" readonly />
+                                <input type="text" class="form-control _edit mandatory" id="txtSupplierCd" data-name="SUPPLIER" data-enabled="EDIT" data-mandatory="EDIT" readonly />
                             </div>
                         </td>
                         <td style="width: 75px " id="row_col_6">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtSubSuppCd" data-name="SUB_SUPP_CD" data-enabled="EDIT" data-mandatory="EDIT" readonly />
+                                <input type="text" class="form-control _edit mandatory" id="txtSubSuppCd" data-name="SUB_SUPP" data-enabled="EDIT" data-mandatory="EDIT" readonly />
                             </div>
                         </td>
                         @*-- existing --*@
@@ -256,8 +256,8 @@
                             <tr class="removed isrow" id="row-@item.MANIFEST_NO">
                                 <td style="width: 20px" class="text-center grid-checkbox-col" hidden>
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
-                                           data-SUPPLIER_CD="@item.SUPPLIER_CD"
-                                           data-SUB_SUPP_CD="@item.SUB_SUPP_CD"
+                                           data-SUPPLIER="@item.SUPPLIER"
+                                           data-SUB_SUPP="@item.SUB_SUPP"
                                            data-MANIFEST_NO="@item.MANIFEST_NO"
                                            data-MANIFEST_ITEM="@item.MANIFEST_ITEM"
                                            data-PO_NO="@item.PO_NO"
@@ -269,10 +269,10 @@
                                            onclick="doCheck(this)" />
                                 </td>
                                 <td class="text-left " style="word-wrap: break-word; width: 75px">
-                                    @item.SUPPLIER_CD
+                                    @item.SUPPLIER
                                 </td>
                                 <td class="text-left " style="word-wrap: break-word; width: 75px">
-                                    @item.SUB_SUPP_CD
+                                    @item.SUB_SUPP
                                 </td>
                                 <td class="text-left " style="word-wrap: break-word; width: 75px">
                                     @item.PO_NO

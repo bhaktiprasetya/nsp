@@ -167,12 +167,12 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
 
             foreach (var data in obj)
             {
-                if (data.SUB_SUPP.Length > 4)
+                if (data.SUB_SUPP?.Length > 4)
                 {
-                    data.SUB_SUPP = data.SUB_SUPP.Substring(0, 4);
+                    data.SUB_SUPP_CD = data.SUB_SUPP.Substring(0, 4);
                     data.SUB_SUPP_PLANT = data.SUB_SUPP.Substring(5, 1);
                 }
-                if (data.SUPPLIER.Length > 4)
+                if (data.SUPPLIER?.Length > 4)
                 {
                     data.SUPPLIER_CD = data.SUPPLIER.Substring(0, 4);
                     data.SUPPLIER_PLANT = data.SUPPLIER.Substring(5, 1);
@@ -219,11 +219,11 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         }
         public string SaveAdd(DeliveryNoteCreation obj, string userid)
         {
-            if (obj.SUB_SUPP.Length > 4) {
-                obj.SUB_SUPP = obj.SUB_SUPP.Substring(0, 4);
+            if (obj.SUB_SUPP?.Length > 4) {
+                obj.SUB_SUPP_CD = obj.SUB_SUPP.Substring(0, 4);
                 obj.SUB_SUPP_PLANT = obj.SUB_SUPP.Substring(5, 1);
             } 
-            if (obj.SUPPLIER.Length > 4) {
+            if (obj.SUPPLIER?.Length > 4) {
                 obj.SUPPLIER_CD = obj.SUPPLIER.Substring(0, 4);
                 obj.SUPPLIER_PLANT = obj.SUPPLIER.Substring(5, 1);
             }
