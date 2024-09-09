@@ -32,6 +32,10 @@ INSERT INTO [dbo].[TB_T_ASN]
            ,[REMAIN_QTY]
            ,[CREATED_BY]
            ,[CREATED_DT]
+           ,[SUPPLIER_CD]
+           ,[SUPPLIER_PLANT]
+           ,[SUB_SUPP_CD]
+           ,[SUB_SUPP_PLANT]
            )
      VALUES
            (RTRIM(LTRIM(@MANIFEST_NO))
@@ -43,6 +47,10 @@ INSERT INTO [dbo].[TB_T_ASN]
 		   ,RTRIM(LTRIM(@REMAIN_QTY))
            ,RTRIM(LTRIM(@USERNAME))
            ,RTRIM(LTRIM(GETDATE()))
+           ,RTRIM(LTRIM(@SUPPLIER_CD))
+           ,RTRIM(LTRIM(@SUPPLIER_PLANT))
+           ,RTRIM(LTRIM(@SUB_SUPP_CD))
+           ,RTRIM(LTRIM(@SUB_SUPP_PLANT))
            )
 
 SELECT @@MSG AS RESULT

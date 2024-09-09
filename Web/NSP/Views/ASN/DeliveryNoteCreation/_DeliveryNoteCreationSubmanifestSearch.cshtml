@@ -11,31 +11,69 @@
 
     <div class="card-body">
         <div class="row">
-            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+            <div class="col-12 col-sm-3 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">*Manifest No</label>
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
-                        <input type="text" class="form-control _search" id="MANIFEST_NO_SRC" data-name="MANIFEST_NO_SRC" tabindex="2" maxlength="16" />
+                    <label class="col-6 col-sm-6 col-md-6 control-label" style="margin-top: 5px;">Supplier</label>
+                    <div class="input-group  col-6 col-sm-6 col-md-6">
+                        <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSupplier" data-name="SUPPLIER_CD_SRC" data-dropdown-id="SUPPLIER_CD" tabindex="1">
+                            <option></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-3 col-md-3 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-6 col-sm-6 col-md-6 control-label ">*Manifest No</label>
+                    <div class="input-group  col-6 col-sm-6 col-md-6">
+                        <input type="text" class="form-control _search" id="MANIFEST_NO_SRC" data-name="MANIFEST_NO_SRC" tabindex="3" maxlength="16" />
 
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
-                <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">*Order Date</label>
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
-                        <input class="form-control flatpickr-one _search" id="PO_DATE_SRC" type="text" data-date-format="dd.mm.yyyy" data-name="PO_DATE_SRC" />
-                    </div>
+            @*<div class="col-12 col-sm-12 col-md-3 col-lg-3">
+            <div class="form-group row">
+                <label class="col-4 col-sm-4 col-md-4 control-label ">*Order Date</label>
+                <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <input class="form-control flatpickr-one _search" id="PO_DATE_SRC" type="text" data-date-format="dd.mm.yyyy" data-name="PO_DATE_SRC" />
                 </div>
-
             </div>
 
-            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+        </div>*@
+            <div class="col-12 col-sm-3 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Order Type</label>
+                    <label class="col-6 col-sm-6 col-md-6 control-label" style="margin-top: 5px;">Order Date From*</label>
+                    <div class="input-group col-6 col-sm-6 col-md-6" style="cursor: pointer;">
+                        <input class="form-control flatpickr-one _search" id="PO_DATE_FROM_SRC" type="text" data-date-format="dd.mm.yyyy" data-name="PO_DATE_FROM_SRC" tabindex="4" />
+                    </div>
+                </div>
+            </div>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
+            <div class="col-12 col-sm-3 col-md-3 col-lg-2">
+                <div class="form-group row">
+                    <label class="col-6 col-sm-2 col-md-2 control-label" style="margin-top: 5px;">To*</label>
+                    <div class="input-group col-6 col-sm-6 col-md-6" style="cursor: pointer;">
+                        <input class="form-control flatpickr-one _search" id="PO_DATE_TO_SRC" type="text" data-date-format="dd.mm.yyyy" data-name="PO_DATE_TO_SRC" tabindex="5" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-3 col-md-3 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-6 col-sm-6 col-md-6 control-label">Part No.</label>
+                    <div class="input-group col-6 col-sm-6 col-md-6">
+                        <input type="text" class="form-control _search" id="PART_NO_SRC" data-name="PART_NO_SRC" tabindex="2" maxlength="16" />
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-3 col-md-3 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-6 col-sm-6 col-md-6 control-label ">Order Type</label>
+
+                    <div class="input-group  col-6 col-sm-6 col-md-6">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="ORDER_TYPE_SRC" data-name="ORDER_TYPE_SRC" data-dropdown-id="ORDER_TYPE" tabindex="6">
                             <option />
                         </select>
@@ -45,11 +83,11 @@
 
             </div>
 
-            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+            <div class="col-12 col-sm-3 col-md-3 col-lg-3">
                 <div class="form-group row _header">
-                    <label class="col-4 col-sm-4 col-md-4 control-label ">Palletize Code</label>
+                    <label class="col-6 col-sm-6 col-md-6 control-label ">Palletize Code</label>
 
-                    <div class="input-group  col-8 col-sm-8 col-md-8">
+                    <div class="input-group  col-6 col-sm-6 col-md-6">
                         <select class="form-control  chosen-select _search" style="width: 100%;" id="PALLETIZE_CD_SRC" data-name="PALLETIZE_CD_SRC" data-dropdown-id="PALLETIZE_CD" tabindex="7" maxlength="2">
                             <option />
                         </select>
