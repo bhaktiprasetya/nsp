@@ -38,6 +38,12 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string CASE_NO { get; set; }
         public string SUPP_REFF_1 { get; set; }
         public string SUPP_REFF_2 { get; set; }
+        public string SUPPLIER_CD { get; set; }
+        public string SUPPLIER_PLANT { get; set; }
+        public string SUB_SUPP_CD { get; set; }
+        public string SUB_SUPP_PLANT { get; set; }
+        public string SUPPLIER { get; set; }
+        public string SUB_SUPP { get; set; }
 
     }
 
@@ -47,11 +53,15 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string COMPANY_CD { get; set; }
         public string MANIFEST_NO_SRC { get; set; }
         public string ORDER_TYPE_SRC { get; set; }
-        public string PO_DATE_SRC { get; set; }
+        public string PO_DATE_FROM_SRC { get; set; }
+        public string PO_DATE_TO_SRC { get; set; }
         public string DOCK_CD_SRC { get; set; }
         public string MANIFEST_NO { get; set; }
         public string WHERE { get; set; }
         public string PALLETIZE_CD_SRC { get; set; }
+        public string SUPPLIER_CD_SRC { get; set; }
+        public string SUB_SUPP_CD_SRC { get; set; }
+        public string PART_NO_SRC { get; set; }
     }
 
     public class DeliveryNoteCreationSubmanifest : BaseModel
@@ -79,6 +89,10 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string REF_2 { get; set; }
         public string SUB_ROUTE_CD { get; set; }
         public string PALLETIZE_CD { get; set; }
+        public string SUPPLIER_CD { get; set; }
+        //public string SUPPLIER_PLANT { get; set; }
+        public string SUB_SUPP_CD { get; set; }
+        //public string SUB_SUPP_PLANT { get; set; }
 
     }
 

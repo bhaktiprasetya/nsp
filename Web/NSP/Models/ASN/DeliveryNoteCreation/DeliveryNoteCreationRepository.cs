@@ -5,6 +5,7 @@ using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 using System.Linq;
 using System.Web.Routing;
+using NPOI.POIFS.Crypt.Dsig;
 
 
 
@@ -62,8 +63,14 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             {
                 dynamic args = new
                 {
+                    param.PART_NO_SRC,
+                    param.SUPPLIER_CD_SRC,
+                    //param.SUPPLIER_PLANT,
+                    param.SUB_SUPP_CD_SRC,
+                    //param.SUB_SUPP_PLANT,
                     param.MANIFEST_NO_SRC,
-                    param.PO_DATE_SRC,
+                    param.PO_DATE_FROM_SRC,
+                    param.PO_DATE_TO_SRC,
                     param.ORDER_TYPE_SRC,
                     param.PALLETIZE_CD_SRC,
                     param.COMPANY_CD,
@@ -109,9 +116,13 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 new
                 {
                     param.MANIFEST_NO_SRC,
-                    param.PO_DATE_SRC,
+                    param.PO_DATE_FROM_SRC,
+                    param.PO_DATE_TO_SRC,
                     param.ORDER_TYPE_SRC,
                     param.PALLETIZE_CD_SRC,
+                    param.PART_NO_SRC,
+                    param.SUPPLIER_CD_SRC,
+                    param.SUB_SUPP_CD_SRC,
                     param.COMPANY_CD
                 });
 
@@ -156,6 +167,17 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
 
             foreach (var data in obj)
             {
+                if (data.SUB_SUPP.Length > 4)
+                {
+                    data.SUB_SUPP = data.SUB_SUPP.Substring(0, 4);
+                    data.SUB_SUPP_PLANT = data.SUB_SUPP.Substring(5, 1);
+                }
+                if (data.SUPPLIER.Length > 4)
+                {
+                    data.SUPPLIER_CD = data.SUPPLIER.Substring(0, 4);
+                    data.SUPPLIER_PLANT = data.SUPPLIER.Substring(5, 1);
+                }
+
                 string MANIFEST_NO = data.MANIFEST_NO;
                 string MANIFEST_ITEM = data.ITEM_NO;
                 string PO_NO = data.PO_NO;
@@ -163,6 +185,10 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 string PART_NO = data.PART_NO;
                 string PART_NAME = data.PART_NAME;
                 int REMAIN_QTY = data.REMAIN_QTY;
+                string SUPPLIER_CD = data.SUPPLIER_CD;
+                string SUPPLIER_PLANT = data.SUPPLIER_PLANT;
+                string SUB_SUPP_CD = data.SUB_SUPP_CD;
+                string SUB_SUPP_PLANT = data.SUB_SUPP_PLANT;
                 //
 
                 try
@@ -177,8 +203,12 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                                PART_NO,
                                PART_NAME,
                                REMAIN_QTY,
-                               USERNAME
-                           });
+                               USERNAME,
+                               SUPPLIER_CD,
+                               SUPPLIER_PLANT,
+                               SUB_SUPP_CD,
+                               SUB_SUPP_PLANT 
+                });
                 }
                 finally
                 {
@@ -189,6 +219,15 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         }
         public string SaveAdd(DeliveryNoteCreation obj, string userid)
         {
+            if (obj.SUB_SUPP.Length > 4) {
+                obj.SUB_SUPP = obj.SUB_SUPP.Substring(0, 4);
+                obj.SUB_SUPP_PLANT = obj.SUB_SUPP.Substring(5, 1);
+            } 
+            if (obj.SUPPLIER.Length > 4) {
+                obj.SUPPLIER_CD = obj.SUPPLIER.Substring(0, 4);
+                obj.SUPPLIER_PLANT = obj.SUPPLIER.Substring(5, 1);
+            }
+
             string result;
             IDBContext db = DatabaseManager.Instance.GetContext();
             string MANIFEST_NO = obj.MANIFEST_NO;
@@ -201,11 +240,21 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             string CASE_NO = obj.CASE_NO.ToUpper();
             string SUPP_REFF_1 = obj.SUPP_REFF_1;
             string SUPP_REFF_2 = obj.SUPP_REFF_2;
+            string SUPPLIER_CD = obj.SUPPLIER_CD;
+            string SUPPLIER_PLANT = obj.SUPPLIER_PLANT;
+            string SUB_SUPP_CD = obj.SUB_SUPP_CD;
+            string SUB_SUPP_PLANT = obj.SUB_SUPP_PLANT;
+
+
             try
             {
                 result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNCreation/ASNSaveEdit",
                        new
                        {
+                           SUPPLIER_CD,
+                           SUPPLIER_PLANT,
+                           SUB_SUPP_CD,
+                           SUB_SUPP_PLANT,
                            MANIFEST_ITEM,
                            MANIFEST_NO,
                            PO_NO,
@@ -234,6 +283,10 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 {
                     dynamic args = new
                     {
+                        //obj.SUPPLIER_CD,
+                        //obj.SUPPLIER_PLANT,
+                        //obj.SUB_SUPP_CD,
+                        //obj.SUB_SUPP_PLANT,
                         obj.MANIFEST_NO,
                         obj.MANIFEST_ITEM,
                         obj.PO_NO,

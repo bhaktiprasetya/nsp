@@ -29,6 +29,8 @@
             $.crud.doInitElement();
             $.crud.doInit();
 
+            $.dropdown.getSupplier($("#cmbSupplier"));
+
             var deliveryDate = "";
             var route = "";
 
@@ -47,9 +49,10 @@
 
         function SearchSubmanifest(page) {
             var manifestNo = document.getElementById("MANIFEST_NO_SRC").value;
-            var poDate = document.getElementById("PO_DATE_SRC").value;
+            var poDateFrom = document.getElementById("PO_DATE_FROM_SRC").value;
+            var poDateTo = document.getElementById("PO_DATE_TO_SRC").value;
 
-            if (!manifestNo && !poDate) {
+            if (!manifestNo && !poDateFrom && !poDateTo) {
                 $.messagepanel.show("MNSPASN007E: Manifest No. or Order Date cannot be empty for search operation.");
             } else {
                 doSearch(page);
@@ -135,13 +138,15 @@
 
             checkboxes.forEach(function (checkbox) {
                 var dataObj = {
+                    SUPPLIER: checkbox.getAttribute('data-SUPPLIER_CD'),
+                    SUB_SUPP: checkbox.getAttribute('data-SUB_SUPP_CD'),
                     MANIFEST_NO: checkbox.getAttribute('data-MANIFEST_NO'),
                     ITEM_NO: checkbox.getAttribute('data-ITEM_NO'),
                     PO_NO: checkbox.getAttribute('data-PO_NO'),
                     ORDER_TYPE: checkbox.getAttribute('data-ORDER_TYPE'),
                     PART_NO: checkbox.getAttribute('data-PART_NO'),
                     PART_NAME: checkbox.getAttribute('data-PART_NAME'),
-                    DOCK_CD: checkbox.getAttribute('data-DOCK_CD'),
+                    PALLETIZE_CD: checkbox.getAttribute('data-PALLETIZE_CD'),
                     ORDER_DT: checkbox.getAttribute('data-ORDER_DT'),
                     ORDER_QTY: checkbox.getAttribute('data-ORDER_QTY'),
                     REMAIN_QTY: checkbox.getAttribute('data-REMAIN_QTY')

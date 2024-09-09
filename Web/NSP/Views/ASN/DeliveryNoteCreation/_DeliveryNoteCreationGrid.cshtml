@@ -78,7 +78,8 @@
                         <th style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col" hidden>
                             <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkAll" onclick="doCheckAll(this)" />
                         </th>
-
+                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Supplier Code</th>
+                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Sub Supp Code</th>
                         <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">PO No.</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Manifest No </th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Item No.</th>
@@ -109,6 +110,23 @@
                         <td style="width: 20px" class="text-center grid-checkbox-col" hidden>
                             <input type="checkbox" class="grid-checkbox grid-checkbox-body" onclick="doCheck(this)" />
                         </td>
+
+                        <td style="width: 75px " id="row_col_6">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtSupplierCd" data-name="SUPPLIER_CD" data-enabled="EDIT" data-mandatory="EDIT" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 75px " id="row_col_6">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtSubSuppCd" data-name="SUB_SUPP_CD" data-enabled="EDIT" data-mandatory="EDIT" readonly />
+                            </div>
+                        </td>
+                        @*-- existing --*@
+                        <td style="width: 75px " id="row_col_6">
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtPoNo" data-name="PO_NO" data-enabled="EDIT" data-mandatory="EDIT" readonly />
+                            </div>
+                        </td>
                         <td style="width: 100px" class="text-center" id="row_col_2">
                             <div class="input-group">
                                 <div class="input-group">
@@ -121,12 +139,6 @@
                                 <div class="input-group">
                                     <input type="text" class="form-control _edit mandatory" id="txtItemNo" data-name="MANIFEST_ITEM" maxlength="50" data-enabled="EDIT" data-mandatory="EDIT" readonly />
                                 </div>
-                            </div>
-                        </td>
-
-                        <td style="width: 75px " id="row_col_6">
-                            <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="txtPoNo" data-name="PO_NO" data-enabled="EDIT" data-mandatory="EDIT" readonly />
                             </div>
                         </td>
 
@@ -244,6 +256,8 @@
                             <tr class="removed isrow" id="row-@item.MANIFEST_NO">
                                 <td style="width: 20px" class="text-center grid-checkbox-col" hidden>
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
+                                           data-SUPPLIER_CD="@item.SUPPLIER_CD"
+                                           data-SUB_SUPP_CD="@item.SUB_SUPP_CD"
                                            data-MANIFEST_NO="@item.MANIFEST_NO"
                                            data-MANIFEST_ITEM="@item.MANIFEST_ITEM"
                                            data-PO_NO="@item.PO_NO"
@@ -253,6 +267,12 @@
                                            data-RIT="@item.RIT"
                                            data-SEQ_NO="@item.SEQ_NO"
                                            onclick="doCheck(this)" />
+                                </td>
+                                <td class="text-left " style="word-wrap: break-word; width: 75px">
+                                    @item.SUPPLIER_CD
+                                </td>
+                                <td class="text-left " style="word-wrap: break-word; width: 75px">
+                                    @item.SUB_SUPP_CD
                                 </td>
                                 <td class="text-left " style="word-wrap: break-word; width: 75px">
                                     @item.PO_NO
