@@ -1,4 +1,4 @@
-﻿   IF OBJECT_ID('TempDb..#TEMP') IS NOT NULL    
+﻿	IF OBJECT_ID('TempDb..#TEMP') IS NOT NULL    
     DROP TABLE #TEMP    
         
     CREATE TABLE #TEMP( PACK_MONTH VARCHAR(50),    
@@ -12,7 +12,10 @@
 		FROM STRING_SPLIT(@DATA, '|')
 		WHERE value != ''
 		) a; 
-SELECT ROW_NUMBER() OVER(ORDER BY A.PART_NO asc) AS seq_no , * FROM
+SELECT ROW_NUMBER() OVER(ORDER BY A.PART_NO asc) AS seq_no, *,
+	FORMAT([CREATED_DT], 'yyyy-MM-dd HH:mm:ss') [CREATED_DT_STR], 
+	FORMAT([CHANGED_DT], 'yyyy-MM-dd HH:mm:ss') [CHANGED_DT_STR]
+FROM
 (
 SELECT DISTINCT
 	A.*
