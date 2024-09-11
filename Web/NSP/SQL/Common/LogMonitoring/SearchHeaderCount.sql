@@ -2,11 +2,11 @@
 WHERE 
 (( @logDateFrom IS NULL AND @logDateTo IS NULL) 
  OR
- ( @logDateFrom IS NOT NULL AND @logDateTo IS NULL AND cast(START_DT as date) >= CONVERT(datetime, @logDateFrom, 104)) 
+ ( @logDateFrom IS NOT NULL AND @logDateTo IS NULL AND cast(START_DT as date) >= CAST(@logDateFrom AS DATE)) 
  OR 
- ( @logDateFrom IS  NULL AND @logDateTo IS NOT NULL AND cast(START_DT as date) <= CONVERT(datetime, @logDateTo, 104))
+ ( @logDateFrom IS  NULL AND @logDateTo IS NOT NULL AND cast(START_DT as date) <= CAST(@logDateTo AS DATE))
  OR
-  ( @logDateFrom IS  NOT NULL AND @logDateTo IS NOT NULL AND cast(START_DT as date) BETWEEN CONVERT(datetime, @logDateFrom, 104) AND CONVERT(datetime, @logDateTo, 104))
+  ( @logDateFrom IS  NOT NULL AND @logDateTo IS NOT NULL AND cast(START_DT as date) BETWEEN CAST(@logDateFrom AS DATE) AND CAST(@logDateTo AS DATE))
   )
 AND (@processId is null OR
 EXISTS (
