@@ -472,8 +472,8 @@
     <Content Include="SQL\Ordering\ServicePartOrder\CountDetail.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\CountHeader.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\GetTXTRawSPEX.sql" />
-    <Content Include="SQL\Ordering\ServicePartOrder\SearchDetailCheck.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchDetail.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\SearchDetailCheck.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\DownloadTxt.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchHeaderCheck.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchHeader.sql" />

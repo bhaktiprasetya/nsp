@@ -79,14 +79,17 @@
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Type</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ETD (Ori)</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Qty</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail" >Cancel Qty</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Remain Qty</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Receive Qty</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Cancel Qty</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Sub Manifest No</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ASN No</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Case No</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Delivery Qty</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Palletize Code</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">RCV Date</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Cancel Date</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Order Date</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">ETD Ori</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Receive Complete Date</th>
@@ -165,11 +168,17 @@
                                 <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.ORDER_QTY
                                 </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                    @item.CANCEL_QTY
+                                </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 100px">
                                     @item.REMAIN_QTY
                                 </td>
                                 <td class="text-center _header" style="word-wrap: break-word; width: 100px">
                                     @item.RECEIVED_QTY
+                                </td>
+                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                    @item.CANCEL_QTY
                                 </td>
                                 <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
                                     @item.SUB_MANIFEST_NO
@@ -194,6 +203,16 @@
                                     else
                                     {
                                         @item.DELIVERY_DT_ACTUAL;
+                                    }
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                    @if (item.CANCEl_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.CANCEl_DT).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.CANCEl_DT;
                                     }
                                 </td>
                                 <td class="text-center _header" style="word-wrap: break-word; width: 80px">

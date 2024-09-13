@@ -161,5 +161,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
         public DateTime? SUB_SUPP_CREATED_DT { get; set; }
         public string SUB_SUPP_CREATED_BY { get; set; }
         public string RECEIVE_QTY { get; set; }
+        public string CANCEL_QTY { get; set; }
+        public DateTime? CANCEl_DT { get; set; }
     }
 }

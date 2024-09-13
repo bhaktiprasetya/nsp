@@ -19,6 +19,7 @@ SELECT
 	,A.RECEIVED_DT
 	,CONCAT(C.SYSTEM_CD, ' - ', C.SYSTEM_VALUE) As [STATUS]
 	,'H' AS SearchType
+	,A.CANCEL_QTY
 FROM TB_R_PRA_DAILY_ORDER_MANIFEST A with (nolock)
 LEFT JOIN TB_M_SUPPLIER B with (nolock) ON A.SUPPLIER_CD = B.SUPPLIER_CD
 	AND A.SUPPLIER_PLANT = B.SUPPLIER_PLANT_CD
@@ -69,6 +70,7 @@ WHERE A.PO_DT BETWEEN @ORDER_DT_FR
 	,RECEIVED_DT
 	,A.[STATUS]
 	,a.SearchType
+	,A.CANCEL_QTY
 )B
 WHERE seq_no between @RowStart and @RowEnd 
 order by PO_DT, manifest_no  desc

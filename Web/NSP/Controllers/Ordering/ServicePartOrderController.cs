@@ -75,11 +75,12 @@ namespace NSP.Controllers.Ordering
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "ORDER_QTY", ColumnHeader = "Order Qty" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "DELIVERY_QTY", ColumnHeader = "Delivery Qty" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "RECEIVED_QTY", ColumnHeader = "Received Qty" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "REMAIN_QTY", ColumnHeader = "Remain Qty" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "PO_DT", ColumnHeader = "Order Date" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "DELIVERY_DT", ColumnHeader = "ETD Date Ori" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "RECEIVED_DT", ColumnHeader = "Received Complete Date" });
-            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "STATUS", ColumnHeader = "Status" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "CANCEL_QTY", ColumnHeader = "Cancel Qty" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "REMAIN_QTY", ColumnHeader = "Remain Qty" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "PO_DT", ColumnHeader = "Order Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "DELIVERY_DT", ColumnHeader = "ETD Date Ori" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "RECEIVED_DT", ColumnHeader = "Received Complete Date" });
+            dcHeader.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "STATUS", ColumnHeader = "Status" });
 
             dcDetail.Header.StartRow = 2;
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "No" });
@@ -94,13 +95,15 @@ namespace NSP.Controllers.Ordering
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "ORDER_TYPE", ColumnHeader = "Order Type" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "DELIVERY_DT", ColumnHeader = "ETD (Ori)" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "ORDER_QTY", ColumnHeader = "Order Qty" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "REMAIN_QTY", ColumnHeader = "Remian Qty" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "SUB_MANIFEST_NO", ColumnHeader = "Sub Manifest No" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "ASN_NO", ColumnHeader = "ASN No" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "CASE_NO", ColumnHeader = "Case No" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "DELIVERY_QTY", ColumnHeader = "Delivery Qty" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "DELIVERY_DT_ACTUAL", ColumnHeader = "Delivery Date Actual" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "CANCEL_QTY", ColumnHeader = "Cancel Qty" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "REMAIN_QTY", ColumnHeader = "Remain Qty" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SUB_MANIFEST_NO", ColumnHeader = "Sub Manifest No" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "ASN_NO", ColumnHeader = "ASN No" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "CASE_NO", ColumnHeader = "Case No" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "DELIVERY_QTY", ColumnHeader = "Delivery Qty" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "DELIVERY_DT_ACTUAL", ColumnHeader = "Received Date" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 21, ColumnDbField = "CANCEL_DT", ColumnHeader = "Cancel Date" });
         }
 
         [HttpPost]
@@ -244,7 +247,7 @@ namespace NSP.Controllers.Ordering
             {
                 StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcDetail);
         dynamic args = new
-                {
+                { 
                     DATA = Param
                 };
                 IWorkbook wb = download.Download("Download/Ordering/ServicePartOrder/ServicePartOrder_Detail.xlsx", "Ordering/ServicePartOrder/SearchDetailCheck", false, args);
