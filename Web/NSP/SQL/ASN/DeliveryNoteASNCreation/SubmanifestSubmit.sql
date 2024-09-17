@@ -55,6 +55,7 @@ INSERT INTO [dbo].[TB_T_ASN]
            ,[SUPPLIER_PLANT]
            ,[SUB_SUPP_CD]
            ,[SUB_SUPP_PLANT]
+           ,[ROUTE]
            )
      VALUES
            (RTRIM(LTRIM(@MANIFEST_NO))
@@ -70,6 +71,7 @@ INSERT INTO [dbo].[TB_T_ASN]
            ,RTRIM(LTRIM(@SUPPLIER_PLANT))
            ,RTRIM(LTRIM(@SUB_SUPP_CD))
            ,RTRIM(LTRIM(@SUB_SUPP_PLANT))
+           ,RTRIM(LTRIM(@ROUTE))
            )
 
 SELECT @@MSG AS RESULT

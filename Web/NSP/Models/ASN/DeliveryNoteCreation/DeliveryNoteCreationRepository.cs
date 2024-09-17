@@ -189,6 +189,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 string SUPPLIER_PLANT = data.SUPPLIER_PLANT;
                 string SUB_SUPP_CD = data.SUB_SUPP_CD;
                 string SUB_SUPP_PLANT = data.SUB_SUPP_PLANT;
+                string ROUTE = data.SUB_ROUTE_CD;
                 //
 
                 try
@@ -207,7 +208,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                                SUPPLIER_CD,
                                SUPPLIER_PLANT,
                                SUB_SUPP_CD,
-                               SUB_SUPP_PLANT 
+                               SUB_SUPP_PLANT,
+                               ROUTE
                 });
                 }
                 finally
