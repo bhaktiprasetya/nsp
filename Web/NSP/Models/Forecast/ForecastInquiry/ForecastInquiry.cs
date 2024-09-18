@@ -23,6 +23,8 @@ namespace NSP.Models.Forecast.ForecastInquiry
         public string DOCK_CD { get; set; }
         public string SUPPLIER_CD { get; set; }
         public string S_PLANT_CD { get; set; }
+        public string SUB_SUPPLIER_CD { get; set; }
+        public string SUB_SUPPLIER_PLANT_CD { get; set; }
         public string PACK_MONTH { get; set; }
         public string CAR_CD { get; set; }
         public string PART_NO { get; set; }
