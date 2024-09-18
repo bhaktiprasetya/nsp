@@ -148,6 +148,8 @@ namespace NSP.Controllers.Forecast
             dc.Detail.Add(new DetailConfig { ColumnNo = 105, ColumnDbField = "CREATED_DT_STR", ColumnHeader = "CREATED_DT" });
             dc.Detail.Add(new DetailConfig { ColumnNo = 106, ColumnDbField = "CHANGED_BY", ColumnHeader = "CHANGED_BY" });
             dc.Detail.Add(new DetailConfig { ColumnNo = 107, ColumnDbField = "CHANGED_DT_STR", ColumnHeader = "CHANGED_DT" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 108, ColumnDbField = "SUB_SUPPLIER_CD", ColumnHeader = "SUB_SUPPLIER_CD" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 109, ColumnDbField = "SUB_SUPPLIER_PLANT_CD", ColumnHeader = "SUB_SUPPLIER_PLANT_CD" });
         }
 
         [HttpPost]
