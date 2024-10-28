@@ -162,8 +162,8 @@ namespace NSPJob.Job
             p.Add("@PROCESS_ID", processId);
 
             var reader = sqlConnection.ExecuteReader("SP_OD02_SEND_ORDER_PART_TO_ADM_BATCH_PROCESS", p, sqlTransaction, null, CommandType.StoredProcedure);
-
-            StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
+            StreamWriter writer = new StreamWriter(memoryStreamTxt, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+            //StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
 
             string data = string.Empty;
