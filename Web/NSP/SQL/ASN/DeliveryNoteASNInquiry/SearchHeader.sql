@@ -44,7 +44,7 @@ FROM (
            A.COMPLETE_DT,
            A.SUPP_REFF_1,
            A.SUPP_REFF_2,
-           CAST(A.CREATED_DT AS DATE) AS _CREATED_DT,
+           CAST(A.CREATED_DT AS DATETIME) AS _CREATED_DT,
            'H' AS SearchType,
            A.SUB_MANIFEST_NO
     FROM TB_R_DAILY_ORDER_MANIFEST A WITH (NOLOCK)

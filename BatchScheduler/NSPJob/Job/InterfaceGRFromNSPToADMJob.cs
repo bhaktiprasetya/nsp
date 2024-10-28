@@ -93,7 +93,7 @@ namespace NSPJob.Job
                 MInterface mInterface = sqlConnection.QueryFirstOrDefault<MInterface>(sql);
                 if (mInterface != null)
                 {
-                    var fileName = mInterface.FILE_ID + "." + DateTime.Now.ToString("yyyyMMddHHmmss");
+                    var fileName = mInterface.FILE_ID; // + "." + DateTime.Now.ToString("yyyyMMddHHmmss");
 
                     sqlTransaction = sqlConnection.BeginTransaction();
 
@@ -228,8 +228,8 @@ namespace NSPJob.Job
 
             if (ErrorFlag == 0)
             {
-                string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName + ".txt");
-                UploadFileToFTPAsync(mInterface, tempFilePath, data, fileName + ".txt", UserId, processId, context);
+                string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName);
+                UploadFileToFTPAsync(mInterface, tempFilePath, data, fileName, UserId, processId, context);
             }
             else {
                 ErrorFlag++;
@@ -310,7 +310,7 @@ namespace NSPJob.Job
             try
             {
                 // Generate a unique file name
-                string tempFilePath = Path.Combine(Path.GetTempPath(), fileName + ".txt");
+                string tempFilePath = Path.Combine(Path.GetTempPath(), fileName);
 
                 // Write MemoryStream contents to the temporary file
                 using (FileStream fileStream = new FileStream(tempFilePath, FileMode.Create, FileAccess.Write))

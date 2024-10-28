@@ -83,6 +83,8 @@ namespace NSPJob.Job
 
                 SqlConnection sqlConnection = null;
                 SqlTransaction sqlTransaction = null;
+                OracleConnection oracleConnection_new = null;
+                OracleTransaction oracleTransaction = null;
 
                 try
                 {
@@ -123,6 +125,14 @@ namespace NSPJob.Job
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_T_H0204_RECEIVING_UPDATE in NSP" }, "Insert Receiving Update", UserId);
                         sqlTransaction.Commit();
                     }
+                    // running dt added 23 oct 2024
+                    oracleConnection_new = new OracleConnection(_configuration.GetConnectionString("DPV"));
+                    oracleConnection_new.Open();
+                    string orasql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/UpdateRunningDT.sql"));
+
+                    oracleTransaction = oracleConnection_new.BeginTransaction();
+                    oracleConnection_new.Execute(orasql, transaction: oracleTransaction);
+                    oracleTransaction.Commit();
 
                 }
                 catch (Exception e)
@@ -144,6 +154,10 @@ namespace NSPJob.Job
                     {
                         sqlConnection.Close();
                         sqlConnection.Dispose();
+                    }
+                    if (oracleConnection_new != null) {
+                        oracleConnection_new.Close();
+                        oracleConnection_new.Dispose();
                     }
                 }
 
@@ -186,6 +200,10 @@ namespace NSPJob.Job
                     {
                         sqlConnection.Close();
                         sqlConnection.Dispose();
+                    }
+                    if (oracleConnection_new != null) {
+                        oracleConnection_new.Close();
+                        oracleConnection_new.Dispose();
                     }
                 }
 
