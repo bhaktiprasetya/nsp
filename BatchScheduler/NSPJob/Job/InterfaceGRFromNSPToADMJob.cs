@@ -192,7 +192,7 @@ namespace NSPJob.Job
             string data = "";
             using (IDataReader reader = command.ExecuteReader())
             {
-                StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
+                StreamWriter writer = new StreamWriter(memoryStreamTxt, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
                 if (ErrorFlag == 0)
                 {
@@ -268,7 +268,7 @@ namespace NSPJob.Job
             string data = "";
             using (IDataReader reader = command2.ExecuteReader())
             {
-                StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
+                StreamWriter writer = new StreamWriter(memoryStreamCtf, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
                 if (reader.Read())
                 {
                     reader.Close();

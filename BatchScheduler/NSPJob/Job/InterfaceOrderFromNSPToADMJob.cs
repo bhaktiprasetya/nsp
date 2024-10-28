@@ -214,7 +214,7 @@ namespace NSPJob.Job
 
             var reader = sqlConnection.ExecuteReader("SP_OD02_SEND_ORDER_PART_NSP_TO_ADM_BATCH_GENERATE_CTF", p, sqlTransaction, null, CommandType.StoredProcedure);
             string data = string.Empty;
-            StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
+            StreamWriter writer = new StreamWriter(memoryStreamCtf, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 
             while (reader.Read())
             {
