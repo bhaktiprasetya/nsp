@@ -275,7 +275,7 @@ namespace NSPJob.Job
             string data = "";
             using (IDataReader reader = command2.ExecuteReader())
             {
-                StreamWriter writer = new StreamWriter(memoryStreamCtf, Encoding.UTF8);
+                StreamWriter writer = new StreamWriter(memoryStreamCtf, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
                 if (reader.Read())
                 {
                     reader.Close();
