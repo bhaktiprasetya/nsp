@@ -178,6 +178,11 @@ namespace NSPJob.Job
             writer.Flush();
             fileLength = memoryStreamTxt.Length;
 
+            memoryStreamTxt.Position = 0;
+            var sr = new StreamReader(memoryStreamTxt);
+            data = sr.ReadToEnd();
+            sr.Dispose();
+
             reader.Close();
 
             if (data == string.Empty)
@@ -191,7 +196,7 @@ namespace NSPJob.Job
             if (ErrorFlag == 0)
             {
                 string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName);
-                UploadFileToFTPAsync(mInterface, tempFilePath, fileName, UserId, processId, context);
+                UploadFileToFTPAsync(mInterface, tempFilePath, data, fileName, UserId, processId, context);
             }
             else
             {
@@ -225,6 +230,11 @@ namespace NSPJob.Job
 
             writer.Flush();
 
+            memoryStreamCtf.Position = 0;
+            var sr2 = new StreamReader(memoryStreamCtf);
+            data = sr2.ReadToEnd();
+            sr2.Dispose();
+
             reader.Close();
 
             if (data == string.Empty)
@@ -238,7 +248,7 @@ namespace NSPJob.Job
             if (ErrorFlag == 0)
             {
                 string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
-                UploadFileToFTPAsync(mInterface, tempFilePathCtf, fileName + ".CTF", UserId, processId, context);
+                UploadFileToFTPAsync(mInterface, tempFilePathCtf, data, fileName + ".CTF", UserId, processId, context);
             }
             else
             {
@@ -269,7 +279,7 @@ namespace NSPJob.Job
             }
         }
 
-        void UploadFileToFTPAsync(MInterface mInterface, string tempFilePath, string fileName, string userId, int processId, PerformContext context)
+        void UploadFileToFTPAsync(MInterface mInterface, string tempFilePath, string data, string fileName, string userId, int processId, PerformContext context)
         {
             // Generate a unique file name
             using (FtpClient client = new FtpClient(mInterface.FTP, mInterface.USERNAME_FTP, mInterface.PASSWORD_FTP))
@@ -277,27 +287,58 @@ namespace NSPJob.Job
                 // Connect to the FTP server
                 client.Connect();
 
+                //save files before send to FTP server
+                saveFileToUpServer(mInterface?.PATH_CREATE_DB, data, fileName, userId, processId, context, "create archive");
+
                 // Ensure the destination folder exists
-                if (!client.DirectoryExists(mInterface.PATH_SUCCES_FTP))
+                if (!client.DirectoryExists(mInterface?.PATH_SUCCES_FTP))
                 {
-                    client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
-                }
-
-                // Upload the file to the FTP server
-                client.UploadFile(tempFilePath, mInterface.PATH_SUCCES_FTP + fileName);
-
-                if (client.FileExists(mInterface.PATH_SUCCES_FTP + fileName))
-                {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully Move file to Archive Folder" }, "Send file via ftp", userId);
+                    //client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
+                    ErrorFlag++;
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
                 }
                 else
                 {
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error Move file to Archive Folder" }, "Send file via ftp", UserId);
-                    ErrorFlag++;
+                    // Upload the file to the FTP server
+
+                    client.UploadFile(tempFilePath, mInterface?.PATH_SUCCES_FTP + fileName);
+
+                    if (client.FileExists(mInterface?.PATH_SUCCES_FTP + fileName))
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully move file to archive folder" }, "Send file via ftp", userId);
+                        saveFileToUpServer(mInterface?.PATH_SUCCES_DB, data, fileName, userId, processId, context, "success archive");
+                    }
+                    else
+                    {
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                        saveFileToUpServer(mInterface?.PATH_ERROR_DB, data, fileName, userId, processId, context, "error archive");
+                    }
                 }
 
                 // Delete the temporary file
                 File.Delete(tempFilePath);
+            }
+        }
+
+        void saveFileToUpServer(string? filePath, string data, string fileName, string userId, int processId, PerformContext context, string loc)
+        {
+            //default //Server/MyDocument/
+            string defaultPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments); // "C:\\Users\\{USER_WINDOWS}\\Documents
+
+            if (String.IsNullOrEmpty(filePath))
+            {
+                if (!Directory.Exists(filePath))
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013I", new String[] { $"Directory path : " + loc + " Not Exist. Saving file to default path (/Documents)" }, "Saving Files", userId);
+
+                    //temporary save file to mydocument
+                    filePath = defaultPath;
+                }
+            }
+
+            using (StreamWriter outputFile = new StreamWriter(Path.Combine(filePath, fileName)))
+            {
+                outputFile.WriteLine(data);
             }
         }
     }
