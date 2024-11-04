@@ -178,10 +178,10 @@ namespace NSPJob.Job
             writer.Flush();
             fileLength = memoryStreamTxt.Length;
 
-            memoryStreamTxt.Position = 0;
-            var sr = new StreamReader(memoryStreamTxt);
-            data = sr.ReadToEnd();
-            sr.Dispose();
+            //memoryStreamTxt.Position = 0;
+            //var sr = new StreamReader(memoryStreamTxt);
+            //data = sr.ReadToEnd();
+            //sr.Dispose();
 
             reader.Close();
 
@@ -196,7 +196,7 @@ namespace NSPJob.Job
             if (ErrorFlag == 0)
             {
                 string tempFilePath = WriteMemoryStreamToTempFile(memoryStreamTxt, fileName);
-                UploadFileToFTPAsync(mInterface, tempFilePath, data, fileName, UserId, processId, context);
+                UploadFileToFTPAsync(mInterface, tempFilePath, memoryStreamTxt, fileName, UserId, processId, context);
             }
             else
             {
@@ -230,10 +230,10 @@ namespace NSPJob.Job
 
             writer.Flush();
 
-            memoryStreamCtf.Position = 0;
-            var sr2 = new StreamReader(memoryStreamCtf);
-            data = sr2.ReadToEnd();
-            sr2.Dispose();
+            //memoryStreamCtf.Position = 0;
+            //var sr2 = new StreamReader(memoryStreamCtf);
+            //data = sr2.ReadToEnd();
+            //sr2.Dispose();
 
             reader.Close();
 
@@ -248,7 +248,7 @@ namespace NSPJob.Job
             if (ErrorFlag == 0)
             {
                 string tempFilePathCtf = WriteMemoryStreamToTempFile(memoryStreamCtf, fileName + ".CTF");
-                UploadFileToFTPAsync(mInterface, tempFilePathCtf, data, fileName + ".CTF", UserId, processId, context);
+                UploadFileToFTPAsync(mInterface, tempFilePathCtf, memoryStreamCtf, fileName + ".CTF", UserId, processId, context);
             }
             else
             {
@@ -279,7 +279,7 @@ namespace NSPJob.Job
             }
         }
 
-        void UploadFileToFTPAsync(MInterface mInterface, string tempFilePath, string data, string fileName, string userId, int processId, PerformContext context)
+        void UploadFileToFTPAsync(MInterface mInterface, string tempFilePath, MemoryStream data, string fileName, string userId, int processId, PerformContext context)
         {
             // Generate a unique file name
             using (FtpClient client = new FtpClient(mInterface.FTP, mInterface.USERNAME_FTP, mInterface.PASSWORD_FTP))
@@ -320,7 +320,7 @@ namespace NSPJob.Job
             }
         }
 
-        void saveFileToUpServer(string? filePath, string data, string fileName, string userId, int processId, PerformContext context, string loc)
+        void saveFileToUpServer(string? filePath, MemoryStream data, string fileName, string userId, int processId, PerformContext context, string loc)
         {
             //default //Server/MyDocument/
             string defaultPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments); // "C:\\Users\\{USER_WINDOWS}\\Documents
@@ -336,10 +336,19 @@ namespace NSPJob.Job
                 }
             }
 
-            using (StreamWriter outputFile = new StreamWriter(Path.Combine(filePath, fileName)))
+            //using (StreamWriter outputFile = new StreamWriter(Path.Combine(filePath, fileName)))
+            //{
+            //    outputFile.WriteLine(data);
+            //}
+
+            string filePath2 = Path.Combine(filePath, fileName);
+
+            // Write MemoryStream contents to the temporary file
+            using (FileStream fileStream = new FileStream(filePath2, FileMode.Create, FileAccess.Write))
             {
-                outputFile.WriteLine(data);
+                data.WriteTo(fileStream);
             }
+
         }
     }
 }
