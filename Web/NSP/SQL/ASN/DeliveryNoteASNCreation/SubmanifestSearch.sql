@@ -45,7 +45,7 @@ AND (
 	)
 AND (
 	ISNULL(@PART_NO_SRC, '') = ''
-	OR B.PART_NO = @PART_NO_SRC
+	OR B.PART_NO LIKE  '%'+@PART_NO_SRC+'%'
 	)
 AND (
 	ISNULL(@SUPPLIER_CD_SRC, '') = ''

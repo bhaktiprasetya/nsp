@@ -211,6 +211,8 @@ namespace NSPJob.Job
                             Equs(d.POSTING_DT),
                             Equs(d.REF_NO),
                             Equs(d.MAT_DOC_DESC),
+                            Equs(d.IM_PERIOD),
+                            Equs(d.IM_YEAR),
                             Equs(d.SND_PART_NO),
                             Equs(d.SND_PROD_PURPOSE_CD),
                             Equs(d.SND_SOURCE_TYPE),
@@ -334,6 +336,8 @@ namespace NSPJob.Job
              "POSTING_DT|C|30|1|POSTING_DT;" +
              "REF_NO|C|16|1|REF_NO;" +
              "MAT_DOC_DESC|C|50|1|MAT_DOC_DESC;" +
+             "IM_PERIOD|C|30|1|IM_PERIOD;" +
+             "IM_YEAR|C|30|1|IM_YEAR;" +
              "SND_PART_NO|C|20|1|SND_PART_NO;" +
              "SND_PROD_PURPOSE_CD|C|20|1|SND_PROD_PURPOSE_CD;" +
              "SND_SOURCE_TYPE|C|20|1|SND_SOURCE_TYPE;" +

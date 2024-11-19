@@ -8,6 +8,8 @@ SELECT
       ,CONVERT(VARCHAR(11),[POSTING_DT],104) [POSTING_DT]
       ,[REF_NO]
       ,[MAT_DOC_DESC]
+      ,IM_PERIOD
+      ,IM_YEAR
       ,[SND_PART_NO]
       ,[SND_PROD_PURPOSE_CD]
       ,[SND_SOURCE_TYPE]
