@@ -167,7 +167,7 @@ namespace NSPJob.Job
                         sqlTransaction = sqlConnection.BeginTransaction();
 
                         sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/UpdateOrInsertPartMaster.sql"));
-                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 1800);
+                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 300);
 
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update/Insert TB_M_PART_MASTER in NSP" }, "Update/Insert Part Master", UserId);
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update Send Flag Master TB_T_H0124_PROCUREMENT_CONTROL" }, "Update Send Flag Master", UserId);

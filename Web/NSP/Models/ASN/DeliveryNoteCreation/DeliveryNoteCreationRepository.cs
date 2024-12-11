@@ -6,6 +6,7 @@ using Toyota.Common.Web.Platform;
 using System.Linq;
 using System.Web.Routing;
 using NPOI.POIFS.Crypt.Dsig;
+using System;
 
 
 
@@ -54,6 +55,29 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             }
             return Result;
         }
+
+        public IList<DeliveryNoteCreation> SearchTotalASN(DeliveryNoteCreation param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IList<DeliveryNoteCreation> Result;
+            try
+            {
+                dynamic args = new
+                {
+                    param.COMPANY_CD,
+                    param.CREATED_BY,
+                };
+
+                Result = db.Fetch<DeliveryNoteCreation>("ASN/DeliveryNoteASNCreation/SearchTotalASN", args);
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
         public IList<DeliveryNoteCreationSubmanifest> Search(DeliveryNoteCreationSubmanifestSearch param, long rowStart, long rowEnd)
         {
 
@@ -96,7 +120,9 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 Result = db.SingleOrDefault<int>("ASN/DeliveryNoteASNCreation/ASNCount",
                 new
                 {
-                    param.MANIFEST_NO
+                    param.MANIFEST_NO,
+                    param.CREATED_BY,
+                    param.COMPANY_CD
                 });
 
             }
@@ -190,6 +216,12 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 string SUB_SUPP_CD = data.SUB_SUPP_CD;
                 string SUB_SUPP_PLANT = data.SUB_SUPP_PLANT;
                 string ROUTE = data.SUB_ROUTE_CD;
+                string PALLETIZE_CD = data.PALLETIZE_CD;
+                string DOCK_CD = data.DOCK_CD;
+                DateTime ORDER_DATE = data.ORDER_DATE;
+                int DELIVERY_QTY = data.DELIVERY_QTY;
+                int ORDER_QTY = data.ORDER_QTY;
+                //string SEQ_NO = data.SEQ_NO; 
                 //
 
                 try
@@ -209,8 +241,14 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                                SUPPLIER_PLANT,
                                SUB_SUPP_CD,
                                SUB_SUPP_PLANT,
-                               ROUTE
-                });
+                               ROUTE,
+                               PALLETIZE_CD,
+                               DOCK_CD,
+                               ORDER_DATE,
+                               DELIVERY_QTY,
+                               ORDER_QTY
+                               //SEQ_NO
+                           });
                 }
                 finally
                 {
@@ -238,7 +276,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             int DELIVERY_QTY = obj.DELIVERY_QTY;
             string DELIVERY_DT = obj.DELIVERY_DT.ToString("yyyy/MM/dd");
             string RIT = obj.RIT;
-            string RIT_ADDITIONAL = obj.RIT_ADDITIONAL;
+            //string RIT_ADDITIONAL = obj.RIT_ADDITIONAL;
             string CASE_NO = obj.CASE_NO.ToUpper();
             string SUPP_REFF_1 = obj.SUPP_REFF_1;
             string SUPP_REFF_2 = obj.SUPP_REFF_2;
@@ -246,6 +284,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             string SUPPLIER_PLANT = obj.SUPPLIER_PLANT;
             string SUB_SUPP_CD = obj.SUB_SUPP_CD;
             string SUB_SUPP_PLANT = obj.SUB_SUPP_PLANT;
+            string DOCK_CD = obj.DOCK_CD;
+            string SEQ_NO = obj.SEQ_NO; 
 
 
             try
@@ -263,11 +303,13 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                            DELIVERY_QTY,
                            DELIVERY_DT,
                            RIT,
-                           RIT_ADDITIONAL,
+                           //RIT_ADDITIONAL,
                            CASE_NO,
                            SUPP_REFF_1,
                            SUPP_REFF_2,
-                           USER_ID = userid
+                           USER_ID = userid,
+                           DOCK_CD,
+                           SEQ_NO
                        });
             }
             finally
@@ -332,20 +374,19 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
 
 
 
-        public void DeleteAllRow(DeliveryNoteCreation[] objs)
+        public void DeleteAllRow(DeliveryNoteCreation[] objs, string USERNAME)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
 
             try
             {
 
-                //dynamic args = new
-                //{
-                //    objs[0].MANIFEST_NO,
-                //};
+                dynamic args = new
+                {
+                    USERNAME
+                };
 
-                //db.Execute("ASN/DeliveryNoteASNCreation/ASNDeleteAllRow", args);
-                db.Execute("ASN/DeliveryNoteASNCreation/ASNDeleteAllRow");
+                db.Execute("ASN/DeliveryNoteASNCreation/ASNDeleteAllRow", args);
 
             }
             finally

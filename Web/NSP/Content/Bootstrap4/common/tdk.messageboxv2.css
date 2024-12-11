@@ -1,0 +1,46 @@
+/*========================= $tdk.messagebox_v2: begin ========================= */
+#messageboxv2CONFIRM .modal-content.message-info,
+#messageboxv2 .modal-content.message-info {
+    border: #17a2b8 solid 1px !important;
+    width: 920px;
+    /*height: 768px;*/
+}
+
+  #messageboxv2CONFIRM .modal-content.message-info > .modal-header,
+  #messageboxv2 .modal-content.message-info > .modal-header {
+    background-color: #17a2b8;
+    color: white;
+  }
+
+#messageboxv2CONFIRM .modal-content.message-warning,
+#messageboxv2 .modal-content.message-warning {
+  border: #ffc107 solid 1px !important;
+}
+
+  #messageboxv2CONFIRM .modal-content.message-warning > .modal-header,
+  #messageboxv2 .modal-content.message-warning > .modal-header {
+    background-color: #ffc107;
+    color: white;
+  }
+
+#messageboxv2CONFIRM .modal-content.message-danger,
+#messageboxv2 .modal-content.message-danger {
+  border: #dc3545 solid 1px !important;
+}
+
+  #messageboxv2CONFIRM .modal-content.message-danger > .modal-header,
+  #messageboxv2 .modal-content.message-danger > .modal-header {
+    background-color: #dc3545;
+    color: white;
+  }
+
+#messageboxv2CONFIRM .modal-content.message-success,
+#messageboxv2 .modal-content.message-success {
+  border: #28a745 solid 1px !important;
+}
+
+  #messageboxv2CONFIRM .modal-content.message-success > .modal-header,
+  #messageboxv2 .modal-content.message-success > .modal-header {
+    background-color: #28a745;
+    color: white;
+  }

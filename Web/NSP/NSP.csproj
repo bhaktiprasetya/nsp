@@ -354,10 +354,13 @@
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiry.cs" />
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiryRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Content Include="Content\Bootstrap4\common\tdk.messageboxv2.css" />
+    <Content Include="Content\Bootstrap4\common\tdk.messageboxv2.js" />
     <Content Include="Content\Bootstrap4\plugins\flatpickr\flatpickr.min.css" />
     <Content Include="Content\Bootstrap4\plugins\flatpickr\flatpickr.min.js" />
     <Content Include="Scripts\flatpickr.min.css" />
     <Content Include="Scripts\flatpickr.min.js" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\SearchTotalASN.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsPalletizeExists.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoExists.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoActive.sql" />

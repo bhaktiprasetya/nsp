@@ -86,9 +86,9 @@
             $.download.doDownload(
                 options)
             $.messagepanel.show("MNSPSTD013INF: Successfully Download File!!");
-                    
+
             $.disable_enable_button.enable();
-           
+
         }
 
         function browse() {
@@ -211,16 +211,71 @@
         function doCheckAll(data) {
             $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
         }
-
+        //"Submit ASN",
         function ConfirmSubmit() {
-                $.messagebox.show(
-                    "Submit ASN",
-                    "MVISSTD002C: Are you sure you want to proceed?",
-                    "INF",
-                    "CONFIRM",
-                    "SubmitASN()",
-                    ""
-                );
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $.ajax({
+                url: "@Url.Content(NSP.Controllers.ASN.DeliveryNoteCreationController._SearchASN)",
+                headers: headers,
+                data: JSON.stringify({
+                    IS_TOTAL_ASN: true
+                }),
+                type: 'POST',
+                contentType: 'application/json',
+                success: function (response) {
+                    var totalASN = 0;
+                    var h = $("<table id='dynamic-tableSubmanifest' class= 'table table-bordered w-auto' style = 'border: none !important; padding: 0px !important; width: 100% !important;'"
+                        + "        data-mobile-responsive='true'>"
+                        + "     <thead class='sticky-top col-3 col-sm-3' style='border: none !important; padding: 0px !important;'>"
+                        + "         <tr class='text-center' style='border: none !important; padding: 0px !important;'>"
+                        + "             <th style='width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>Supplier Code </th>"
+                        + "             <th style='width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>Sub Supp Code </th>"
+                        + "             <th style='width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>Delivery Date </th>"
+                        + "             <th style='width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>Route</th>"
+                        + "             <th style='width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>RIT</th>"
+                        + "         </tr>"
+                        + "     </thead>")
+
+                    $.each(response, function (i, item) {
+                        if (!response[i]['DELIVERY_DT'] || response[i]['DELIVERY_DT'] == null) {
+                            response[i]['DELIVERY_DT'] =  '';
+                        } else if (moment(response[i]['DELIVERY_DT']).isValid()) {
+                            response[i]['DELIVERY_DT'] = moment(response[i]['DELIVERY_DT']).format("DD MM YYYY");
+                        }
+
+                        h.append('<tr class="text-center" style="border: none !important; padding: 0px !important;">')
+                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['SUPPLIER_CD'])
+                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['SUB_SUPP_CD'])
+                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['DELIVERY_DT'])
+                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['ROUTE'])
+                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['RIT'])
+
+                     totalASN++
+                    })
+                    var j = $("<div>Are you sure want to submit Total " + totalASN + " ASN ?</div>")
+                    $.messageboxv2.show(                    
+                        "Submit ASN",
+                        j.append(h),
+                        "INF",
+                        "CONFIRM",
+                        "SubmitASN()",
+                        ""
+                    );
+                },
+                error: function (data) {
+                    $.messagepanel.showContent(data.responseText);
+                }
+            });
+
+                //$.messagebox.show(
+                //    "Submit ASN",
+                //    "MVISSTD002C: Are you sure you want to proceed?",
+                //    "INF",
+                //    "CONFIRM",
+                //    "SubmitASN()",
+                //    ""
+                //);
             }
 
 

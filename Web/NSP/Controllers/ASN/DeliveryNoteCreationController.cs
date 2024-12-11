@@ -12,6 +12,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Hosting;
 using System.Web.Mvc;
+using System.Web.Routing;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
 
@@ -235,6 +236,10 @@ namespace NSP.Controllers.ASN
                     //return PartialView("_DeliveryNoteCreationSubmanifestGrid");
                     return View("_DeliveryNoteCreationGrid");
                 }
+                else if (param.IS_TOTAL_ASN)
+                {
+                    return Json(DeliveryNoteCreationRepository.Instance.SearchTotalASN(param).ToList());
+                }
                 else
                 {
                     //List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
@@ -348,10 +353,10 @@ namespace NSP.Controllers.ASN
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD103E"));
             }
 
-            if (obj.DELIVERY_DT.Date < DateTime.Now.Date)
-            {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD104E"));
-            }
+            //if (obj.DELIVERY_DT.Date < DateTime.Now.Date)
+            //{
+            //    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD104E"));
+            //}
 
             if (string.IsNullOrEmpty(obj.CASE_NO))
             {
@@ -415,7 +420,9 @@ namespace NSP.Controllers.ASN
         {
             try
             {
-                DeliveryNoteCreationRepository.Instance.DeleteAllRow(objs);
+                User currentUser = Lookup.Get<User>();
+                string UserName = currentUser.Username;
+                DeliveryNoteCreationRepository.Instance.DeleteAllRow(objs, UserName);
                 return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013I", new object[] { "Data Successfully Removed" }));
             }
             catch (Exception ex)

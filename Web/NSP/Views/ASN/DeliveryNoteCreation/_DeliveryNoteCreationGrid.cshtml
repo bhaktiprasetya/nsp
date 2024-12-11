@@ -78,6 +78,7 @@
                         <th style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col" hidden>
                             <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkAll" onclick="doCheckAll(this)" />
                         </th>
+                        <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label" hidden>Seq No</th>
                         <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Supplier Code</th>
                         <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Sub Supp Code</th>
                         <th style="width: 75px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">PO No.</th>
@@ -94,7 +95,7 @@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Delivery Date</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Route</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Rit</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Rit Additional</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Palletize Code</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Case No.</th> @*15*@
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Ref 1</th>
                         <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Ref 2</th>
@@ -109,6 +110,13 @@
                     <tr id="templaterow" class="form-group form-group-xs">
                         <td style="width: 20px" class="text-center grid-checkbox-col" hidden>
                             <input type="checkbox" class="grid-checkbox grid-checkbox-body" onclick="doCheck(this)" />
+                        </td>
+
+
+                        <td style="width: 75px " id="row_col_6" hidden>
+                            <div class="input-group">
+                                <input type="text" class="form-control _edit mandatory" id="txtSeqNo" data-name="SEQ_NO" data-enabled="EDIT" data-mandatory="EDIT" readonly />
+                            </div>
                         </td>
 
                         <td style="width: 75px " id="row_col_6">
@@ -216,7 +224,7 @@
                         </td>
                         <td style="width: 150px" class="" id="row_col_29">
                             <div class="input-group">
-                                <input type="text" class="form-control _edit mandatory" id="cmbRit2" data-name="RIT_ADDITIONAL" data-dropdown-id="RIT_ADDITIONAL" data-enabled="EDIT" data-mandatory="EDIT" maxlength="3" />
+                                <input type="text" class="form-control _edit mandatory" data-enabled="EDIT" data-mandatory="EDIT" maxlength="2" readonly />
                             </div>
                         </td>
                         <td style="width: 100px" class="" id="row_col_29">
@@ -266,7 +274,11 @@
                                            data-ROUTE="@item.ROUTE"
                                            data-RIT="@item.RIT"
                                            data-SEQ_NO="@item.SEQ_NO"
+                                           data-DOCK_CD="@item.DOCK_CD"
                                            onclick="doCheck(this)" />
+                                </td>
+                                <td class="text-left " style="word-wrap: break-word; width: 75px" hidden>
+                                    @item.SEQ_NO
                                 </td>
                                 <td class="text-left " style="word-wrap: break-word; width: 75px">
                                     @item.SUPPLIER
@@ -325,7 +337,7 @@
                                     @item.RIT
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 100px">
-                                    @item.RIT_ADDITIONAL
+                                    @item.PALLETIZE_CD
                                 </td>
                                 <td class="text-center " style="word-wrap: break-word; width: 100px">
                                     @item.CASE_NO @*15*@

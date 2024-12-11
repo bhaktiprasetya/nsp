@@ -44,6 +44,9 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string SUB_SUPP_PLANT { get; set; }
         public string SUPPLIER { get; set; }
         public string SUB_SUPP { get; set; }
+        public string PALLETIZE_CD { get; set; }
+
+        public Boolean IS_TOTAL_ASN { get; set; }
 
     }
 
@@ -95,6 +98,19 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         //public string SUB_SUPP_PLANT { get; set; }
 
     }
+
+    public class SearchTotalASNModel {
+        public DateTime DELIVERY_DT { get; set; }
+        public string ROUTE { get; set; }
+        public string RIT { get; set; }
+        public string SUPPLIER_CD { get; set; }
+        public string SUPPLIER_PLANT { get; set; }
+        public string SUB_SUPP_CD { get; set; }
+        public string SUB_SUPP_PLANT { get; set; }
+        public string CREATED_BY { get; set; }
+        public string COMPANY_CD { get; set; }
+
+    } 
 
     public class SubmitASNModel
     {
