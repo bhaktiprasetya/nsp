@@ -103,6 +103,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult Search(DeliveryNoteASNSearch param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;

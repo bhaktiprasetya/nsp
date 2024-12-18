@@ -6,7 +6,7 @@ DECLARE
 @@NR_ERR INT = NULL 
 
 IF NOT EXISTS(SELECT 1 FROM #TEMP_TB_T_H0252_PRELIMINARY_CAL A
-WHERE A.DT_REQUEST_MONTH = CONCAT(YEAR(GETDATE()),FORMAT(DATEADD(month, 1,(GETDATE())),'MM'))
+WHERE A.DT_REQUEST_MONTH = FORMAT(DATEADD(month, 1,(GETDATE())),'yyyyMM')
 )
 BEGIN
    
@@ -24,7 +24,7 @@ BEGIN
     @@PROCESS_LOC,           
     @@MSG_ID,           
     @@MSG_TYPE,          
-    REPLACE(@@MSG_TXT,'{0}', 'Request month = '+ CONCAT(YEAR(GETDATE()),FORMAT(DATEADD(month, 1,(GETDATE())),'MM')) +' not exist')	
+    REPLACE(@@MSG_TXT,'{0}', 'Request month = '+ FORMAT(DATEADD(month, 1,(GETDATE())),'yyyyMM') +' not exist')	
 END
 ELSE
 BEGIN
@@ -43,7 +43,7 @@ BEGIN
     @@PROCESS_LOC,           
     @@MSG_ID,           
     @@MSG_TYPE,          
-    REPLACE(@@MSG_TXT,'{0}', 'Request month = '+ CONCAT(YEAR(GETDATE()),FORMAT(DATEADD(month, 1,(GETDATE())),'MM')) +' exist')	
+    REPLACE(@@MSG_TXT,'{0}', 'Request month = '+ FORMAT(DATEADD(month, 1,(GETDATE())),'yyyyMM') +' exist')	
 END
 
 

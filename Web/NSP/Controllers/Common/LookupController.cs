@@ -50,6 +50,7 @@ namespace NSP.Controllers.Common
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SearchSupplier(SupplierLookupModel param)
         {
             if (ModelState.IsValid)
@@ -166,6 +167,7 @@ namespace NSP.Controllers.Common
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SearchSupplierGrid(SupplierLookupModel param)
         {
             if (ModelState.IsValid)
@@ -289,6 +291,7 @@ namespace NSP.Controllers.Common
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
         [XContentTypeOptions]
+        [SanitizeInput]
         public JsonResult GetDropdown(Dropdown parameter)
         {
             if (ModelState.IsValid)
@@ -360,6 +363,7 @@ namespace NSP.Controllers.Common
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
         [XContentTypeOptions]
+        [SanitizeInput]
         public JsonResult GetSupplierDropdown()
         {
             User currentUser = Lookup.Get<User>();

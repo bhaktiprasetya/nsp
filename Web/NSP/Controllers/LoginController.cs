@@ -1,13 +1,20 @@
 ﻿using hrportal.Controllers;
 using NSP.Common;
+using NSP.Common.ExceptionHandler;
 using NSP.Common.Models;
+using NSP.Common.Validation;
 using NSP.Models.Common;
 using NSP.Models.Common.LogMonitoring;
 using System;
 using System.Web;
+using System.Web.Mvc;
 
 namespace NSP.Controllers
 {
+
+    [RoutePrefix("Login")]
+    [Route("{action=index}")]
+
     public class LoginController : OtpController
     {
 
@@ -32,59 +39,35 @@ namespace NSP.Controllers
 
             // Add the cookie to the response
             Response.Cookies.Add(myCookie);
+
+            bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]);
+            if (!IsValidReferer)
+            {
+                throw new RefererException();
+            }
         }
 
-        public string LoginAttempt(string username)
+        [HttpPost]
+        public String LoginAttempt(string username)
         {
-            /*
-            string total = "1";
-            bool reset = false;
-            string LockTimeLogin = SystemMasterRepository.Instance.Search("SETTING", "LOCK_LOGIN").SYSTEM_VAL_TXT;
-            string MaxLogin = SystemMasterRepository.Instance.Search("SETTING", "MAX_LOGIN_FALSE").SYSTEM_VAL_TXT;
-            if (Request.Cookies["LockTime"] != null)
+            if (Request.QueryString.Count > 0)
             {
-                var LockTime = new DateTime(Convert.ToInt64(Request.Cookies["LockTime"].Value));
-                if (LockTime > DateTime.Now)
+               Response.StatusCode = 400;
+               return "Query String not Allowed"; // redirect to /
+            }
+                string LockTimeLogin = Constant.LockLogin;
+                string MaxLogin = Constant.MaxLoginFalse;
+                long ProcessId = LogMonitoringRepository.Instance.GetProcessId();
+                int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
+                if (CheckLockLogin == 1)
                 {
-                    return "Your login process has been locked out for "+ LockTimeLogin + " minutes due to multiple failed login attempts.";
+                    //Response.Cookies["LockTime"].Value = DateTime.Now.AddMinutes(Int32.Parse(LockTimeLogin)).Ticks.ToString();
+                    return "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";
                 }
                 else
                 {
-                    reset = true;
-                    Response.Cookies["loginAttempt"].Value = "0";
+                    return "ReLogin";
                 }
-            }
-
-            if (Request.Cookies["loginAttempt"] != null)
-            {
-                total = Request.Cookies["loginAttempt"].Value.ToString();
-                if (reset)
-                {
-                    Response.Cookies["LockTime"].Expires = DateTime.Now.AddDays(-1);
-                    total = "0";
-                }
-
-                Response.Cookies["loginAttempt"].Value = (Int32.Parse(total) + 1).ToString();
-            }
-            else
-            {
-                Response.Cookies["loginAttempt"].Value = "1";
-            }
-            */
-
-            string LockTimeLogin = Constant.LockLogin;
-            string MaxLogin = Constant.MaxLoginFalse;
-            long ProcessId = LogMonitoringRepository.Instance.GetProcessId();
-            int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
-            if (CheckLockLogin == 1)
-            {
-                //Response.Cookies["LockTime"].Value = DateTime.Now.AddMinutes(Int32.Parse(LockTimeLogin)).Ticks.ToString();
-                return "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";
-            }
-            else
-            {
-                return "ReLogin";
-            }
         }
 
 

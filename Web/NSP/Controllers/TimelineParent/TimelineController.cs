@@ -1,12 +1,15 @@
-﻿using NPOI.SS.UserModel;
+﻿using Ganss.Xss;
+using NPOI.SS.UserModel;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Helpers;
+using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.Common;
 using NSP.Models.TimelineParent.Timeline;
 using System;
 using System.IO;
 using System.Linq;
+using System.util;
 using System.Web.Hosting;
 using System.Web.Mvc;
 using Toyota.Common.Credential;
@@ -24,7 +27,10 @@ namespace NSP.Controllers.TimelineParent
         public const string _Template = _baseUri + "Template";
         public const string _Download = _baseUri + "Download";
         public const string _DownloadCheck = _baseUri + "DownloadCheck";
-        
+
+        //_htmlEncoder = htmlEncoder;
+        //_javaScriptEncoder = javascriptEncoder;
+        //_urlEncoder = urlEncoder;
         protected override void Startup()
         {
             Settings.Title = "Service Part Timeline Inquiry";
@@ -36,11 +42,18 @@ namespace NSP.Controllers.TimelineParent
         }
 
         [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        [SanitizeInput]
+
         public ActionResult Search(TimelineSearch param)
         {
             if (!ModelState.IsValid) return ShowErrorMessages();
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
             
+            if (param.DATA_TYPE.Any(ch => !char.IsLetterOrDigit(ch)))
+                return ShowErrorMessages();
+
             User currentUser = Lookup.Get<User>();
             string UserName = currentUser.Username;
             string Company = currentUser.Company.Id;
@@ -85,6 +98,9 @@ namespace NSP.Controllers.TimelineParent
         }
 
         [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult Download(TimelineSearch param)
         {
             string[] finama = new string[2] { "OrderAssignment", "Driver" };

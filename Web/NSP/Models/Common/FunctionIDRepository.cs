@@ -119,7 +119,7 @@ namespace NSP.Models.Common
                 }
 
 
-                IsValidReferer = true;// set always valid
+                //IsValidReferer = true;// set always valid
                 return IsValidReferer;
 
             }

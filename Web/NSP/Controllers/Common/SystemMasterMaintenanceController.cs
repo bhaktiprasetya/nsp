@@ -38,6 +38,7 @@ namespace NSP.Controllers.Common
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult Search(SystemMasterMaintenance param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
@@ -84,6 +85,7 @@ namespace NSP.Controllers.Common
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SaveAdd(SystemMasterMaintenance obj)
         {
             if (ModelState.IsValid)
@@ -121,6 +123,7 @@ namespace NSP.Controllers.Common
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SaveEdit(SystemMasterMaintenance obj)
         {
             if (ModelState.IsValid)
@@ -144,6 +147,7 @@ namespace NSP.Controllers.Common
         }
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
+        [SanitizeInput]
         public ActionResult Delete(SystemMasterMaintenance[] objs)
         {
             try

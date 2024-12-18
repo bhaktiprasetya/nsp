@@ -13,7 +13,9 @@ namespace NSP.Models.TimelineParent.Timeline
 
         public string COMPANY_CD { get; set; }
         public string SUPPLIER_CD { get; set; }
-        
+
+        [DisplayName("Data Type")]
+        [Mandatory]
         public string DATA_TYPE { get; set; } 
 
         [MaxLength(4, ErrorMessage ="Maximum length")]

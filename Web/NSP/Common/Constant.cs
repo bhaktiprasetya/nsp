@@ -68,7 +68,7 @@ namespace NSP.Common
         public const string SpecialChar = "/:;()$&@\",?!][{}#%^*+\\|~<>";
         public const string TmminCode = "1000";
         public const string LockLogin = "1";
-        public const string MaxLoginFalse = "100";
+        public const string MaxLoginFalse = "3";
 
         public class Length {
             private const int DEFAULT_LENGTH = 0;

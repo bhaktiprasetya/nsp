@@ -1,18 +1,26 @@
 ﻿//using hrportal.Models;
+using NSP.Common.Validation;
 using NSP.Commons.Models;
+using NSP.Models.Common.LogMonitoring;
+using NSP.Models.Common;
 using System;
 using System.Configuration;
+using System.Net;
 using System.Security.Cryptography;
 using System.Text;
+using System.Web.Http;
 using System.Web.Mvc;
 //using hrportal.Models;
 //using hrportal.ApiModels;
 //using hrportal.ApiRepository;
 using Toyota.Common.Credential;
 using Toyota.Common.Web.Platform;
+using NSP.Common;
 
 namespace hrportal.Controllers
 {
+    [NSP.Controllers.Common.BaseController.EnableCors]
+    [CustomFilter]
     public class OtpController : LoginPageController
     {
         static byte[] entropy = Encoding.Unicode.GetBytes(ConfigurationManager.AppSettings["MfaSecretKey"]);
@@ -36,44 +44,57 @@ namespace hrportal.Controllers
                 return "";
             }
         }
-        public JsonResult Auth(string username, string password)
+
+        public ActionResult Auth(string username, string password)
         {
             MobileOutputModel output = new MobileOutputModel();
 
             MvcHtmlString str = AjaxLogin(username, password);
             string mfaPath = ConfigurationManager.AppSettings["MfaUrl"];
 
-            if (str.ToString() == "true")
+            string LockTimeLogin = Constant.LockLogin;
+            string MaxLogin = Constant.MaxLoginFalse;
+            long ProcessId = LogMonitoringRepository.Instance.GetProcessId();
+            int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
+            
+            if (CheckLockLogin == 1)
             {
-                string OtpConfig = "0";// SystemMasterRepository.Instance.Search("SETTING", "OTP_ENABLE").SYSTEM_VAL_TXT;
-
-                var url = new Uri(Request.Url, Url.Content("~"));
-
-                if (OtpConfig == "1")
+                output.message = "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";
+            }
+            else {
+                if (str.ToString() == "true")
                 {
-                    User currentUser = Lookup.Get<User>();
-                    output.status = true;
-                    output.data = new { url = mfaPath + "/mfa/authorize?appId=" + appId + "&Uid=" + username + "&url=" + url + "login/mfacallback" };
-                    output.message = "";
+                    string OtpConfig = "0";// SystemMasterRepository.Instance.Search("SETTING", "OTP_ENABLE").SYSTEM_VAL_TXT;
 
-                    Session["Encrypt_OtpAuth1"] = EncryptString(username);
-                    Session["Encrypt_OtpAuth2"] = EncryptString(password);
+                    var url = new Uri(Request.Url, Url.Content("~"));
 
-                    AjaxLogout();
+                    if (OtpConfig == "1")
+                    {
+                        User currentUser = Lookup.Get<User>();
+                        output.status = true;
+                        output.data = new { url = mfaPath + "/mfa/authorize?appId=" + appId + "&Uid=" + username + "&url=" + url + "login/mfacallback" };
+                        output.message = "";
+
+                        Session["Encrypt_OtpAuth1"] = EncryptString(username);
+                        Session["Encrypt_OtpAuth2"] = EncryptString(password);
+
+                        AjaxLogout();
+                    }
+                    else
+                    {
+                        output.status = true;
+                        output.data = new { url = "/Home" };
+                    }
                 }
                 else
                 {
-                    output.status = true;
-                    output.data = new { url = "/Home" };
+                    output.message = "Invalid username and password";
                 }
             }
-            else
-            {
-                output.message = "Invalid username and password";
-            }
-
+            //throw new HttpResponseException(HttpStatusCode.Unauthorized);
             return Json(output, JsonRequestBehavior.AllowGet);
         }
+
         public ActionResult MfaCallback()
         {
             String encrypted1 = Session["Encrypt_OtpAuth1"].ToString();

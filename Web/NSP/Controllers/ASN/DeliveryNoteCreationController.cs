@@ -212,6 +212,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SearchASN(DeliveryNoteCreation param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
@@ -268,6 +269,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SubmitASN(DeliveryNoteCreation param)
         {
             string lock_reff = "SubmitASN";
@@ -333,6 +335,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SaveEditASN(DeliveryNoteCreation obj)
         {
 
@@ -401,6 +404,7 @@ namespace NSP.Controllers.ASN
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
+        [SanitizeInput]
         public ActionResult DeleteRow(DeliveryNoteCreation[] objs)
         {
             try
@@ -416,6 +420,7 @@ namespace NSP.Controllers.ASN
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
+        [SanitizeInput]
         public ActionResult DeleteAllRow(DeliveryNoteCreation[] objs)
         {
             try
@@ -436,6 +441,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SearchSubmanifest(DeliveryNoteCreationSubmanifestSearch param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
@@ -489,6 +495,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SubmitSubmanifest(List<DeliveryNoteCreation> checkedData)
         {
 
@@ -545,6 +552,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public JsonResult GetCaseNoGridDropdown()
         {
 
@@ -554,6 +562,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public JsonResult GetRitGridDropdown(string DELIVERY_DT, string ROUTE, string DOCK_CD)
         {
             User currentUser = Lookup.Get<User>();

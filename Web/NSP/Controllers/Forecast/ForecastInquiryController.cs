@@ -155,6 +155,7 @@ namespace NSP.Controllers.Forecast
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult Search(ForecastInquirySearch param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;

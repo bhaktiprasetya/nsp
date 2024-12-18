@@ -48,6 +48,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult Search(CaseLabelPrintingSearch param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
@@ -103,6 +104,7 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult Generate(CaseLabelPrintingSearch param)
         {
             if (ModelState.IsValid)

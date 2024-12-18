@@ -51,6 +51,7 @@ namespace NSP.Controllers.Common
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult Search(LogHeader param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
@@ -172,6 +173,7 @@ namespace NSP.Controllers.Common
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult OpenDetail(LogHeader param)
         {
             if (ModelState.IsValid)
@@ -242,6 +244,7 @@ namespace NSP.Controllers.Common
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public ActionResult SearchDetail(LogDetail param)
         {
             if (ModelState.IsValid)
@@ -400,6 +403,7 @@ namespace NSP.Controllers.Common
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
+        [SanitizeInput]
         public JsonResult GetStatusLog(LogHeader param)
         {
             if (ModelState.IsValid)
