@@ -16,6 +16,7 @@ using System.Web.Mvc;
 using Toyota.Common.Credential;
 using Toyota.Common.Web.Platform;
 using NSP.Common;
+using NSP.Common.ExceptionHandler;
 
 namespace hrportal.Controllers
 {
@@ -47,6 +48,13 @@ namespace hrportal.Controllers
 
         public ActionResult Auth(string username, string password)
         {
+
+            bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]);
+            if (!IsValidReferer)
+            {
+                throw new RefererException();
+            }
+
             MobileOutputModel output = new MobileOutputModel();
 
             MvcHtmlString str = AjaxLogin(username, password);
