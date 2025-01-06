@@ -67,6 +67,7 @@ namespace hrportal.Controllers
             
             if (CheckLockLogin == 1)
             {
+                Response.StatusCode = 403;
                 output.message = "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";
             }
             else {
@@ -90,17 +91,19 @@ namespace hrportal.Controllers
                     }
                     else
                     {
+                        Response.StatusCode = 200;
                         output.status = true;
                         output.data = new { url = "/Home" };
                     }
                 }
                 else
                 {
+                    Response.StatusCode = 403;
                     output.message = "Invalid username and password";
                 }
             }
             //throw new HttpResponseException(HttpStatusCode.Unauthorized);
-            return Json(output, JsonRequestBehavior.AllowGet);
+            return Json(output, JsonRequestBehavior.DenyGet);
         }
 
         public ActionResult MfaCallback()

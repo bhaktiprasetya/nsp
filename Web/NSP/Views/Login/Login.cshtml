@@ -303,8 +303,8 @@
                     {
                         username: tfu
                     },
-                    success: function (message) {
-                        if (message == "ReLogin") {
+                    success: function (resp) {
+                        if (resp.message == "ReLogin") {
                                 $("#login-button").prop('disabled', true);
 				                var bu = 'login-button';
 
@@ -360,9 +360,10 @@
 
                                     error:
                                         function (x, t, e) {
-                                            say('.yell <a id="pope" href="#">Error</a> saat login');
-                                            var o = document.getElementById('errorframe');
-                                            o.contentDocument.write(x.responseText);
+                                            //say('.yell <a id="pope" href="#">Error</a> saat login');
+                                            //var o = document.getElementById('errorframe');
+                                            //o.contentDocument.write(x.responseText);
+                                            say(x.responseJSON.message).with("yell").to("#feedback");
                                             $('#titel').html(' ' + x.status + ' ' + x.statusText);
                                             $('#pope').unbind();
                                             $('#pope').click(function () { errModal(); });
@@ -375,7 +376,7 @@
                                 });
                         } else {
                             $("#login-button").prop('disabled', false);
-                            say(message).with("yell").to("#feedback");
+                            say(resp.message).with("yell").to("#feedback");
                         }
                     }
                 });
@@ -489,8 +490,8 @@
                     {
                         username: tfu
                     },
-                    success: function (message) {
-                        if (message == "ReLogin") {
+                    success: function (resp) {
+                        if (resp.message == "ReLogin") {
                                 $("#login-button").prop('disabled', true);
 				                var bu = 'login-button';
 
@@ -546,9 +547,10 @@
 
                                     error:
                                         function (x, t, e) {
-                                            say('.yell <a id="pope" href="#">Error</a> saat login');
-                                            var o = document.getElementById('errorframe');
-                                            o.contentDocument.write(x.responseText);
+                                            //say('.yell <a id="pope" href="#">Error</a> saat login');
+                                            //var o = document.getElementById('errorframe');
+                                            //o.contentDocument.write(x.responseText);
+                                            say(x.responseJSON.message).with("yell").to("#feedback");
                                             $('#titel').html(' ' + x.status + ' ' + x.statusText);
                                             $('#pope').unbind();
                                             $('#pope').click(function () { errModal(); });
@@ -561,9 +563,20 @@
                                 });
                         } else {
                             $("#login-button").prop('disabled', false);
-                            say(message).with("yell").to("#feedback");
+                            say(resp.message).with("yell").to("#feedback");
                         }
-                    }
+                    }, error:
+                        function (x, t, e) {
+                            say(x.responseJSON.message).with("yell").to("#feedback");
+                            $('#titel').html(' ' + x.status + ' ' + x.statusText);
+                            $('#pope').unbind();
+                            $('#pope').click(function () { errModal(); });
+                        },
+
+                    complete:
+                        function (x, t, e) {
+                            $("#login-button").prop('disabled', false);
+                        }
                 });
 
 				@*$.ajax({

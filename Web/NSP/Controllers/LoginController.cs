@@ -3,11 +3,13 @@ using NSP.Common;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Models;
 using NSP.Common.Validation;
+using NSP.Commons.Models;
 using NSP.Models.Common;
 using NSP.Models.Common.LogMonitoring;
 using System;
 using System.Web;
 using System.Web.Mvc;
+using BaseResult = NSP.Models.Common.BaseResult;
 
 namespace NSP.Controllers
 {
@@ -48,12 +50,13 @@ namespace NSP.Controllers
         }
 
         [HttpPost]
-        public String LoginAttempt(string username)
+        public ActionResult LoginAttempt(string username)
         {
+            MobileOutputModel output = new MobileOutputModel();
             if (Request.QueryString.Count > 0)
             {
                Response.StatusCode = 400;
-               return "Query String not Allowed"; // redirect to /
+                output.message = "Query String not Allowed"; // redirect to /
             }
                 string LockTimeLogin = Constant.LockLogin;
                 string MaxLogin = Constant.MaxLoginFalse;
@@ -61,13 +64,17 @@ namespace NSP.Controllers
                 int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
                 if (CheckLockLogin == 1)
                 {
+                    Response.StatusCode = 403;
+                    output.status = false;
+                    output.data = null;
+                    output.message = "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";
                     //Response.Cookies["LockTime"].Value = DateTime.Now.AddMinutes(Int32.Parse(LockTimeLogin)).Ticks.ToString();
-                    return "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";
                 }
                 else
                 {
-                    return "ReLogin";
+                    output.message = "ReLogin";
                 }
+            return Json(output, JsonRequestBehavior.DenyGet);
         }
 
 
