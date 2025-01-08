@@ -46,6 +46,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
                         param.PO_NO,
                         param.STATUS,
                         param.COMPANY_CD,
+                        param.REMAIN_ORDER,
                         RowStart = rowStart,
                         RowEnd = rowEnd
 
@@ -67,6 +68,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
                         param.ORDER_DT_TO,
                         param.PO_NO,
                         param.COMPANY_CD,
+                        param.REMAIN_ORDER,
                         RowStart = rowStart,
                         RowEnd = rowEnd
                     };
@@ -105,7 +107,8 @@ namespace NSP.Models.Ordering.ServicePartOrder
                        param.ORDER_DT_TO,
                        param.PO_NO,
                        param.COMPANY_CD,
-                       param.STATUS
+                       param.STATUS,
+                       param.REMAIN_ORDER
                    });
                 }
                 else if (param.SearchType == "D")
@@ -122,7 +125,8 @@ namespace NSP.Models.Ordering.ServicePartOrder
                        param.ORDER_DT_FR,
                        param.ORDER_DT_TO,
                        param.COMPANY_CD,
-                       param.PO_NO
+                       param.PO_NO,
+                       param.REMAIN_ORDER
                    });
                 }
                 else

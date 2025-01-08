@@ -279,10 +279,11 @@ namespace NSP.Controllers.ASN
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
 
-                List<DeliveryNoteASN> data = DeliveryNoteASNInquiryRepository.Instance.GetSubManifestNoByASNO(ASN_NO).ToList();
+                List<DeliveryNoteASN> data = DeliveryNoteASNInquiryRepository.Instance.GetSubManifestNoByASNO(SUB_MANIFEST_NO).ToList();
 
                 List<RenderingResult> listResult2 = new List<RenderingResult>();
                 List<RenderingResult> listResult3 = new List<RenderingResult>();
+                List<RenderingResult> listResult4 = new List<RenderingResult>();
                 foreach (DeliveryNoteASN dts in data) {
                     IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
                     {
@@ -316,6 +317,21 @@ namespace NSP.Controllers.ASN
                     listResult3.Add(result3);
                 }
 
+                foreach (DeliveryNoteASN dts in data)
+                {
+                    IDictionary<string, object> reportParameters4 = new Dictionary<string, object>
+                    {
+                        { "SUBMANIFESTNO", dts.SUB_MANIFEST_NO },
+                        { "USERID", UserName }
+                    };
+
+
+                    ReportSource rpt4 = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabelZip.trdp"), "Sp_ASN08_GenerateCaseLabelZIP", null, reportParameters4);
+                    ReportProcessor reportProcess4 = new ReportProcessor();
+                    RenderingResult result4 = reportProcess4.RenderReport("pdf", rpt4, null);
+                    listResult4.Add(result4);
+                }
+
                 //listResult2.OrderBy();
                 IDictionary<string, object> reportParameters = new Dictionary<string, object>
                 {
@@ -326,6 +342,7 @@ namespace NSP.Controllers.ASN
                 ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/DeliveryNote.trdp"), "Sp_ASN07_GenerateDeliveryNote", null, reportParameters);
                 ReportProcessor reportProcess = new ReportProcessor();
                 RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
+
 
                 var zipMemoryStream = new MemoryStream();
                 using (var archive = new ZipArchive(zipMemoryStream, ZipArchiveMode.Create, true))
@@ -352,6 +369,17 @@ namespace NSP.Controllers.ASN
                     {
                         var entry3 = archive.CreateEntry(string.Format("PrePrinted_"+data[i].SUB_MANIFEST_NO + ".pdf"));
                         using (Stream entryStream = entry3.Open())
+                        {
+                            entryStream.Write(res.DocumentBytes, 0, res.DocumentBytes.Length);
+                        }
+                        i++;
+                    }
+
+                    i = 0;
+                    foreach (RenderingResult res in listResult4)
+                    {
+                        var entry4 = archive.CreateEntry(string.Format("CASELABEL_" + data[i].CASE_NO + ".pdf"));
+                        using (Stream entryStream = entry4.Open())
                         {
                             entryStream.Write(res.DocumentBytes, 0, res.DocumentBytes.Length);
                         }

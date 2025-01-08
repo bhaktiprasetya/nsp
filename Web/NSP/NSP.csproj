@@ -307,10 +307,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>Tdk-Lib\TDKUtility.dll</HintPath>
     </Reference>
-    <Reference Include="Telerik.Reporting, Version=17.2.23.1010, Culture=neutral, PublicKeyToken=a9d7983dfcc261be, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>Tdk-Lib\Telerik.Reporting.dll</HintPath>
-    </Reference>
     <Reference Include="Toyota.Common">
       <HintPath>Tdk-Lib\Toyota.Common.dll</HintPath>
     </Reference>
@@ -366,6 +362,10 @@
     </Reference>
     <Reference Include="Zen.Barcode.Core, Version=3.1.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Zen.Barcode.Core.Code128.3.1.0\lib\net45\Zen.Barcode.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Reporting, Version=18.2.24.806, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
+      <HintPath>C:\Program Files (x86)\Progress\Telerik Reporting 2024 Q3\bin\Telerik.Reporting.dll</HintPath>
+      <SpecificVersion>True</SpecificVersion>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -552,6 +552,7 @@
     <Content Include="Report\SupplierManifestNoBorder.trdp">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Report\CaseLabelZip.trdp" />
     <None Include="Scripts\jquery-3.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.1.js" />
     <Content Include="Scripts\jquery-3.7.1.min.js" />

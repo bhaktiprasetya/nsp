@@ -24,6 +24,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
         public string PO_NO { get; set; }
         public string STATUS { get; set; }
         public string COMPANY_CD { get; set; }
+        public string REMAIN_ORDER { get; set; }  
 
     }
 

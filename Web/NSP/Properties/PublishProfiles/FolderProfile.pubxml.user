@@ -5,7 +5,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <_PublishTargetUrl>D:\Project Fujitsu\VISION\Publish\Web</_PublishTargetUrl>
-    <History>True|2024-12-18T02:37:36.7419156Z||;True|2024-12-18T09:32:49.5758315+07:00||;True|2024-12-18T09:15:32.4184196+07:00||;True|2024-12-17T20:52:07.6909583+07:00||;True|2024-12-17T20:25:08.3601511+07:00||;True|2024-12-17T18:18:04.7931933+07:00||;True|2024-12-17T18:15:41.8509341+07:00||;False|2024-12-13T08:42:07.3714971+07:00||;True|2024-12-09T15:05:55.4417808+07:00||;True|2024-12-02T11:54:49.4480231+07:00||;True|2024-11-29T14:08:54.7038341+07:00||;True|2024-11-28T15:31:19.7335976+07:00||;True|2024-11-28T13:57:32.6791271+07:00||;True|2024-11-28T13:27:49.7563145+07:00||;True|2024-09-09T09:16:23.9239366+07:00||;True|2024-09-06T08:33:51.3229306+07:00||;True|2024-09-04T16:29:24.1197936+07:00||;True|2024-09-02T08:31:32.8140912+07:00||;True|2024-08-29T08:24:11.3373991+07:00||;True|2024-08-21T14:46:36.2645315+07:00||;True|2024-06-13T16:30:34.1131679+07:00||;True|2024-06-13T16:27:46.2636576+07:00||;True|2024-06-13T16:21:55.8954841+07:00||;True|2024-06-11T15:06:25.0424836+07:00||;True|2024-06-11T14:47:55.4679714+07:00||;True|2024-06-11T12:57:31.6151081+07:00||;True|2024-06-06T16:30:25.7315222+07:00||;False|2024-06-06T08:21:20.9740386+07:00||;False|2024-06-05T09:59:15.6402478+07:00||;False|2024-06-05T09:58:42.7410799+07:00||;True|2023-05-25T08:36:29.8688393+07:00||;False|2023-05-25T08:35:34.4006663+07:00||;</History>
+    <History>True|2025-01-08T07:38:49.4216284Z||;True|2025-01-08T13:56:17.8562143+07:00||;True|2025-01-08T13:32:00.4204608+07:00||;True|2025-01-08T13:23:01.4293512+07:00||;True|2025-01-08T13:22:19.6009336+07:00||;True|2025-01-08T11:43:38.4638531+07:00||;True|2025-01-08T11:42:46.2515310+07:00||;True|2025-01-08T09:25:08.9827616+07:00||;True|2025-01-07T11:46:26.8293337+07:00||;True|2025-01-07T11:18:27.0269080+07:00||;True|2025-01-06T09:46:00.1257707+07:00||;True|2024-12-18T09:37:36.7419156+07:00||;True|2024-12-18T09:32:49.5758315+07:00||;True|2024-12-18T09:15:32.4184196+07:00||;True|2024-12-17T20:52:07.6909583+07:00||;True|2024-12-17T20:25:08.3601511+07:00||;True|2024-12-17T18:18:04.7931933+07:00||;True|2024-12-17T18:15:41.8509341+07:00||;False|2024-12-13T08:42:07.3714971+07:00||;True|2024-12-09T15:05:55.4417808+07:00||;True|2024-12-02T11:54:49.4480231+07:00||;True|2024-11-29T14:08:54.7038341+07:00||;True|2024-11-28T15:31:19.7335976+07:00||;True|2024-11-28T13:57:32.6791271+07:00||;True|2024-11-28T13:27:49.7563145+07:00||;True|2024-09-09T09:16:23.9239366+07:00||;True|2024-09-06T08:33:51.3229306+07:00||;True|2024-09-04T16:29:24.1197936+07:00||;True|2024-09-02T08:31:32.8140912+07:00||;True|2024-08-29T08:24:11.3373991+07:00||;True|2024-08-21T14:46:36.2645315+07:00||;True|2024-06-13T16:30:34.1131679+07:00||;True|2024-06-13T16:27:46.2636576+07:00||;True|2024-06-13T16:21:55.8954841+07:00||;True|2024-06-11T15:06:25.0424836+07:00||;True|2024-06-11T14:47:55.4679714+07:00||;True|2024-06-11T12:57:31.6151081+07:00||;True|2024-06-06T16:30:25.7315222+07:00||;False|2024-06-06T08:21:20.9740386+07:00||;False|2024-06-05T09:59:15.6402478+07:00||;False|2024-06-05T09:58:42.7410799+07:00||;True|2023-05-25T08:36:29.8688393+07:00||;False|2023-05-25T08:35:34.4006663+07:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
@@ -72,6 +72,90 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="bin/itextsharp.dll">
       <publishTime>02/24/2022 20:50:06</publishTime>
     </File>
+    <File Include="bin/Microsoft.AspNetCore.Authentication.Abstractions.dll">
+      <publishTime>11/13/2018 00:29:06</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Authentication.Core.dll">
+      <publishTime>11/13/2018 00:29:10</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Authorization.dll">
+      <publishTime>11/13/2018 00:39:28</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Authorization.Policy.dll">
+      <publishTime>11/13/2018 00:39:32</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Hosting.Abstractions.dll">
+      <publishTime>11/13/2018 00:30:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Hosting.Server.Abstractions.dll">
+      <publishTime>11/13/2018 00:30:20</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Http.Abstractions.dll">
+      <publishTime>11/13/2018 00:29:00</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Http.dll">
+      <publishTime>11/13/2018 00:29:06</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Http.Extensions.dll">
+      <publishTime>11/13/2018 00:29:06</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Http.Features.dll">
+      <publishTime>11/13/2018 00:28:58</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Mvc.Abstractions.dll">
+      <publishTime>11/13/2018 00:40:10</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Mvc.Core.dll">
+      <publishTime>04/20/2019 06:24:44</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.ResponseCaching.Abstractions.dll">
+      <publishTime>11/13/2018 00:37:50</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Routing.Abstractions.dll">
+      <publishTime>11/13/2018 00:38:16</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.Routing.dll">
+      <publishTime>11/13/2018 00:38:20</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNetCore.WebUtilities.dll">
+      <publishTime>11/13/2018 00:29:00</publishTime>
+    </File>
+    <File Include="bin/Microsoft.DotNet.PlatformAbstractions.dll">
+      <publishTime>05/16/2018 04:01:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.Configuration.Abstractions.dll">
+      <publishTime>11/11/2018 07:26:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.DependencyInjection.Abstractions.dll">
+      <publishTime>11/11/2018 07:26:36</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.DependencyInjection.dll">
+      <publishTime>11/11/2018 07:26:44</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.DependencyModel.dll">
+      <publishTime>05/16/2018 04:01:54</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.FileProviders.Abstractions.dll">
+      <publishTime>11/11/2018 07:26:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.Hosting.Abstractions.dll">
+      <publishTime>11/13/2018 00:30:20</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.Logging.Abstractions.dll">
+      <publishTime>11/11/2018 07:26:40</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.ObjectPool.dll">
+      <publishTime>11/11/2018 07:26:48</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.Options.dll">
+      <publishTime>11/11/2018 07:26:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Extensions.Primitives.dll">
+      <publishTime>11/11/2018 07:26:36</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Net.Http.Headers.dll">
+      <publishTime>11/13/2018 00:28:58</publishTime>
+    </File>
     <File Include="bin/Microsoft.Web.Infrastructure.dll">
       <publishTime>07/25/2012 18:48:56</publishTime>
     </File>
@@ -103,10 +187,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>04/04/2020 20:30:06</publishTime>
     </File>
     <File Include="bin/NSP.dll">
-      <publishTime>12/18/2024 09:32:42</publishTime>
+      <publishTime>01/08/2025 14:38:42</publishTime>
     </File>
     <File Include="bin/NSP.pdb">
-      <publishTime>12/18/2024 09:32:42</publishTime>
+      <publishTime>01/08/2025 14:38:42</publishTime>
     </File>
     <File Include="bin/NWebsec.Core.dll">
       <publishTime>01/14/2020 04:13:44</publishTime>
@@ -156,6 +240,12 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="bin/System.Collections.Immutable.dll">
       <publishTime>10/31/2023 22:04:34</publishTime>
     </File>
+    <File Include="bin/System.ComponentModel.Annotations.dll">
+      <publishTime>05/15/2018 20:29:36</publishTime>
+    </File>
+    <File Include="bin/System.Diagnostics.DiagnosticSource.dll">
+      <publishTime>05/15/2018 20:29:40</publishTime>
+    </File>
     <File Include="bin/System.Memory.dll">
       <publishTime>05/08/2022 10:31:02</publishTime>
     </File>
@@ -170,6 +260,12 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     </File>
     <File Include="bin/System.Text.Encoding.CodePages.dll">
       <publishTime>10/23/2021 06:45:56</publishTime>
+    </File>
+    <File Include="bin/System.Text.Encodings.Web.dll">
+      <publishTime>05/15/2018 20:29:52</publishTime>
+    </File>
+    <File Include="bin/System.Threading.Tasks.Extensions.dll">
+      <publishTime>06/06/2018 20:29:04</publishTime>
     </File>
     <File Include="bin/System.Web.Helpers.dll">
       <publishTime>05/28/2022 06:41:54</publishTime>
@@ -199,10 +295,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="bin/Telerik.Reporting.dll">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>08/06/2024 14:58:42</publishTime>
     </File>
     <File Include="bin/Telerik.Reporting.pdb">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>08/06/2024 14:50:02</publishTime>
     </File>
     <File Include="bin/Templates/Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Detail.xlsx">
       <publishTime>05/29/2024 22:18:17</publishTime>
@@ -7794,6 +7890,9 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="Report/CaseLabel.trdx">
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
+    <File Include="Report/CaseLabelZip.trdp">
+      <publishTime>01/08/2025 14:13:04</publishTime>
+    </File>
     <File Include="Report/DeliveryNote.trdp">
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
@@ -7852,7 +7951,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/28/2024 15:11:11</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/ASNSaveEdit.sql">
-      <publishTime>12/09/2024 14:05:21</publishTime>
+      <publishTime>01/06/2025 13:05:08</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/ASNSearch.sql">
       <publishTime>11/29/2024 14:13:51</publishTime>
@@ -7894,16 +7993,16 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/GetSubManifestNoByASNO.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>01/08/2025 14:36:40</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchDetail.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>01/07/2025 11:44:25</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchDetailCheck.sql">
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchHeader.sql">
-      <publishTime>10/18/2024 15:57:39</publishTime>
+      <publishTime>01/07/2025 11:44:29</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchHeaderCheck.sql">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8143,10 +8242,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/11/2024 11:17:28</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/CountDetail.sql">
-      <publishTime>10/15/2024 16:40:33</publishTime>
+      <publishTime>01/08/2025 09:37:40</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/CountHeader.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>01/08/2025 09:29:34</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/DownloadTxt.sql">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8155,13 +8254,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/SearchDetail.sql">
-      <publishTime>11/19/2024 15:11:06</publishTime>
+      <publishTime>01/08/2025 09:37:27</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/SearchDetailCheck.sql">
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/SearchHeader.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>01/08/2025 09:28:58</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/SearchHeaderCheck.sql">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8362,10 +8461,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/18/2024 15:50:04</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteASNInquiry/_DeliveryNoteASNInquiryGrid.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>01/07/2025 10:43:02</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteASNInquiry/_DeliveryNoteASNInquirySearch.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>01/07/2025 11:44:46</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteCreation/DeliveryNoteCreation.cshtml">
       <publishTime>12/09/2024 15:04:33</publishTime>
@@ -8461,7 +8560,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/Login/Login.cshtml">
-      <publishTime>12/13/2024 09:22:51</publishTime>
+      <publishTime>01/06/2025 09:44:42</publishTime>
     </File>
     <File Include="Views/Login/_Agreement.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8521,10 +8620,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/Ordering/ServicePartOrder/_ServicePartOrderGrid.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>01/08/2025 09:45:50</publishTime>
     </File>
     <File Include="Views/Ordering/ServicePartOrder/_ServicePartOrderSearch.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>01/07/2025 11:45:39</publishTime>
     </File>
     <File Include="Views/Shared/Error.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8635,7 +8734,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>12/16/2024 10:19:22</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>12/17/2024 20:25:02</publishTime>
+      <publishTime>12/18/2024 14:11:10</publishTime>
     </File>
   </ItemGroup>
 </Project>
