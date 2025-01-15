@@ -169,6 +169,12 @@ namespace NSPBatch.Master
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                         , new string[] { "Error Found : Plant Cd Length > 1 : " + detail[5] }, "Basic Validation", userId);
                 }
+                if (!string.IsNullOrEmpty(detail[6]))//DOCKCD
+                {
+                    cError++;
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                         , new string[] { "Error Found : Mandatory column can not be empty Dock Cd  : " + detail[6] }, "Basic Validation", userId);
+                }
                 if (!string.IsNullOrEmpty(detail[6]) && detail[6].Length > 5)//DOCKCD
                 {
                     cError++;
