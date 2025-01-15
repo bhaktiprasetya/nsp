@@ -98,7 +98,6 @@ namespace NSP.Controllers.TimelineParent
         }
 
         [HttpPost]
-        [ValidateExtraPayload]
         public ActionResult Download(TimelineSearch param)
         {
             string[] finama = new string[2] { "OrderAssignment", "Driver" };
