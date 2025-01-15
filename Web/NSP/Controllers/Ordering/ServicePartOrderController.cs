@@ -187,7 +187,8 @@ namespace NSP.Controllers.Ordering
                         param.ORDER_DT_TO,
                         param.PO_NO,
                         param.COMPANY_CD,
-                        param.STATUS
+                        param.STATUS,
+                        param.REMAIN_ORDER
                     };
                     IWorkbook wb = download.Download("Download/Ordering/ServicePartOrder/ServicePartOrder_Header.xlsx", "Ordering/ServicePartOrder/SearchHeader", true, args);
                     return CreateResponse(wb, string.Format("ServicePartOrder_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
@@ -206,7 +207,8 @@ namespace NSP.Controllers.Ordering
                         param.ORDER_DT_FR,
                         param.ORDER_DT_TO,
                         param.COMPANY_CD,
-                        param.PO_NO
+                        param.PO_NO,
+                        param.REMAIN_ORDER
 
                     };
                     IWorkbook wb = download.Download("Download/Ordering/ServicePartOrder/ServicePartOrder_Detail.xlsx", "Ordering/ServicePartOrder/SearchDetail", true, args);
