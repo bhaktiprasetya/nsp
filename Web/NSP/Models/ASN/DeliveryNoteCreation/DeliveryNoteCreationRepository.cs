@@ -374,7 +374,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
 
 
 
-        public void DeleteAllRow(DeliveryNoteCreation[] objs, string USERNAME)
+        public void DeleteAllRow(DeliveryNoteCreation[] objs, string USERNAME, string COMPANY_CD)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
 
@@ -383,7 +383,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
 
                 dynamic args = new
                 {
-                    USERNAME
+                    USERNAME,
+                    COMPANY_CD
                 };
 
                 db.Execute("ASN/DeliveryNoteASNCreation/ASNDeleteAllRow", args);
@@ -415,17 +416,18 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             return Result;
         }
 
-        public bool IsPalletizeExists(DeliveryNoteCreation param)
+        public string IsPalletizeExists(DeliveryNoteCreation param, string USERNAME)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
-            bool Result;
+            string Result;
             try
             {
-                Result = db.SingleOrDefault<bool>("ASN/DeliveryNoteASNCreation/IsPalletizeExists",
+                Result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNCreation/IsPalletizeExists",
                 new
                 {
                     param.CASE_NO,
-                    param.PART_NO
+                    param.PART_NO,
+                    USERNAME
                 });
 
             }

@@ -201,6 +201,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Sql\InterfacePickingOperationFromSurrToNSP\" />
     <Folder Include="Temp\TP\" />
   </ItemGroup>
 	<ItemGroup>

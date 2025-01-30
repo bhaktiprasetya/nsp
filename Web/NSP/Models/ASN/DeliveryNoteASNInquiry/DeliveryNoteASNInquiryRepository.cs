@@ -115,6 +115,26 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
             return Result;
         }
 
+        public IList<DeliveryNoteASN> GetCaseNo(string SUB_MANIFEST_NO)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IList<DeliveryNoteASN> Result;
+            try
+            {
+                dynamic args = new
+                {
+                    SUB_MANIFEST_NO = SUB_MANIFEST_NO,
+                };
+
+                Result = db.Fetch<DeliveryNoteASN>("ASN/DeliveryNoteASNInquiry/GetCaseNo", args);
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
 
         public int Count(DeliveryNoteASNSearch param)
         {

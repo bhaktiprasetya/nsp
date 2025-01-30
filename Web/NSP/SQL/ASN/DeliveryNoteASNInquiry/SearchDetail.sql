@@ -53,4 +53,4 @@ WHERE (ISNULL(@CREATED_DT_FR, '') = '' OR (CAST(A.CREATED_DT AS DATE) >= CAST(@C
 		ISNULL(@SUB_MANIFEST_NO, '') = ''
 		OR B.SUB_MANIFEST_NO LIKE '%' + TRIM(@SUB_MANIFEST_NO) + '%'
 		)
-) A WHERE seq_no between @RowStart and @RowEnd order by seq_no asc
+) A WHERE seq_no between @RowStart and @RowEnd order by  _CREATED_DT DESC, SUB_MANIFEST_NO DESC, MANIFEST_NO ASC--seq_no asc

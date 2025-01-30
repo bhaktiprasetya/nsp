@@ -13,6 +13,7 @@ using System.Web;
 using System.Web.Hosting;
 using System.Web.Mvc;
 using System.Web.Routing;
+using Toyota.Common;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
 
@@ -334,8 +335,8 @@ namespace NSP.Controllers.ASN
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
-        [ValidateExtraPayload]
-        [SanitizeInput]
+        //[ValidateExtraPayload]
+        //[SanitizeInput]
         public ActionResult SaveEditASN(DeliveryNoteCreation obj)
         {
 
@@ -378,8 +379,8 @@ namespace NSP.Controllers.ASN
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD105E"));
             }
 
-            bool IsPalletizeExist = DeliveryNoteCreationRepository.Instance.IsPalletizeExists(obj);
-            if (!IsPalletizeExist)
+            string IsPalletizeExist = DeliveryNoteCreationRepository.Instance.IsPalletizeExists(obj, UserName);
+            if (string.IsNullOrEmpty(IsPalletizeExist))
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD112E"));
             }
@@ -427,7 +428,8 @@ namespace NSP.Controllers.ASN
             {
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
-                DeliveryNoteCreationRepository.Instance.DeleteAllRow(objs, UserName);
+                string company = currentUser.Company.Id;
+                DeliveryNoteCreationRepository.Instance.DeleteAllRow(objs, UserName, company);
                 return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013I", new object[] { "Data Successfully Removed" }));
             }
             catch (Exception ex)

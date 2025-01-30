@@ -281,6 +281,8 @@ namespace NSP.Controllers.ASN
 
                 List<DeliveryNoteASN> data = DeliveryNoteASNInquiryRepository.Instance.GetSubManifestNoByASNO(SUB_MANIFEST_NO).ToList();
 
+                List<DeliveryNoteASN> caseLabelData = DeliveryNoteASNInquiryRepository.Instance.GetCaseNo(SUB_MANIFEST_NO).ToList();
+
                 List<RenderingResult> listResult2 = new List<RenderingResult>();
                 List<RenderingResult> listResult3 = new List<RenderingResult>();
                 List<RenderingResult> listResult4 = new List<RenderingResult>();
@@ -317,7 +319,7 @@ namespace NSP.Controllers.ASN
                     listResult3.Add(result3);
                 }
 
-                foreach (DeliveryNoteASN dts in data)
+                foreach (DeliveryNoteASN dts in caseLabelData)
                 {
                     IDictionary<string, object> reportParameters4 = new Dictionary<string, object>
                     {
@@ -378,7 +380,7 @@ namespace NSP.Controllers.ASN
                     i = 0;
                     foreach (RenderingResult res in listResult4)
                     {
-                        var entry4 = archive.CreateEntry(string.Format("CASELABEL_" + data[i].CASE_NO + ".pdf"));
+                        var entry4 = archive.CreateEntry(string.Format("CASELABEL_" + caseLabelData[i].CASE_NO + ".pdf"));
                         using (Stream entryStream = entry4.Open())
                         {
                             entryStream.Write(res.DocumentBytes, 0, res.DocumentBytes.Length);
