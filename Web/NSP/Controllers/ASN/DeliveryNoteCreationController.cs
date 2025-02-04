@@ -213,7 +213,6 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        [SanitizeInput]
         public ActionResult SearchASN(DeliveryNoteCreation param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
@@ -270,7 +269,6 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        [SanitizeInput]
         public ActionResult SubmitASN(DeliveryNoteCreation param)
         {
             string lock_reff = "SubmitASN";
@@ -296,7 +294,7 @@ namespace NSP.Controllers.ASN
 
                     res = LockProcess.Instance.CheckLock(function_id, lock_reff);
                     if (res == "Failed")
-                        return ShowErrorMessages(message.MSG_ID + ": "+ message.MSG_TEXT);
+                        return ShowErrorMessages(message.MSG_ID + ": " + message.MSG_TEXT);
                     else if (res == "Success")
                     {
                         res = LockProcess.Instance.RegisterLock(function_id, UserName, lock_reff);
@@ -375,7 +373,8 @@ namespace NSP.Controllers.ASN
 
             bool IsCaseNoActive = DeliveryNoteCreationRepository.Instance.IsCaseNoActive(obj);
 
-            if (IsCaseNoActive) { 
+            if (IsCaseNoActive)
+            {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD105E"));
             }
 
@@ -405,7 +404,6 @@ namespace NSP.Controllers.ASN
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
-        [SanitizeInput]
         public ActionResult DeleteRow(DeliveryNoteCreation[] objs)
         {
             try
@@ -421,7 +419,6 @@ namespace NSP.Controllers.ASN
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
-        [SanitizeInput]
         public ActionResult DeleteAllRow(DeliveryNoteCreation[] objs)
         {
             try
@@ -443,7 +440,6 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        [SanitizeInput]
         public ActionResult SearchSubmanifest(DeliveryNoteCreationSubmanifestSearch param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
@@ -458,8 +454,8 @@ namespace NSP.Controllers.ASN
                 {
                     param.COMPANY_CD = Company;
                 }
-             
-               
+
+
 
                 bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
                 if (IsvalidSupplier == false)
@@ -497,17 +493,16 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        [SanitizeInput]
         public ActionResult SubmitSubmanifest(List<DeliveryNoteCreation> checkedData)
         {
 
-                //if (ModelState.IsValid)
-                //{
-                User currentUser = Lookup.Get<User>();
-                string UserName = currentUser.Username;
-                string Company = currentUser.Company.Id;
-                string lock_reff = "SubmitSubmanifest";
-                string function_id = "ASN03";
+            //if (ModelState.IsValid)
+            //{
+            User currentUser = Lookup.Get<User>();
+            string UserName = currentUser.Username;
+            string Company = currentUser.Company.Id;
+            string lock_reff = "SubmitSubmanifest";
+            string function_id = "ASN03";
 
 
             //if (!UserName.Contains("admin") && Company != "1000")
@@ -528,19 +523,19 @@ namespace NSP.Controllers.ASN
             }
 
             string result = DeliveryNoteCreationRepository.Instance.SubmitSubmanifest(checkedData, UserName);
-            
+
             res = LockProcess.Instance.ReleaseLock(function_id, lock_reff);
             if (res == "Failed")
                 return ShowErrorMessages(message.MSG_ID + ": " + message.MSG_TEXT);
 
             if (result == "SUCCESS")
-                {
-                    return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
-                }
-                else
-                {
-                    return ShowErrorMessages(result);
-                }
+            {
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
+            }
+            else
+            {
+                return ShowErrorMessages(result);
+            }
             //}
             //else
             //{
@@ -554,7 +549,6 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        [SanitizeInput]
         public JsonResult GetCaseNoGridDropdown()
         {
 
@@ -564,7 +558,6 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        [SanitizeInput]
         public JsonResult GetRitGridDropdown(string DELIVERY_DT, string ROUTE, string DOCK_CD)
         {
             User currentUser = Lookup.Get<User>();

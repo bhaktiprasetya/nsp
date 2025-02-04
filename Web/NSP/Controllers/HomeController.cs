@@ -1,9 +1,11 @@
-﻿using NSP.Models.Common;
+﻿using NSP.Common.Validation;
+using NSP.Models.Common;
 using System.Web.Mvc;
 using Toyota.Common.Web.Platform;
 
 namespace NSP.Controllers
 {
+    [CustomFilter]
     public class HomeController : PageController
     {
         public DatabaseManager databaseManager = DatabaseManager.Instance;
