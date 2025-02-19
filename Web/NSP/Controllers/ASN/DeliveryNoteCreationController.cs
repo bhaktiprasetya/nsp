@@ -558,14 +558,14 @@ namespace NSP.Controllers.ASN
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
-        public JsonResult GetRitGridDropdown(string DELIVERY_DT, string ROUTE, string DOCK_CD)
+        public JsonResult GetRitGridDropdown(string DELIVERY_DT, string ROUTE, string DOCK_CD, string MAIN_SUPP, string SUB_SUPP)
         {
             User currentUser = Lookup.Get<User>();
-            //string UserName = currentUser.Username;
+            string UserName = currentUser.Username;
             string Company = currentUser.Company.Id;
             if (Company == "1000") Company = null;
 
-            return Json(DeliveryNoteCreationRepository.Instance.GetCaseRitDropdown(DELIVERY_DT, ROUTE, Company, DOCK_CD));
+            return Json(DeliveryNoteCreationRepository.Instance.GetCaseRitDropdown(DELIVERY_DT, ROUTE, Company, DOCK_CD, UserName, MAIN_SUPP, SUB_SUPP));
         }
         #endregion
     }

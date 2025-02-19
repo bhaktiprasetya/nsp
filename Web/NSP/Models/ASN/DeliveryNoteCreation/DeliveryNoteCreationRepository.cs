@@ -171,7 +171,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             db.Close();
             return result.ToList();
         }
-        public IList<ComboboxModel> GetCaseRitDropdown(string DELIVERY_DT, string ROUTE, string COMPANY_CD, string DOCK_CD)
+        public IList<ComboboxModel> GetCaseRitDropdown(string DELIVERY_DT, string ROUTE, string COMPANY_CD, string DOCK_CD, string username, string MAIN_SUPP, string SUB_SUPP)
         {
 
             IDBContext db = DatabaseManager.Instance.GetContext();
@@ -180,7 +180,10 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 DELIVERY_DT = DELIVERY_DT,
                 ROUTE = ROUTE,
                 COMPANY_CD = COMPANY_CD,
-                DOCK_CD = DOCK_CD
+                DOCK_CD = DOCK_CD,
+                USER_ID = username,
+                MAIN_SUPP = MAIN_SUPP,
+                SUB_SUPP = SUB_SUPP
             };
             IList<ComboboxModel> result = db.Fetch<ComboboxModel>("ASN/DeliveryNoteASNCreation/GetRitGridDropdown", args);
             db.Close();

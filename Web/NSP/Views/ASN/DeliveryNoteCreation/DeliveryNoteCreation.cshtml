@@ -46,6 +46,8 @@
                 deliveryDate = $(this).val();
                 route = $("input[data-name='ROUTE']").val();
                 dockcd = $("input[data-name='DOCK_CD']").val();
+                subSupp = $("input[data-name='SUB_SUPP']").val(); 
+                mainSupp = $("input[data-name='SUPPLIER']").val(); 
 
                 console.log("delDate:" + deliveryDate);
                 console.log("route:" + route);
@@ -349,7 +351,7 @@
                     headers: headers,
                     async: false,
                     contentType: "application/json; charset=utf-8",
-                    data: JSON.stringify({ DELIVERY_DT: deliveryDate, ROUTE: route, DOCK_CD: dockcd }),
+                    data: JSON.stringify({ DELIVERY_DT: deliveryDate, ROUTE: route, DOCK_CD: dockcd, MAIN_SUPP: mainSupp, SUB_SUPP: subSupp }),
                     dataType: "json",
                     success: function (data) {
                         $(obj).empty();
