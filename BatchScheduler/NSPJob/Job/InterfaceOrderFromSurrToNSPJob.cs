@@ -65,6 +65,7 @@ namespace NSPJob.Job
         protected async Task ProcessData(PerformContext context)
         {
             int processId = 0;
+            bool isUpdatedDt = false;
             try
             {
                 processId = DBLogger.WriteLogHeader(context, ModuleId, FunctionId, UserId);
@@ -83,17 +84,21 @@ namespace NSPJob.Job
                 SqlConnection sqlConnection = null;
                 SqlTransaction sqlTransaction = null;
                 OracleConnection oracleConnection_new = null;
-                OracleTransaction oracleTransaction = null;
+                //OracleTransaction oracleTransaction = null;
+                OracleTransaction oracleTransaction_new = null;
+                
 
                 try
                 {
                     sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
                     sqlConnection.Open();
+
                     string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/CreatePODomesticTempTable.sql"));
                     SqlCommand command = new SqlCommand(
                              sql, sqlConnection);
 
                     command.ExecuteNonQuery();
+
                     sqlTransaction = sqlConnection.BeginTransaction();
                     IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_PO_DOMESTIC", columns);
                     foreach (DataTable tbl in dts)
@@ -103,9 +108,15 @@ namespace NSPJob.Job
                     }
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Delete Insert to TB_T_B03_PO_DOMESTIC in NSP" }, "Get PO Domestic", UserId);
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/InsertPODomestic.sql"));
-                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout:7200);
+                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 7200);
 
                     sqlTransaction.Commit();
+                    
+
+                    if (dts.Count() > 0)
+                    {
+                        isUpdatedDt = true;
+                    }
 
                 }
                 catch (Exception e)
@@ -146,12 +157,14 @@ namespace NSPJob.Job
                 {
                     sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
                     sqlConnection.Open();
+
                     string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/CreateKanbanFileTempTable.sql"));
                     SqlCommand command = new SqlCommand(
                              sql, sqlConnection);
 
                     command.ExecuteNonQuery();
                     sqlTransaction = sqlConnection.BeginTransaction();
+
                     IEnumerable<DataTable> dts = GetData(sqlStr, "##TEMP_KANBAN_FILE", columns);
                     foreach (DataTable tbl in dts)
                     {
@@ -161,7 +174,7 @@ namespace NSPJob.Job
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Delete Insert to TB_T_B16_KANBAN_FILE in NSP" }, "Get Kanban File", UserId);
 
                     sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/InsertKanbanFile.sql"));
-                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout:7200);
+                    sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 7200);
 
                     sqlTransaction.Commit();
 
@@ -191,45 +204,62 @@ namespace NSPJob.Job
 
                 }
 
+
+                if (isUpdatedDt)
+                { 
+                    //Running DT modified by FID.bhakti 2025-08-15
+                        oracleConnection_new = new OracleConnection(_configuration.GetConnectionString("DPV"));
+                    oracleConnection_new.Open();
+
+                    string orasql_new = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/UpdateRunningDT.sql"));
+
+                    oracleTransaction_new = oracleConnection_new.BeginTransaction();
+                    oracleConnection_new.Execute(orasql_new, transaction: oracleTransaction_new);
+
+                    oracleTransaction_new.Commit();
+                    if (oracleConnection_new != null)
+                    {
+                        oracleConnection_new.Close();
+                        oracleConnection_new.Dispose();
+                    }
+                }
+
                 if (isJobSuccess)
                 {
+
+                    sqlConnection = null;
+                    sqlTransaction = null;
                     try
                     {
-
-                        //Running DT added 23-Oct-2024
-                        oracleConnection_new = new OracleConnection(_configuration.GetConnectionString("DPV"));
-                        oracleConnection_new.Open();
-                        string orasql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/UpdateRunningDT.sql"));
-
-                        oracleTransaction = oracleConnection_new.BeginTransaction();
-                        oracleConnection_new.Execute(orasql, transaction: oracleTransaction);
-                        oracleTransaction.Commit();
-
+                        
                         sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
                         sqlConnection.Open();
 
+                        //sqlTransaction = sqlConnection.BeginTransaction();
                         sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceOrderFromSurrToNSP/CallSPODS01.sql"));
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Exec SP_OD0S1_INTERFACE_DATA_FINAL_ORDER in NSP" }, "Exec SP_OD0S1_INTERFACE_DATA_FINAL_ORDER", UserId);
-                        var reader = sqlConnection.ExecuteReader(sqlStr, null, transaction: sqlTransaction, commandTimeout:7200);
+                        var reader = sqlConnection.ExecuteReader(sqlStr, null, transaction: null, commandTimeout:7200);
 
                         if (reader.Read())
                         {
                             var PROCESS_ID = reader.GetInt64(reader.GetOrdinal("PROCESS_ID"));
                             Log.Info(context, "SP Process Id : " + PROCESS_ID.ToString());
                         }
+                        reader.Close();
+                        //sqlTransaction.Commit();
+                        
+                        
                     }
                     catch (Exception e)
                     {
                         ErrorFlag = 2;
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
-
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback SP_OD0S1_INTERFACE_DATA_FINAL_ORDER", UserId);
+                        isJobSuccess = false;
                         if (sqlTransaction != null)
                         {
-                            DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback SP_OD0S1_INTERFACE_DATA_FINAL_ORDER", UserId);
                             sqlTransaction.Rollback();
                         }
-
-                        isJobSuccess = false;
                     }
                     finally
                     {
@@ -237,12 +267,6 @@ namespace NSPJob.Job
                         {
                             sqlConnection.Close();
                             sqlConnection.Dispose();
-                        }
-
-                        if (oracleConnection_new != null)
-                        {
-                            oracleConnection_new.Close();
-                            oracleConnection_new.Dispose();
                         }
                     }
                 }

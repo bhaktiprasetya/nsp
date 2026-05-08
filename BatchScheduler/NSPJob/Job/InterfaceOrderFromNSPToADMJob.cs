@@ -161,7 +161,7 @@ namespace NSPJob.Job
             var p = new DynamicParameters();
             p.Add("@PROCESS_ID", processId);
 
-            var reader = sqlConnection.ExecuteReader("SP_OD02_SEND_ORDER_PART_TO_ADM_BATCH_PROCESS", p, sqlTransaction, null, CommandType.StoredProcedure);
+            var reader = sqlConnection.ExecuteReader("SP_OD02_SEND_ORDER_PART_TO_ADM_BATCH_PROCESS", p, sqlTransaction, commandTimeout: 1800, CommandType.StoredProcedure);
             StreamWriter writer = new StreamWriter(memoryStreamTxt, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
             //StreamWriter writer = new StreamWriter(memoryStreamTxt, Encoding.UTF8);
             DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"generate .txt save to memory" }, "Generate .txt", UserId);
@@ -201,7 +201,7 @@ namespace NSPJob.Job
             else
             {
                 ErrorFlag++;
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Failed Sending file to FTP" }, "Send file via ftp", UserId);
             }
 
             return fileLength;
@@ -217,7 +217,7 @@ namespace NSPJob.Job
             p.Add("@@ri_v_user_id", "SYSTEM");
             p.Add("@l_v_file_size", fileLength);
 
-            var reader = sqlConnection.ExecuteReader("SP_OD02_SEND_ORDER_PART_NSP_TO_ADM_BATCH_GENERATE_CTF", p, sqlTransaction, null, CommandType.StoredProcedure);
+            var reader = sqlConnection.ExecuteReader("SP_OD02_SEND_ORDER_PART_NSP_TO_ADM_BATCH_GENERATE_CTF", p, sqlTransaction, commandTimeout: 1800, CommandType.StoredProcedure);
             string data = string.Empty;
             StreamWriter writer = new StreamWriter(memoryStreamCtf, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 
@@ -253,7 +253,7 @@ namespace NSPJob.Job
             else
             {
                 ErrorFlag++;
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Failed Sending file to FTP" }, "Send file via ftp", UserId);
             }
         }
 
@@ -288,14 +288,14 @@ namespace NSPJob.Job
                 client.Connect();
 
                 //save files before send to FTP server
-                saveFileToUpServer(mInterface?.PATH_CREATE_DB, data, fileName, userId, processId, context, "create archive");
+                //saveFileToUpServer(mInterface?.PATH_CREATE_DB, data, fileName, userId, processId, context, "create archive");
 
                 // Ensure the destination folder exists
                 if (!client.DirectoryExists(mInterface?.PATH_SUCCES_FTP))
                 {
                     //client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
                     ErrorFlag++;
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Directory not exist on FTP client" }, "Send file via ftp", UserId);
                 }
                 else
                 {
@@ -305,13 +305,13 @@ namespace NSPJob.Job
 
                     if (client.FileExists(mInterface?.PATH_SUCCES_FTP + fileName))
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully move file to archive folder" }, "Send file via ftp", userId);
-                        saveFileToUpServer(mInterface?.PATH_SUCCES_DB, data, fileName, userId, processId, context, "success archive");
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully send file to FTP" }, "Send file via ftp", userId);
+                        //saveFileToUpServer(mInterface?.PATH_SUCCES_DB, data, fileName, userId, processId, context, "success archive");
                     }
                     else
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
-                        saveFileToUpServer(mInterface?.PATH_ERROR_DB, data, fileName, userId, processId, context, "error archive");
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Send FTP failed, please make sure if your design network can connect to destination FTP" }, "Send file via ftp", UserId);
+                        //saveFileToUpServer(mInterface?.PATH_ERROR_DB, data, fileName, userId, processId, context, "error archive");
                     }
                 }
 

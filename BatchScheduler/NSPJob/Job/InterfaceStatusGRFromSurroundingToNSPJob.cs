@@ -1,11 +1,12 @@
-﻿using Hangfire.RecurringJobExtensions;
+﻿using Dapper;
+using Hangfire.RecurringJobExtensions;
 using Hangfire.Server;
 using NSPJob.Common;
 using NSPJob.Util;
-using System.Data.SqlClient;
-using System.Data;
 using Oracle.ManagedDataAccess.Client;
-using Dapper;
+using System.Data;
+using System.Data.SqlClient;
+using System.Diagnostics;
 
 namespace NSPJob.Job
 {
@@ -102,7 +103,7 @@ namespace NSPJob.Job
                     {
                         sqlTransaction = sqlConnection.BeginTransaction();
                         sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/DeleteData.sql"));
-                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 1800);
                         sqlTransaction.Commit();
 
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Data Not Found" }, "Error Data", UserId);
@@ -120,19 +121,20 @@ namespace NSPJob.Job
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Delete Data and Insert to TB_T_H0204_RECEIVING_UPDATE in NSP" }, "Insert Receiving Update", UserId);
 
                         sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/InsertReceivingUpdate.sql"));
-                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction);
+                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 1800);
 
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Insert to TB_T_H0204_RECEIVING_UPDATE in NSP" }, "Insert Receiving Update", UserId);
                         sqlTransaction.Commit();
-                    }
-                    // running dt added 23 oct 2024
-                    oracleConnection_new = new OracleConnection(_configuration.GetConnectionString("DPV"));
-                    oracleConnection_new.Open();
-                    string orasql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/UpdateRunningDT.sql"));
 
-                    oracleTransaction = oracleConnection_new.BeginTransaction();
-                    oracleConnection_new.Execute(orasql, transaction: oracleTransaction);
-                    oracleTransaction.Commit();
+                        // running dt added 23 oct 2024
+                        oracleConnection_new = new OracleConnection(_configuration.GetConnectionString("DPV"));
+                        oracleConnection_new.Open();
+                        string orasql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/UpdateRunningDT.sql"));
+
+                        oracleTransaction = oracleConnection_new.BeginTransaction();
+                        oracleConnection_new.Execute(orasql, transaction: oracleTransaction, commandTimeout: 1800);
+                        oracleTransaction.Commit();
+                    }
 
                 }
                 catch (Exception e)
@@ -155,57 +157,18 @@ namespace NSPJob.Job
                         sqlConnection.Close();
                         sqlConnection.Dispose();
                     }
+
+                    if (isJobSuccess){
+                        ExecSPGR01(context, processId);
+                    }
+
                     if (oracleConnection_new != null) {
                         oracleConnection_new.Close();
                         oracleConnection_new.Dispose();
                     }
                 }
 
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Exec SP_GR01_UpdateGRStatus" }, "Exec SP_GR01_UpdateGRStatus", UserId);
-
-                try
-                {
-                    sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
-                    sqlConnection.Open();
-
-                    //sqlTransaction = sqlConnection.BeginTransaction();
-                    sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/CallSPGR01.sql"));
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Exec SP_GR01_UpdateGRStatus in NSP" }, "Exec SP_GR01_UpdateGRStatus", UserId);
-                    var reader = sqlConnection.ExecuteReader(sqlStr,null, transaction: sqlTransaction);
-
-                    if (reader.Read())
-                    {
-                        var PROCESS_ID = reader.GetInt64(reader.GetOrdinal("PROCESS_ID"));
-                        Log.Info(context, "SP Process Id : " + PROCESS_ID.ToString());
-                    }
-
-                    //sqlTransaction.Commit();
-                }
-                catch (Exception e)
-                {
-                    ErrorFlag = 2;
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
-
-                    if (sqlTransaction != null)
-                    {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback Part Master", UserId);
-                        sqlTransaction.Rollback();
-                    }
-
-                    isJobSuccess = false;
-                }
-                finally
-                {
-                    if (sqlConnection != null)
-                    {
-                        sqlConnection.Close();
-                        sqlConnection.Dispose();
-                    }
-                    if (oracleConnection_new != null) {
-                        oracleConnection_new.Close();
-                        oracleConnection_new.Dispose();
-                    }
-                }
+                
 
                 if (ErrorFlag == 0)
                 {
@@ -227,6 +190,55 @@ namespace NSPJob.Job
                 DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
             }
         }
+
+
+        private void ExecSPGR01(PerformContext context, int processId)
+        {
+            SqlConnection sqlConn = null;
+            SqlTransaction sqlTrans = null;
+
+            sqlConn = new SqlConnection(_configuration.GetConnectionString("NSP"));
+            sqlConn.Open();
+
+            try
+            {
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Exec SP_GR01_UpdateGRStatus" }, "Exec SP_GR01_UpdateGRStatus", UserId);
+                //sqlTransaction = sqlConnection.BeginTransaction();
+                string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceStatusGRFromSurroundingToNSPJob/CallSPGR01.sql"));
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Exec SP_GR01_UpdateGRStatus in NSP" }, "Exec SP_GR01_UpdateGRStatus", UserId);
+                var reader = sqlConn.ExecuteReader(sqlStr, null, transaction: sqlTrans, commandTimeout: 1800);
+
+                if (reader.Read())
+                {
+                    var PROCESS_ID = reader.GetInt64(reader.GetOrdinal("PROCESS_ID"));
+                    Log.Info(context, "SP Process Id : " + PROCESS_ID.ToString());
+                }
+
+                //sqlTransaction.Commit();
+            }
+            catch (Exception e)
+            {
+                ErrorFlag = 2;
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { e.Message }, "Error Catch", UserId);
+
+                if (sqlTrans != null)
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Transaction Rollback" }, "Rollback Part Master", UserId);
+                    sqlTrans.Rollback();
+                }
+
+                isJobSuccess = false;
+            }
+            finally
+            {
+                if (sqlConn != null)
+                {
+                    sqlConn.Close();
+                    sqlConn.Dispose();
+                }
+            }
+        }
+
 
         public IEnumerable<DataTable> GetData(string sql, string table, string[] columns)
         {

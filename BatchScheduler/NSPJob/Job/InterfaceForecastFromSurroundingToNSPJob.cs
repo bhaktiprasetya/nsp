@@ -72,6 +72,9 @@ namespace NSPJob.Job
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Truncate Data Exist From NSP" }, "Truncate All Data", UserId);//1
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Data Forecast and Katashiki From Surrounding" }, "Get Data Forecast and Katashiki From Surrounding", UserId);//1
 
+                
+                // SqlConnection sqlConnection = null;
+                // SqlTransaction sqlTransaction = null;
                 string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceForecastFromSurroundingToNSPJob/GetForecastKatashikiData.sql"));
                 string[] columns = "MAKER_CD,PART_NO,DEPOT_CD,DT_REQUEST_MONTH,ORIGINAL_POQ,DAILY_POQ,MONTHLY_FORECAST_QTY,DAILY_KANBAN_QTY,DAILY_KANBAN_UPPER_LIMIT_QTY,DAILY_KANBAN_LOWER_LIMIT_QTY,PRELIMINARY_ORD_DEPOT_CD,SUPPLIER_CD,SUPPLIER_NAME,PRELIMINARY_ORD_OUTPUT_CTRL_CD,PRELIMINARY_ORD_OUTPUT_MONTH,FACTORY_CD,PRODUCT_CD,SUPPLIER_PART_NO,BACK_NO,PROCUREMENT_CTRL_CD,DELIVERY_UNIT,N1_PRELIMINARY_ORD_QTY,N2_PRELIMINARY_ORD_QTY,N3_PRELIMINARY_ORD_QTY,N4_PRELIMINARY_ORD_QTY,N5_PRELIMINARY_ORD_QTY,N6_PRELIMINARY_ORD_QTY,IMPORT_CD,PO_CYCLE_CD,KANBAN_CYCLE_STD,STANDARD_STOCK_DAYS,SS_DEMAND_DAYS,SS_DEMAND_QTY,SS_LT_DAYS,SS_LT_QTY,KANBAN_UPPER_LIMIT_RATIO,KANBAN_LOWER_LIMIT_RATIO,HEIJUNKA_LEVELLING_CD,FIXED_KANBAN_QTY,DEPOT_CALENDAR_CD,SUPPLIER_CALENDAR_CD,RECEIVING_CONTAINER_BOX_CD,DELIVERY_LT_STD,PROCUREMENT_DIV_CD,PROCUREMENT_OPERATOR_ID,CAR_FAMILY_CD,SEND_FLAG_TO_NSP".Split(",");
                 IList<KeyValuePair<string, string>> columnMap = new List<KeyValuePair<string, string>>();
@@ -80,10 +83,9 @@ namespace NSPJob.Job
                 {
                     columnMap.Add(new KeyValuePair<string, string>(column, column));
                 }
-
+                // Execute SP_FR01_TEMPORARY_DATAS after successful data insertion
                 SqlConnection sqlConnection = null;
                 SqlTransaction sqlTransaction = null;
-
                 try
                 {
                     sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
@@ -105,7 +107,6 @@ namespace NSPJob.Job
 
                     foreach (DataTable tbl in dts)
                     {
-                        //DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { $"Insert {tbl.Rows.Count} records to TB_T_H0252_PRELIMINARY_CAL" }, "Batch is ended with success", UserId);//3a
                         WriteChunkData(sqlConnection, sqlTransaction, tbl, "#TEMP_TB_T_H0252_PRELIMINARY_CAL", columnMap);
                         rowData += tbl.Rows.Count;
                     }
@@ -128,8 +129,6 @@ namespace NSPJob.Job
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Insert 0 records to TB_T_H0252_PRELIMINARY_CAL" }, "Insert Data Forecast and Katashiki to NSP", UserId);//1
                         ErrorFlag = 2;
                     }
-                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Insert to TEMP_TB_M_H0106_SUPPLIER in NSP" }, "Get Supplier Master", UserId);
-
 
                 }
                 catch (Exception e)
@@ -145,6 +144,27 @@ namespace NSPJob.Job
 
                     isJobSuccess = false;
                 }
+                // Execute SP_FR01_TEMPORARY_DATAS after successful data insertion
+                // SqlConnection sqlConnection = null;
+                // SqlTransaction sqlTransaction = null;
+                try
+                {
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Executing Interface Forecast From Surrounding to NSP" }, "Execute Stored Procedure", UserId);
+                    sqlConnection = new SqlConnection(_configuration.GetConnectionString("NSP"));
+                    sqlConnection.Open();
+                    string sql = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfaceForecastFromSurroundingToNSPJob/SP_FR01_TEMPORARY_DATAS.sql"));
+
+                    SqlCommand command = new SqlCommand(sql, sqlConnection);
+                    command.CommandTimeout = 3600;
+                    command.ExecuteNonQuery();
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { "Interface Forecast From Surrounding to NSP executed successfully" }, "Stored Procedure Execution", UserId);
+                }
+                catch (Exception spEx)
+                {
+                    ErrorFlag = 2;
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error executing Interface Forecast From Surrounding to NSP: {spEx.Message}" }, "Stored Procedure Error", UserId);
+                    throw;
+                }
                 finally
                 {
                     if (sqlConnection != null)
@@ -154,17 +174,12 @@ namespace NSPJob.Job
                     }
                 }
 
-                
-
                 if (ErrorFlag == 0)
                 {
-                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);
                     DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "0");
                 }
                 else
                 {
-                    //DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
-                    //DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
                     DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { "Interface Forecast from Surrounding to NSP is ended with error." }, "End Log", UserId);
                     DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "1");
                 }

@@ -240,7 +240,7 @@ namespace NSPJob.Job
             }
             else {
                 ErrorFlag++;
-                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Failed Sending file to FTP" }, "Send file via ftp", UserId);
             }
             
            
@@ -314,7 +314,7 @@ namespace NSPJob.Job
                 else
                 {
                     ErrorFlag++;
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Failed Sending file to FTP" }, "Send file via ftp", UserId);
                 }
             }
         }
@@ -341,7 +341,7 @@ namespace NSPJob.Job
             }
         }
 
-        void UploadFileToFTPAsync(MInterface mInterface,string tempFilePath, MemoryStream data, string fileName,string userId,int processId, PerformContext context)
+        void UploadFileToFTPAsync(MInterface mInterface, string tempFilePath, MemoryStream data, string fileName, string userId, int processId, PerformContext context)
         {
             // Generate a unique file name
             using (FtpClient client = new FtpClient(mInterface.FTP, mInterface.USERNAME_FTP, mInterface.PASSWORD_FTP))
@@ -350,29 +350,30 @@ namespace NSPJob.Job
                 client.Connect();
 
                 //save files before send to FTP server
-                saveFileToUpServer(mInterface?.PATH_CREATE_DB, data, fileName, userId, processId, context, "create archive");
+                //saveFileToUpServer(mInterface?.PATH_CREATE_DB, data, fileName, userId, processId, context, "create archive");
 
                 // Ensure the destination folder exists
                 if (!client.DirectoryExists(mInterface?.PATH_SUCCES_FTP))
                 {
                     //client.CreateDirectory(mInterface.PATH_SUCCES_FTP, true);
                     ErrorFlag++;
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Directory not exist on FTP client" }, "Send file via ftp", UserId);
                 }
-                else {
+                else
+                {
                     // Upload the file to the FTP server
 
                     client.UploadFile(tempFilePath, mInterface?.PATH_SUCCES_FTP + fileName);
 
                     if (client.FileExists(mInterface?.PATH_SUCCES_FTP + fileName))
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully move file to archive folder" }, "Send file via ftp", userId);
-                        saveFileToUpServer(mInterface?.PATH_SUCCES_DB, data, fileName, userId, processId, context, "success archive");
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Succesfully send file to FTP" }, "Send file via ftp", userId);
+                        //saveFileToUpServer(mInterface?.PATH_SUCCES_DB, data, fileName, userId, processId, context, "success archive");
                     }
                     else
                     {
-                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error move file to archive folder" }, "Send file via ftp", UserId);
-                        saveFileToUpServer(mInterface?.PATH_ERROR_DB, data, fileName, userId, processId, context, "error archive");
+                        DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Send FTP failed, please make sure if your design network can connect to destination FTP" }, "Send file via ftp", UserId);
+                        //saveFileToUpServer(mInterface?.PATH_ERROR_DB, data, fileName, userId, processId, context, "error archive");
                     }
                 }
 

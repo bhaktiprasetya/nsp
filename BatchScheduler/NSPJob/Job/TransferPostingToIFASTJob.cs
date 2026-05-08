@@ -111,7 +111,7 @@ namespace NSPJob.Job
                         var p = new DynamicParameters();
                         p.Add("@PROCESS_ID", processId);
                         p.Add("@USER_ID", UserId);
-                        sqlConnection.Execute(sql, p, sqlTransaction);
+                        sqlConnection.Execute(sql, p, sqlTransaction, commandTimeout: 1800);
 
                         DoTransferPosting(context, processId, sqlConnection, sqlTransaction, ref errorFound);
                     }
@@ -275,7 +275,7 @@ namespace NSPJob.Job
                         
                         string updateFlag = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "TransferPostingToIFAST/UpdateFailedFlag.sql"));
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD013E", new String[] { $"Error Update Flag on TB_R_STOCK AND TB_R_TRANSFER_POSTING from NSP" }, "Update Flag", UserId);
-                        var update = sqlConnection.Execute(updateFlag, null, sqlTransaction);
+                        var update = sqlConnection.Execute(updateFlag, null, sqlTransaction, commandTimeout: 1800);
                     }
                     else
                     {
@@ -284,7 +284,7 @@ namespace NSPJob.Job
                         
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfuly Update Flag on TB_R_STOCK AND TB_R_TRANSFER_POSTING from NSP" }, "Update Flag", UserId);
                         string updateFlag = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "TransferPostingToIFAST/UpdateFlag.sql"));
-                        var update = sqlConnection.Execute(updateFlag, null, sqlTransaction);
+                        var update = sqlConnection.Execute(updateFlag, null, sqlTransaction, commandTimeout: 1800);
                     }
                 }
 

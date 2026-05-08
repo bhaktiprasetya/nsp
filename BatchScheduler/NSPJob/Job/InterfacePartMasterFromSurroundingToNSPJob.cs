@@ -77,7 +77,7 @@ namespace NSPJob.Job
                 DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { "Get Procurement Control from Surrounding" }, "Get Procurement Control", UserId);
 
                 string sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetProcurementControl.sql"));
-                string[] columns = "PART_NO,GT_SUPPLIER_CD,GT_SUPPLIER_PLANT_CD,KANBAN_QTY,VALID_FROM,VALID_TO,DEPOT_CD,MAKER_CD,KANBAN_GROUPING_CD,PRODUCTION_LT,INSPECTION_CD,RECEIVING_CONTAINER_BOX_CD,RECEIVING_CONTAINER_BOX_UNIT,UPDATE_JOB_ID,UPDATE_OPERATOR_ID,INTF_UPDATE_DT,CREATE_BY,CREATE_DT,REGISTRANT_ID,PART_NAME,COUNTRY_ORIGIN_CD,LOCATION_NO,SEND_FLAG_MASTER,DG_FLAG,PALLETIZE_CD,RECEIVING_AREA_CD,CAR_FAMILY_CD".Split(",");
+                string[] columns = "PART_NO,GT_SUPPLIER_CD,GT_SUPPLIER_PLANT_CD,KANBAN_QTY,VALID_FROM,VALID_TO,DEPOT_CD,MAKER_CD,KANBAN_GROUPING_CD,PRODUCTION_LT,INSPECTION_CD,RECEIVING_CONTAINER_BOX_CD,RECEIVING_CONTAINER_BOX_UNIT,UPDATE_JOB_ID,UPDATE_OPERATOR_ID,INTF_UPDATE_DT,CREATE_BY,CREATE_DT,REGISTRANT_ID,PART_NAME,COUNTRY_ORIGIN_CD,LOCATION_NO,SEND_FLAG_MASTER,DG_FLAG,PALLETIZE_CD,RECEIVING_AREA_CD,CAR_FAMILY_CD,LOCATION_NO_FULL,PCC_CD".Split(",");
                 IList<KeyValuePair<string, string>> columnMap = new List<KeyValuePair<string, string>>();
 
                 foreach (string column in columns)
@@ -86,7 +86,7 @@ namespace NSPJob.Job
                 }
 
                 string sqlStr2 = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetProcurentControlByPart.sql"));
-                string[] columns2 = "PART_NO,EXIST_PART_ON_GT_PART,EXIST_PART_ON_STORAGE,EXIST_LOCATION_ON_BINNING,EXIST_PART_ON_KATASHIKI".Split(",");
+                string[] columns2 = "PART_NO,EXIST_PART_ON_GT_PART,EXIST_PART_ON_STORAGE,EXIST_LOCATION_ON_BINNING,EXIST_PART_ON_KATASHIKI,EXIST_COO_CD".Split(",");
                 IList<KeyValuePair<string, string>> columnMap2 = new List<KeyValuePair<string, string>>();
 
                 foreach (string column2 in columns2)
@@ -146,7 +146,7 @@ namespace NSPJob.Job
                     sqlConnection.Execute(sqlStr, param, transaction: sqlTransaction, commandTimeout: 1800);
 
                     string sqlFailed = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/GetFailedData.sql"));
-                    failedData = (int)sqlConnection.ExecuteScalar(sqlFailed, null, sqlTransaction);
+                    failedData = (int)sqlConnection.ExecuteScalar(sqlFailed, null, sqlTransaction, commandTimeout: 1800);
 
                     var totalInsert = Math.Max(0, (rowData - failedData));
 
@@ -167,14 +167,14 @@ namespace NSPJob.Job
                         sqlTransaction = sqlConnection.BeginTransaction();
 
                         sqlStr = System.IO.File.ReadAllText(System.IO.Path.Combine(Dir + "InterfacePartMasterFromSurroundingToNSPJob/UpdateOrInsertPartMaster.sql"));
-                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 300);
+                        sqlConnection.Execute(sqlStr, transaction: sqlTransaction, commandTimeout: 1800);
 
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update/Insert TB_M_PART_MASTER in NSP" }, "Update/Insert Part Master", UserId);
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Successfully Update Send Flag Master TB_T_H0124_PROCUREMENT_CONTROL" }, "Update Send Flag Master", UserId);
 
                         sqlTransaction.Commit();
                     }
-                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Record: " + rowData + ",Success: " + totalInsert + ",Error: " + failedData }, ProcessName, UserId);
+                    DBLogger.WriteLogDetail(context, processId, "MNSPSTD002I", new String[] { $"Record: " + (rowData+failedData) + ",Success: " + rowData + ",Error: " + failedData }, ProcessName, UserId);
                     
                 }
                 catch (Exception e)
@@ -203,7 +203,7 @@ namespace NSPJob.Job
                 {
                     if (failedData > 0) {
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD003I", new String[] { ProcessName }, "End Process", UserId);
-                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "2");
+                        DBLogger.WriteLogFinish(context, processId, UserId, ProcessName, "1");
                     }
                     else {
                         DBLogger.WriteLogDetail(context, processId, "MNSPSTD004I", new String[] { ProcessName }, "End Process", UserId);

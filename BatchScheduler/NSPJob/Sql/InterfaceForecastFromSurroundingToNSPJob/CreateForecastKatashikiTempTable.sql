@@ -1,50 +1,50 @@
 DROP TABLE IF EXISTS #TEMP_TB_T_H0252_PRELIMINARY_CAL;
 CREATE TABLE #TEMP_TB_T_H0252_PRELIMINARY_CAL (
-            MAKER_CD varchar(1)
-           ,PART_NO varchar(15)
-           ,DEPOT_CD varchar(2)
-           ,DT_REQUEST_MONTH varchar(6)
-           ,ORIGINAL_POQ INT
-           ,DAILY_POQ numeric(12,3)
-           ,MONTHLY_FORECAST_QTY INT
-           ,DAILY_KANBAN_QTY numeric(12,3)
-           ,DAILY_KANBAN_UPPER_LIMIT_QTY INT
-           ,DAILY_KANBAN_LOWER_LIMIT_QTY INT
-           ,PRELIMINARY_ORD_DEPOT_CD varchar(2)
-           ,SUPPLIER_CD varchar(5)
-           ,SUPPLIER_NAME varchar(50)
-           ,PRELIMINARY_ORD_OUTPUT_CTRL_CD varchar(1)
-           ,PRELIMINARY_ORD_OUTPUT_MONTH int
-           ,FACTORY_CD varchar(1)
-           ,PRODUCT_CD varchar(4)
-           ,SUPPLIER_PART_NO varchar(15)
-           ,BACK_NO varchar(4)
-           ,PROCUREMENT_CTRL_CD varchar(1)
-           ,DELIVERY_UNIT INT
-           ,N1_PRELIMINARY_ORD_QTY INT
-           ,N2_PRELIMINARY_ORD_QTY INT
-           ,N3_PRELIMINARY_ORD_QTY INT
-           ,N4_PRELIMINARY_ORD_QTY INT
-           ,N5_PRELIMINARY_ORD_QTY INT
-           ,N6_PRELIMINARY_ORD_QTY INT
-           ,IMPORT_CD varchar(1)
-           ,PO_CYCLE_CD varchar(1)
-           ,KANBAN_CYCLE_STD varchar(5)
-           ,STANDARD_STOCK_DAYS INT
-           ,SS_DEMAND_DAYS numeric(6,1)
-           ,SS_DEMAND_QTY INT
-           ,SS_LT_DAYS INT
-           ,SS_LT_QTY INT
-           ,KANBAN_UPPER_LIMIT_RATIO INT
-           ,KANBAN_LOWER_LIMIT_RATIO INT
-           ,HEIJUNKA_LEVELLING_CD varchar(1)
-           ,FIXED_KANBAN_QTY INT
-           ,DEPOT_CALENDAR_CD varchar(2)
-           ,SUPPLIER_CALENDAR_CD varchar(2)
-           ,RECEIVING_CONTAINER_BOX_CD varchar(5)
-           ,DELIVERY_LT_STD INT
-           ,PROCUREMENT_DIV_CD varchar(5)
-           ,PROCUREMENT_OPERATOR_ID varchar(2)
-           ,CAR_FAMILY_CD varchar(10)
-           ,SEND_FLAG_TO_NSP varchar(1));
-           
+     MAKER_CD varchar(1) 
+	,PART_NO varchar(15) 
+	,DEPOT_CD varchar(2) 
+	,DT_REQUEST_MONTH varchar(6) 
+	,ORIGINAL_POQ numeric(8, 0) 
+	,DAILY_POQ numeric(12, 3) 
+	,MONTHLY_FORECAST_QTY numeric(8, 0) 
+	,DAILY_KANBAN_QTY numeric(12, 3) 
+	,DAILY_KANBAN_UPPER_LIMIT_QTY numeric(8, 0) 
+	,DAILY_KANBAN_LOWER_LIMIT_QTY numeric(8, 0) 
+	,PRELIMINARY_ORD_DEPOT_CD varchar(2) 
+	,SUPPLIER_CD varchar(5) 
+	,SUPPLIER_NAME varchar(50) 
+	,PRELIMINARY_ORD_OUTPUT_CTRL_CD varchar(1) 
+	,PRELIMINARY_ORD_OUTPUT_MONTH numeric(2, 0) 
+	,FACTORY_CD varchar(1) 
+	,PRODUCT_CD varchar(4) 
+	,SUPPLIER_PART_NO varchar(15) 
+	,BACK_NO varchar(4) 
+	,PROCUREMENT_CTRL_CD varchar(1) 
+	,DELIVERY_UNIT numeric(8, 0) 
+	,N1_PRELIMINARY_ORD_QTY numeric(8, 0) 
+	,N2_PRELIMINARY_ORD_QTY numeric(8, 0) 
+	,N3_PRELIMINARY_ORD_QTY numeric(8, 0) 
+	,N4_PRELIMINARY_ORD_QTY numeric(8, 0) 
+	,N5_PRELIMINARY_ORD_QTY numeric(8, 0) 
+	,N6_PRELIMINARY_ORD_QTY numeric(8, 0) 
+	,IMPORT_CD varchar(1) 
+	,PO_CYCLE_CD varchar(1) 
+	,KANBAN_CYCLE_STD varchar(5) 
+	,STANDARD_STOCK_DAYS numeric(6, 1) 
+	,SS_DEMAND_DAYS numeric(6, 1) 
+	,SS_DEMAND_QTY numeric(8, 0) 
+	,SS_LT_DAYS numeric(6, 1) 
+	,SS_LT_QTY numeric(8, 0) 
+	,KANBAN_UPPER_LIMIT_RATIO numeric(4, 0) 
+	,KANBAN_LOWER_LIMIT_RATIO numeric(4, 0) 
+	,HEIJUNKA_LEVELLING_CD varchar(1) 
+	,FIXED_KANBAN_QTY numeric(8, 0) 
+	,DEPOT_CALENDAR_CD varchar(2) 
+	,SUPPLIER_CALENDAR_CD varchar(2) 
+	,RECEIVING_CONTAINER_BOX_CD varchar(5) 
+	,DELIVERY_LT_STD numeric(4, 0) 
+	,PROCUREMENT_DIV_CD varchar(5) 
+	,PROCUREMENT_OPERATOR_ID varchar(2) 
+	,CAR_FAMILY_CD varchar(10) 
+	,SEND_FLAG_TO_NSP char(1) 
+);
