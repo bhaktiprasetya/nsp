@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="ForecastInquiryUpload"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<alias>
+		<typeAlias alias="ForecastInquiryUploadDTO" type="NSPBatch.ForecastInquiryUpload.ForecastInquiryUploadDTO"/>
+	</alias>
+
+	<statements>
+		<select id="ForecastInquiryUpload.Upload" parameterClass="ForecastInquiryUploadDTO">
+			EXEC SP_FR03_ForecastMaintenance_Data #ProcessId#, #UserId#
+		</select>
+	</statements>
+</sqlMap>

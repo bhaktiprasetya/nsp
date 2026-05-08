@@ -59,7 +59,8 @@
 		,ORDDATE
 		,ORDSEQ
 		,PLANE
-		FROM [TB_T_ORDER_ASSIGNMENT] 
+		,SEQ_NO
+		FROM [TB_T_ORDER_ASSIGNMENT]
 	</select>
 
   </statements>

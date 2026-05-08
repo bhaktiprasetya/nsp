@@ -1,0 +1,17 @@
+SELECT [TRANSACTION_DT]
+      ,[MAT_NO]
+      ,[PROD_PURPOSE_CD]
+      ,[SOURCE_TYPE]
+      ,[PLANT_CD]
+      ,[SLOC_CD]
+      ,[DTN_MAT_NO]
+      ,[DTN_PROD_PURPOSE_CD]
+      ,[DTN_SOURCE_TYPE]
+      ,[DTN_PLANT_CD]
+      ,[DTN_SLOC_CD]
+      ,[DTN_BATCH_NO]
+      ,[POSTING_QUANTITY]	
+      ,[STATUS_SEND_TP] = 'Y'
+      ,[FLAG_BINNING_SHIPPING]
+FROM [dbo].[TB_R_STOCK]
+WHERE ([STATUS_SEND_TP] IS NULL OR [STATUS_SEND_TP] = '' OR [STATUS_SEND_TP] = '0' OR [STATUS_SEND_TP] = '3')

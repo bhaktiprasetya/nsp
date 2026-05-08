@@ -1,6 +1,7 @@
 ﻿using Common.STD.Base;
 using Common.STD.Util;
 using IBatisNet.Common.Logging;
+using NPOI.SS.Formula.Functions;
 using NSPBatch.Common;
 using NSPBatch.Common.Upload;
 using System;
@@ -61,6 +62,7 @@ namespace NSPBatch.Master
                 {
                     lo = CSTDMapper.Instance().QueryForList<string>("TM02.Upload", dto);
 
+                    // modified : disable log detail cause tobe handle on stored procedure
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD071I"
                           , new string[] { "TB_R_ORDER_ASSIGNMENT" }, Word.IUTBL, userId);
 
@@ -97,6 +99,8 @@ namespace NSPBatch.Master
             var data = CSTDMapper.Instance().QueryForList<dynamic>("TM02.Select", dto).ToList();
 
             var cError = 0;
+            var RteCount = 0;
+            var currentData = 0;
 
             if (!data.Any())
             {
@@ -105,8 +109,32 @@ namespace NSPBatch.Master
                       , new string[] { "Error Found : Data Not Found" }, "Basic Validation", userId);
             }
 
+
+            var duplicates = data //RTEGRPCD x.RUNSEQ, x.RTEDATE, x.RCVCOMPDOCKCD, x.SUPPCD, x.SUPPPLANTCD
+            .GroupBy(x => new { Dynamic = x[1], Dynamic1 = x[2], Dynamic2 = x[3], Dynamic3 = x[4], Dynamic4 = x[5], Dynamic5 =  x[6] }) // <== gabungkan kolom di sini
+            .Where(g => g.Count() > 1)
+            .SelectMany(g => g)
+            .ToList();
+
+            string dupMessage = string.Empty;
+            foreach (var item in duplicates)
+            {
+                cError++;
+                if (dupMessage.Length > 0)
+                    dupMessage += ",";
+
+                dupMessage += item[18];
+            }
+
+            if (!string.IsNullOrEmpty(dupMessage))
+            {
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                , new string[] { "Data duplicate in line " + dupMessage + ". Remove duplicate before upload " }, "Duplicate Validation", userId);
+            }
+
             foreach (var detail in data)
             {
+                currentData++;
                 if (!string.IsNullOrEmpty(detail[0]) && detail[0].Length > 2) //TL_TYPE
                 {
                     cError++;
@@ -158,6 +186,19 @@ namespace NSPBatch.Master
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
                       , new string[] { "Error Found : Invalid Date Format Route Date : " + detail[3] }, "Basic Validation", userId);
                     }
+                    else
+                    {
+                        if (temp.Date < DateTime.Today)
+                        {
+                            cError++;
+                            RteCount++;
+                        }
+                    }
+                }
+                if (RteCount > 0 && data.Count() == currentData )
+                {
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
+                    , new string[] { "Error Found : Total "+RteCount+ " RTEDATE not valid , RTEDATE must be greater than or equal to the current date" }, "RTEDATE Validation", userId);
                 }
                 if (string.IsNullOrEmpty(detail[4]))//RCVCOMPDOCKCD
                 {

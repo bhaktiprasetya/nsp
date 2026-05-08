@@ -3,13 +3,11 @@ using Common.STD.Util;
 using IBatisNet.Common.Logging;
 using NSPBatch.Common;
 using NSPBatch.Common.Upload;
-using NSPBatch.PartMasterMaintenanceUpload;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
-using System.Web.UI.WebControls;
 
 namespace NSPBatch.Master
 {
@@ -40,7 +38,7 @@ namespace NSPBatch.Master
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new string[] { Word.INCMP + "[" + string.Join("  ", reportParameters) + "]" }, "Report Parameter", userId);
                 }
                 string filePath = reportParameters[3];
-                CSTDMapper.Instance().Delete("TM01.Delete", dto);
+                CSTDMapper.Instance().Delete("TM01.Delete", null);
                 using (FileStream fs = File.Open(filePath, FileMode.Open))
                 {
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I"
@@ -173,7 +171,7 @@ namespace NSPBatch.Master
                 {
                     cError++;
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E"
-                         , new string[] { "Error Found : Mandatory column can not be empty [Dock Cd] ", "Basic Validation", userId);
+                         , new string[] { "Error Found : Mandatory column can not be empty [Dock Cd] " }, "Basic Validation", userId);
                 }
                 if (!string.IsNullOrEmpty(detail[6]) && detail[6].Length > 5)//DOCKCD
                 {

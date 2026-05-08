@@ -173,9 +173,29 @@ namespace NSPBatch.Common.Upload
             return ok; 
         }
 
+        private string CleanData(string data, UploadConfigD column)
+        {
+            if (string.IsNullOrEmpty(data))
+                return data;
+
+            if (ConfigName == "ForecastInquiryUpload")
+            {
+                
+                if (column.DataMandatory.Equals("Y", StringComparison.InvariantCultureIgnoreCase) ||
+                    column.DataType.Equals("number", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    Log.Info($"Trimming data for column {column.ColumnNm} in ForecastInquiryUpload. Original: '{data}', Trimmed: '{data.Trim()}'");
+                    data = data.Trim();
+                }
+            }
+
+            return data;
+        }
+
         private void Read(ISheet sheet, int validate = 0)
         {
             errs = new List<Errinfo>();
+            Log.Info("Starting Read method...");
 
             SqlConnection conn = CSTDDBUtil.GetNonPooledConnection;
             conn.Open();
@@ -198,11 +218,13 @@ namespace NSPBatch.Common.Upload
             int i = 0;
             int j = 0;
             string sql = Query.ToString();
+            Log.Info($"Generated SQL: {sql}");
 
             try
             {
                 int indexReadRow = this.config.StartRow - 1;
                 int lastRow = sheet.LastRowNum;
+                Log.Info($"Processing rows from {indexReadRow} to {lastRow}");
 
                 Boolean readNext = true;
                 int seqNo = 0;
@@ -215,21 +237,16 @@ namespace NSPBatch.Common.Upload
                     i = indexReadRow;
 
                     IRow row = sheet.GetRow(indexReadRow);
+                    Log.Info($"Processing row {indexReadRow}");
 
-                    if (row.Cells.All(d => d.CellType == CellType.Blank))
+                    if (row == null || row.Cells.All(d => d.CellType == CellType.Blank))
                     {
-                        indexReadRow++;
-                        continue;
-                    }
-
-                    if (row == null)
-                    {
+                        Log.Info($"Skipping empty row {indexReadRow}");
                         indexReadRow++;
                         continue;
                     }
 
                     bool errorInRow = false;
-
                     Hashtable param = new Hashtable();
 
                     string Data = string.Empty;
@@ -238,10 +255,15 @@ namespace NSPBatch.Common.Upload
                         j = column.ColumnNo - 1;
                         ICell c = row.GetCell(j);
                         Data = (c != null) ? getCellValue(c, column.DataFormat) : null;
+                        
+                        // Clean data before validation
+                        Data = CleanData(Data, column);
+                        
                         bool dataIsEmpty = string.IsNullOrEmpty(Data);
 
                         if (!dataIsEmpty)
                         {
+                            Log.Info($"Column {column.ColumnNm}: Value = {Data}");
                             string columnType = column.DataType.ToLower();
 
                             if (columnType.Equals("date"))
@@ -259,9 +281,9 @@ namespace NSPBatch.Common.Upload
                                 }
                                 else
                                 {
+                                    Log.Error($"Invalid date format in column {column.ColumnNm}: {Data}");
                                     errorInRow = true;
                                     errs.Add(new Errinfo() { err = (int)Validaterr.Format, row = indexReadRow + 1, col = j, icol = column.ColumnNo });
-
                                 }
                             }
                             else if (columnType.Equals("number"))
@@ -272,6 +294,7 @@ namespace NSPBatch.Common.Upload
                                     Boolean validNumber = Decimal.TryParse(Data, out d);
                                     if (!validNumber)
                                     {
+                                        Log.Error($"Invalid number format in column {column.ColumnNm}: {Data}");
                                         errorInRow = true;
                                         errs.Add(new Errinfo() { err = (int)Validaterr.Format, row = indexReadRow + 1, col = j, icol = column.ColumnNo });
                                     }
@@ -333,30 +356,56 @@ namespace NSPBatch.Common.Upload
                     param["@CREATED_DT"] = DateTime.Now;
                     parm = param;
 
-                    //if (!errorInRow)
+                    try 
+                    {
+                        Log.Info($"Attempting to insert row {indexReadRow}");
                         CSTDDBUtil.ExecuteUpdate(conn, trans, sql, param);
+                        Log.Info($"Successfully inserted row {indexReadRow}");
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error($"Error inserting row {indexReadRow}: {ex.Message}", ex);
+                        errorInRow = true;
+                    }
 
                     indexReadRow++;
                     i = indexReadRow;
                 }
-                errs.Add(new Errinfo() { err = 0, icol = 20, row = 0, msg = config.TableNm });
-                trans.Commit();
-                errs.Add(new Errinfo() { err = 0, icol = 21, row = 0, msg = config.TableNm });
-                errs.Add(new Errinfo() { err = 0, row = 0, icol = 61 });
+
+                if (!errs.Any(e => e.err != 0))
+                {
+                    Log.Info("Committing transaction...");
+                    trans.Commit();
+                    Log.Info("Transaction committed successfully");
+                }
+                else
+                {
+                    Log.Error("Errors found during processing, rolling back transaction");
+                    trans.Rollback();
+                }
             }
             catch (Exception e)
             {
+                Log.Error("Error in Read method", e);
                 trans.Rollback();
-                errs.Add(new Errinfo() { err = 0, icol = 21, row = 2
-                    , msg = string.Format("{0} {1}\r\n{2}\r\n{3}", config.TableNm
-                        , e.Message, Helper.Stringify(parm), e.StackTrace)
-                    });
+                errs.Add(new Errinfo() { 
+                    err = 0, 
+                    icol = 21, 
+                    row = 2,
+                    msg = string.Format("{0} {1}\r\n{2}\r\n{3}", 
+                        config.TableNm, 
+                        e.Message, 
+                        Helper.Stringify(parm), 
+                        e.StackTrace)
+                });
             }
-            if (conn != null && conn.State == ConnectionState.Open)
+            finally
             {
-                conn.Close();
+                if (conn != null && conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
             }
-
         }
 
         private string getCellValue(ICell cell, string format)
