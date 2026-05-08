@@ -1,5 +1,4 @@
-﻿using Ganss.Xss;
-using NPOI.SS.UserModel;
+﻿using NPOI.SS.UserModel;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Helpers;
 using NSP.Common.Validation;
@@ -9,7 +8,6 @@ using NSP.Models.TimelineParent.Timeline;
 using System;
 using System.IO;
 using System.Linq;
-using System.util;
 using System.Web.Hosting;
 using System.Web.Mvc;
 using Toyota.Common.Credential;
@@ -50,14 +48,14 @@ namespace NSP.Controllers.TimelineParent
         {
             if (!ModelState.IsValid) return ShowErrorMessages();
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
-            
+
             if (param.DATA_TYPE.Any(ch => !char.IsLetterOrDigit(ch)))
                 return ShowErrorMessages();
 
             User currentUser = Lookup.Get<User>();
             string UserName = currentUser.Username;
             string Company = currentUser.Company.Id;
-           
+
             if (!UserName.Contains("admin") && Company != "1000")
             {
                 param.COMPANY_CD = Company;
@@ -82,12 +80,12 @@ namespace NSP.Controllers.TimelineParent
                 counts = 0;
             }
 
-             ViewData["Paging"] = new PagingModel(counts, param.CurrentPage, param.RowsPerPage);
-            
+            ViewData["Paging"] = new PagingModel(counts, param.CurrentPage, param.RowsPerPage);
+
             if (dataType == 0)
             {
-                ViewData["Grid"] = Result.OrderAssignment; 
-                
+                ViewData["Grid"] = Result.OrderAssignment;
+
                 return PartialView("_TimelineOrderAssignmentGrid");
             }
             else
@@ -101,10 +99,11 @@ namespace NSP.Controllers.TimelineParent
         public ActionResult Download(TimelineSearch param)
         {
             string[] finama = new string[2] { "OrderAssignment", "Driver" };
-            string[] qry = new string[2] { "OrderAssignment", "Driver" }; 
+            string[] qry = new string[2] { "OrderAssignment", "Driver" };
             int dataType = 0;
             int.TryParse(param.DATA_TYPE, out dataType);
-            if ((dataType > 1)  || (dataType < 0)) {
+            if ((dataType > 1) || (dataType < 0))
+            {
                 return ShowErrorMessages("Data type not selected properly");
             }
             User currentUser = Lookup.Get<User>();
@@ -120,29 +119,29 @@ namespace NSP.Controllers.TimelineParent
             {
                 dc = (new TimelineOrderAssignment()).GetType().AsDownloadConfig(2);
             }
-            else 
+            else
             {
                 dc = (new TimelineDriver()).GetType().AsDownloadConfig(2);
-            } 
-            return               
-                this.Download(dc
+            }
+            return
+                DownloadTimeline(dc
                 , "Download/TimelineParent/Timeline/" + finama[dataType] + ".xlsx"
                 , "TimelineParent/Timeline/Get" + qry[dataType]
                 , true, new
                 {
-                    page = param.CurrentPage,                    
-                    param.RowsPerPage,                    
+                    page = param.CurrentPage,
+                    param.RowsPerPage,
                     SUP = string.IsNullOrEmpty(param.SUPPLIER_CD) ? param.COMPANY_CD : param.SUPPLIER_CD,
                     RTE = param.ROUTE_CD ?? "",
                     DFR = param.DATE_FROM ?? "",
                     DTO = param.DATE_TO ?? "",
-                    param.IDLIST,
-                    param.TL_TYPE
-                }); 
+                    IDLIST = param.IDLIST ?? "",
+                    TL_TYPE = param.TL_TYPE ?? ""
+                });
         }
 
-        
-        private ActionResult Download(DownloadConfig d, string templateFile, string sql, bool removePaging, params object[] args)
+
+        private ActionResult DownloadTimeline(DownloadConfig d, string templateFile, string sql, bool removePaging, params object[] args)
         {
             try
             {
@@ -168,14 +167,14 @@ namespace NSP.Controllers.TimelineParent
 
 
         [HttpPost]
-        public ActionResult Upload(int DATA_TYPE=0)
+        public ActionResult Upload(int DATA_TYPE = 0)
         {
             string fileName;
             SystemMaster SysMaster = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
             if (SysMaster == null)
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
-                    , "System Master is not found with [COMMON,UPLOAD_DIR]" ));
+                    , "System Master is not found with [COMMON,UPLOAD_DIR]"));
             }
 
             if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
@@ -189,7 +188,7 @@ namespace NSP.Controllers.TimelineParent
             var file = Request.Files[0];
 
             fileName = Path.GetFileName(file.FileName);
-            var ext = Path.GetExtension(fileName).ToLower(); 
+            var ext = Path.GetExtension(fileName).ToLower();
             if (string.Compare(ext, ".xlsx", StringComparison.InvariantCultureIgnoreCase) != 0)
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPASN005E"));
@@ -203,13 +202,13 @@ namespace NSP.Controllers.TimelineParent
             catch (Exception ex)
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E"
-                    ,  $"failed saving excel to '{path}' {ex.Message}"));
+                    , $"failed saving excel to '{path}' {ex.Message}"));
             }
             var fn = (DATA_TYPE == 0 ? "TM02" : "TM01");
             return RegisterODB(fn, null, null, path);
         }
 
-        public ActionResult Template(string DATA_TYPE="0")
+        public ActionResult Template(string DATA_TYPE = "0")
         {
             string[] unm = new string[] { "TM02", "TM01" };
             int dt = 0;
@@ -222,7 +221,7 @@ namespace NSP.Controllers.TimelineParent
             string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/TimelineParent"), templateName);
             if (!System.IO.File.Exists(fullName))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullName  }));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullName }));
             }
             byte[] fileBytes = GetFile(fullName);
             return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
@@ -255,7 +254,7 @@ namespace NSP.Controllers.TimelineParent
                 dc = (new TimelineDriver()).GetType().AsDownloadConfig();
             }
             return base.Download(dc
-                , finama[dataType] 
+                , finama[dataType]
                 , "TimelineParent/Timeline/get" + qry[dataType]
                 , true, new
                 {
@@ -264,7 +263,9 @@ namespace NSP.Controllers.TimelineParent
                     SUP = param.SUPPLIER_CD ?? "",
                     RTE = param.ROUTE_CD ?? "",
                     DFR = param.DATE_FROM ?? "",
-                    DTO = param.DATE_TO ?? ""
+                    DTO = param.DATE_TO ?? "",
+                    TL_TYPE = param.TL_TYPE ?? "",
+                    IDLIST = param.IDLIST ?? ""
                 });
         }
     }

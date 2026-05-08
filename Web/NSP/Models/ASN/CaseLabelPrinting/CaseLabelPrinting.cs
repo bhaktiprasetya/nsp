@@ -27,7 +27,7 @@ namespace NSP.Models.ASN.CaseLabelPrinting
         public string PALLETE_CD { get; set; }
         [DisplayName("Quantity")]
         [ConditionalAttribute(new string[] { "Generate" }, typeof(Mandatory))]
-        [ConditionalAttribute(new string[] { "Generate" }, typeof(NumericPrecisionAndScale),  new object[] { 2,0})]
+        [ConditionalAttribute(new string[] { "Generate" }, typeof(NumericPrecisionAndScale), new object[] { 2, 0 })]
         public string QTY { get; set; }
 
     }

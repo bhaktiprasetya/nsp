@@ -88,45 +88,40 @@ namespace NSP.Models.Common
 
         public bool CheckValidUrl(string Referer)
         {
-            if (!String.IsNullOrEmpty(Referer))
-            {
-                IList<FunctionID> ListFunction = FunctionIDRepository.Instance.GetListFunction();
-                bool IsValidReferer = false;
-
-                for (int i = 0; i < ListFunction.Count; i++)
-                {
-                    if (Referer.Contains(ListFunction[i].URL))
-                    {
-                        IsValidReferer = true;
-                        i = ListFunction.Count;
-                    }
-                }
-
-
-                if (IsValidReferer == false) // handle reffere after add OTP Login
-                {
-                    int length = Referer.Length;
-                    int count = 0;
-                    for (int n = length - 1; n >= 0; n--)
-                    {
-                        if (Referer[n] == '/')
-                            count++;
-                    }
-                    if (count == 3)
-                    {
-                        IsValidReferer = true;
-                    }
-                }
-
-
-                //IsValidReferer = true;// set always valid
-                return IsValidReferer;
-
-            }
-            else
-            {
+            if (String.IsNullOrEmpty(Referer))
                 return true;
+
+            IList<FunctionID> ListFunction = FunctionIDRepository.Instance.GetListFunction();
+
+            if (IsUrlInFunctionList(Referer, ListFunction))
+                return true;
+
+            // handle referer after add OTP Login
+            if (IsOtpLoginUrl(Referer))
+                return true;
+
+            return false;
+        }
+
+        private bool IsUrlInFunctionList(string referer, IList<FunctionID> functionList)
+        {
+            foreach (var function in functionList)
+            {
+                if (referer.Contains(function.URL))
+                    return true;
             }
+            return false;
+        }
+
+        private bool IsOtpLoginUrl(string referer)
+        {
+            int slashCount = 0;
+            for (int i = referer.Length - 1; i >= 0; i--)
+            {
+                if (referer[i] == '/')
+                    slashCount++;
+            }
+            return slashCount == 3;
         }
     }
 }

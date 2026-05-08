@@ -25,7 +25,8 @@
                    data-mobile-responsive="true">
                 <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
                     <tr class="text-center" style="border: none !important; padding: 0px !important;">
-                        <th style="width: 30%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Transaction Date</th>
+                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Transaction Date</th>
+                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Posting Date</th>
                         <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Mat No</th>
                         <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Prod Purpose CD</th>
                         <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Source Type</th>
@@ -38,6 +39,7 @@
                         <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DTN Sloc CD</th>
                         <th style="width: 15%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Posting Qty</th>
                         <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Status</th>
+                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">IFAST Status</th>
                     </tr>
                 </thead>
                 <tbody class="col-3 col-sm-3">
@@ -56,6 +58,16 @@
                                     else
                                     {
                                         @item.TRANSACTION_DT;
+                                    }
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @if (item.ADJ_TRANSACTION_DATE != null)
+                                    {
+                                        @Convert.ToDateTime(item.ADJ_TRANSACTION_DATE).ToString(CommonDateTime);
+                                    }
+                                    else
+                                    {
+                                        @item.ADJ_TRANSACTION_DATE;
                                     }
                                 </td>
                                 <td class="text-left" style="word-wrap: break-word; width: 65px">
@@ -93,6 +105,9 @@
                                 </td>
                                 <td class="text-left" style="word-wrap: break-word; width: 65px">
                                     @item.STATUS_SEND_TP
+                                </td>
+                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                    @item.IFAST_STS
                                 </td>
                             </tr>
                             i++;

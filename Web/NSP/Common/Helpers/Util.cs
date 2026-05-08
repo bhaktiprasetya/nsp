@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -232,7 +231,7 @@ namespace NSP.Commons.Helpers
                                   , lin, col);
         }
 
-        public static Dictionary<string, object> Consts<T>(string memberNames, string alias="")
+        public static Dictionary<string, object> Consts<T>(string memberNames, string alias = "")
         {
             Type type = typeof(T);
             var result = new Dictionary<string, object>();
@@ -262,8 +261,9 @@ namespace NSP.Commons.Helpers
             return result;
         }
 
-        public static string Constants<T>(string memberNames, string alias = "") {
-            var dict = Consts<T>(memberNames, alias); 
+        public static string Constants<T>(string memberNames, string alias = "")
+        {
+            var dict = Consts<T>(memberNames, alias);
 
             var jsonItems = dict.Select(kvp =>
             {
@@ -290,7 +290,7 @@ namespace NSP.Commons.Helpers
             return json;
         }
 
-        public static string DateFmt(this DateTime dt, string fmt="yyyy-MM-ddTHH:mm:ss")
+        public static string DateFmt(this DateTime dt, string fmt = "yyyy-MM-ddTHH:mm:ss")
         {
             if (dt != null)
             {

@@ -55,6 +55,20 @@ namespace NSP.Models.Common
             return result.ToList();
         }
 
+        // Add new function for manual flag dropdown 30/06/2025
+        public IList<ComboboxModel> GetManualFlagDropdown(string ManualFlag)
+        {
+
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            dynamic args = new
+            {
+                MANUAL_FLAG = ManualFlag
+            };
+            IList<ComboboxModel> result = db.Fetch<ComboboxModel>("Common/Lookup/GetManualFlagDropdown", args);
+            db.Close();
+            return result.ToList();
+        }
+
 
         public IList<ComboboxModel> GetSubSystems()
         {

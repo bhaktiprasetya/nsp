@@ -10,9 +10,9 @@ namespace NSP.Models.Ordering.ServicePartOrder
     {
         [DisplayName("Header/Detail")]
         [ConditionalAttribute(new string[] { "Search" }, typeof(Mandatory))]
-        [ConditionalAttribute(new string[] { "Download" }, typeof(Mandatory))] 
+        [ConditionalAttribute(new string[] { "Download" }, typeof(Mandatory))]
         public string SearchType { get; set; }
-        
+
         public string SUPPLIER_CD { get; set; }
         public string SUB_SUPPLIER_CD { get; set; }
         public string DOCK_CD { get; set; }
@@ -21,10 +21,12 @@ namespace NSP.Models.Ordering.ServicePartOrder
         public string PART_NO { get; set; }
         public string ORDER_DT_FR { get; set; }
         public string ORDER_DT_TO { get; set; }
+        public string RECEIVED_DT_FR { get; set; }
+        public string RECEIVED_DT_TO { get; set; }
         public string PO_NO { get; set; }
         public string STATUS { get; set; }
         public string COMPANY_CD { get; set; }
-        public string REMAIN_ORDER { get; set; }  
+        public string REMAIN_ORDER { get; set; }
 
     }
 

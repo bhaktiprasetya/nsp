@@ -1,6 +1,4 @@
-﻿using NSP.Common.Validation;
-using NSP.Commons.Models;
-using System.ComponentModel;
+﻿using NSP.Commons.Models;
 
 namespace NSP.Models.TransferPosting.StockInquiry
 {
@@ -8,6 +6,7 @@ namespace NSP.Models.TransferPosting.StockInquiry
     {
         //search
         public string TRANSACTION_DT { get; set; }
+        public string ADJ_TRANSACTION_DATE { get; set; }
         public string MAT_NO { get; set; }
         public string PROD_PURPOSE_CD { get; set; }
         public string SOURCE_TYPE { get; set; }
@@ -20,6 +19,7 @@ namespace NSP.Models.TransferPosting.StockInquiry
         public string DTN_SLOC_CD { get; set; }
         public string POSTING_QUANTITY { get; set; }
         public string STATUS_SEND_TP { get; set; }
+        public string IFAST_STS { get; set; }
     }
     public class StockInquirySearch : BaseModel
     {
@@ -29,5 +29,8 @@ namespace NSP.Models.TransferPosting.StockInquiry
         public string TRANSACTION_DT_fROM { get; set; }
         public string TRANSACTION_DT_TO { get; set; }
         public string STATUS_SEND_TP { get; set; }
+        public string IFAST_STS { get; set; }
+        public string SortColumn { get; set; }
+        public string SortOrder { get; set; }
     }
 }

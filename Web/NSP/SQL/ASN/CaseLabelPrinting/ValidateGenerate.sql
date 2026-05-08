@@ -1,0 +1,1 @@
+EXEC SP_ASN02_ValidateGenerateCaseLabel @SUPPLIER_CD, @DOCK_CD, @QTY

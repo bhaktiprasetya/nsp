@@ -1,6 +1,7 @@
 ﻿@using NSP.Models.TransferPosting.StockInquiry;
 @using NSP.Models.Common;
 @using NSP.Controllers;
+@using NSP.Controllers.TransferPosting
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
 
@@ -29,7 +30,7 @@
         <div class="form-group row">
 
             <label class="col-sm-1 control-label"style="margin-top: 5px;">Sloc From</label>
-            <div class="input-group col-sm-1">
+            <div class="input-group col-sm-2">
                 <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSlocFrom" data-name="SLOC_CD_FROM" tabindex="1">
                     <option value=""></option>
                     <option value="1700">1700</option>
@@ -38,7 +39,7 @@
             </div>
 
             <label class="col-sm-1 control-label"style="margin-top: 5px;">Sloc To</label>
-            <div class="input-group col-sm-1">
+            <div class="input-group col-sm-2">
                 <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSlocTo" data-name="SLOC_CD_TO" tabindex="2">
                     <option value=""></option>
                     <option value="1800">1800</option>
@@ -46,7 +47,7 @@
                 </select>
             </div>
 
-            <label class="col-sm-1"style="margin-top: 5px;">Post From*</label>
+            <label class="col-sm-2"style="margin-top: 5px;">Transaction Date From*</label>
             <div class="input-group col-sm-1" style="cursor: pointer;">
                 <input class="form-control flatpickr-one _search" id="txtLogDateFrom" type="text" data-date-format="dd.mm.yyyy" data-name="TRANSACTION_DT_fROM" tabindex="3" />
                 @*<div class="input-group-append" style="max-height: 24.8px;">
@@ -56,7 +57,7 @@
                     </div>*@
             </div>
 
-            <label class="col-sm-1"style="margin-top: 5px;">Post To*</label>
+            <label class="col-sm-2"style="margin-top: 5px;">Transaction Date To*</label>
             <div class="input-group col-sm-1" style="cursor: pointer;">
                 <input class="form-control flatpickr-one _search" id="txtLogDateTo" type="text" data-date-format="dd.mm.yyyy" data-name="TRANSACTION_DT_TO" tabindex="4" />
                 @*<div class="input-group-append" style="max-height: 24.8px;">
@@ -66,13 +67,20 @@
                     </div>*@
             </div>
 
+        </div>
+        <div class="form-group row">
             <label class="col-sm-1 control-label"style="margin-top: 5px;">Status</label>
             <div class="input-group col-sm-2" style="max-height: 26px;">
                 <select class="form-control chosen-select _search" style="width: 100%;" id="cmbStatus" data-name="STATUS_SEND_TP" data-dropdown-id="TP_STATUS" tabindex="5">
                     <option />
                 </select>
             </div>
-
+            <label class="col-sm-1 control-label" style="margin-top: 5px;">IFAST Status</label>
+            <div class="input-group col-sm-2" style="max-height: 26px;">
+                <select class="form-control chosen-select _search" style="width: 100%; padding: 5px;" id="cmbIfastStatus" data-name="IFAST_STS" data-dropdown-id="IFAST_STATUS" tabindex="6">
+                    <option />
+                </select>
+            </div>
         </div>
         @*</div>*@
     </div>
@@ -87,6 +95,16 @@
                     <button type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()" tabindex="9">Search</button>
                     <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="10">Clear</button>
                     <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetDownloading()" tabindex="11">Download</button>
+                   
+                        @{ 
+                            if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("StockInquiry", "transferposting") || (bool)ViewBag.SystemConfig) 
+                             {
+                              <button id="btnTransferPosting" type="button" class="btn btn-primary btn-std"
+                                      onclick="javascript:doTransferPosting()" tabindex="12">
+                                      Transfer Posting
+                              </button>
+                                }
+                        }
                 </div>
             </div>
         </div>

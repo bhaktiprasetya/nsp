@@ -1,5 +1,4 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 @using NSP.Controllers;
@@ -57,10 +56,9 @@
         function doGenerate() {
             $.messagepanel.close();
 
-
             $.disable_enable_button.disable();
             var searchParameter = {};
-            var searchParameter = {};
+	    $('#datagrid').empty();
             $('._search').each(function (i, obj) {
                 if ($(obj).attr('type') != 'radio') {
                     searchParameter[$(obj).data('name')] = $(obj).val();
@@ -69,8 +67,8 @@
                         searchParameter[$(obj).data('name')] = $(obj).val(); // retrieve the value
                     }
                 }
-
             });
+
             var headers = {};
             headers['__RequestVerificationToken'] = doGetToken();
             $.ajax({
@@ -80,10 +78,16 @@
                 data: JSON.stringify(searchParameter),
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
-                    $('#datagrid').html(resultMessage);
+                    if (resultMessage.includes("messageCollapse")) {
+                        $.disable_enable_button.enable();
+                        $.messagepanel.showContent(resultMessage);
+                        $.crud.doInit();
+
+                    } else {
+                        $('#datagrid').html(resultMessage);
+                    }
                 },
                 error: function (resultMessage) {
-
                     if (resultMessage.responseText.includes("messageCollapse")) {
                         $.disable_enable_button.enable();
                         $.messagepanel.showContent(resultMessage.responseText);
@@ -93,9 +97,7 @@
                         $.disable_enable_button.enable();
                         $.crud.ParseErrorPage();
                         $.crud.doInit();
-
                     }
-
                 },
                 complete: function (result) {
                     $.disable_enable_button.enable();

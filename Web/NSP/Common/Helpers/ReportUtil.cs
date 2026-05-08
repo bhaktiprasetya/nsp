@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.EnterpriseServices.CompensatingResourceManager;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Xml;
 using Telerik.Reporting;
 using Telerik.Reporting.XmlSerialization;
-using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
 namespace NSP.Common.Helpers
@@ -15,11 +10,11 @@ namespace NSP.Common.Helpers
     public class ReportUtil
     {
 
-        
+
 
         public static ReportSource CreateReport(string reportPath, string sqlCommand,
             Telerik.Reporting.SqlDataSourceParameterCollection parameters = null,
-            IDictionary<string,object> reportParameters = null,
+            IDictionary<string, object> reportParameters = null,
             Telerik.Reporting.SqlDataSourceCommandType commandType = Telerik.Reporting.SqlDataSourceCommandType.StoredProcedure
         )
         {
@@ -51,11 +46,11 @@ namespace NSP.Common.Helpers
                     rp.Value = reportParameters[rp.Name];
                 }
             }
-                //report.ReportParameters.AddRange(reportParameters);
+            //report.ReportParameters.AddRange(reportParameters);
 
             var irs = new InstanceReportSource() { ReportDocument = report };
 
-            
+
 
             return irs;
         }

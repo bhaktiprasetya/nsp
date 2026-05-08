@@ -2,7 +2,6 @@
 
 using NSP.Common.Validation;
 using NSP.Commons.Models;
-using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace NSP.Models.Master.PartMasterMaintenance
@@ -28,6 +27,8 @@ namespace NSP.Models.Master.PartMasterMaintenance
         public string VALID_FROM { get; set; }
         public string VALID_TO { get; set; }
         public string MAINTAIN_STS { get; set; }
+        public string PCC_CD { get; set; }
+        public string LOCATION_NO_FULL { get; set; }
         public string _CHANGED_BY { get; set; }
         public string _CHANGED_DT { get; set; }
         public string SEND_TO_IFAST_FLAG { get; set; }
@@ -40,7 +41,7 @@ namespace NSP.Models.Master.PartMasterMaintenance
         public string CAR_FAMILY_CD { get; set; }
         public string GT_SUPPLIER_CD { get; set; }
 
-  
+
     }
 
     public class PartMasterMaintenanceUpload : BaseModel
@@ -63,6 +64,8 @@ namespace NSP.Models.Master.PartMasterMaintenance
         public string VALID_FROM { get; set; }
         public string VALID_TO { get; set; }
         public string MAINTAIN_STS { get; set; }
+        public string PCC_CD { get; set; }
+        public string LOCATION_NO_FULL { get; set; }
         public string _CHANGED_BY { get; set; }
         public string _CHANGED_DT { get; set; }
         public string SEND_TO_IFAST_FLAG { get; set; }
@@ -90,7 +93,7 @@ namespace NSP.Models.Master.PartMasterMaintenance
         public string PALLETE_CD { get; set; }
         [DisplayName("Quantity")]
         [ConditionalAttribute(new string[] { "Generate" }, typeof(Mandatory))]
-        [ConditionalAttribute(new string[] { "Generate" }, typeof(NumericPrecisionAndScale),  new object[] { 2,0})]
+        [ConditionalAttribute(new string[] { "Generate" }, typeof(NumericPrecisionAndScale), new object[] { 2, 0 })]
         public string QTY { get; set; }
 
         //Search Criteria
@@ -117,6 +120,7 @@ namespace NSP.Models.Master.PartMasterMaintenance
         public string END_SEND_TO_IPPCS_DT { get; set; }
         public string PALLETIZE_CD { get; set; }
         public string LOCATION_GROUP_CD { get; set; }
+        public string PCC_CD { get; set; }
         public string CHANGE_BY { get; set; }
         public string MAINTAIN_STS { get; set; }
         public string file { get; set; }

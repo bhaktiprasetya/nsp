@@ -1,12 +1,9 @@
-﻿using NPOI.SS.Formula.Functions;
+﻿using NSP.Models.Common;
+using System;
 using System.Collections.Generic;
-using NSP.Models.Common;
+using System.Linq;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
-using System.Linq;
-using System.Web.Routing;
-using NPOI.POIFS.Crypt.Dsig;
-using System;
 
 
 
@@ -98,6 +95,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                     param.ORDER_TYPE_SRC,
                     param.PALLETIZE_CD_SRC,
                     param.COMPANY_CD,
+                    param.PO_NO_SRC,
                     RowStart = rowStart,
                     RowEnd = rowEnd
                 };
@@ -401,13 +399,13 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             }
         }
 
-        public bool IsCaseNoExists(DeliveryNoteCreation param)
+        public string IsCaseNoExists(DeliveryNoteCreation param)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
-            bool Result;
+            string Result;
             try
             {
-                Result = db.SingleOrDefault<bool>("ASN/DeliveryNoteASNCreation/IsCaseNoExists",
+                Result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNCreation/IsCaseNoExists",
                 new
                 {
                     param.CASE_NO,
@@ -421,7 +419,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             return Result;
         }
 
-        public string IsPalletizeExists(DeliveryNoteCreation param, string USERNAME)
+        public string IsPalletizeExists(DeliveryNoteCreation param, string USERNAME, string COMPANY_CD)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
             string Result;
@@ -431,7 +429,9 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
                 new
                 {
                     param.CASE_NO,
-                    param.PART_NO,
+                    param.MANIFEST_NO,
+                    param.MANIFEST_ITEM,
+                    COMPANY_CD,
                     USERNAME
                 });
 
@@ -443,13 +443,34 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
             return Result;
         }
 
-        public bool IsCaseNoActive(DeliveryNoteCreation param)
+        public string IsCaseNoActive(DeliveryNoteCreation param)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
-            bool Result;
+            string Result;
             try
             {
-                Result = db.SingleOrDefault<bool>("ASN/DeliveryNoteASNCreation/IsCaseNoActive",
+                Result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNCreation/IsCaseNoActive",
+                new
+                {
+                    param.CASE_NO,
+                    param.DELIVERY_DT
+                });
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
+        public string IsCaseNoCantbeUsed(DeliveryNoteCreation param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            string Result;
+            try
+            {
+                Result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNCreation/IsCaseNoCantbeUsed",
                 new
                 {
                     param.CASE_NO

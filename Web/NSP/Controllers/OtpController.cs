@@ -1,22 +1,20 @@
 ﻿//using hrportal.Models;
+using NSP.Common;
+using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
 using NSP.Commons.Models;
-using NSP.Models.Common.LogMonitoring;
 using NSP.Models.Common;
+using NSP.Models.Common.LogMonitoring;
 using System;
 using System.Configuration;
-using System.Net;
 using System.Security.Cryptography;
 using System.Text;
-using System.Web.Http;
 using System.Web.Mvc;
 //using hrportal.Models;
 //using hrportal.ApiModels;
 //using hrportal.ApiRepository;
 using Toyota.Common.Credential;
 using Toyota.Common.Web.Platform;
-using NSP.Common;
-using NSP.Common.ExceptionHandler;
 
 namespace hrportal.Controllers
 {
@@ -64,13 +62,14 @@ namespace hrportal.Controllers
             string MaxLogin = Constant.MaxLoginFalse;
             long ProcessId = LogMonitoringRepository.Instance.GetProcessId();
             int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
-            
+
             if (CheckLockLogin == 1)
             {
                 Response.StatusCode = 403;
                 output.message = "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";
             }
-            else {
+            else
+            {
                 if (str.ToString() == "true")
                 {
                     string OtpConfig = "0";// SystemMasterRepository.Instance.Search("SETTING", "OTP_ENABLE").SYSTEM_VAL_TXT;

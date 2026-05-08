@@ -15,6 +15,12 @@
     #templaterow {
         display: none;
     }
+    .btn-disable {
+        cursor: not-allowed;
+        pointer-events: none;
+        opacity: 0.65;
+        box-shadow: none;
+    }
 </style>
 
 <div class="modal fade" id="internetConnectionModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -82,10 +88,13 @@
                         <th style="width: 125px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">System Date</th>
                         <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Supplier Name</th>
                         <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part Name</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Manual Flag</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Send to IPPCS</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Created By</th>
                         <th style="width: 125px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Created Date</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Changed By</th>
                         <th style="width: 125px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Changed Date</th>
+                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Action</th>
                     </tr>
                 </thead>
                 <tbody class="col-3 col-sm-3">
@@ -103,6 +112,8 @@
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
                                            data-PACK_MONTH="@item.PACK_MONTH"
                                            data-PART_NO="@item.PART_NO"
+                                           data-MANUAL_FLAG="@item.MANUAL_FLAG"
+                                           data-SEND_TO_IPPCS="@item.SEND_TO_IPPCS"
                                            onclick="doCheck(this)" />
                                 </td>
 
@@ -163,6 +174,12 @@
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 200px">
                                     @item.PART_NAME
+                                </td>                                
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.MANUAL_FLAG
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SEND_TO_IPPCS
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.CREATED_BY
@@ -190,6 +207,30 @@
                                         @item.CHANGED_DT;
                                     }
                                 </td>
+                                <td style="width: 120px" class="actBtnGrid">
+                                    <div class="actBtnEditDelete text-center">
+
+                                        @* <button type="button" class="btn btn-primary btn-std" id="btnEditGrid" cb="cb-@i" onclick="javascript: doEditGrid(this)">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </button> *@
+
+                                        <button type="button" class="btn btn-danger btn-std" id="btnDeleteGrid" cb="cb-@i" onclick="javascript: doDeleteGrid(this)">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+
+                                    </div>
+                                    @* <div class="actBtnSaveCanCel text-center" style="display: none; width: 150px">
+
+                                        <button type="button" class="btn btn-primary btn-std" id="btnSave" onclick="javascript: doSave()" data-enabled="EDIT">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+
+                                        <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="EDIT">
+                                            <i class="fas fa-window-close"></i>
+                                        </button>
+
+                                    </div> *@
+                                </td>
                             </tr>
                             i++;
                         }
@@ -197,7 +238,7 @@
                     else
                     {
                         <tr class="removed text-center">
-                            <td colspan="22"> MNSPSTD006E : No Data Found</td>
+                            <td colspan="25"> MNSPSTD006E : No Data Found</td>
                         </tr>
                     }
                 </tbody>

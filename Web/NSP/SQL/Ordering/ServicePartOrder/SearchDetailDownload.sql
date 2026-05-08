@@ -1,0 +1,13 @@
+﻿
+exec [dbo].[Sp_GetOrderDetailsDownload] @ORDER_DT_FR,
+	@ORDER_DT_TO,
+	@RECEIVED_DT_FR,
+	@RECEIVED_DT_TO,
+	@SUPPLIER_CD,
+	@COMPANY_CD,
+	@PO_NO,
+	@MANIFEST_NO,
+	@ORDER_TYPE,
+	@DOCK_CD,
+	@PART_NO,
+	@REMAIN_ORDER

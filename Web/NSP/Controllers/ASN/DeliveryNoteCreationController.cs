@@ -1,6 +1,4 @@
-﻿using NPOI.SS.UserModel;
-using NSP.Common;
-using NSP.Common.ExceptionHandler;
+﻿using NSP.Common;
 using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.ASN.DeliveryNoteCreation;
@@ -9,13 +7,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web;
 using System.Web.Hosting;
 using System.Web.Mvc;
 using System.Web.Routing;
-using Toyota.Common;
 using Toyota.Common.Credential;
-using Toyota.Common.Download;
 
 namespace NSP.Controllers.ASN
 {
@@ -40,11 +35,11 @@ namespace NSP.Controllers.ASN
         private void Initialize()
         {
             Settings.Title = "ASN Creation";
-            bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
-            if (!IsValidReferer)
-            {
-                throw new RefererException();
-            }
+            //bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
+            //if (!IsValidReferer)
+            //{
+            //    throw new RefererException();
+            //}
         }
 
         // Original Startup method
@@ -102,96 +97,6 @@ namespace NSP.Controllers.ASN
                 fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
 
         }
-
-        //[HttpPost]
-        //[ValidateJsonAntiForgeryToken]
-        //[ValidateExtraPayload]
-        //public ActionResult SearchASN(DeliveryNoteCreation param)
-        //{
-        //    int page = param.CurrentPage, pageSize = param.RowsPerPage;
-        //    //if (ModelState.IsValid)
-        //    //{
-
-        //    User currentUser = Lookup.Get<User>();
-        //    string UserName = currentUser.Username;
-        //    string Company = currentUser.Company.Id;
-
-
-        //    if (!UserName.Contains("admin") && Company != "1000")
-        //    {
-        //        param.COMPANY_CD = Company;
-        //    }
-
-        //    bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
-        //    if (IsvalidSupplier == false)
-        //    {
-        //        IList<DeliveryNoteCreationSubmanifest> Result = new List<DeliveryNoteCreationSubmanifest>();
-        //        ViewData["Header"] = Result;
-        //        ViewData["Paging"] = new PagingModel(0, page, pageSize);
-        //        return PartialView("_DeliveryNoteCreationSubmanifestGrid");
-        //    }
-        //    else
-        //    {
-        //        //List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
-        //        List<DeliveryNoteCreationSubmanifest> data = DeliveryNoteCreationRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
-
-        //        ViewData["Header"] = data;
-        //        int count = DeliveryNoteCreationRepository.Instance.Count(param);
-        //        ViewData["Paging"] = new PagingModel(count, page, pageSize);
-
-        //        ViewData["CommonDate"] = Constant.FormatDate;
-        //        ViewData["CommonDateTime"] = Constant.FormatDateTime;
-        //        //Session["Header"] = ViewData["Header"];
-        //        //Session["Paging"] = ViewData["Paging"];
-
-        //        return PartialView("_DeliveryNoteCreationSubmanifestGrid");
-        //    }
-        //}
-
-        //[HttpPost]
-        //[ValidateJsonAntiForgeryToken]
-        //[ValidateExtraPayload]
-        //public ActionResult SearchSubmanifest(DeliveryNoteCreationSubmanifestSearch param)
-        //{
-        //    int page = param.CurrentPage, pageSize = param.RowsPerPage;
-        //    //if (ModelState.IsValid)
-        //    //{
-
-        //    User currentUser = Lookup.Get<User>();
-        //    string UserName = currentUser.Username;
-        //    string Company = currentUser.Company.Id;
-
-
-        //    //if (!UserName.Contains("admin") && Company != "1000")
-        //    //{
-        //    //    param.COMPANY_CD = Company;
-        //    //}
-
-        //    bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
-        //    if (IsvalidSupplier == false)
-        //    {
-        //        IList<DeliveryNoteCreationSubmanifest> Result = new List<DeliveryNoteCreationSubmanifest>();
-        //        ViewData["Header"] = Result;
-        //        ViewData["Paging"] = new PagingModel(0, page, pageSize);
-        //        return PartialView("_DeliveryNoteCreationSubmanifestGrid");
-        //    }
-        //    else
-        //    {
-        //        //List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
-        //        List<DeliveryNoteCreationSubmanifest> data = DeliveryNoteCreationRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
-
-        //        ViewData["Header"] = data;
-        //        int count = DeliveryNoteCreationRepository.Instance.Count(param);
-        //        ViewData["Paging"] = new PagingModel(count, page, pageSize);
-
-        //        ViewData["CommonDate"] = Constant.FormatDate;
-        //        ViewData["CommonDateTime"] = Constant.FormatDateTime;
-        //        //Session["Header"] = ViewData["Header"];
-        //        //Session["Paging"] = ViewData["Paging"];
-
-        //        return PartialView("_DeliveryNoteCreationSubmanifestGrid");
-        //    }
-        //}
 
 
         public ActionResult AddNewManifest()
@@ -345,6 +250,7 @@ namespace NSP.Controllers.ASN
             string Company = currentUser.Company.Id;
 
 
+
             if (!UserName.Contains("admin") && Company != "1000")
             {
                 obj.COMPANY_CD = Company;
@@ -355,37 +261,34 @@ namespace NSP.Controllers.ASN
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD103E"));
             }
 
-            //if (obj.DELIVERY_DT.Date < DateTime.Now.Date)
-            //{
-            //    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD104E"));
-            //}
-
             if (string.IsNullOrEmpty(obj.CASE_NO))
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD113E"));
             }
-
-            bool IsCaseNoExist = DeliveryNoteCreationRepository.Instance.IsCaseNoExists(obj);
-            if (!IsCaseNoExist)
+            else
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD110E"));
+                obj.CASE_NO = obj.CASE_NO.Trim();
             }
 
-            bool IsCaseNoActive = DeliveryNoteCreationRepository.Instance.IsCaseNoActive(obj);
+            /* CR 2025-07-10
+               Validate Case No cannot be used with some of criteria
+               by FID.bhakti
+            */
+            string IsCaseNoCantbeUsed = DeliveryNoteCreationRepository.Instance.IsCaseNoCantbeUsed(obj);
 
-            if (IsCaseNoActive)
+            if (!string.IsNullOrEmpty(IsCaseNoCantbeUsed))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD105E"));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { IsCaseNoCantbeUsed }));
             }
 
-            string IsPalletizeExist = DeliveryNoteCreationRepository.Instance.IsPalletizeExists(obj, UserName);
-            if (string.IsNullOrEmpty(IsPalletizeExist))
+            string IsPalletizeExist = DeliveryNoteCreationRepository.Instance.IsPalletizeExists(obj, UserName, Company);
+            if (!string.IsNullOrEmpty(IsPalletizeExist))
             {
-                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD112E"));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { IsPalletizeExist }));
             }
 
             string result = DeliveryNoteCreationRepository.Instance.SaveAdd(obj, UserName);
-            //string result = "SUCCESS";
+
             if (result == "SUCCESS")
             {
                 return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
@@ -394,12 +297,6 @@ namespace NSP.Controllers.ASN
             {
                 return ShowErrorMessages(result);
             }
-            //}
-            //else
-            //{
-            //    return ShowErrorMessages();
-
-            //}
         }
 
         [HttpPost]

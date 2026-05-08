@@ -32,13 +32,13 @@
             var Dateto = document.getElementById("txtLogDateTo").value;
 
             if (!Datefrom && !Dateto) {
-                $.messagepanel.show("MNSPASN007E: Post From and Post To cannot be empty for search operation.");
+                $.messagepanel.show("MNSPASN007E: Transaction Date From and Transaction Date To cannot be empty for search operation.");
             }
             else if (!Datefrom) {
-                $.messagepanel.show("MNSPASN007E: Post From cannot be empty for search operation.");
+                $.messagepanel.show("MNSPASN007E: Transaction Date From cannot be empty for search operation.");
             }
             else if (!Dateto) {
-                $.messagepanel.show("MNSPASN007E: Post To cannot be empty for search operation.");
+                $.messagepanel.show("MNSPASN007E: Transaction Date To cannot be empty for search operation.");
             }
             else {
                 $.crud.doSearch("@Url.Content(NSP.Controllers.TransferPosting.StockInquiryController._Search)", page, '', '');
@@ -64,6 +64,108 @@
 
             $.download.doDownload(
                 options);
+        }
+
+
+    function doTransferPosting() {
+     var headers = {};
+     headers['__RequestVerificationToken'] = doGetToken();
+     $.ajax({
+         url: "@Url.Content(NSP.Controllers.TransferPosting.StockInquiryController._GetTPMessages)",
+         headers: headers,
+         data: JSON.stringify({
+             box: true
+         }),
+         type: 'POST',
+         contentType: 'application/json',
+         success: function (response) {
+             var min_date = '';
+             var date_to = '';
+             $.each(response, function (i, item) {
+                 if (i < 1) min_date = response[0]['MSG_1']
+                 if (i < 1) date_to = response[0]['MSG_2']
+             })
+             //var j = $("<div>Are you sure want to transfer posting data to IFAST for Transaction date from " + min_date + " to " + date_to + " ?</div>")
+
+             if (min_date)
+             {
+                 $.messagebox.show(
+                     "Transfer Posting",
+                     "MNSPSTD007C: Are you sure want to transfer posting data to IFAST for Transaction date from " + min_date + " to " + date_to + " ?",
+                     "INF",
+                     "CONFIRM",
+                     "doTransferPostingProcess()",
+                     ""
+                 );
+             }
+             else
+             {
+                 $.messagepanel.show('Data Not Found');
+                 //$.messagebox.show(
+                 //            "Transfer Posting",
+                 //            "MNSPSTD007C: Ready to execute transfer posting. Continue?",
+                 //            "INF",
+                 //            "CONFIRM",
+                 //            "doTransferPostingProcess()",
+                 //            ""
+                 //        );
+             }
+            
+         },
+         error: function (data) {
+                 $.messagepanel.showContent(data.responseText);
+             }
+         });
+
+        }
+
+        //function doTransferPosting() {
+        //    $.messagepanel.close();
+        //    //var status = false;
+        //    //var isValid = false;
+        //    //var allowedExtension = ['xlsx'];
+        //    //var fileExtension = document.getElementById('fileInput').value.split('.').pop().toLowerCase();
+        //    //for (var index in allowedExtension) {
+        //    //    if (fileExtension === allowedExtension[index]) {
+        //    //        isValid = true;
+        //    //    }
+        //    //}
+        //    //status = isValid;
+        //    //if (status)
+        //    //{
+        //        //$.messagebox.show("Upload", $.ICS.getMessage(MSLSSTD007C),  "INF", "CONFIRM", "doUploadProcess()","");
+        //        $.messagebox.show(
+        //            "Transfer Posting",
+        //            "MNSPSTD007C: Ready to execute transfer posting. Continue?",
+        //            "INF",
+        //            "CONFIRM",
+        //            "doTransferPostingProcess()",
+        //            ""
+        //        );
+        //    //}
+
+        //}
+
+        function doTransferPostingProcess() {
+            var status = 0;
+            //var formData = new FormData();
+            var base_url = "@Url.Content(NSP.Controllers.TransferPosting.StockInquiryController._DoPosting)";
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                //data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage);
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage.responseText);
+                }
+            })
         }
 
     </script>

@@ -170,14 +170,8 @@
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
-    <Reference Include="Namotion.Reflection, Version=2.1.2.0, Culture=neutral, PublicKeyToken=c2f9c3bdfae56102, processorArchitecture=MSIL">
-      <HintPath>..\packages\Namotion.Reflection.2.1.2\lib\net45\Namotion.Reflection.dll</HintPath>
-    </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="NJsonSchema, Version=10.9.0.0, Culture=neutral, PublicKeyToken=c2f9c3bdfae56102, processorArchitecture=MSIL">
-      <HintPath>..\packages\NJsonSchema.10.9.0\lib\net45\NJsonSchema.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>..\packages\NLog.4.7.2\lib\net45\NLog.dll</HintPath>
@@ -482,9 +476,11 @@
     <Compile Include="Models\TimelineParent\Timeline\TimelineOrderAssignment.cs" />
     <Compile Include="Models\TimelineParent\Timeline\TimelineRepository.cs" />
     <Compile Include="Models\TimelineParent\Timeline\TimelineSearch.cs" />
+    <Compile Include="Models\TransferPosting\StockInquiry\TPMessages.cs" />
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiry.cs" />
     <Compile Include="Models\TransferPosting\StockInquiry\StockInquiryRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Content Include="Configurations\Menu-Local.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.messageboxv2.css" />
     <Content Include="Content\Bootstrap4\common\tdk.messageboxv2.js" />
     <Content Include="Content\Bootstrap4\plugins\chart.js\chart.umd.js" />
@@ -496,12 +492,23 @@
     <Content Include="libman.json" />
     <Content Include="Scripts\flatpickr.min.css" />
     <Content Include="Scripts\flatpickr.min.js" />
+    <Content Include="SQL\ASN\CaseLabelPrinting\InitialCaseLabel.sql" />
+    <Content Include="SQL\ASN\CaseLabelPrinting\ValidateGenerate.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNCount.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoActive.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoCantbeUsed.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoExists.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SearchTotalASN.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsPalletizeExists.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoExists.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoActive.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\GetCaseNo.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\GetSubManifestNoByASNO.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\IsCompleteDateInRange.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\IsETDInRange.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\IsReceiveDateInRange.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchDetailDownload.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchHeaderDownload.sql" />
+    <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SubmanifestSearch.sql" />
+    <Content Include="SQL\Common\Lookup\GetManualFlagDropdown.sql" />
     <Content Include="SQL\Common\Transaction\GetLock.sql" />
     <Content Include="Configurations\Menu-DEV.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.dropdown.js" />
@@ -514,6 +521,7 @@
     <Content Include="Content\Bootstrap4\dist\js\SupplierLookup.js" />
     <Content Include="Content\Bootstrap4\images\Login\Gedung HO.jpg" />
     <Content Include="Content\Bootstrap4\images\Login\Gedung Krw.jpg" />
+    <Content Include="Configurations\Database-Local.config" />
     <None Include="Content\Bootstrap4\plugins\jquery\jquery-vsdoc.js" />
     <Content Include="Content\Bootstrap4\plugins\bootstrap4-duallistbox\bootstrap-duallistbox.css" />
     <Content Include="Content\Bootstrap4\plugins\bootstrap4-duallistbox\bootstrap-duallistbox.min.css" />
@@ -544,15 +552,12 @@
     <Content Include="Content\Bootstrap4\plugins\jquery\jquery.min.map" />
     <Content Include="Content\Bootstrap4\plugins\jquery\jquery.slim.min.map" />
     <Content Include="Content\Dashboard\Download\dummy.pdf" />
-    <Content Include="Report\Download\.keep" />
     <Content Include="Report\CaseLabel.trdx" />
     <Content Include="Report\CaseLabel.trdp" />
     <Content Include="Report\Kanban.trdp" />
     <Content Include="Report\DeliveryNote.trdp" />
     <Content Include="Report\SupplierManifest.trdp" />
-    <Content Include="Report\SupplierManifestNoBorder.trdp">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="Report\SupplierManifestNoBorder.trdp" />
     <Content Include="Report\CaseLabelZip.trdp" />
     <None Include="Scripts\jquery-3.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.1.js" />
@@ -568,7 +573,6 @@
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\GetRitGridDropdown.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSaveEdit.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSubmit.sql" />
-    <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNCount.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestCount.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNSearch.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\SubmanifestSearch.sql" />
@@ -591,12 +595,14 @@
     <Content Include="SQL\Common\Transaction\AddLock.sql" />
     <Content Include="SQL\Common\Transaction\ReleaseLock.sql" />
     <Content Include="SQL\Forecast\ForecastInquiry\Count.sql" />
+    <Content Include="SQL\Forecast\ForecastInquiry\ForeDeleteRow.sql" />
     <Content Include="SQL\Forecast\ForecastInquiry\Search.sql" />
     <Content Include="SQL\Forecast\ForecastInquiry\SearchCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\DeleteAll.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\DeleteCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\EditCheck.sql" />
+    <Content Include="SQL\Master\PartMasterMaintenance\SearchDownloadAll.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\UploadSearchCount.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SearchNewUploadCheck.sql" />
@@ -613,9 +619,13 @@
     <Content Include="SQL\Ordering\ServicePartOrder\CountDetail.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\CountHeader.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\GetTXTRawSPEX.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\IsOrderDateInRange.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\IsReceiveDateInRange.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\SearchDetailDownload.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchDetail.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchDetailCheck.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\DownloadTxt.sql" />
+    <Content Include="SQL\Ordering\ServicePartOrder\SearchHeaderDownload.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchHeaderCheck.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\SearchHeader.sql" />
     <Content Include="SQL\Master\SubSupplierMaintenance\Delete.sql" />
@@ -628,6 +638,7 @@
     <Content Include="SQL\TimelineParent\Timeline\SearchOrderAssignment.sql" />
     <Content Include="SQL\TransferPosting\StockInquiry\Count.sql" />
     <Content Include="SQL\TransferPosting\StockInquiry\Search.sql" />
+    <Content Include="SQL\TransferPosting\StockInquiry\TPMessages.sql" />
     <Content Include="Templates\Download\Ordering\ServicePartOrder\ServicePartOrder.txt" />
     <Content Include="Templates\Download\Master\PartMasterMaintenance\PartMasterMaintenanceDownload_Template.xlsx" />
     <Content Include="Views\Common\SystemMasterMaintenance\SystemMasterMaintenance.cshtml" />
@@ -681,6 +692,8 @@
     <Content Include="Views\Forecast\ForecastInquiry\_ForecastInquirySearch.cshtml" />
     <Content Include="Templates\Download\Forecast\ForecastInquiry\ForecastInquiry.xlsx" />
     <Content Include="Web.config" />
+    <Content Include="Templates\Upload\Forecast\ForecastInquiryUpload.xlsx" />
+    <Content Include="Views\Forecast\ForecastInquiry\_ForecastInquiryButtons.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -3151,7 +3164,6 @@
     <Content Include="Content\UI\tourist\tourist.min.js" />
     <Content Include="Content\UI\underscore-min.js" />
     <Content Include="Content\UI\uses.js" />
-    <Content Include="DBScript\script.sql" />
     <Content Include="Global.asax" />
     <Content Include="SQL\Common\LogMonitoring\GetStatusLog.sql" />
     <Content Include="SQL\Common\LogMonitoring\GetProcessId.sql" />
@@ -3406,9 +3418,7 @@
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar\main.d.ts" />
   </ItemGroup>-->
   <ItemGroup>
-    <Analyzer Include="..\packages\SecurityCodeScan.VS2017.3.5.3\analyzers\dotnet\SecurityCodeScan.VS2017.dll" />
     <Analyzer Include="..\packages\SecurityCodeScan.VS2017.3.5.3\analyzers\dotnet\YamlDotNet.dll" />
-    <Analyzer Include="..\packages\SecurityCodeScan.VS2019.5.6.7\analyzers\dotnet\SecurityCodeScan.VS2019.dll" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Content\Documents\Excel\" />
@@ -3416,6 +3426,7 @@
     <Folder Include="Content\Download\" />
     <Folder Include="Content\UploadFile\" />
     <Folder Include="ErrorLog\" />
+    <Folder Include="Report\Download\" />
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar-bootstrap\main.d.ts" />
@@ -3425,7 +3436,7 @@
     <TypeScriptCompile Include="Content\Bootstrap4\plugins\fullcalendar\main.d.ts" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Report\CaseLabel.rdlc" />
+    <Content Include="Report\CaseLabel.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

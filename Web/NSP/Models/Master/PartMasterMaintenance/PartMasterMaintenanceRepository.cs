@@ -1,11 +1,4 @@
-﻿using NPOI.SS.Formula.Functions;
-using NSP.Models.ASN.DeliveryNoteASNInquiry;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Toyota.Common;
-using Toyota.Common.Credential;
+﻿using System.Collections.Generic;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
@@ -122,14 +115,15 @@ namespace NSP.Models.Master.PartMasterMaintenance
                 GT_SUPPLIER_CD = GT_SUPPLIER_CD,
                 GT_SUPPLIER_PLANT_CD = GT_SUPPLIER_PLANT_CD,
                 CHANGED_BY = param.CHANGE_BY,
-                param.START_SEND_TO_IPPCS_DT,
-                param.END_SEND_TO_IPPCS_DT,
-                param.START_SEND_TO_IFAST_DT,
-                param.END_SEND_TO_IFAST_DT,
-                param.START_SEND_TO_SPEX_DT,
-                param.END_SEND_TO_SPEX_DT,
-                param.START_SYNC_DT, // New start date parameter
-                param.END_SYNC_DT // New end date parameter
+                PCC_CD = param.PCC_CD,
+                START_SEND_TO_IPPCS_DT = param.START_SEND_TO_IPPCS_DT,
+                END_SEND_TO_IPPCS_DT = param.END_SEND_TO_IPPCS_DT,
+                START_SEND_TO_IFAST_DT = param.START_SEND_TO_IFAST_DT,
+                END_SEND_TO_IFAST_DT = param.END_SEND_TO_IFAST_DT,
+                START_SEND_TO_SPEX_DT = param.START_SEND_TO_SPEX_DT,
+                END_SEND_TO_SPEX_DT = param.END_SEND_TO_SPEX_DT,
+                START_SYNC_DT = param.START_SYNC_DT, // New start date parameter
+                END_SYNC_DT = param.END_SYNC_DT // New end date parameter
             };
             return args;
         }
@@ -221,7 +215,7 @@ namespace NSP.Models.Master.PartMasterMaintenance
             int result;
             try
             {
-                result = db.SingleOrDefault<int>("Master/PartMasterMaintenance/UploadSearchCount");                 
+                result = db.SingleOrDefault<int>("Master/PartMasterMaintenance/UploadSearchCount");
             }
             finally
             {
@@ -336,51 +330,47 @@ namespace NSP.Models.Master.PartMasterMaintenance
 
         public int SaveEditUpload(PartMasterMaintenanceUpload obj, string userid)
         {
-            int result;
-            IDBContext db = DatabaseManager.Instance.GetContext();
-            string GT_SUPPLIER_CD = "";
-            string GT_SUPPLIER_PLANT_CD = "";
-            string SUPPLIER_CD = "";
-            string SUPPLIER_PLANT_CD = "";
-            string SUB_SUPPLIER_CD = "";
-            string SUB_SUPPLIER_PLANT_CD = "";
+            // Use 'var' for local variables where type is obvious
+            var result = 0;
+            var db = DatabaseManager.Instance.GetContext();
 
-            //if (obj.GT_SUPPLIER_CD != null && obj.GT_SUPPLIER_CD != "")
-            //{
-            //    GT_SUPPLIER_CD = obj.GT_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-            //    GT_SUPPLIER_PLANT_CD = obj.GT_SUPPLIER_CD.Substring(5).Replace("-", "");
-            //}
+            // Use string.IsNullOrWhiteSpace for better null/empty checking
+            string supplierCd = string.Empty;
+            string supplierPlantCd = string.Empty;
+            string subSupplierCd = string.Empty;
+            string subSupplierPlantCd = string.Empty;
 
-            if (obj.SUB_SUPPLIER_CD == "-") { 
+            // Handle SUB_SUPPLIER_CD == "-" as null
+            if (obj.SUB_SUPPLIER_CD == "-")
+            {
                 obj.SUB_SUPPLIER_CD = null;
-                SUB_SUPPLIER_CD = null;
+                subSupplierCd = null;
             }
 
-            if (obj.SUPPLIER_CD != null && obj.SUPPLIER_CD != "")
+            if (!string.IsNullOrWhiteSpace(obj.SUPPLIER_CD))
             {
-                SUPPLIER_CD = obj.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                SUPPLIER_PLANT_CD = obj.SUPPLIER_CD.Substring(5).Replace("-", "");
+                supplierCd = obj.SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                supplierPlantCd = obj.SUPPLIER_CD.Substring(5).Replace("-", "");
             }
 
-            if (obj.SUB_SUPPLIER_CD != null && obj.SUB_SUPPLIER_CD != "")
+            if (!string.IsNullOrWhiteSpace(obj.SUB_SUPPLIER_CD))
             {
-                SUB_SUPPLIER_CD = obj.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
-                SUB_SUPPLIER_PLANT_CD = obj.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
+                subSupplierCd = obj.SUB_SUPPLIER_CD.Substring(0, 5).Replace("-", "");
+                subSupplierPlantCd = obj.SUB_SUPPLIER_CD.Substring(5).Replace("-", "");
             }
 
             try
             {
-                dynamic args = new
+                var args = new
                 {
-                    SUB_SUPPLIER_CD,
-                    SUPPLIER_CD,
+                    SUB_SUPPLIER_CD = subSupplierCd,
+                    SUPPLIER_CD = supplierCd,
                     obj.PART_NO,
                     obj.DOCK_CD,
                     obj.SUPPLIER_PLANT_CD,
                     obj.PCK_TYPE,
                     obj.KANBAN_NO,
                     obj.RE_EXPORT_CD,
-                    //obj.SUPPLIER_NAME,
                     USER_ID = userid
                 };
                 result = db.Execute("Master/PartMasterMaintenance/SaveEditUpload", args);

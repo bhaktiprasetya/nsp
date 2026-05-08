@@ -8,14 +8,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.ServiceModel.Syndication;
 using System.Web.Mvc;
-using System.Web.UI;
-using System.Web.UI.WebControls.WebParts;
-using TDKUtility;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace NSP.Controllers.Common
 {
@@ -55,101 +50,27 @@ namespace NSP.Controllers.Common
         public ActionResult Search(LogHeader param)
         {
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
-            if (ModelState.IsValid)
-            {
-                List<string> ErrorMessages = new List<string>();
-                #region Validation Special Character
-                string Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Date From", param.logDateFrom);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Date To", param.logDateTo);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Module ID", param.moduleId);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                Message = SystemMasterRepository.Instance.CheckSpecialCharacter("User ID", param.userId);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Function ID", param.functionId);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Process ID", param.processId);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Process Status", param.processSts);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                #endregion
+            ValidateModelStateOrThrow();
+            ValidateLogHeaderSearch(param, page, pageSize);
 
-                #region Validation Int Length
-                string MaxIntSystem = Constant.MaxInt;
-                if (Convert.ToInt64(page) > Convert.ToInt64(MaxIntSystem))
-                {
-                    Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                    ErrorMessages.Add(Message);
-                }
-                if (Convert.ToInt64(pageSize) > Convert.ToInt64(MaxIntSystem))
-                {
-                    Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                    ErrorMessages.Add(Message);
-                }
-                #endregion
+            User user = GetCurrentUser();
+            string SuppCd = user.Company.Id;
+            string TMMIN_CODE = Constant.TmminCode;
 
-                if (ErrorMessages.Count() > 0)
-                {
-                    throw new RefererException();
-                }
-                else
-                {
-                    User user = GetCurrentUser();
-                    string SuppCd = user.Company.Id;
-                    string TMMIN_CODE = Constant.TmminCode;
+            //if (SuppCd != TMMIN_CODE)
+            //{
+            //    param.userId = user.Username;
+            //}
 
-                    //if (SuppCd != TMMIN_CODE)
-                    //{
-                    //    param.userId = user.Username;
-                    //}
+            List<LogHeader> data = LogMonitoringRepository.Instance.SearchLogHeader(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+            int count = (data != null && data.Count > 0) ? data[0].CNT : 0;
+            ViewData["Header"] = data;
+            ViewData["Paging"] = new PagingModel(count, page, pageSize);
+            //ViewData["Paging"] = new PagingModel(LogMonitoringRepository.Instance.CountLogHeader(param), page, pageSize);
 
-                    List<LogHeader> data = LogMonitoringRepository.Instance.SearchLogHeader(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
-                    int count = (data != null && data.Count > 0) ? data[0].CNT : 0;
-                    ViewData["Header"] = data;
-                    ViewData["Paging"] = new PagingModel(count, page, pageSize);
-                    //ViewData["Paging"] = new PagingModel(LogMonitoringRepository.Instance.CountLogHeader(param), page, pageSize);
+            ViewData["CommonDateTime"] = Constant.FormatDateTime;
 
-                    ViewData["CommonDateTime"] = Constant.FormatDateTime;
-
-                    return PartialView("_LogMonitoringGrid");
-                }
-
-            }
-            else
-            {
-                List<string> ErrorMessages = new List<string>();
-                foreach (ModelState modelState in ViewData.ModelState.Values)
-                {
-                    foreach (ModelError error in modelState.Errors)
-                    {
-                        ErrorMessages.Add(error.ErrorMessage);
-                    }
-                }
-                throw new RefererException();
-            }
-
+            return PartialView("_LogMonitoringGrid");
         }
 
         public LogMonitoringController()
@@ -176,69 +97,25 @@ namespace NSP.Controllers.Common
         [SanitizeInput]
         public ActionResult OpenDetail(LogHeader param)
         {
-            if (ModelState.IsValid)
-            {
-                int page = param.CurrentPage, pageSize = param.RowsPerPage;
-                List<string> ErrorMessages = new List<string>();
-                #region Validation Special Character
-                string Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Process Id", param.processId);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                #endregion
+            int page = param.CurrentPage, pageSize = param.RowsPerPage;
+            ValidateModelStateOrThrow();
+            ValidateProcessIdAndPaging("Process Id", param.processId, page, pageSize);
 
-                #region Validation Int Length
-                string MaxIntSystem = Constant.MaxInt;
-                if (Convert.ToInt64(page) > Convert.ToInt64(MaxIntSystem))
-                {
-                    Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                    ErrorMessages.Add(Message);
-                }
-                if (Convert.ToInt64(pageSize) > Convert.ToInt64(MaxIntSystem))
-                {
-                    Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                    ErrorMessages.Add(Message);
-                }
-                #endregion
+            string type = param.type;
+            LogHeader header = LogMonitoringRepository.Instance.SearchLogHeaderSingle(param, 1, 1, type).FirstOrDefault();
+            ViewData["DetailHeader"] = header;
 
-                if (ErrorMessages.Count() > 0)
-                {
-                    throw new RefererException();
-                }
-                else
-                {
+            LogDetail detail = new LogDetail();
+            detail.processId = param.processId;
+            ViewData["processId"] = param.processId;
 
-                    string type = param.type;
-                    LogHeader header = LogMonitoringRepository.Instance.SearchLogHeaderSingle(param, 1, 1, type).FirstOrDefault();
-                    ViewData["DetailHeader"] = header;
+            List<LogDetail> data = LogMonitoringRepository.Instance.SearchLogDetail(detail, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+            int count = (data != null && data.Count > 0) ? data[0].CNT : 0;
+            ViewData["Detail"] = data;
+            ViewData["PagingDetail"] = new PagingModel(count, page, pageSize, "LogDetail");
 
-                    LogDetail detail = new LogDetail();
-                    detail.processId = param.processId;
-                    ViewData["processId"] = param.processId;
-
-                    List<LogDetail> data = LogMonitoringRepository.Instance.SearchLogDetail(detail, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
-                    int count = (data != null && data.Count > 0) ? data[0].CNT : 0;
-                    ViewData["Detail"] = data;
-                    ViewData["PagingDetail"] = new PagingModel(count, page, pageSize, "LogDetail");
-
-                    ViewData["CommonDateTime"] = Constant.FormatDateTime;
-                    return PartialView("_LogMonitoringDetailSearch");
-                }
-            }
-            else
-            {
-                List<string> ErrorMessages = new List<string>();
-                foreach (ModelState modelState in ViewData.ModelState.Values)
-                {
-                    foreach (ModelError error in modelState.Errors)
-                    {
-                        ErrorMessages.Add(error.ErrorMessage);
-                    }
-                }
-                throw new RefererException();
-            }
-
+            ViewData["CommonDateTime"] = Constant.FormatDateTime;
+            return PartialView("_LogMonitoringDetailSearch");
         }
 
         [HttpPost]
@@ -247,66 +124,17 @@ namespace NSP.Controllers.Common
         [SanitizeInput]
         public ActionResult SearchDetail(LogDetail param)
         {
-            if (ModelState.IsValid)
-            {
-                int page = param.page, pageSize = param.pageSize;
-                List<string> ErrorMessages = new List<string>();
-                #region Validation Special Character
-                string Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Process Id", param.processId);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Message Type", param.msgType);
-                if (!String.IsNullOrWhiteSpace(Message))
-                {
-                    ErrorMessages.Add(Message);
-                }
-                #endregion
+            int page = param.page, pageSize = param.pageSize;
+            ValidateModelStateOrThrow();
+            ValidateLogDetailSearch(param, page, pageSize);
 
-                #region Validation Int Length
-                string MaxIntSystem = Constant.MaxInt;
-                if (Convert.ToInt64(page) > Convert.ToInt64(MaxIntSystem))
-                {
-                    Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                    ErrorMessages.Add(Message);
-                }
-                if (Convert.ToInt64(pageSize) > Convert.ToInt64(MaxIntSystem))
-                {
-                    Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                    ErrorMessages.Add(Message);
-                }
-                #endregion
-
-                if (ErrorMessages.Count() > 0)
-                {
-                    throw new RefererException();
-                }
-                else
-                {
-                    List<LogDetail> data = LogMonitoringRepository.Instance.SearchLogDetail(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
-                    int count = (data != null && data.Count > 0) ? data[0].CNT : 0;
-                    ViewData["Detail"] = data;
-                    ViewData["PagingDetail"] = new PagingModel(count, page, pageSize, "LogDetail");
-                    //ViewData["PagingDetail"] = new PagingModel(LogMonitoringRepository.Instance.CountLogDetail(param), page, pageSize, "LogDetail");
-                    ViewData["CommonDateTime"] = Constant.FormatDateTime;
-                    return PartialView("_LogMonitoringDetailGrid");
-                }
-            }
-            else
-            {
-                List<string> ErrorMessages = new List<string>();
-                foreach (ModelState modelState in ViewData.ModelState.Values)
-                {
-                    foreach (ModelError error in modelState.Errors)
-                    {
-                        ErrorMessages.Add(error.ErrorMessage);
-                    }
-                }
-                throw new RefererException();
-
-            }
-
+            List<LogDetail> data = LogMonitoringRepository.Instance.SearchLogDetail(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+            int count = (data != null && data.Count > 0) ? data[0].CNT : 0;
+            ViewData["Detail"] = data;
+            ViewData["PagingDetail"] = new PagingModel(count, page, pageSize, "LogDetail");
+            //ViewData["PagingDetail"] = new PagingModel(LogMonitoringRepository.Instance.CountLogDetail(param), page, pageSize, "LogDetail");
+            ViewData["CommonDateTime"] = Constant.FormatDateTime;
+            return PartialView("_LogMonitoringDetailGrid");
         }
 
         public ActionResult DownloadDetail(LogDetail param)
@@ -371,11 +199,11 @@ namespace NSP.Controllers.Common
 
             }
 
-            byte[] fileBytes = GetFile(fullName);
+            byte[] fileBytes = GetFileBytes(fullName);
             return File(
                 fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, FileName);
         }
-        byte[] GetFile(string s)
+        private byte[] GetFileBytes(string s)
         {
             System.IO.FileStream fs = System.IO.File.OpenRead(s);
             byte[] data = new byte[fs.Length];
@@ -443,5 +271,99 @@ namespace NSP.Controllers.Common
             }
 
         }
+
+        #region Private Helper Methods
+
+        private void ValidateModelStateOrThrow()
+        {
+            if (!ModelState.IsValid)
+            {
+                List<string> errorMessages = new List<string>();
+                foreach (ModelState modelState in ViewData.ModelState.Values)
+                {
+                    foreach (ModelError error in modelState.Errors)
+                    {
+                        errorMessages.Add(error.ErrorMessage);
+                    }
+                }
+                throw new RefererException();
+            }
+        }
+
+        private void ValidateLogHeaderSearch(LogHeader param, int page, int pageSize)
+        {
+            List<string> errorMessages = new List<string>();
+
+            ValidateField(errorMessages, "Date From", param.logDateFrom);
+            ValidateField(errorMessages, "Date To", param.logDateTo);
+            ValidateField(errorMessages, "Module ID", param.moduleId);
+            ValidateField(errorMessages, "User ID", param.userId);
+            ValidateField(errorMessages, "Function ID", param.functionId);
+            ValidateField(errorMessages, "Process ID", param.processId);
+            ValidateField(errorMessages, "Process Status", param.processSts);
+
+            ValidatePagingParameters(page, pageSize, errorMessages);
+
+            if (errorMessages.Count > 0)
+            {
+                throw new RefererException();
+            }
+        }
+
+        private void ValidateProcessIdAndPaging(string fieldName, string processId, int page, int pageSize)
+        {
+            List<string> errorMessages = new List<string>();
+
+            ValidateField(errorMessages, fieldName, processId);
+            ValidatePagingParameters(page, pageSize, errorMessages);
+
+            if (errorMessages.Count > 0)
+            {
+                throw new RefererException();
+            }
+        }
+
+        private void ValidateLogDetailSearch(LogDetail param, int page, int pageSize)
+        {
+            List<string> errorMessages = new List<string>();
+
+            ValidateField(errorMessages, "Process Id", param.processId);
+            ValidateField(errorMessages, "Message Type", param.msgType);
+
+            ValidatePagingParameters(page, pageSize, errorMessages);
+
+            if (errorMessages.Count > 0)
+            {
+                throw new RefererException();
+            }
+        }
+
+        private void ValidateField(List<string> errorMessages, string fieldName, string value)
+        {
+            string message = SystemMasterRepository.Instance.CheckSpecialCharacter(fieldName, value);
+            if (!String.IsNullOrWhiteSpace(message))
+            {
+                errorMessages.Add(message);
+            }
+        }
+
+        private void ValidatePagingParameters(int page, int pageSize, List<string> errorMessages)
+        {
+            string maxIntSystem = Constant.MaxInt;
+
+            if (Convert.ToInt64(page) > Convert.ToInt64(maxIntSystem))
+            {
+                string message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + maxIntSystem);
+                errorMessages.Add(message);
+            }
+
+            if (Convert.ToInt64(pageSize) > Convert.ToInt64(maxIntSystem))
+            {
+                string message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + maxIntSystem);
+                errorMessages.Add(message);
+            }
+        }
+
+        #endregion
     }
 }

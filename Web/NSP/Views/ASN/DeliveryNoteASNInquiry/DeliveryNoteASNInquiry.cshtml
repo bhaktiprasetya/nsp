@@ -45,6 +45,10 @@
                         $("#cmbDockCd").val('');
                         $("#txtETD1").val('');
                         $("#txtETD2").val('');
+                        $("#txtCompleteDt1").val('');
+                        $("#txtCompleteDt2").val('');
+                        $("#txtReceiveDt1").val('');
+                        $("#txtReceiveDt2").val('');
                         $("#txtSEND1").val('');
                         $("#txtSEND2").val('');
                         $("#txtCreatedDt1").val('');
@@ -55,6 +59,7 @@
                         $("#cmbStatus").val('');
                         $("#txtRefNo").val('');
                         $("#txtSubManifestNoH").val('');
+                        $("#txtCaseNo").val('');
 
                         $("#btnDownload").attr("disabled", true);
                     }
@@ -66,12 +71,17 @@
                         $("#cmbDockCd").val('');
                         $("#txtETD1").val('');
                         $("#txtETD2").val('');
+                        $("#txtCompleteDt1").val('');
+                        $("#txtCompleteDt2").val('');
+                        $("#txtReceiveDt1").val('');
+                        $("#txtReceiveDt2").val('');
                         $("#txtSEND1").val('');
                         $("#txtSEND2").val('');
                         $("#txtCreatedDt1").val('');
                         $("#txtCreatedDt2").val('');
                         $("#txtRouteRate").val('');
                         $("#txtSubManifestNo").val('');
+                        $("#txtCaseNo").val('');
 
                         $("#btnDownload").attr("disabled", true);
                     }
@@ -179,7 +189,7 @@ function doSearch(page) {
                             downloadKey[key] = data[key];
 
                         }
-                        params += data['manifest_no'] + ';' + data['sub_manifest_no'] + ';' + data['case_no'] + ';' + data['manifest_item'] + ';' + data['part_no'] + '|';
+                        params += data['manifest_no'] + ';' + data['sub_manifest_no'] + ';' + data['case_no'] + ';' + data['manifest_item'] + ';' + data['part_no'] + ';' + data['asn_no'] + '|';
                         downloadKeys.push(downloadKey);
                     }
                 });

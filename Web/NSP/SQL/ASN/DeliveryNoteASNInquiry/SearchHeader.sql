@@ -58,6 +58,15 @@
             OR A.SUPP_REFF_2 LIKE '%' + @REF_NO + '%')
         AND (@SUB_MANIFEST_NO_H IS NULL 
             OR A.SUB_MANIFEST_NO LIKE '%' + @SUB_MANIFEST_NO_H + '%')
+        AND (
+	        (ISNULL(@COMPLETE_DT_FR,'') <> '' AND ISNULL(@COMPLETE_DT_TO,'') <> '' AND A.COMPLETE_DT BETWEEN @COMPLETE_DT_FR AND @COMPLETE_DT_TO)
+	        OR 
+	        (ISNULL(@COMPLETE_DT_FR,'') <> '' AND ISNULL(@COMPLETE_DT_TO,'') = '' AND A.COMPLETE_DT >= @COMPLETE_DT_FR)
+	        OR
+	        (ISNULL(@COMPLETE_DT_FR,'') = '' AND ISNULL(@COMPLETE_DT_TO,'') <> '' AND A.COMPLETE_DT <= @COMPLETE_DT_TO)
+	        OR
+	        (ISNULL(@COMPLETE_DT_FR,'') = '' AND ISNULL(@COMPLETE_DT_TO,'') = '' AND  1=1)
+	    )
 ),
 AggregatedData AS (
     SELECT 

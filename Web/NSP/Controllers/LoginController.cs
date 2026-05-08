@@ -2,7 +2,6 @@
 using NSP.Common;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Models;
-using NSP.Common.Validation;
 using NSP.Commons.Models;
 using NSP.Models.Common;
 using NSP.Models.Common.LogMonitoring;
@@ -55,25 +54,25 @@ namespace NSP.Controllers
             MobileOutputModel output = new MobileOutputModel();
             if (Request.QueryString.Count > 0)
             {
-               Response.StatusCode = 400;
+                Response.StatusCode = 400;
                 output.message = "Query String not Allowed"; // redirect to /
             }
-                string LockTimeLogin = Constant.LockLogin;
-                string MaxLogin = Constant.MaxLoginFalse;
-                long ProcessId = LogMonitoringRepository.Instance.GetProcessId();
-                int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
-                if (CheckLockLogin == 1)
-                {
-                    Response.StatusCode = 403;
-                    output.status = false;
-                    output.data = null;
-                    output.message = "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";
-                    //Response.Cookies["LockTime"].Value = DateTime.Now.AddMinutes(Int32.Parse(LockTimeLogin)).Ticks.ToString();
-                }
-                else
-                {
-                    output.message = "ReLogin";
-                }
+            string LockTimeLogin = Constant.LockLogin;
+            string MaxLogin = Constant.MaxLoginFalse;
+            long ProcessId = LogMonitoringRepository.Instance.GetProcessId();
+            int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
+            if (CheckLockLogin == 1)
+            {
+                Response.StatusCode = 403;
+                output.status = false;
+                output.data = null;
+                output.message = "Your login process has been locked out for " + LockTimeLogin + "  minutes due to multiple failed login attempts.";
+                //Response.Cookies["LockTime"].Value = DateTime.Now.AddMinutes(Int32.Parse(LockTimeLogin)).Ticks.ToString();
+            }
+            else
+            {
+                output.message = "ReLogin";
+            }
             return Json(output, JsonRequestBehavior.DenyGet);
         }
 

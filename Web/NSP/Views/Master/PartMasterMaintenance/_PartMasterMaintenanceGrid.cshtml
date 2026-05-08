@@ -41,9 +41,11 @@
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pack Type</th>
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pcs/ Kanban</th>
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Kanban No</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Loc Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Loc Group Code</th>
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Palletize Code</th>
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">PCC Code</th>
+                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Location Code</th>
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DG Flag</th>
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sync Date</th>
                         <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Maintain Sts</th>
@@ -161,6 +163,16 @@
                         </td>
                         <td style="width: 150px" class="" id="row_col_8">
                             <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtPccCd" data-name="PCC_CD" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="txtLocationCd" data-name="LOCATION_NO_FULL" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_8">
+                            <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtDgFlag" data-name="DG_FLAG" data-enabled="ADD" readonly />
                             </div>
                         </td>
@@ -242,6 +254,7 @@
                                            data-DOCK_CD="@item.DOCK_CD"
                                            data-GT_SUPPLIER_CD="@item.GT_SUPPLIER_CD"
                                            data-VALID_FROM="@item.VALID_FROM"
+                                           data-VALID_TO="@item.VALID_TO"
                                            onclick="doCheck(this)" />
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
@@ -305,6 +318,12 @@
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.DOCK_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.PCC_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.LOCATION_NO_FULL
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.DG_FLAG
@@ -412,7 +431,7 @@
                     else
                     {
                         <tr class="removed text-center">
-                            <td colspan="28"> MNSPSTD006E : No Data Found</td>
+                            <td colspan="30"> MNSPSTD006E : No Data Found</td>
                         </tr>
                     }
                 </tbody>

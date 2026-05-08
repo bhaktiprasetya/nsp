@@ -1,7 +1,9 @@
 ﻿using NSP.Common.App_Start;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
+using System;
 using System.Threading;
+using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
 using Toyota.Common.Credential;
@@ -86,11 +88,44 @@ namespace NSP
             ProviderRegistry.Instance.Register<IUserProvider>(typeof(DbUserProvider), DatabaseManager.Instance, ApplicationSettings.Instance.DefaultDbSc);
             ProviderRegistry.Instance.Register<ISingleSignOnProvider>(typeof(SingleSignOnProvider), ProviderRegistry.Instance.Get<IUserProvider>(), DatabaseManager.Instance, "SSO");
 
+            // Execute database update scripts from Update TB folder
+            //try
+            //{
+            //    NSP.Common.Helpers.DatabaseUpdateExecutor.Instance.ExecuteUpdateScripts();
+            //}
+            //catch (Exception ex)
+            //{
+            //    System.Diagnostics.Debug.WriteLine($"Error executing database update scripts: {ex.Message}");
+            //    // Don't fail application startup if database scripts fail
+            //    // Log the error and continue
+            //}
+
             GlobalFilters.Filters.Add(new ExceptionHandlerAttribute());
             ViewEngines.Engines.Insert(0, new CustomViewEngine());
             MessageListWriter.write();
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             ModelValidatorProviders.Providers.Add(new CustomModelValidatorProvider());
         }
+
+        protected void Application_Error(object sender, EventArgs e)
+        {
+            if (HttpContext.Current.Error != null)
+            {
+                if (HttpContext.Current.Error.ToString().Contains("potentially dangerous"))
+                {
+                    var contextReqWeb = ((System.Web.HttpApplication)sender).Request;
+
+                    string urlScheme = contextReqWeb.Url.Scheme;
+                    string host = HttpContext.Current.Request.Url.Authority;
+                    string action = HttpContext.Current.Request.Url.PathAndQuery;
+                    action = action.Replace("/" + urlScheme + "://" + host, "").Replace("/" + urlScheme + ":/" + host, "").Replace(urlScheme + "://" + host, "").Replace(urlScheme + ":/" + host, "");
+
+                    var redirectUrl = urlScheme + "://" + host + action; //System.Web.HttpUtility.UrlEncode(action);
+
+                    Response.Redirect(redirectUrl);
+                }
+            }
+        }
+
     }
 }

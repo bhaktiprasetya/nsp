@@ -1,14 +1,13 @@
-﻿using NSP.Common.Validation;
-using NSP.Commons.Models;
-using System.ComponentModel;
+﻿using NSP.Commons.Models;
 using System;
+using System.ComponentModel;
 
 namespace NSP.Models.TimelineParent.Timeline
 {
     public class TimelineDriver : BaseModel
     {
         [Description("Hidden field for UI")]
-        public string PK { get; set; } 
+        public string PK { get; set; }
 
         [DisplayName("TL Type")]
         public string TL_TYPE { get; set; }
@@ -19,7 +18,7 @@ namespace NSP.Models.TimelineParent.Timeline
         [DisplayName("Route")]
         public string RTEGRPCD { get; set; }
         [DisplayName("Route Date")]
-        public DateTime?  RTEDATE { get; set; }
+        public DateTime? RTEDATE { get; set; }
         [DisplayName("Rit")]
         public int RUNSEQ { get; set; }
         [DisplayName("Dock Cd")]

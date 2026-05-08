@@ -69,7 +69,7 @@
 
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label"style="margin-top: 5px;">Dock Code</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 5px;">Dock Code</label>
                     <div class="input-group col-7 col-sm-7 col-md-4">
                         <input type="text" class="form-control _search" id="cmbDockCd" data-name="DOCK_CD" tabindex="3" maxlength="2" />
                     </div>
@@ -79,8 +79,26 @@
                     <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 5px;">ETD From*</label>
                     <div class="input-group col-8 col-sm-8 col-md-8 d-flex">
                         <input type="text" class="form-control flatpickr-one _search" id="txtETD1" data-name="ETD_FR" tabindex="1" style="flex: 1; font-size: 10px;" />
-                        <label class="control-label mx-2"  style="margin-top: 5px;">To</label>
+                        <label class="control-label mx-2" style="margin-top: 5px;">To</label>
                         <input type="text" class="form-control flatpickr-one _search" id="txtETD2" data-name="ETD_TO" tabindex="1" style="flex: 1; font-size: 10px;" />
+                    </div>
+                </div>
+
+                <div class="form-group row _header">
+                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 5px;">Complete Date From</label>
+                    <div class="input-group col-8 col-sm-8 col-md-8 d-flex">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtCompleteDt1" data-name="COMPLETE_DT_FR" tabindex="1" style="flex: 1; font-size: 10px;" />
+                        <label class="control-label mx-2" style="margin-top: 5px;">To</label>
+                        <input type="text" class="form-control flatpickr-one _search" id="txtCompleteDt2" data-name="COMPLETE_DT_TO" tabindex="1" style="flex: 1; font-size: 10px;" />
+                    </div>
+                </div>
+
+                <div class="form-group row _detail">
+                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 5px;">Receive Date From</label>
+                    <div class="input-group col-8 col-sm-8 col-md-8 d-flex">
+                        <input type="text" class="form-control flatpickr-one _search" id="txtReceiveDt1" data-name="RECEIVE_DT_FR" tabindex="1" style="flex: 1; font-size: 10px;" />
+                        <label class="control-label mx-2" style="margin-top: 5px;">To</label>
+                        <input type="text" class="form-control flatpickr-one _search" id="txtReceiveDt2" data-name="RECEIVE_DT_TO" tabindex="1" style="flex: 1; font-size: 10px;" />
                     </div>
                 </div>
 
@@ -124,7 +142,7 @@
 
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row _header">
-                    <label class="col-3 col-sm-3 col-md-3 control-label"style="margin-top: 5px;">Status</label>
+                    <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 5px;">Status</label>
                     <div class="input-group col-7 col-sm-7 col-md-7">
                         <select class="form-control chosen-select _search" style="width: 100%;" id="cmbStatus" data-name="STATUS" data-dropdown-id="ORDER_STATUS_ASN" tabindex="7">
                             <option></option>
@@ -145,6 +163,14 @@
                         <input type="text" class="form-control _search" id="txtSubManifestNo" data-name="SUB_MANIFEST_NO" tabindex="9" maxlength="20" />
                     </div>
                 </div>
+
+                <div class="form-group row _detail">
+                    <label class="col-5 col-sm-5 col-md-5 control-label" style="margin-top: 5px;">Case No</label>
+                    <div class="input-group col-7 col-sm-7 col-md-7">
+                        <input type="text" class="form-control _search" id="txtCaseNo" data-name="CASE_NO" tabindex="9" maxlength="8" />
+                    </div>
+                </div>
+
             </div>
         </div>
 

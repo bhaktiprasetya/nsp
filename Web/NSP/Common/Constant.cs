@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace NSP.Common
+﻿namespace NSP.Common
 {
     public class Constant
     {
@@ -60,7 +58,7 @@ namespace NSP.Common
 
         public const string FormatDate = "yyyy-MM-dd";
         public const string FormatDateTime = "yyyy-MM-dd HH:mm:ss";
-        public const string FormatTime = "HH:mm"; 
+        public const string FormatTime = "HH:mm";
         public const string FormatAmount = "###,##0.00";
 
         public const string MaxTimeOut = "1800";
@@ -70,7 +68,8 @@ namespace NSP.Common
         public const string LockLogin = "1";
         public const string MaxLoginFalse = "100";
 
-        public class Length {
+        public class Length
+        {
             private const int DEFAULT_LENGTH = 0;
             private const int DEFAULT_DATE_LENGTH = 23;
             private const int DEFAULT_QTY_LENGTH = 18;

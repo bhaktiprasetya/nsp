@@ -1,10 +1,5 @@
-﻿using NSP.Common.Validation;
-using NSP.Commons.Models;
+﻿using NSP.Commons.Models;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Web;
 
 namespace NSP.Models.ASN.DeliveryNoteCreation
 {
@@ -19,7 +14,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string PART_NO { get; set; }
         public string ITEM_NO { get; set; }
         public string file { get; set; }
-        
+
         public string PART_NAME { get; set; }
         public string PO_DT { get; set; }
         public string DOCK_CD { get; set; }
@@ -47,6 +42,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string PALLETIZE_CD { get; set; }
 
         public Boolean IS_TOTAL_ASN { get; set; }
+        public int ASN_COUNT { get; set; }
 
     }
 
@@ -65,6 +61,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string SUPPLIER_CD_SRC { get; set; }
         public string SUB_SUPP_CD_SRC { get; set; }
         public string PART_NO_SRC { get; set; }
+        public string PO_NO_SRC { get; set; }
     }
 
     public class DeliveryNoteCreationSubmanifest : BaseModel
@@ -99,7 +96,8 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
 
     }
 
-    public class SearchTotalASNModel {
+    public class SearchTotalASNModel
+    {
         public DateTime DELIVERY_DT { get; set; }
         public string ROUTE { get; set; }
         public string RIT { get; set; }
@@ -110,7 +108,7 @@ namespace NSP.Models.ASN.DeliveryNoteCreation
         public string CREATED_BY { get; set; }
         public string COMPANY_CD { get; set; }
 
-    } 
+    }
 
     public class SubmitASNModel
     {

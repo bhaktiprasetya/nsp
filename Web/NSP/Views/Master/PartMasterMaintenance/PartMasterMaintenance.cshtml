@@ -1,5 +1,4 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 @using NSP.Controllers;
@@ -168,12 +167,12 @@
         function Search(page) {
             var SyncDtFr = document.getElementById("txtSyncDtFrom").value;
             var SyncDtTo = document.getElementById("txtSyncDtTo").value;
-            var SendDtFr = document.getElementById("txtSendDtFrom").value;
-            var SendDtTo = document.getElementById("txtSendDtTo").value;
+            var validFrom = document.getElementById("txtValidFrom").value;
+            var validTo = document.getElementById("txtValidTo").value;
             var SyncDt = SyncDtFr && SyncDtTo
-            var SendDt = SendDtFr && SendDtTo
-            if (!SendDt && !SyncDt) {
-                $.messagepanel.show("MNSPASN007E: Send Date or Sync Date cannot be empty for search operation.");
+            var validDt = validFrom || validTo
+            if (!validDt && !SyncDt) {
+                $.messagepanel.show("MNSPASN007E: Valid Date or Sync Date cannot be blank...");
             } else {
                 doSearch(page);
                 $("#btnDownload").attr("disabled", false);
@@ -308,6 +307,34 @@
 
         function doEditButton(){
             if ($(".grid-checkbox-body:checked").length > 0) {
+                var hasInvalidDates = false;
+                var invalidPartNumbers = [];
+                
+                $(".grid-checkbox-body:checked").each(function() {
+                    var row = $(this).closest('tr');
+                    var validTo = row.find('td:eq(10)').text().trim(); 
+                    var partNo = row.find('td:eq(1)').text().trim();
+                    
+                    if (validTo) {
+                        var validToDate = new Date(validTo);
+                        var currentDate = new Date();
+                        
+                        // Check if VALID_TO is in the past
+                        if (validToDate < currentDate) {
+                            hasInvalidDates = true;
+                            invalidPartNumbers.push(partNo);
+                        }
+                    }
+                });
+
+                if (hasInvalidDates) {
+                    var errorMessage = "MNSPSTD009E: The following Part No: " + 
+                                    invalidPartNumbers.join(", ") + 
+                                    ". Is no longer valid and cannot be edited.";
+                    $.messagepanel.show(errorMessage);
+                    return;
+                }
+
                 $.messagebox.show(
                     "Save Data",
                     "MVISSTD002C: Are you sure you want to proceed?",
@@ -329,6 +356,7 @@
                     if (obj.id != null && obj.id.length > 0 && obj.checked) {
                         var downloadKey = {};
                         var data = $(obj).data();
+                        console.log('Check data param', data)
                         for (var key in data) {
                             downloadKey[key] = data[key];
 
@@ -337,8 +365,11 @@
                             + data['supplier_cd'] + ';'
                             + data['supplier_plant_cd'] + ';'
                             + data['dock_cd'] + ';'
-                            + data['gt_supplier_cd']
+                            + data['gt_supplier_cd'] + ';'
+                            + data['valid_from'] + ';'
+                            + data['valid_to']
                             + '|';
+                        console.log('Check params edit: ',params)
                         downloadKeys.push(downloadKey);
                     }
                 });
@@ -374,13 +405,13 @@
             /*debugger;*/
             var txtSyncDtFrom = document.getElementById("txtSyncDtFrom").value;
             var txtSyncDtTo = document.getElementById("txtSyncDtTo").value;
-            var SendDtFrom = document.getElementById("txtSendDtFrom").value;
-            var SendDtTo = document.getElementById("txtSendDtTo").value;
-            var SendDt = SendDtTo && SendDtFrom
+            var validFrom = document.getElementById("txtValidFrom").value;
+            var validTo = document.getElementById("txtValidTo").value;
+            var validDt = validTo || validFrom
             var SyncDt = txtSyncDtFrom && txtSyncDtTo
 
-            if (!SendDt && !SyncDt) {
-                $.messagepanel.show("MNSPASN007E: Send Date or Sync Date cannot be empty for search operation.");
+            if (!validDt && !SyncDt) {
+                $.messagepanel.show("MNSPASN007E: Valid Date or Sync Date cannot be blank...");
             }
             else {
                 if ($(".grid-checkbox-body:checked").length == 0) {
@@ -408,7 +439,9 @@
                                     + data['supplier_cd'] + ';'
                                     + data['supplier_plant_cd'] + ';'
                                     + data['dock_cd'] + ';'
-                                    + data['gt_supplier_cd']
+                                    + data['gt_supplier_cd'] + ';'
+                                    + data['valid_from'] + ';'
+                                    + data['valid_to']
                                     + '|';
                             downloadKeys.push(downloadKey);
                         }
@@ -442,13 +475,13 @@
             /*debugger;*/
             var txtSyncDtFrom = document.getElementById("txtSyncDtFrom").value;
             var txtSyncDtTo = document.getElementById("txtSyncDtTo").value;
-            var SendDtFrom = document.getElementById("txtSendDtFrom").value;
-            var SendDtTo = document.getElementById("txtSendDtTo").value;
-            var SendDt = SendDtTo && SendDtFrom
+            var validFrom = document.getElementById("txtValidFrom").value;
+            var validTo = document.getElementById("txtValidTo").value;
+            var validDt = validTo || validFrom
             var SyncDt = txtSyncDtFrom && txtSyncDtTo
 
-            if (!SendDt && !SyncDt) {
-                $.messagepanel.show("MNSPASN007E: Send Date or Sync Date cannot be empty for search operation.");
+            if (!validDt && !SyncDt) {
+                $.messagepanel.show("MNSPASN007E: Valid Date or Sync Date cannot be blank...");
             }
             else {
                 if ($(".grid-checkbox-body:checked").length == 0) {
@@ -476,7 +509,9 @@
                                 + data['supplier_cd'] + ';'
                                 + data['supplier_plant_cd'] + ';'
                                 + data['dock_cd'] + ';'
-                                + data['gt_supplier_cd']
+                                + data['gt_supplier_cd'] + ';'
+                                + data['valid_from'] + ';'
+                                + data['valid_to']
                                 + '|';
                             downloadKeys.push(downloadKey);
                         }

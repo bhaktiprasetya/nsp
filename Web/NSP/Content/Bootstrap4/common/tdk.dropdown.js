@@ -106,6 +106,36 @@
             });
 
         },
+
+        getManualFlag: function (obj) {
+            var $this = $(obj);
+            var headers = {};
+            headers['__RequestVerificationToken'] = this.doInitToken();
+
+            $.ajax({
+                type: "POST",
+                url: "/Common/Lookup/GetManualFlagDropdown",
+                headers: headers,
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    $(obj).empty();
+                    $.each(data, function (index) {
+                        $(obj).append($("<option></option>").attr("value", data[index]['VALUE']).text(data[index]['DESCRIPTION']))
+                    });
+
+                    if ($(obj).hasClass('chosen-select')) {
+                        $(obj).trigger("chosen:updated");
+                    }
+                },
+                error: function (err) {
+                    console.log(err);
+                    $.crud.ParseErrorPage();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        },
      
     //parent child combo
     setOnchange: function (obj) {

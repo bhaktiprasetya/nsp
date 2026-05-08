@@ -1,5 +1,4 @@
-﻿using NPOI.SS.Formula.Functions;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
@@ -43,6 +42,8 @@ namespace NSP.Models.Ordering.ServicePartOrder
                         param.MANIFEST_NO,
                         param.ORDER_DT_FR,
                         param.ORDER_DT_TO,
+                        param.RECEIVED_DT_FR,
+                        param.RECEIVED_DT_TO,
                         param.PO_NO,
                         param.STATUS,
                         param.COMPANY_CD,
@@ -66,6 +67,8 @@ namespace NSP.Models.Ordering.ServicePartOrder
                         param.PART_NO,
                         param.ORDER_DT_FR,
                         param.ORDER_DT_TO,
+                        param.RECEIVED_DT_FR,
+                        param.RECEIVED_DT_TO,
                         param.PO_NO,
                         param.COMPANY_CD,
                         param.REMAIN_ORDER,
@@ -105,6 +108,8 @@ namespace NSP.Models.Ordering.ServicePartOrder
                        param.MANIFEST_NO,
                        param.ORDER_DT_FR,
                        param.ORDER_DT_TO,
+                       param.RECEIVED_DT_FR,
+                       param.RECEIVED_DT_TO,
                        param.PO_NO,
                        param.COMPANY_CD,
                        param.STATUS,
@@ -124,6 +129,8 @@ namespace NSP.Models.Ordering.ServicePartOrder
                        param.PART_NO,
                        param.ORDER_DT_FR,
                        param.ORDER_DT_TO,
+                       param.RECEIVED_DT_FR,
+                       param.RECEIVED_DT_TO,
                        param.COMPANY_CD,
                        param.PO_NO,
                        param.REMAIN_ORDER
@@ -144,7 +151,7 @@ namespace NSP.Models.Ordering.ServicePartOrder
         public IEnumerable<ServicePartOrder> Download(string ManifestNo)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
-            IEnumerable <ServicePartOrder> Result;
+            IEnumerable<ServicePartOrder> Result;
             try
             {
                 Result = db.Query<ServicePartOrder>("Ordering/ServicePartOrder/DownloadTxt", new { ManifestNo });
@@ -156,15 +163,59 @@ namespace NSP.Models.Ordering.ServicePartOrder
             return Result;
         }
 
-        public IEnumerable<SPEXDailyOrderRAWData> DownloadSPEXDailyOrderRAWData(string ManifestNo, string OrderDate, 
+        public IEnumerable<SPEXDailyOrderRAWData> DownloadSPEXDailyOrderRAWData(string ManifestNo, string OrderDate,
             string SuppCd, string SuppPlantCd)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
             IEnumerable<SPEXDailyOrderRAWData> Result;
             try
             {
-                Result = db.Fetch<SPEXDailyOrderRAWData>("Ordering/ServicePartOrder/GetTXTRawSPEX", 
-                    new { ManifestNo, OrderDate, SuppCd, SuppPlantCd});
+                Result = db.Fetch<SPEXDailyOrderRAWData>("Ordering/ServicePartOrder/GetTXTRawSPEX",
+                    new { ManifestNo, OrderDate, SuppCd, SuppPlantCd });
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
+        public string IsOrderDateInRange(ServicePartOrderSearch param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            string Result;
+            try
+            {
+                Result = db.SingleOrDefault<string>("Ordering/ServicePartOrder/IsOrderDateInRange",
+                new
+                {
+                    param.ORDER_DT_FR
+                    ,
+                    param.ORDER_DT_TO
+                });
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
+        public string IsReceiveDateInRange(ServicePartOrderSearch param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            string Result;
+            try
+            {
+                Result = db.SingleOrDefault<string>("Ordering/ServicePartOrder/IsReceiveDateInRange",
+                new
+                {
+                    param.RECEIVED_DT_FR
+                    ,
+                    param.RECEIVED_DT_TO
+                });
+
             }
             finally
             {

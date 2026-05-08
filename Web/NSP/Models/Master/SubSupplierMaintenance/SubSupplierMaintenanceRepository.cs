@@ -1,8 +1,4 @@
-﻿using NSP.Models.ASN.DeliveryNoteASNInquiry;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Toyota.Common.Credential;
+﻿using System.Collections.Generic;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 

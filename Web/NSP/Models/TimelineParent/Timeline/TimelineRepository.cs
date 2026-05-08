@@ -1,10 +1,4 @@
-﻿using NPOI.SS.Formula.Functions;
-using NSP.Models.ASN.DeliveryNoteASNInquiry;
-using NSP.Models.Master.SubSupplierMaintenance;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Toyota.Common.Credential;
+﻿using System.Collections.Generic;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
@@ -24,7 +18,8 @@ namespace NSP.Models.TimelineParent.Timeline
             get { return instance; }
         }
 
-        public TimelineData Search(TimelineSearch param) {
+        public TimelineData Search(TimelineSearch param)
+        {
             var data = new TimelineData();
             int dataType = 0;
             int.TryParse(param.DATA_TYPE, out dataType);
@@ -32,7 +27,7 @@ namespace NSP.Models.TimelineParent.Timeline
             if (dataType == 0)
             {
                 data.OrderAssignment = SearchOrderAssignment(param);
-                data.Driver = new List<TimelineDriver>(); 
+                data.Driver = new List<TimelineDriver>();
             }
             else
             {
@@ -42,22 +37,24 @@ namespace NSP.Models.TimelineParent.Timeline
             return data;
         }
 
-        public IList<TimelineOrderAssignment> SearchOrderAssignment(TimelineSearch param) 
+        public IList<TimelineOrderAssignment> SearchOrderAssignment(TimelineSearch param)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
             IList<TimelineOrderAssignment> Result;
-            
+
             try
             {
                 Result = db.Fetch<TimelineOrderAssignment>("TimelineParent/Timeline/SearchOrderAssignment",
-                    new { 
-                        page=param.CurrentPage, 
-                        param.RowsPerPage, 
-                        SUP=param.SUPPLIER_CD?? param.COMPANY_CD, 
-                        RTE=param.ROUTE_CD??"",
-                        DFR=param.DATE_FROM??"", 
-                        DTO=param.DATE_TO??"",
-                        param.TL_TYPE} );
+                    new
+                    {
+                        page = param.CurrentPage,
+                        param.RowsPerPage,
+                        SUP = param.SUPPLIER_CD ?? "",
+                        RTE = param.ROUTE_CD ?? "",
+                        DFR = param.DATE_FROM ?? "",
+                        DTO = param.DATE_TO ?? "",
+                        param.TL_TYPE
+                    });
             }
             finally
             {
@@ -79,8 +76,8 @@ namespace NSP.Models.TimelineParent.Timeline
                     param.RowsPerPage,
                     SUP = param.SUPPLIER_CD ?? param.COMPANY_CD,
                     RTE = param.ROUTE_CD ?? "",
-                    DFR = param.DATE_FROM??"",
-                    DTO = param.DATE_TO??"",
+                    DFR = param.DATE_FROM ?? "",
+                    DTO = param.DATE_TO ?? "",
                     param.TL_TYPE
                 });
             }

@@ -252,8 +252,7 @@
                         h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['DELIVERY_DT'])
                         h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['ROUTE'])
                         h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['RIT'])
-
-                     totalASN++
+                        if (i < 1) totalASN = response[0]['ASN_COUNT']
                     })
                     var j = $("<div>Are you sure want to submit Total " + totalASN + " ASN ?</div>")
                     $.messageboxv2.show(                    

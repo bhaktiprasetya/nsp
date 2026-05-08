@@ -1,14 +1,10 @@
 ﻿using NSP.Common.Validation;
 using NSP.Commons.Models;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Web;
 
 namespace NSP.Models.ASN.DeliveryNoteASNInquiry
 {
-    public class DeliveryNoteASNSearch: BaseModel
+    public class DeliveryNoteASNSearch : BaseModel
     {
         [DisplayName("Search Type")]
         [ConditionalAttribute(new string[] { "Search" }, typeof(Mandatory))]
@@ -25,6 +21,10 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
         [DisplayName("ETD From/To")]
         public string ETD_FR { get; set; }
         public string ETD_TO { get; set; }
+        public string COMPLETE_DT_FR { get; set; }
+        public string COMPLETE_DT_TO { get; set; }
+        public string RECEIVE_DT_FR { get; set; }
+        public string RECEIVE_DT_TO { get; set; }
         public string SEND_DT_FR { get; set; }
         public string SEND_DT_TO { get; set; }
         public string SEND_ASN_FLAG { get; set; }
@@ -32,8 +32,9 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
         public string REF_NO { get; set; }
         public string SUB_MANIFEST_NO { get; set; }
         public string SUB_MANIFEST_NO_H { get; set; }
+        public string CASE_NO { get; set; }
     }
-    public class DeliveryNoteASN: BaseModel
+    public class DeliveryNoteASN : BaseModel
     {  //header
         public string SearchType { get; set; }
         public string SEQ_NO { get; set; }

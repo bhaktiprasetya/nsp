@@ -21,12 +21,11 @@ select
 from TB_R_DRIVER_DATA d
 join (select try_convert(datetime, nullif(@DFR,'')) dfr, try_convert(datetime, nullif(@DTO,'')) dto, 
       try_convert(varchar(15), @SUP) sup, try_convert(varchar(4), @RTE) rte ) x on 1=1
-left join (select distinct try_convert(bigint, value) id from string_split(@IDLIST, ',') v ) v 
-   on (NULLIF(@IDLIST, '') is null or v.id = d.dd_id )
+join (select distinct try_convert(bigint, value) id from string_split(@IDLIST, ',') v ) v 
+   on (ISNULL(@IDLIST, '') = '' or v.id = d.dd_id )
 where ((x.DFR IS NULL AND x.DTO is null) OR  CAST(d.ARRVDATETIME AS DATE) >= CAST(x.DFR AS DATE) AND CAST(d.ARRVDATETIME AS DATE) <= CAST(x.DTO AS DATE))
  --AND (nullif(x.SUP,'') IS NULL OR D.LOGPTCD = x.SUP)
  AND (nullif(x.RTE,'') IS NULL OR D.RTEGRPCD like '%' + x.RTE + '%')
- AND (NULLIF(@IDLIST,'') IS NULL OR v.id IS NOT NULL)
 AND (
     ISNULL(@@SUP_CD, '') = ''
 	OR (
@@ -39,5 +38,5 @@ AND (
 			@@SUPP_PLAN = D.PLANTCD
 		)
 	) 
-AND (@TL_TYPE IS NULL OR D.TL_TYPE  = @TL_TYPE)
+AND (ISNULL(@TL_TYPE,'') = '' OR D.TL_TYPE  = @TL_TYPE)
 ) A 

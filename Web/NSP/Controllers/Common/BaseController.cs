@@ -102,7 +102,7 @@ namespace NSP.Controllers.Common
             }
             string messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText, "Batch Queue Registration");
-            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, controllerName, GetCurrentUsername(), processId.ToString(), parameter,GetCurrentCompany());
+            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, controllerName, GetCurrentUsername(), processId.ToString(), parameter, GetCurrentCompany());
             messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
 
@@ -122,7 +122,7 @@ namespace NSP.Controllers.Common
             //LogMonitoringRepository.Instance.StartLog(FunctionId, ModuleId, GetCurrentUsername());
             string messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText, "Batch Queue Registration");
-            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, BatchName, GetCurrentUsername(), processId.ToString(), parameter,GetCurrentCompany());
+            ODBRepository.Instance.RegisterQueue(BatchName == null ? FunctionId : BatchName, BatchName, GetCurrentUsername(), processId.ToString(), parameter, GetCurrentCompany());
             messageText = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
             LogMonitoringRepository.Instance.WriteLog(processId.ToString(), GetCurrentUsername(), "MNSPSTD001I", messageText + " Waiting for Batch Execution.", "Batch Queue Registration");
 
@@ -397,7 +397,7 @@ namespace NSP.Controllers.Common
 
             protected bool IsAllowedOrigin(string origin)
             {
-                string listAllowedOrigin= "https://va14.toyota.co.id/, https://nsp-dev.toyota.co.id/";
+                string listAllowedOrigin = "https://va14.toyota.co.id/, https://nsp-dev.toyota.co.id/";
                 return (origin.Contains(listAllowedOrigin));
             }
         }

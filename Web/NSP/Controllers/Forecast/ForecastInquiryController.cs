@@ -9,11 +9,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web;
+using System.Web.Hosting;
 using System.Web.Mvc;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace NSP.Controllers.Forecast
 {
@@ -26,6 +25,9 @@ namespace NSP.Controllers.Forecast
         public const String _Download = _ForecastInquiry + "Download";
         public const String _Clear = _ForecastInquiry + "Clear";
         public const String _DownloadCheck = _ForecastInquiry + "DownloadCheck";
+        public const string _Upload = _ForecastInquiry + "Upload";
+        public const string _DeleteRow = _ForecastInquiry + "DeleteRow";
+        public const string _DownloadTemplate = _ForecastInquiry + "DownloadTemplate";
 
         private DownloadConfig dc = new DownloadConfig();
         protected override void Startup()
@@ -36,6 +38,57 @@ namespace NSP.Controllers.Forecast
             {
                 throw new RefererException();
             }
+        }
+        public ActionResult Upload()
+        {
+            // var type = Request.
+            string fileName;
+            SystemMaster SysMaster = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
+            if (SysMaster == null)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
+            }
+
+            if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
+            {
+                // Directory.CreateDirectory(SysMaster.SYSTEM_VALUE);
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
+            }
+
+            string UploadFolder = SysMaster.SYSTEM_VALUE;
+
+            var file = Request.Files[0];
+
+            fileName = Path.GetFileName(file.FileName);
+            var newFileName = Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+            if (fileName.ToString().ToUpper().Contains(".XLSX").Equals(false))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPASN005E"));
+            }
+
+            var path = Path.Combine(UploadFolder, newFileName + ".xlsx");
+
+            file.SaveAs(path);
+
+            return RegisterODB("FR03", LookupRepository.Instance.GetFunctionName("FR03"), "ForecastInquiryUpload", path);
+        }
+
+
+        public ActionResult DownloadTemplate(string type)
+        {
+            String templateName = "ForecastInquiryUpload.xlsx";
+            string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/Forecast"), templateName);
+            if (!System.IO.File.Exists(fullName))
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { "[" + fullName + "]" }));
+
+            }
+
+
+            byte[] fileBytes = GetFile(fullName);
+            return File(
+                fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
+
         }
 
         public ForecastInquiryController()
@@ -142,14 +195,16 @@ namespace NSP.Controllers.Forecast
             dc.Detail.Add(new DetailConfig { ColumnNo = 99, ColumnDbField = "R_U_PRESENT", ColumnHeader = "R_U_PRESENT" });
             dc.Detail.Add(new DetailConfig { ColumnNo = 100, ColumnDbField = "SUPPLIER_NAME", ColumnHeader = "SUPPLIER_NAME" });
             dc.Detail.Add(new DetailConfig { ColumnNo = 101, ColumnDbField = "PART_NAME", ColumnHeader = "PART_NAME" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 102, ColumnDbField = "DUMMY", ColumnHeader = "DUMMY" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 103, ColumnDbField = "TERM", ColumnHeader = "TERM" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 104, ColumnDbField = "CREATED_BY", ColumnHeader = "CREATED_BY" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 105, ColumnDbField = "CREATED_DT_STR", ColumnHeader = "CREATED_DT" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 106, ColumnDbField = "CHANGED_BY", ColumnHeader = "CHANGED_BY" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 107, ColumnDbField = "CHANGED_DT_STR", ColumnHeader = "CHANGED_DT" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 108, ColumnDbField = "SUB_SUPPLIER_CD", ColumnHeader = "SUB_SUPPLIER_CD" });
-            dc.Detail.Add(new DetailConfig { ColumnNo = 109, ColumnDbField = "SUB_SUPPLIER_PLANT_CD", ColumnHeader = "SUB_SUPPLIER_PLANT_CD" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 102, ColumnDbField = "MANUAL_FLAG", ColumnHeader = "MANUAL_FLAG" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 103, ColumnDbField = "SEND_TO_IPPCS_CV", ColumnHeader = "SEND_TO_IPPCS" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 104, ColumnDbField = "DUMMY", ColumnHeader = "DUMMY" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 105, ColumnDbField = "TERM", ColumnHeader = "TERM" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 106, ColumnDbField = "CREATED_BY", ColumnHeader = "CREATED_BY" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 107, ColumnDbField = "CREATED_DT_STR", ColumnHeader = "CREATED_DT" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 108, ColumnDbField = "CHANGED_BY", ColumnHeader = "CHANGED_BY" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 109, ColumnDbField = "CHANGED_DT_STR", ColumnHeader = "CHANGED_DT" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 110, ColumnDbField = "SUB_SUPPLIER_CD", ColumnHeader = "SUB_SUPPLIER_CD" });
+            dc.Detail.Add(new DetailConfig { ColumnNo = 111, ColumnDbField = "SUB_SUPPLIER_PLANT_CD", ColumnHeader = "SUB_SUPPLIER_PLANT_CD" });
         }
 
         [HttpPost]
@@ -158,6 +213,15 @@ namespace NSP.Controllers.Forecast
         [SanitizeInput]
         public ActionResult Search(ForecastInquirySearch param)
         {
+            // Debug: Log request body to see what properties are being sent
+            // string requestBody = "";
+            // using (var reader = new System.IO.StreamReader(Request.InputStream))
+            // {
+            //     Request.InputStream.Position = 0;
+            //     requestBody = reader.ReadToEnd();
+            // }
+            // System.IO.File.WriteAllText(@"C:\temp\forecast_request_debug.txt", requestBody);
+
             int page = param.CurrentPage, pageSize = param.RowsPerPage;
             if (ModelState.IsValid)
             {
@@ -195,6 +259,45 @@ namespace NSP.Controllers.Forecast
             }
         }
 
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        public ActionResult DeleteRow(ForecastInquiry[] objs)
+        {
+            try
+            {
+                // Validate each item before deletion
+                foreach (var obj in objs)
+                {
+                    // Check if MANUAL_FLAG = 'N'
+                    if (obj.MANUAL_FLAG == "N")
+                    {
+                        return ShowErrorMessages("Data cannot be deleted because it comes from GTOPAS. Only manually uploaded data can be deleted.\r\n ");
+                    }
+
+                    // Check if SEND_TO_IPPCS <> 'N'
+                    //if (obj.SEND_TO_IPPCS != "N")
+                    //{
+                    //    return ShowErrorMessages("Data cannot be deleted because it comes from GTOPAS. Only manually uploaded data can be deleted.\r\n ");
+                    //}
+                    if (obj.MANUAL_FLAG == "Y" && obj.SEND_TO_IPPCS == "Y")
+                    {
+                        return ShowErrorMessages("Data cannot be deleted because it has already been sent to IPPCS.\r\n ");
+                    }
+                    //if (obj.MANUAL_FLAG == "Y" && obj.SEND_TO_IPPCS == null)
+                    //{
+                    //    return ShowErrorMessages("Data cannot be deleted because it has not been sent to IPPCS (Flag is still NULL).\r\n ");
+                    //}
+                }
+
+                ForecastInquiryRepository.Instance.DeleteRow(objs);
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Delete data" }));
+            }
+            catch (Exception ex)
+            {
+                return ShowErrorMessages(ex.Message);
+            }
+        }
+
         public ActionResult Clear()
         {
             return View();
@@ -216,6 +319,7 @@ namespace NSP.Controllers.Forecast
                     param.SUPPLIER_CD,
                     param.DOCK_CD,
                     param.PART_NO,
+                    param.MANUAL_FLAG,
                     param.COMPANY_CD
                 };
                 IWorkbook wb = download.Download("Download/Forecast/ForecastInquiry/ForecastInquiry.xlsx", "Forecast/ForecastInquiry/Search", true, args);

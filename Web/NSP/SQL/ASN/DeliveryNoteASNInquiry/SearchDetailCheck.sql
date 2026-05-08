@@ -6,19 +6,16 @@ CREATE TABLE #TEMP( MANIFEST_NO VARCHAR(80),
 						CASE_NO VARCHAR(80),
 						MANIFEST_ITEM VARCHAR(80),
 						PART_NO VARCHAR(80))  
--- Temporary table to store split results
 DECLARE @@TempTable TABLE (
     ID INT IDENTITY(1,1),
     RowData VARCHAR(MAX)
 );
 
--- Insert split rows into the temporary table
 INSERT INTO @@TempTable (RowData)
 SELECT value
 FROM STRING_SPLIT(@DATA, '|')
 WHERE value IS NOT NULL and value != '';
 
--- Split each row by ';' and insert into the final table
 WITH SplitCTE AS (
     SELECT
         ID,
@@ -66,6 +63,4 @@ AND A.SUB_MANIFEST_NO = B.SUB_MANIFEST_NO
 INNER JOIN (select distinct MANIFEST_NO, SUB_MANIFEST_NO, CASE_NO, MANIFEST_ITEM, PART_NO FROM #TEMP) T on 
 B.MANIFEST_NO = T.MANIFEST_NO and B.SUB_MANIFEST_NO = T.SUB_MANIFEST_NO and B.CASE_NO = T.CASE_NO
 AND B.MANIFEST_ITEM = T.MANIFEST_ITEM AND B.PART_NO = T.PART_NO
---LEFT JOIN TB_M_SUPPLIER F with (nolock) ON A.SUPPLIER_CD = F.SUPPLIER_CD
---	AND A.SUPPLIER_PLANT = F.SUPPLIER_PLANT_CD
 INNER JOIN TB_M_SYSTEM C with (nolock) ON A.[STATUS] = C.SYSTEM_CD AND C.SYSTEM_TYPE = 'ORDER_STATUS_ASN'

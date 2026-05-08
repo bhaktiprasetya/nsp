@@ -15,7 +15,6 @@ namespace NSP.Common.Upload
 
         private UploadConfig config;
         private string ProcessID;
-        private String ErrorMessage;
         public XLSXUploadProcessor(UploadConfig config, IProcessIDProvider ProcessIDP)
         {
             this.config = config;
@@ -34,7 +33,6 @@ namespace NSP.Common.Upload
             }
             catch (Exception e)
             {
-                ErrorMessage = e.Message;
                 Console.WriteLine(
                     e.Message);
                 throw e;
@@ -43,166 +41,167 @@ namespace NSP.Common.Upload
 
         private string Read(ISheet sheet)
         {
-
             IDBContext db = DatabaseManager.Instance.GetContext();
             db.SetExecutionMode(DBContextExecutionMode.Direct);
             db.BeginTransaction();
-            StringBuilder Query = new StringBuilder("INSERT INTO ").Append(config.TableName).Append(" (");
-            foreach (Column column in config.Columns)
-            {
-                Query.Append(column.Name).Append(", ");
-            }
-            Query.Append("ROW_NO, PROCESS_ID) VALUES (");
 
-            int i = 0;
-            foreach (Column column in config.Columns)
-            {
-                Query.Append("@").Append(i).Append(", ");
-                i++;
-            }
+            string query = BuildInsertQuery();
+            int rowIndex = 0;
+            int colIndex = 0;
 
-            Query.Append("@").Append(i++).Append(", ").Append("@").Append(i++).Append(") ");
-            i = 0;
-            int j = 0;
             try
             {
-                int IndexReadRow = this.config.StartRow - 1;
-
-                Boolean ReadNext = true;
-                while (ReadNext)
-                {
-                    i = IndexReadRow;
-                    if (IndexReadRow > sheet.LastRowNum)
-                    {
-                        break;
-                    }
-                    IRow row = sheet.GetRow(IndexReadRow);
-
-                    if (ReadNext)
-                    {
-                        List<String> parsed = new List<String>();
-                        string Data = string.Empty;
-                        foreach (Column column in config.Columns)
-                        {
-                            if (row != null)
-                            {
-                                j = column.Position - 1;
-                                if (row.GetCell(j) != null)
-                                {
-                                    Data = getCellValue(row.GetCell(j));
-                                }
-                                else
-                                {
-                                    Data = String.Empty;
-                                }
-                            }
-                            else
-                            {
-                                Data = String.Empty;
-                            }
-
-                            parsed.Add(Data);
-                        }
-                        parsed.Add(i.ToString());
-                        parsed.Add(ProcessID);
-                        db.Execute(Query.ToString(), parsed.ToArray());
-                    }
-                    IndexReadRow++;
-                    i = IndexReadRow;
-
-                }
-                //throw new Exception("abc");
+                ProcessSheetRows(sheet, db, query, ref rowIndex, ref colIndex);
                 db.CommitTransaction();
-
                 return ProcessID;
             }
             catch (Exception e)
             {
                 db.AbortTransaction();
-                ErrorMessage = e.Message;
                 Console.WriteLine(
                     e.Message + "\n" +
-                    "Row : " + i + "\n" +
-                    "Col : " + j);
-                throw e;
+                    "Row : " + rowIndex + "\n" +
+                    "Col : " + colIndex);
+                throw;
+            }
+        }
+
+        private string BuildInsertQuery()
+        {
+            StringBuilder query = new StringBuilder("INSERT INTO ")
+                .Append(config.TableName)
+                .Append(" (");
+
+            foreach (Column column in config.Columns)
+            {
+                query.Append(column.Name).Append(", ");
+            }
+            query.Append("ROW_NO, PROCESS_ID) VALUES (");
+
+            int paramIndex = 0;
+            foreach (Column column in config.Columns)
+            {
+                query.Append("@").Append(paramIndex).Append(", ");
+                paramIndex++;
             }
 
+            query.Append("@").Append(paramIndex++).Append(", ")
+                 .Append("@").Append(paramIndex++).Append(") ");
 
+            return query.ToString();
+        }
+
+        private void ProcessSheetRows(ISheet sheet, IDBContext db, string query, ref int rowIndex, ref int colIndex)
+        {
+            int indexReadRow = this.config.StartRow - 1;
+
+            while (indexReadRow <= sheet.LastRowNum)
+            {
+                rowIndex = indexReadRow;
+                IRow row = sheet.GetRow(indexReadRow);
+
+                List<string> rowData = ExtractRowData(row, ref colIndex);
+                rowData.Add(rowIndex.ToString());
+                rowData.Add(ProcessID);
+
+                db.Execute(query, rowData.ToArray());
+                indexReadRow++;
+            }
+        }
+
+        private List<string> ExtractRowData(IRow row, ref int colIndex)
+        {
+            List<string> parsed = new List<string>();
+
+            foreach (Column column in config.Columns)
+            {
+                colIndex = column.Position - 1;
+                string cellData = GetCellData(row, colIndex);
+                parsed.Add(cellData);
+            }
+
+            return parsed;
+        }
+
+        private string GetCellData(IRow row, int columnIndex)
+        {
+            if (row == null)
+                return string.Empty;
+
+            ICell cell = row.GetCell(columnIndex);
+            if (cell == null)
+                return string.Empty;
+
+            return getCellValue(cell);
         }
 
         private String getCellValue(ICell cell)
         {
-            if (cell.CellType.Equals(CellType.Boolean))
+            switch (cell.CellType)
             {
-                return cell.BooleanCellValue ? "true" : "false";
-            }
-
-            if (cell.CellType.Equals(CellType.String))
-            {
-                return cell.StringCellValue;
-            }
-
-            if (cell.CellType.Equals(CellType.Numeric))
-            {
-                if (HSSFDateUtil.IsCellDateFormatted(cell))
-                {
-                    return cell.DateCellValue.ToShortDateString();
-                }
-                else
-                {
-                    //return cell.NumericCellValue.ToString();
-                    return cell.ToString();
-                }
-            }
-
-            if (cell.CellType.Equals(CellType.Formula))
-            {
-                if (cell.CachedFormulaResultType.Equals(CellType.Boolean))
-                {
+                case CellType.Boolean:
                     return cell.BooleanCellValue ? "true" : "false";
-                }
-                if (cell.CachedFormulaResultType.Equals(CellType.String))
-                {
+
+                case CellType.String:
                     return cell.StringCellValue;
-                }
-                if (cell.CachedFormulaResultType.Equals(CellType.Numeric))
-                {
-                    return cell.NumericCellValue.ToString();
-                }
-                if (cell.CachedFormulaResultType.Equals(CellType.Formula))
-                {
-                    return cell.CachedFormulaResultType.ToString();
-                }
-                if (cell.CachedFormulaResultType.Equals(CellType.Blank))
-                {
+
+                case CellType.Numeric:
+                    return GetNumericCellValue(cell);
+
+                case CellType.Formula:
+                    return GetFormulaCellValue(cell);
+
+                case CellType.Blank:
                     return "";
-                }
-                if (cell.CachedFormulaResultType.Equals(CellType.Error))
-                {
+
+                case CellType.Error:
                     return "#ERROR#";
-                }
-                if (cell.CachedFormulaResultType.Equals(CellType.Unknown))
-                {
+
+                case CellType.Unknown:
                     return "#Unknown#";
-                }
-            }
 
-            if (cell.CellType.Equals(CellType.Blank))
+                default:
+                    return "";
+            }
+        }
+
+        private string GetNumericCellValue(ICell cell)
+        {
+            if (HSSFDateUtil.IsCellDateFormatted(cell))
             {
-                return "";
+                return cell.DateCellValue.ToShortDateString();
             }
+            return cell.ToString();
+        }
 
-            if (cell.CellType.Equals(CellType.Error))
+        private string GetFormulaCellValue(ICell cell)
+        {
+            switch (cell.CachedFormulaResultType)
             {
-                return "#ERROR#";
-            }
+                case CellType.Boolean:
+                    return cell.BooleanCellValue ? "true" : "false";
 
-            if (cell.CellType.Equals(CellType.Unknown))
-            {
-                return "#Unknown#";
-            }
+                case CellType.String:
+                    return cell.StringCellValue;
 
-            return "";
+                case CellType.Numeric:
+                    return cell.NumericCellValue.ToString();
+
+                case CellType.Formula:
+                    return cell.CachedFormulaResultType.ToString();
+
+                case CellType.Blank:
+                    return "";
+
+                case CellType.Error:
+                    return "#ERROR#";
+
+                case CellType.Unknown:
+                    return "#Unknown#";
+
+                default:
+                    return "";
+            }
         }
     }
 }

@@ -77,9 +77,10 @@
                         <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Part Name</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock Code</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Type</th>
+                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Date</th>
                         <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ETD (Ori)</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Order Qty</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail" >Cancel Qty</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Cancel Qty</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Remain Qty</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Receive Qty</th>
                         <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Cancel Qty</th>
@@ -116,8 +117,10 @@
 
                                 <td style="width: 20px" class="text-center grid-checkbox-col">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
-                                           data-MANIFEST_NO="@item.MANIFEST_NO" ,
+                                           data-MANIFEST_NO="@item.MANIFEST_NO"
                                            data-MANIFEST_ITEM="@item.MANIFEST_ITEM"
+                                           data-ASN_NO="@item.ASN_NO"
+                                           data-SUB_MANIFEST_NO="@item.SUB_MANIFEST_NO"
                                            data-SearchType="@item.SearchType"
                                            onclick="doCheck(this)" />
                                 </td>
@@ -154,6 +157,16 @@
                                 </td>
                                 <td class="text-center" style="word-wrap: break-word; width: 65px">
                                     @item.ORDER_TYPE
+                                </td>
+                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                    @if (item.PO_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.PO_DT).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.PO_DT;
+                                    }
                                 </td>
                                 <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
                                     @if (item.DELIVERY_DT != null)

@@ -22,6 +22,8 @@
         A.DG_FLAG,
         A.SYNC_DATE,
         A.MAINTAIN_STS,
+        A.PCC_CD,
+        A.LOCATION_NO_FULL,
         A.SEND_TO_IFAST_FLAG,
         A.SEND_TO_IFAST_DT,
         A.SEND_TO_IPPCS_FLAG,
@@ -65,20 +67,40 @@
         )
         AND (ISNULL(@PART_NAME,'') = '' OR A.PART_NAME LIKE  '%'+@PART_NAME+'%')
         AND (ISNULL(@PART_NO,'') = '' OR A.PART_NO LIKE '%'+@PART_NO+'%')
-        AND (ISNULL(@LOCATION_GRP_CD,'') = ''OR A.LOCATION_GROUP_CD LIKE '%'+@LOCATION_GRP_CD+'%')
+        AND (ISNULL(@LOCATION_GRP_CD,'') = ''OR A.LOCATION_NO_FULL LIKE '%'+@LOCATION_GRP_CD+'%')
         AND (ISNULL(@CHANGED_BY,'') = '' OR A.CHANGED_BY LIKE '%'+@CHANGED_BY+'%')
         AND (ISNULL(@GT_SUPPLIER_CD, '') = '' OR B.GT_SUPPLIER_CD = @GT_SUPPLIER_CD)
         AND (ISNULL(@GT_SUPPLIER_PLANT_CD, '') = '' OR B.GT_SUPPLIER_PLANT_CD = @GT_SUPPLIER_PLANT_CD)
         AND (ISNULL(@SUPPLIER_CD, '') = '' OR A.SUPPLIER_CD = @SUPPLIER_CD)
         AND (ISNULL(@PALLETIZE_CD, '') = '' OR A.PALLETIZE_CD = @PALLETIZE_CD)
+		AND (ISNULL(@PCC_CD, '') = '' OR A.PCC_CD = @PCC_CD)
         AND (ISNULL(@MAINTAIN_STS, '') = '' OR A.MAINTAIN_STS = @MAINTAIN_STS OR 
         (@MAINTAIN_STS = 'N' AND (A.MAINTAIN_STS = '0' OR A.MAINTAIN_STS = 'N' OR A.MAINTAIN_STS IS NULL OR A.MAINTAIN_STS = ''))
         OR (@MAINTAIN_STS = 'Y' AND A.MAINTAIN_STS = 'Y'))
         AND (ISNULL(@SUPPLIER_PLANT_CD, '') = '' OR A.SUPPLIER_PLANT_CD = @SUPPLIER_PLANT_CD)
-        AND (ISNULL(@VALID_DT_FROM, '') = '' OR CAST(A.VALID_FROM AS DATE) >= CAST(@VALID_DT_FROM AS DATE))
-        AND (ISNULL(@VALID_DT_FROM, '') = '' OR CAST(A.VALID_FROM AS DATE) <= CAST(@VALID_DT_FROM AS DATE))
-        AND (ISNULL(@VALID_DT_TO, '') = '' OR CAST(A.VALID_TO AS DATE) >= CAST(@VALID_DT_TO AS DATE))
-        AND (ISNULL(@VALID_DT_TO, '') = '' OR CAST(A.VALID_TO AS DATE) <= CAST(@VALID_DT_TO AS DATE))
+        AND (
+            (ISNULL(@VALID_DT_FROM, '') != '' AND ISNULL(@VALID_DT_TO, '') = '' AND CAST(A.VALID_FROM AS DATE) = CAST(@VALID_DT_FROM AS DATE))
+        OR (ISNULL(@VALID_DT_FROM, '') = '' AND ISNULL(@VALID_DT_TO, '') != '' AND CAST(A.VALID_TO AS DATE) = CAST(@VALID_DT_TO AS DATE))
+        OR (ISNULL(@VALID_DT_FROM, '') != '' AND ISNULL(@VALID_DT_TO, '') != '' AND CAST(A.VALID_FROM AS DATE) >= CAST(@VALID_DT_FROM AS DATE) AND CAST(A.VALID_TO AS DATE) <= CAST(@VALID_DT_TO AS DATE))
+        OR (ISNULL(@VALID_DT_FROM, '') = '' AND ISNULL(@VALID_DT_TO, '') = '' AND 1=1)
+        )
+        -- Modified VALID_DT_FROM and VALID_DT_TO logic
+        --AND (
+        --    CASE
+        --        -- Case when both params are null/empty
+        --        WHEN ISNULL(@VALID_DT_FROM, '') = '' AND ISNULL(@VALID_DT_TO, '') = '' THEN 1
+        --        -- Case when valid_to is null (only FROM param provided)
+        --        WHEN ISNULL(@VALID_DT_FROM, '') != '' AND ISNULL(@VALID_DT_TO, '') = '' THEN 
+        --            CASE WHEN CAST(A.VALID_FROM AS DATE) >= CAST(@VALID_DT_FROM AS DATE) AND CAST(A.VALID_TO AS DATE) <= '2099-12-31' THEN 1 ELSE 0 END
+        --        -- Case when valid_from is null (only TO param provided)
+        --        WHEN ISNULL(@VALID_DT_FROM, '') = '' AND ISNULL(@VALID_DT_TO, '') != '' THEN
+        --            CASE WHEN CAST(A.VALID_TO AS DATE) <= CAST(@VALID_DT_TO AS DATE) AND CAST(A.VALID_FROM AS DATE) >= '1999-01-07' THEN 1 ELSE 0 END
+        --        -- Case when both params are provided
+        --        WHEN ISNULL(@VALID_DT_FROM, '') != '' AND ISNULL(@VALID_DT_TO, '') != '' THEN
+        --            CASE WHEN CAST(A.VALID_TO AS DATE) <= CAST(@VALID_DT_TO AS DATE) AND CAST(A.VALID_FROM AS DATE) >= CAST(@VALID_DT_FROM AS DATE) THEN 1 ELSE 0 END
+        --        ELSE 0
+        --    END = 1
+        --)
         AND (
             (ISNULL(@SUB_SUPPLIER_CD, '') = '' OR A.SUB_SUPPLIER_CD = @SUB_SUPPLIER_CD)
             AND (ISNULL(@SUB_SUPPLIER_PLANT_CD, '') = '' OR A.SUB_SUPPLIER_PLANT_CD = @SUB_SUPPLIER_PLANT_CD)
@@ -92,19 +114,41 @@
             AND (ISNULL(@SUPPLIER_CD, '') = '' OR A.SUPPLIER_CD = @SUPPLIER_CD)
             AND (ISNULL(@SUPPLIER_PLANT_CD, '') = '' OR A.SUPPLIER_PLANT_CD = @SUPPLIER_PLANT_CD)
             AND (ISNULL(@PALLETIZE_CD, '') = '' OR A.PALLETIZE_CD = @PALLETIZE_CD)
-             AND (ISNULL(@LOCATION_GRP_CD,'') = ''OR A.LOCATION_GROUP_CD LIKE '%'+@LOCATION_GRP_CD+'%')
+             AND (ISNULL(@LOCATION_GRP_CD,'') = ''OR A.LOCATION_NO_FULL LIKE '%'+@LOCATION_GRP_CD+'%')
 			 AND (ISNULL(@PART_NO,'') = '' OR A.PART_NO LIKE '%'+@PART_NO+'%')
 			 AND (ISNULL(@CHANGED_BY,'') = '' OR A.CHANGED_BY LIKE '%'+@CHANGED_BY+'%')
 			  AND (ISNULL(@PART_NAME,'') = '' OR A.PART_NAME LIKE  '%'+@PART_NAME+'%')
+			  AND (ISNULL(@PCC_CD, '') = '' OR A.PCC_CD = @PCC_CD)
             AND (ISNULL(@MAINTAIN_STS, '') = '' OR A.MAINTAIN_STS = @MAINTAIN_STS OR 
             (@MAINTAIN_STS = 'N' AND (A.MAINTAIN_STS = '0' OR A.MAINTAIN_STS = 'N' OR A.MAINTAIN_STS IS NULL OR A.MAINTAIN_STS = ''))
             OR (@MAINTAIN_STS = 'Y' AND A.MAINTAIN_STS = 'Y'))
             AND (ISNULL(@CHANGED_DT_FR, '') = '' OR CAST(A.CHANGED_DT AS DATE) >= CAST(@CHANGED_DT_FR AS DATE))
             AND (ISNULL(@CHANGED_DT_TO, '') = '' OR CAST(A.CHANGED_DT AS DATE) <= CAST(@CHANGED_DT_TO AS DATE))
-            AND (ISNULL(@VALID_DT_FROM, '') = '' OR CAST(A.VALID_FROM AS DATE) >= CAST(@VALID_DT_FROM AS DATE))
-            AND (ISNULL(@VALID_DT_FROM, '') = '' OR CAST(A.VALID_FROM AS DATE) <= CAST(@VALID_DT_FROM AS DATE))
-            AND (ISNULL(@VALID_DT_TO, '') = '' OR CAST(A.VALID_TO AS DATE) >= CAST(@VALID_DT_TO AS DATE))
-            AND (ISNULL(@VALID_DT_TO, '') = '' OR CAST(A.VALID_TO AS DATE) <= CAST(@VALID_DT_TO AS DATE))
+            --AND (ISNULL(@VALID_DT_FROM, '') = '' OR CAST(A.VALID_FROM AS DATE) >= CAST(@VALID_DT_FROM AS DATE))
+            --AND (ISNULL(@VALID_DT_TO, '') = '' OR CAST(A.VALID_TO AS DATE) <= CAST(@VALID_DT_TO AS DATE))
+            AND (
+                (ISNULL(@VALID_DT_FROM, '') != '' AND ISNULL(@VALID_DT_TO, '') = '' AND CAST(A.VALID_FROM AS DATE) = CAST(@VALID_DT_FROM AS DATE))
+            OR (ISNULL(@VALID_DT_FROM, '') = '' AND ISNULL(@VALID_DT_TO, '') != '' AND CAST(A.VALID_TO AS DATE) = CAST(@VALID_DT_TO AS DATE))
+            OR (ISNULL(@VALID_DT_FROM, '') != '' AND ISNULL(@VALID_DT_TO, '') != '' AND CAST(A.VALID_FROM AS DATE) >= CAST(@VALID_DT_FROM AS DATE) AND CAST(A.VALID_TO AS DATE) <= CAST(@VALID_DT_TO AS DATE))
+            OR (ISNULL(@VALID_DT_FROM, '') = '' AND ISNULL(@VALID_DT_TO, '') = '' AND 1=1)
+            )
+            -- Modified VALID_DT_FROM and VALID_DT_TO logic using CASE WHEN
+            --AND (
+            --    CASE
+            --        -- Case when both params are null/empty
+            --        WHEN ISNULL(@VALID_DT_FROM, '') = '' AND ISNULL(@VALID_DT_TO, '') = '' THEN 1
+            --        -- Case when valid_to is null (only FROM param provided)
+            --        WHEN ISNULL(@VALID_DT_FROM, '') != '' AND ISNULL(@VALID_DT_TO, '') = '' THEN
+            --            CASE WHEN CAST(A.VALID_FROM AS DATE) >= CAST(@VALID_DT_FROM AS DATE) AND CAST(A.VALID_TO AS DATE) <= '2999-12-31' THEN 1 ELSE 0 END
+            --        -- Case when valid_from is null (only TO param provided)
+            --        WHEN ISNULL(@VALID_DT_FROM, '') = '' AND ISNULL(@VALID_DT_TO, '') != '' THEN
+            --            CASE WHEN CAST(A.VALID_TO AS DATE) <= CAST(@VALID_DT_TO AS DATE) AND CAST(A.VALID_FROM AS DATE) >= '1999-01-07' THEN 1 ELSE 0 END
+            --        -- Case when both params are provided
+            --        WHEN ISNULL(@VALID_DT_FROM, '') != '' AND ISNULL(@VALID_DT_TO, '') != '' THEN
+            --            CASE WHEN CAST(A.VALID_TO AS DATE) <= CAST(@VALID_DT_TO AS DATE) AND CAST(A.VALID_FROM AS DATE) >= CAST(@VALID_DT_FROM AS DATE) THEN 1 ELSE 0 END
+            --        ELSE 0
+            --    END = 1
+            --)
             AND
              --Filter for SEND DATE conditions
             (

@@ -51,7 +51,7 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label class="col-4 col-sm-4 col-md-4 control-label"style="margin-top: 4px;">Valid From</label>
+                        <label class="col-4 col-sm-4 col-md-4 control-label"style="margin-top: 4px;">*Valid From</label>
                         <div class="input-group col-8 col-sm-8 col-md-8 d-flex">
                             <input type="text" class="form-control flatpickr-one _search" id="txtValidFrom" data-name="VALID_FROM_FR" tabindex="5" style="flex: 1;" />
                             <label class="control-label mx-2" style="margin-top: 5px;">To</label>
@@ -103,13 +103,13 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label class="col-5 col-sm-5 col-md-5 control-label" style="margin-top: 4px">Loc Code</label>
+                        <label class="col-5 col-sm-5 col-md-5 control-label" style="margin-top: 4px">Location Code</label>
                         <div class="input-group col-8 col-sm-8 col-md-5">
-                            <input type="text" class="form-control _search" id="txtLocCd" data-name="LOCATION_GROUP_CD" tabindex="2" maxlength="2" />
+                            <input type="text" class="form-control _search" id="txtLocCd" data-name="LOCATION_GROUP_CD" tabindex="2" maxlength="8" />
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 4px">*Send Date</label>
+                        <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 4px">Send Date</label>
                         <div class="input-group  col-7 col-sm-7 col-md-8" style="width: 15%; flex: 0 0 66%;max-width: 66%;">
                             <input type="text" class="form-control flatpickr-one _search" id="txtSendDtFrom" data-name="START_SEND_DATE" tabindex="5" style="flex: 1; font-size: 10.5px;" />
                             <label class="control-label mx-2" style="margin-top: 5px;">To</label>
@@ -131,6 +131,12 @@
                             <select class="form-control chosen-select _search" id="cmbGTSubSupplierMaintenanceMaintainSts" data-name="MAINTAIN_STS" tabindex="2" data-dropdown-id="MAINTAIN_STS">
                                 <option></option>
                             </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-6 col-sm-6 col-md-6 control-label" style="margin-top: 4px">PCC Code</label>
+                        <div class="input-group col-6 col-sm-6 col-md-6">
+                            <input type="text" class="form-control _search" id="txtPCC_CD" data-name="PCC_CD" tabindex="2" maxlength="1" />
                         </div>
                     </div>
                 </div>

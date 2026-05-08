@@ -13,7 +13,7 @@ namespace NSP.Controllers
         public const String _ValidateLogin = _LoginValidateControllerController + "ValidateLogin";
 
 
-
+        [HttpGet]
         public string ValidateLogin()
         {
             string MaxTimeOut = Constant.MaxTimeOut;

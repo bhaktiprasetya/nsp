@@ -76,29 +76,26 @@ namespace NSP.Common.Validation
     {
         virtual protected object GetKeyValue(ConditionalAttribute attr, string key)
         {
-            object retValue = null;
+            if (attr == null)
+                return null;
 
-            if (attr != null)
-            {
-                if (!String.IsNullOrEmpty(key))
-                {
-                    if (attr.Keys != null)
-                    {
-                        int pos = Array.IndexOf(attr.Keys, key);
+            if (String.IsNullOrEmpty(key))
+                return null;
 
-                        if (pos != -1)
-                        {
-                            if (attr.Values != null)
-                            {
-                                if (pos < attr.Values.Length)
-                                    retValue = attr.Values.ElementAt(pos);
-                            }
-                        }
-                    }
-                }
-            }
+            if (attr.Keys == null)
+                return null;
 
-            return retValue;
+            int pos = Array.IndexOf(attr.Keys, key);
+            if (pos == -1)
+                return null;
+
+            if (attr.Values == null)
+                return null;
+
+            if (pos >= attr.Values.Length)
+                return null;
+
+            return attr.Values.ElementAt(pos);
         }
 
         virtual protected object CreateAttribute(Type type, ConditionalAttribute attr)

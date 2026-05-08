@@ -6,7 +6,6 @@ using NWebsec.Mvc.HttpHeaders;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Helpers;
 using System.Web.Mvc;
 using Toyota.Common;
 using Toyota.Common.Credential;
@@ -53,115 +52,12 @@ namespace NSP.Controllers.Common
         [SanitizeInput]
         public ActionResult SearchSupplier(SupplierLookupModel param)
         {
-            if (ModelState.IsValid)
-            {
+            ValidateModelStateOrThrow();
+            ValidateSupplierParameters(param, includeIdUOMReturn: true);
 
-                List<string> ErrorMessages = new List<string>();
-                string Message = null;
-                #region Validation Special Character
-                if (param.SUPP_CD != null)
-                {
-                    if (!param.SUPP_CD.Contains(";"))
-                    {
-                        Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Supp Cd", param.SUPP_CD.ToString());
-                        if (!String.IsNullOrWhiteSpace(Message))
-                        {
-                            ErrorMessages.Add(Message);
-                        }
-                    }
-
-
-                }
-                if (param.SelectionType != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Selection Type", param.pageSize.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                /*
-                if (param.IdTextReturn != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Id Text Return", param.IdTextReturn.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                */
-                if (param.IdUOMReturn != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Id UOM Return", param.IdUOMReturn.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                if (param.page != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("page", param.page.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                if (param.pageSize != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("page Size", param.pageSize.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                #endregion
-
-                #region Validation Int Length
-                string MaxIntSystem = Constant.MaxInt;
-                if (param.page != null)
-                {
-                    if (Convert.ToInt64(param.page) > Convert.ToInt64(MaxIntSystem))
-                    {
-                        Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                        ErrorMessages.Add(Message);
-                    }
-                }
-
-                if (param.pageSize != null)
-                {
-                    if (Convert.ToInt64(param.pageSize) > Convert.ToInt64(MaxIntSystem))
-                    {
-                        Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                #endregion
-
-                if (ErrorMessages.Count() > 0)
-                {
-                    throw new RefererException();
-                }
-                else
-                {
-                    int page = param.page, pageSize = param.pageSize;
-                    BindSupplier(param, page, pageSize);
-                    return PartialView("~/Views/Common/Lookup/_SupplierLookup.cshtml");
-                }
-
-            }
-            else
-            {
-                List<string> ErrorMessages = new List<string>();
-                foreach (ModelState modelState in ViewData.ModelState.Values)
-                {
-                    foreach (ModelError error in modelState.Errors)
-                    {
-                        ErrorMessages.Add(error.ErrorMessage);
-                    }
-                }
-                throw new RefererException();
-            }
-
+            int page = param.page, pageSize = param.pageSize;
+            BindSupplier(param, page, pageSize);
+            return PartialView("~/Views/Common/Lookup/_SupplierLookup.cshtml");
         }
 
         [HttpPost]
@@ -170,102 +66,12 @@ namespace NSP.Controllers.Common
         [SanitizeInput]
         public ActionResult SearchSupplierGrid(SupplierLookupModel param)
         {
-            if (ModelState.IsValid)
-            {
-                List<string> ErrorMessages = new List<string>();
-                string Message = null;
-                #region Validation Special Character
-                if (param.SUPP_CD != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Supp Cd", param.SUPP_CD.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                if (param.SelectionType != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Selection Type", param.pageSize.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                /*
-                if (param.IdTextReturn != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("Id Text Return", param.IdTextReturn.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                */
+            ValidateModelStateOrThrow();
+            ValidateSupplierParameters(param, includeIdUOMReturn: false);
 
-                if (param.page != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("page", param.page.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                if (param.pageSize != null)
-                {
-                    Message = SystemMasterRepository.Instance.CheckSpecialCharacter("page Size", param.pageSize.ToString());
-                    if (!String.IsNullOrWhiteSpace(Message))
-                    {
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                #endregion
-
-                #region Validation Int Length
-                string MaxIntSystem = Constant.MaxInt;
-                if (param.page != null)
-                {
-                    if (Convert.ToInt64(param.page) > Convert.ToInt64(MaxIntSystem))
-                    {
-                        Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                        ErrorMessages.Add(Message);
-                    }
-                }
-
-                if (param.pageSize != null)
-                {
-                    if (Convert.ToInt64(param.pageSize) > Convert.ToInt64(MaxIntSystem))
-                    {
-                        Message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + MaxIntSystem);
-                        ErrorMessages.Add(Message);
-                    }
-                }
-                #endregion
-
-                if (ErrorMessages.Count() > 0)
-                {
-                    throw new RefererException();
-                }
-                else
-                {
-                    int page = param.page, pageSize = param.pageSize;
-                    BindSupplier(param, page, pageSize);
-                    return PartialView("/Views/Common/Lookup/_SupplierLookupGrid.cshtml");
-                }
-
-
-            }
-            else
-            {
-                List<string> ErrorMessages = new List<string>();
-                foreach (ModelState modelState in ViewData.ModelState.Values)
-                {
-                    foreach (ModelError error in modelState.Errors)
-                    {
-                        ErrorMessages.Add(error.ErrorMessage);
-                    }
-                }
-                throw new RefererException();
-            }
+            int page = param.page, pageSize = param.pageSize;
+            BindSupplier(param, page, pageSize);
+            return PartialView("/Views/Common/Lookup/_SupplierLookupGrid.cshtml");
         }
 
         private void BindSupplier(SupplierLookupModel param, int page = 1, int pageSize = 10)
@@ -286,7 +92,7 @@ namespace NSP.Controllers.Common
             ViewData["LookupModelSupplier"] = param;
         }
 
-        
+
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
         [ValidateExtraPayload]
@@ -379,6 +185,109 @@ namespace NSP.Controllers.Common
             return Json(LookupRepository.Instance.GetSupplierDropdown(SuppCdFilter));
         }
 
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        [XContentTypeOptions]
+        [SanitizeInput]
+        public JsonResult GetManualFlagDropdown()
+        {
+            return Json(LookupRepository.Instance.GetManualFlagDropdown(""));
+        }
+
+        #region Private Helper Methods
+
+        private void ValidateModelStateOrThrow()
+        {
+            if (!ModelState.IsValid)
+            {
+                List<string> errorMessages = new List<string>();
+                foreach (ModelState modelState in ViewData.ModelState.Values)
+                {
+                    foreach (ModelError error in modelState.Errors)
+                    {
+                        errorMessages.Add(error.ErrorMessage);
+                    }
+                }
+                throw new RefererException();
+            }
+        }
+
+        private void ValidateSupplierParameters(SupplierLookupModel param, bool includeIdUOMReturn)
+        {
+            List<string> errorMessages = new List<string>();
+
+            ValidateSpecialCharacters(param, errorMessages, includeIdUOMReturn);
+            ValidateIntegerLengths(param, errorMessages);
+
+            if (errorMessages.Count > 0)
+            {
+                throw new RefererException();
+            }
+        }
+
+        private void ValidateSpecialCharacters(SupplierLookupModel param, List<string> errorMessages, bool includeIdUOMReturn)
+        {
+            if (param.SUPP_CD != null && !param.SUPP_CD.Contains(";"))
+            {
+                AddValidationError(errorMessages, "Supp Cd", param.SUPP_CD.ToString());
+            }
+
+            if (param.SelectionType != null)
+            {
+                AddValidationError(errorMessages, "Selection Type", param.pageSize.ToString());
+            }
+
+            if (includeIdUOMReturn && param.IdUOMReturn != null)
+            {
+                AddValidationError(errorMessages, "Id UOM Return", param.IdUOMReturn.ToString());
+            }
+
+            if (param.page != null)
+            {
+                AddValidationError(errorMessages, "page", param.page.ToString());
+            }
+
+            if (param.pageSize != null)
+            {
+                AddValidationError(errorMessages, "page Size", param.pageSize.ToString());
+            }
+        }
+
+        private void AddValidationError(List<string> errorMessages, string fieldName, string value)
+        {
+            string message = SystemMasterRepository.Instance.CheckSpecialCharacter(fieldName, value);
+            if (!String.IsNullOrWhiteSpace(message))
+            {
+                errorMessages.Add(message);
+            }
+        }
+
+        private void ValidateIntegerLengths(SupplierLookupModel param, List<string> errorMessages)
+        {
+            string maxIntSystem = Constant.MaxInt;
+
+            if (param.page != null)
+            {
+                ValidateIntegerLength(param.page, maxIntSystem, errorMessages);
+            }
+
+            if (param.pageSize != null)
+            {
+                ValidateIntegerLength(param.pageSize, maxIntSystem, errorMessages);
+            }
+        }
+
+        private void ValidateIntegerLength(int value, string maxIntSystem, List<string> errorMessages)
+        {
+            if (Convert.ToInt64(value) > Convert.ToInt64(maxIntSystem))
+            {
+                string message = MessageRepository.Instance.getTextMessage("MVISSTD025E", "Length more than " + maxIntSystem);
+                errorMessages.Add(message);
+            }
+        }
+
+        #endregion
     }
 
 

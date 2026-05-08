@@ -4,8 +4,8 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
 -->
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <_PublishTargetUrl>D:\Project Fujitsu\VISION\Publish\Web</_PublishTargetUrl>
-    <History>True|2025-01-14T09:56:35.9396639Z||;True|2025-01-08T14:38:49.4216284+07:00||;True|2025-01-08T13:56:17.8562143+07:00||;True|2025-01-08T13:32:00.4204608+07:00||;True|2025-01-08T13:23:01.4293512+07:00||;True|2025-01-08T13:22:19.6009336+07:00||;True|2025-01-08T11:43:38.4638531+07:00||;True|2025-01-08T11:42:46.2515310+07:00||;True|2025-01-08T09:25:08.9827616+07:00||;True|2025-01-07T11:46:26.8293337+07:00||;True|2025-01-07T11:18:27.0269080+07:00||;True|2025-01-06T09:46:00.1257707+07:00||;True|2024-12-18T09:37:36.7419156+07:00||;True|2024-12-18T09:32:49.5758315+07:00||;True|2024-12-18T09:15:32.4184196+07:00||;True|2024-12-17T20:52:07.6909583+07:00||;True|2024-12-17T20:25:08.3601511+07:00||;True|2024-12-17T18:18:04.7931933+07:00||;True|2024-12-17T18:15:41.8509341+07:00||;False|2024-12-13T08:42:07.3714971+07:00||;True|2024-12-09T15:05:55.4417808+07:00||;True|2024-12-02T11:54:49.4480231+07:00||;True|2024-11-29T14:08:54.7038341+07:00||;True|2024-11-28T15:31:19.7335976+07:00||;True|2024-11-28T13:57:32.6791271+07:00||;True|2024-11-28T13:27:49.7563145+07:00||;True|2024-09-09T09:16:23.9239366+07:00||;True|2024-09-06T08:33:51.3229306+07:00||;True|2024-09-04T16:29:24.1197936+07:00||;True|2024-09-02T08:31:32.8140912+07:00||;True|2024-08-29T08:24:11.3373991+07:00||;True|2024-08-21T14:46:36.2645315+07:00||;True|2024-06-13T16:30:34.1131679+07:00||;True|2024-06-13T16:27:46.2636576+07:00||;True|2024-06-13T16:21:55.8954841+07:00||;True|2024-06-11T15:06:25.0424836+07:00||;True|2024-06-11T14:47:55.4679714+07:00||;True|2024-06-11T12:57:31.6151081+07:00||;True|2024-06-06T16:30:25.7315222+07:00||;False|2024-06-06T08:21:20.9740386+07:00||;False|2024-06-05T09:59:15.6402478+07:00||;False|2024-06-05T09:58:42.7410799+07:00||;True|2023-05-25T08:36:29.8688393+07:00||;False|2023-05-25T08:35:34.4006663+07:00||;</History>
+    <_PublishTargetUrl>D:\01_workspace\01_projects\nsp\build\EA021_NSP_WEB</_PublishTargetUrl>
+    <History>True|2025-11-06T08:43:28.4579851Z||;True|2025-11-06T15:39:12.5908160+07:00||;False|2025-11-06T15:38:06.1447586+07:00||;True|2025-08-20T14:44:40.5521033+07:00||;True|2025-08-19T15:29:30.6002103+07:00||;True|2025-08-19T13:28:50.6063353+07:00||;True|2025-08-14T11:27:53.3668590+07:00||;True|2025-08-14T08:50:48.4213210+07:00||;True|2025-08-13T14:33:19.5032514+07:00||;True|2025-08-13T12:09:55.4569969+07:00||;True|2025-07-18T19:06:06.7569343+07:00||;True|2025-07-18T16:33:16.7275397+07:00||;True|2025-07-18T16:27:07.6391536+07:00||;True|2025-05-16T11:18:54.8784362+07:00||;True|2025-04-09T15:02:25.2902812+07:00||;True|2025-04-09T11:54:38.7607496+07:00||;True|2025-04-09T11:43:19.3668799+07:00||;True|2025-03-17T15:06:43.9216904+07:00||;True|2025-03-17T10:27:47.5697982+07:00||;True|2025-03-17T09:38:19.7736641+07:00||;True|2025-03-14T10:40:37.4451910+07:00||;True|2025-03-07T16:58:36.0057590+07:00||;True|2025-02-21T15:42:46.4718392+07:00||;True|2025-02-21T15:29:15.4364268+07:00||;True|2025-01-14T16:56:35.9396639+07:00||;True|2025-01-08T14:38:49.4216284+07:00||;True|2025-01-08T13:56:17.8562143+07:00||;True|2025-01-08T13:32:00.4204608+07:00||;True|2025-01-08T13:23:01.4293512+07:00||;True|2025-01-08T13:22:19.6009336+07:00||;True|2025-01-08T11:43:38.4638531+07:00||;True|2025-01-08T11:42:46.2515310+07:00||;True|2025-01-08T09:25:08.9827616+07:00||;True|2025-01-07T11:46:26.8293337+07:00||;True|2025-01-07T11:18:27.0269080+07:00||;True|2025-01-06T09:46:00.1257707+07:00||;True|2024-12-18T09:37:36.7419156+07:00||;True|2024-12-18T09:32:49.5758315+07:00||;True|2024-12-18T09:15:32.4184196+07:00||;True|2024-12-17T20:52:07.6909583+07:00||;True|2024-12-17T20:25:08.3601511+07:00||;True|2024-12-17T18:18:04.7931933+07:00||;True|2024-12-17T18:15:41.8509341+07:00||;False|2024-12-13T08:42:07.3714971+07:00||;True|2024-12-09T15:05:55.4417808+07:00||;True|2024-12-02T11:54:49.4480231+07:00||;True|2024-11-29T14:08:54.7038341+07:00||;True|2024-11-28T15:31:19.7335976+07:00||;True|2024-11-28T13:57:32.6791271+07:00||;True|2024-11-28T13:27:49.7563145+07:00||;True|2024-09-09T09:16:23.9239366+07:00||;True|2024-09-06T08:33:51.3229306+07:00||;True|2024-09-04T16:29:24.1197936+07:00||;True|2024-09-02T08:31:32.8140912+07:00||;True|2024-08-29T08:24:11.3373991+07:00||;True|2024-08-21T14:46:36.2645315+07:00||;True|2024-06-13T16:30:34.1131679+07:00||;True|2024-06-13T16:27:46.2636576+07:00||;True|2024-06-13T16:21:55.8954841+07:00||;True|2024-06-11T15:06:25.0424836+07:00||;True|2024-06-11T14:47:55.4679714+07:00||;True|2024-06-11T12:57:31.6151081+07:00||;True|2024-06-06T16:30:25.7315222+07:00||;False|2024-06-06T08:21:20.9740386+07:00||;False|2024-06-05T09:59:15.6402478+07:00||;False|2024-06-05T09:58:42.7410799+07:00||;True|2023-05-25T08:36:29.8688393+07:00||;False|2023-05-25T08:35:34.4006663+07:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
@@ -187,10 +187,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>04/04/2020 20:30:06</publishTime>
     </File>
     <File Include="bin/NSP.dll">
-      <publishTime>01/14/2025 16:56:26</publishTime>
+      <publishTime>11/06/2025 15:39:02</publishTime>
     </File>
     <File Include="bin/NSP.pdb">
-      <publishTime>01/14/2025 16:56:26</publishTime>
+      <publishTime>11/06/2025 15:39:02</publishTime>
     </File>
     <File Include="bin/NWebsec.Core.dll">
       <publishTime>01/14/2020 04:13:44</publishTime>
@@ -205,7 +205,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>01/19/2023 05:43:56</publishTime>
     </File>
     <File Include="bin/Report/SupplierManifestNoBorder.trdp">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>05/13/2025 13:19:09</publishTime>
     </File>
     <File Include="bin/ServiceStack.Text.dll">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -295,7 +295,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="bin/Telerik.Reporting.dll">
-      <publishTime>08/06/2024 14:58:42</publishTime>
+      <publishTime>09/29/2025 14:35:40</publishTime>
     </File>
     <File Include="bin/Telerik.Reporting.pdb">
       <publishTime>08/06/2024 14:50:02</publishTime>
@@ -370,16 +370,16 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/13/2024 09:52:56</publishTime>
     </File>
     <File Include="Configurations/Database-Local.config">
-      <publishTime>06/10/2024 13:04:00</publishTime>
+      <publishTime>11/05/2025 17:10:09</publishTime>
     </File>
     <File Include="Configurations/Locale-US.config">
       <publishTime>12/13/2024 09:47:37</publishTime>
     </File>
     <File Include="Configurations/Menu-DEV.xml">
-      <publishTime>10/02/2024 13:15:55</publishTime>
+      <publishTime>05/13/2025 13:19:09</publishTime>
     </File>
     <File Include="Configurations/Menu-Local.xml">
-      <publishTime>05/12/2023 10:40:42</publishTime>
+      <publishTime>08/21/2025 16:02:22</publishTime>
     </File>
     <File Include="Configurations/SingleSignOn-DEV.config">
       <publishTime>10/02/2024 13:15:55</publishTime>
@@ -715,7 +715,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:55</publishTime>
     </File>
     <File Include="Content/Bootstrap4/common/tdk.crud.js">
-      <publishTime>10/02/2024 13:15:55</publishTime>
+      <publishTime>10/07/2025 09:52:45</publishTime>
     </File>
     <File Include="Content/Bootstrap4/common/tdk.disable_enable_button.js">
       <publishTime>10/02/2024 13:15:55</publishTime>
@@ -724,7 +724,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:55</publishTime>
     </File>
     <File Include="Content/Bootstrap4/common/tdk.dropdown.js">
-      <publishTime>10/02/2024 13:15:55</publishTime>
+      <publishTime>08/21/2025 15:55:38</publishTime>
     </File>
     <File Include="Content/Bootstrap4/common/tdk.logmonitoring.js">
       <publishTime>10/02/2024 13:15:55</publishTime>
@@ -7885,16 +7885,16 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Report/CaseLabel.trdp">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>02/04/2025 08:46:25</publishTime>
     </File>
     <File Include="Report/CaseLabel.trdx">
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Report/CaseLabelZip.trdp">
-      <publishTime>01/08/2025 14:13:04</publishTime>
+      <publishTime>02/04/2025 08:46:25</publishTime>
     </File>
     <File Include="Report/DeliveryNote.trdp">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Report/Download/.keep">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -7903,10 +7903,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Report/SupplierManifest.trdp">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>03/14/2025 11:07:54</publishTime>
     </File>
     <File Include="Report/SupplierManifestNoBorder.trdp">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Scripts/flatpickr.min.css">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -7933,79 +7933,106 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="SQL/ASN/CaseLabelPrinting/Generate.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
+    </File>
+    <File Include="SQL/ASN/CaseLabelPrinting/InitialCaseLabel.sql">
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/CaseLabelPrinting/Search.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/CaseLabelPrinting/UpdateSeq.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
+    </File>
+    <File Include="SQL/ASN/CaseLabelPrinting/ValidateGenerate.sql">
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/ASNCount.sql">
       <publishTime>11/29/2024 14:04:28</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/ASNDeleteAllRow.sql">
-      <publishTime>11/28/2024 15:13:59</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/ASNDeleteRow.sql">
-      <publishTime>11/28/2024 15:11:11</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/ASNSaveEdit.sql">
-      <publishTime>01/06/2025 13:05:08</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/ASNSearch.sql">
-      <publishTime>11/29/2024 14:13:51</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/ASNSubmitManifest.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/GetCaseNoGridDropdown.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/GetRitGridDropdown.sql">
-      <publishTime>12/05/2024 14:52:37</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/IsCaseNoActive.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/18/2025 17:35:44</publishTime>
+    </File>
+    <File Include="SQL/ASN/DeliveryNoteASNCreation/IsCaseNoCantbeUsed.sql">
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/IsCaseNoExists.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>08/19/2025 13:39:09</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/IsPalletizeExists.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>10/07/2025 10:46:37</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/SearchTotalASN.sql">
-      <publishTime>12/09/2024 14:55:22</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/SubmanifestCount.sql">
-      <publishTime>10/18/2024 16:49:05</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/SubmanifestSearch.sql">
-      <publishTime>12/06/2024 08:42:00</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNCreation/SubmanifestSubmit.sql">
-      <publishTime>12/06/2024 10:15:33</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/CountDetail.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/CountHeader.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/23/2025 08:29:17</publishTime>
+    </File>
+    <File Include="SQL/ASN/DeliveryNoteASNInquiry/GetCaseNo.sql">
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/GetSubManifestNoByASNO.sql">
-      <publishTime>01/08/2025 14:42:45</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
+    </File>
+    <File Include="SQL/ASN/DeliveryNoteASNInquiry/IsCompleteDateInRange.sql">
+      <publishTime>09/23/2025 08:37:08</publishTime>
+    </File>
+    <File Include="SQL/ASN/DeliveryNoteASNInquiry/IsETDInRange.sql">
+      <publishTime>09/23/2025 10:44:36</publishTime>
+    </File>
+    <File Include="SQL/ASN/DeliveryNoteASNInquiry/IsReceiveDateInRange.sql">
+      <publishTime>09/23/2025 08:34:45</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchDetail.sql">
-      <publishTime>01/07/2025 11:44:25</publishTime>
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchDetailCheck.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/23/2025 08:29:17</publishTime>
+    </File>
+    <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchDetailDownload.sql">
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchHeader.sql">
-      <publishTime>01/07/2025 11:44:29</publishTime>
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchHeaderCheck.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
+    </File>
+    <File Include="SQL/ASN/DeliveryNoteASNInquiry/SearchHeaderDownload.sql">
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/Common/FunctionId/GetListFunction.sql">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8152,61 +8179,61 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="SQL/Forecast/ForecastInquiry/Count.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/30/2025 08:32:48</publishTime>
     </File>
     <File Include="SQL/Forecast/ForecastInquiry/Search.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/02/2025 12:06:58</publishTime>
     </File>
     <File Include="SQL/Forecast/ForecastInquiry/SearchCheck.sql">
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/CountSearch.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/04/2025 09:24:21</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/Delete.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/09/2025 08:46:19</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/DeleteAll.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/09/2025 08:46:19</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/DeleteCheck.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/09/2025 08:46:19</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/EditCheck.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/SaveAdd.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/09/2025 08:46:19</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/SaveEdit.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/09/2025 08:46:19</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/SaveEditUpload.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/09/2025 08:46:19</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/Search.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/04/2025 09:23:12</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/SearchCheck.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/SearchDownload.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/09/2025 08:46:19</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/SearchNewUpload.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/08/2025 16:57:51</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/SearchNewUploadCheck.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/Submit.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/07/2025 11:48:14</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/UploadSearch.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/04/2025 15:12:18</publishTime>
     </File>
     <File Include="SQL/Master/PartMasterMaintenance/UploadSearchCount.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/04/2025 15:12:24</publishTime>
     </File>
     <File Include="SQL/Master/SubSupplierMaintenance/Delete.sql">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8242,40 +8269,52 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/11/2024 11:17:28</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/CountDetail.sql">
-      <publishTime>01/08/2025 09:37:40</publishTime>
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/CountHeader.sql">
-      <publishTime>01/08/2025 09:29:34</publishTime>
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/DownloadTxt.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/GetTXTRawSPEX.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/22/2025 08:27:55</publishTime>
+    </File>
+    <File Include="SQL/Ordering/ServicePartOrder/IsOrderDateInRange.sql">
+      <publishTime>09/23/2025 08:36:57</publishTime>
+    </File>
+    <File Include="SQL/Ordering/ServicePartOrder/IsReceiveDateInRange.sql">
+      <publishTime>09/23/2025 08:38:35</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/SearchDetail.sql">
-      <publishTime>01/08/2025 09:37:27</publishTime>
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/SearchDetailCheck.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
+    </File>
+    <File Include="SQL/Ordering/ServicePartOrder/SearchDetailDownload.sql">
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/SearchHeader.sql">
-      <publishTime>01/08/2025 09:28:58</publishTime>
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/Ordering/ServicePartOrder/SearchHeaderCheck.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
+    </File>
+    <File Include="SQL/Ordering/ServicePartOrder/SearchHeaderDownload.sql">
+      <publishTime>09/23/2025 08:29:17</publishTime>
     </File>
     <File Include="SQL/TimelineParent/Timeline/GetDriver.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="SQL/TimelineParent/Timeline/GetOrderAssignment.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="SQL/TimelineParent/Timeline/SearchDriver.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>02/17/2025 09:35:57</publishTime>
     </File>
     <File Include="SQL/TimelineParent/Timeline/SearchOrderAssignment.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="SQL/Transaction/GoodReceive/GoodReceiveTrackingRetrival/Count.sql">
       <publishTime>05/12/2023 17:10:52</publishTime>
@@ -8308,10 +8347,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>05/15/2023 11:08:09</publishTime>
     </File>
     <File Include="SQL/TransferPosting/StockInquiry/Count.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/25/2025 10:18:33</publishTime>
     </File>
     <File Include="SQL/TransferPosting/StockInquiry/Search.sql">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/25/2025 10:28:41</publishTime>
+    </File>
+    <File Include="SQL/TransferPosting/StockInquiry/TPMessages.sql">
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Tdk-Lib/EPPlus.dll">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8395,16 +8437,16 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Templates/Download/Forecast/ForecastInquiry/ForecastInquiry.xlsx">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/01/2025 15:38:16</publishTime>
     </File>
     <File Include="Templates/Download/LogMonitoring/LogDetail_template.xlsx">
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Templates/Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownloadUpload_Template.xlsx">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/04/2025 17:03:20</publishTime>
     </File>
     <File Include="Templates/Download/Master/PartMasterMaintenance/PartMasterMaintenanceDownload_Template.xlsx">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/04/2025 16:05:42</publishTime>
     </File>
     <File Include="Templates/Download/Master/TimeLine/Driver.xlsx">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8416,7 +8458,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Templates/Download/Ordering/ServicePartOrder/ServicePartOrder_Detail.xlsx">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/17/2025 16:25:26</publishTime>
     </File>
     <File Include="Templates/Download/Ordering/ServicePartOrder/ServicePartOrder_Header.xlsx">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8428,13 +8470,16 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Templates/Download/TransferPosting/StockInquiry/StockInquiry.xlsx">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/23/2025 09:10:32</publishTime>
     </File>
     <File Include="Templates/Upload/ASN/Submanifest %28ASN%29 Template.xlsx">
-      <publishTime>12/03/2024 09:57:23</publishTime>
+      <publishTime>09/11/2025 16:54:40</publishTime>
+    </File>
+    <File Include="Templates/Upload/Forecast/ForecastInquiryUpload.xlsx">
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Templates/Upload/Master/Part Master Maintenance Template.xlsx">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/07/2025 13:46:38</publishTime>
     </File>
     <File Include="Templates/Upload/Master/TM01.xlsx">
       <publishTime>06/11/2024 11:17:28</publishTime>
@@ -8443,31 +8488,31 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/11/2024 11:17:28</publishTime>
     </File>
     <File Include="Templates/Upload/TimelineParent/TM01.xlsx">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>02/04/2025 08:46:25</publishTime>
     </File>
     <File Include="Templates/Upload/TimelineParent/TM02.xlsx">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Views/ASN/CaseLabelPrinting/CaseLabelPrinting.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Views/ASN/CaseLabelPrinting/_CaseLabelPrintingGrid.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/ASN/CaseLabelPrinting/_CaseLabelPrintingSearch.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/08/2025 09:52:10</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry.cshtml">
-      <publishTime>10/18/2024 15:50:04</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteASNInquiry/_DeliveryNoteASNInquiryGrid.cshtml">
-      <publishTime>01/07/2025 10:43:02</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteASNInquiry/_DeliveryNoteASNInquirySearch.cshtml">
-      <publishTime>01/07/2025 11:44:46</publishTime>
+      <publishTime>09/18/2025 10:05:42</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteCreation/DeliveryNoteCreation.cshtml">
-      <publishTime>12/09/2024 15:04:33</publishTime>
+      <publishTime>08/19/2025 16:08:17</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteCreation/DeliveryNoteCreationSubmanifest.cshtml">
       <publishTime>12/06/2024 10:10:09</publishTime>
@@ -8476,13 +8521,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteCreation/_DeliveryNoteCreationGrid.cshtml">
-      <publishTime>11/28/2024 17:33:04</publishTime>
+      <publishTime>02/04/2025 08:46:25</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteCreation/_DeliveryNoteCreationSubmanifestGrid.cshtml">
       <publishTime>12/06/2024 09:53:41</publishTime>
     </File>
     <File Include="Views/ASN/DeliveryNoteCreation/_DeliveryNoteCreationSubmanifestSearch.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/11/2025 04:06:42</publishTime>
     </File>
     <File Include="Views/Common/LogMonitoring/LogMonitoring.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8497,7 +8542,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/Common/LogMonitoring/_LogMonitoringSearch.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>02/04/2025 08:46:25</publishTime>
     </File>
     <File Include="Views/Common/Lookup/_MaterialLookup.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8545,13 +8590,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/Forecast/ForecastInquiry/ForecastInquiry.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/30/2025 08:24:50</publishTime>
     </File>
     <File Include="Views/Forecast/ForecastInquiry/_ForecastInquiryGrid.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/30/2025 09:10:42</publishTime>
     </File>
     <File Include="Views/Forecast/ForecastInquiry/_ForecastInquirySearch.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/30/2025 15:50:17</publishTime>
     </File>
     <File Include="Views/Home/Home.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8560,7 +8605,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/Login/Login.cshtml">
-      <publishTime>01/06/2025 09:44:42</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Views/Login/_Agreement.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8569,22 +8614,22 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/Master/PartMasterMaintenance/PartMasterMaintenance.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/03/2025 15:04:47</publishTime>
     </File>
     <File Include="Views/Master/PartMasterMaintenance/PartMasterMaintenanceUpload.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/09/2025 08:46:19</publishTime>
     </File>
     <File Include="Views/Master/PartMasterMaintenance/_PartMasterMaintenanceGrid.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/01/2025 15:06:50</publishTime>
     </File>
     <File Include="Views/Master/PartMasterMaintenance/_PartMasterMaintenanceSearch.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/02/2025 15:18:00</publishTime>
     </File>
     <File Include="Views/Master/PartMasterMaintenance/_PartMasterMaintenanceUpload.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>06/09/2025 08:46:19</publishTime>
     </File>
     <File Include="Views/Master/PartMasterMaintenance/_PartMasterMaintenanceUploadGrid.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>09/01/2025 15:06:43</publishTime>
     </File>
     <File Include="Views/Master/SubSupplierMaintenance/SubSupplierMaintenance.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8617,13 +8662,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/11/2024 11:17:28</publishTime>
     </File>
     <File Include="Views/Ordering/ServicePartOrder/ServicePartOrder.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Views/Ordering/ServicePartOrder/_ServicePartOrderGrid.cshtml">
-      <publishTime>01/08/2025 09:45:50</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Views/Ordering/ServicePartOrder/_ServicePartOrderSearch.cshtml">
-      <publishTime>01/07/2025 11:45:39</publishTime>
+      <publishTime>09/17/2025 15:24:43</publishTime>
     </File>
     <File Include="Views/Shared/Error.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8635,7 +8680,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/Shared/VerticalMenu.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 12:01:38</publishTime>
     </File>
     <File Include="Views/Shared/_About.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8665,7 +8710,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>10/02/2024 13:15:57</publishTime>
     </File>
     <File Include="Views/TimelineParent/Timeline/Timeline.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>02/14/2025 16:33:11</publishTime>
     </File>
     <File Include="Views/TimelineParent/Timeline/_TimelineDriverGrid.cshtml">
       <publishTime>10/02/2024 13:15:57</publishTime>
@@ -8722,19 +8767,19 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>05/15/2023 11:08:34</publishTime>
     </File>
     <File Include="Views/TransferPosting/StockInquiry/StockInquiry.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>08/20/2025 15:02:23</publishTime>
     </File>
     <File Include="Views/TransferPosting/StockInquiry/_StockInquiryGrid.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>07/23/2025 09:26:30</publishTime>
     </File>
     <File Include="Views/TransferPosting/StockInquiry/_StockInquirySearch.cshtml">
-      <publishTime>10/02/2024 13:15:57</publishTime>
+      <publishTime>11/06/2025 11:33:49</publishTime>
     </File>
     <File Include="Views/Web.config">
       <publishTime>12/16/2024 10:19:22</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>12/18/2024 14:11:10</publishTime>
+      <publishTime>11/06/2025 15:38:05</publishTime>
     </File>
   </ItemGroup>
 </Project>

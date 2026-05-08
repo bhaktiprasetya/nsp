@@ -23,5 +23,7 @@ namespace NSP.Models.Common.LogMonitoring
         public int pageSize { get; set; }
 
         public DownloadConfig DownloadConfig { get; set; }
+
+        public static string DefaultDateFormat => "dd-MM-yyyy";
     }
 }

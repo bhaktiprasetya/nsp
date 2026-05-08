@@ -14,7 +14,7 @@ namespace NSP.Models.Master.SubSupplierMaintenance
         public string PrintOn { get; set; }
         public string PrintBy { get; set; }
         public string PathBarcode { get; set; }
-        
+
         //search
         public string SUB_SUPPLIER_CD { get; set; }
         public string SUPPLIER_CD { get; set; }
@@ -37,7 +37,7 @@ namespace NSP.Models.Master.SubSupplierMaintenance
         public string PALLETE_CD { get; set; }
         [DisplayName("Quantity")]
         [ConditionalAttribute(new string[] { "Generate" }, typeof(Mandatory))]
-        [ConditionalAttribute(new string[] { "Generate" }, typeof(NumericPrecisionAndScale),  new object[] { 2,0})]
+        [ConditionalAttribute(new string[] { "Generate" }, typeof(NumericPrecisionAndScale), new object[] { 2, 0 })]
         public string QTY { get; set; }
 
         //Search Criteria

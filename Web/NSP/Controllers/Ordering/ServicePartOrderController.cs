@@ -1,36 +1,24 @@
-﻿using iTextSharp.text.pdf;
-using NPOI.POIFS.Crypt.Dsig;
-using NPOI.SS.Formula.Functions;
-using NPOI.SS.UserModel;
+﻿using NPOI.SS.UserModel;
 using NSP.Common;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Helpers;
 using NSP.Common.Validation;
-using NSP.Commons.Helpers;
 using NSP.Controllers.Common;
 using NSP.Models.Common;
 using NSP.Models.Ordering.ServicePartOrder;
 using System;
 using System.Collections.Generic;
-using System.Drawing.Printing;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web;
 using System.Web.Hosting;
 using System.Web.Mvc;
-using System.Web.Services.Description;
-using System.Web.UI.WebControls.WebParts;
-using System.Windows.Forms;
-using TDKUtility;
 using Telerik.Reporting;
 using Telerik.Reporting.Processing;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
-using Toyota.Common.Web.Platform;
 
 namespace NSP.Controllers.Ordering
 {
@@ -49,7 +37,7 @@ namespace NSP.Controllers.Ordering
         public const string _Delete = _ServicePartOrder + "Delete";
         public const String _SaveAdd = _ServicePartOrder + "SaveAdd";
         public const string _SaveEdit = _ServicePartOrder + "SaveEdit";
-       
+
         private DownloadConfig dcHeader = new DownloadConfig();
         private DownloadConfig dcDetail = new DownloadConfig();
         protected override void Startup()
@@ -62,7 +50,8 @@ namespace NSP.Controllers.Ordering
             }
         }
 
-        public ServicePartOrderController () {
+        public ServicePartOrderController()
+        {
             dcHeader.Header.StartRow = 2;
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 1, ColumnDbField = "SEQ_NO", ColumnHeader = "No" });
             dcHeader.Detail.Add(new DetailConfig { ColumnNo = 2, ColumnDbField = "SUPPLIER_CD", ColumnHeader = "Supplier Code" });
@@ -93,17 +82,18 @@ namespace NSP.Controllers.Ordering
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "PART_NAME", ColumnHeader = "Part Name" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "DOCK_CD", ColumnHeader = "Dock" });
             dcDetail.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "ORDER_TYPE", ColumnHeader = "Order Type" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "DELIVERY_DT", ColumnHeader = "ETD (Ori)" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "ORDER_QTY", ColumnHeader = "Order Qty" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "CANCEL_QTY", ColumnHeader = "Cancel Qty" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "REMAIN_QTY", ColumnHeader = "Remain Qty" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "SUB_MANIFEST_NO", ColumnHeader = "Sub Manifest No" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "ASN_NO", ColumnHeader = "ASN No" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "CASE_NO", ColumnHeader = "Case No" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "DELIVERY_QTY", ColumnHeader = "Delivery Qty" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "DELIVERY_DT_ACTUAL", ColumnHeader = "Received Date" });
-            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 21, ColumnDbField = "CANCEL_DT", ColumnHeader = "Cancel Date" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "PO_DT", ColumnHeader = "Order Date" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "DELIVERY_DT", ColumnHeader = "ETD (Ori)" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "ORDER_QTY", ColumnHeader = "Order Qty" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "CANCEL_QTY", ColumnHeader = "Cancel Qty" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 15, ColumnDbField = "REMAIN_QTY", ColumnHeader = "Remain Qty" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 16, ColumnDbField = "SUB_MANIFEST_NO", ColumnHeader = "Sub Manifest No" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 17, ColumnDbField = "ASN_NO", ColumnHeader = "ASN No" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 18, ColumnDbField = "CASE_NO", ColumnHeader = "Case No" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 19, ColumnDbField = "DELIVERY_QTY", ColumnHeader = "Delivery Qty" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 20, ColumnDbField = "PALLETIZE_CD", ColumnHeader = "Palletize Code" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 21, ColumnDbField = "DELIVERY_DT_ACTUAL", ColumnHeader = "Received Date" });
+            dcDetail.Detail.Add(new DetailConfig { ColumnNo = 22, ColumnDbField = "CANCEL_DT", ColumnHeader = "Cancel Date" });
         }
 
         [HttpPost]
@@ -117,12 +107,27 @@ namespace NSP.Controllers.Ordering
                 User currentUser = Lookup.Get<User>();
                 string UserName = currentUser.Username;
                 string Company = currentUser.Company.Id;
-                
+
 
                 if (!UserName.Contains("admin") && Company != "1000")
                 {
                     param.COMPANY_CD = Company;
                 }
+
+                string IsOrderDateInRange = ServicePartOrderRepository.Instance.IsOrderDateInRange(param);
+
+                if (!string.IsNullOrEmpty(IsOrderDateInRange))
+                {
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { IsOrderDateInRange }));
+                }
+
+                string IsReceiveDateInRange = ServicePartOrderRepository.Instance.IsReceiveDateInRange(param);
+
+                if (!string.IsNullOrEmpty(IsReceiveDateInRange))
+                {
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { IsReceiveDateInRange }));
+                }
+
 
                 bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
                 if (IsvalidSupplier == false)
@@ -136,7 +141,7 @@ namespace NSP.Controllers.Ordering
                 {
                     //List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, ((page - 1) * pageSize), pageSize).ToList();
                     List<ServicePartOrder> data = ServicePartOrderRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
-                    
+
                     ViewData["Header"] = data;
                     int count = ServicePartOrderRepository.Instance.Count(param);
                     ViewData["Paging"] = new PagingModel(count, page, pageSize);
@@ -152,7 +157,7 @@ namespace NSP.Controllers.Ordering
             else
             {
                 return ShowErrorMessages();
-                
+
             }
         }
 
@@ -163,7 +168,7 @@ namespace NSP.Controllers.Ordering
 
         public ActionResult Download(ServicePartOrderSearch param)
         {
-            
+
             try
             {
                 User currentUser = Lookup.Get<User>();
@@ -185,16 +190,18 @@ namespace NSP.Controllers.Ordering
                         param.MANIFEST_NO,
                         param.ORDER_DT_FR,
                         param.ORDER_DT_TO,
+                        param.RECEIVED_DT_FR,
+                        param.RECEIVED_DT_TO,
                         param.PO_NO,
                         param.COMPANY_CD,
                         param.STATUS,
                         param.REMAIN_ORDER
                     };
-                    IWorkbook wb = download.Download("Download/Ordering/ServicePartOrder/ServicePartOrder_Header.xlsx", "Ordering/ServicePartOrder/SearchHeader", true, args);
+                    IWorkbook wb = download.Download("Download/Ordering/ServicePartOrder/ServicePartOrder_Header.xlsx", "Ordering/ServicePartOrder/SearchHeaderDownload", true, args);
                     return CreateResponse(wb, string.Format("ServicePartOrder_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
                 }
                 else
-                {                   
+                {
                     StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcDetail);
                     dynamic args = new
                     {
@@ -206,12 +213,14 @@ namespace NSP.Controllers.Ordering
                         param.PART_NO,
                         param.ORDER_DT_FR,
                         param.ORDER_DT_TO,
+                        param.RECEIVED_DT_FR,
+                        param.RECEIVED_DT_TO,
                         param.COMPANY_CD,
                         param.PO_NO,
                         param.REMAIN_ORDER
 
                     };
-                    IWorkbook wb = download.Download("Download/Ordering/ServicePartOrder/ServicePartOrder_Detail.xlsx", "Ordering/ServicePartOrder/SearchDetail", true, args);
+                    IWorkbook wb = download.Download("Download/Ordering/ServicePartOrder/ServicePartOrder_Detail.xlsx", "Ordering/ServicePartOrder/SearchDetailDownload", true, args);
                     return CreateResponse(wb, string.Format("ServicePartOrder_Detail_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
 
                 }
@@ -248,8 +257,8 @@ namespace NSP.Controllers.Ordering
             else
             {
                 StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcDetail);
-        dynamic args = new
-                { 
+                dynamic args = new
+                {
                     DATA = Param
                 };
                 IWorkbook wb = download.Download("Download/Ordering/ServicePartOrder/ServicePartOrder_Detail.xlsx", "Ordering/ServicePartOrder/SearchDetailCheck", false, args);
@@ -257,7 +266,7 @@ namespace NSP.Controllers.Ordering
             }
         }
 
-        public async Task<ActionResult> DownloadTxt(string ManifestNo,string poNumber,string PoDate,string SuppCd,string SuppPlantCd)
+        public async Task<ActionResult> DownloadTxt(string ManifestNo, string poNumber, string PoDate, string SuppCd, string SuppPlantCd)
         {
             string pathtxt = HostingEnvironment.MapPath("~/Templates");
             string pathpdf = HostingEnvironment.MapPath("~/Report");
@@ -266,8 +275,8 @@ namespace NSP.Controllers.Ordering
             if (string.IsNullOrEmpty(ManifestNo))
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD002E", new object[] { "MANIFEST_NO" }));
-            } 
-            
+            }
+
             if (string.IsNullOrEmpty(ManifestNo))
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD002E", new object[] { "PO_NO" }));
@@ -280,14 +289,14 @@ namespace NSP.Controllers.Ordering
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD003E", new object[] { "MANIFEST_NO", "Service Part Order" }));
             }
-            
+
             if (!System.IO.File.Exists(fullPathPdf))
             {
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { fullPathPdf }));
             }
 
             try
-            {                
+            {
                 var modifiedStream = new MemoryStream();
 
                 string tab = "";
@@ -318,7 +327,7 @@ namespace NSP.Controllers.Ordering
                 IDictionary<string, object> reportParameters = new Dictionary<string, object>
                 {
                     { "MANIFESTNO", ManifestNo },
-                    { "PONO", poNumber } 
+                    { "PONO", poNumber }
                 };
 
                 ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/Kanban.trdp"), "Sp_OD06_GenerateKanbanReport", null, reportParameters);
@@ -326,7 +335,8 @@ namespace NSP.Controllers.Ordering
                 ReportProcessor reportProcess = new ReportProcessor();
                 RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
 
-                if (result.DocumentBytes == null) {
+                if (result.DocumentBytes == null)
+                {
                     return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "Detail data PO_NO and MANIFEST_NO not found" }));
                 }
 
@@ -364,7 +374,7 @@ namespace NSP.Controllers.Ordering
             {
 
             }
-        }       
+        }
 
         private ActionResult CreateResponse(IWorkbook wb, string output)
         {

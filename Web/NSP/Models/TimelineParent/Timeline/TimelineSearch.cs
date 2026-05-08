@@ -1,9 +1,7 @@
 ﻿using NSP.Common.Validation;
 using NSP.Commons.Models;
-using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
 
 namespace NSP.Models.TimelineParent.Timeline
 {
@@ -16,18 +14,18 @@ namespace NSP.Models.TimelineParent.Timeline
 
         [DisplayName("Data Type")]
         [Mandatory]
-        public string DATA_TYPE { get; set; } 
+        public string DATA_TYPE { get; set; }
 
-        [MaxLength(4, ErrorMessage ="Maximum length")]
+        [MaxLength(4, ErrorMessage = "Maximum length")]
         public string ROUTE_CD { get; set; }
 
-        
+
         [DisplayName("Date")]
         [ConditionalAttribute(new string[] { "Download", "Search" }, typeof(Mandatory))]
         public string DATE_TO { get; set; }
         public string DATE_FROM { get; set; }
-        public string IDLIST { get; set; }     
-        public string TL_TYPE { get; set; }     
+        public string IDLIST { get; set; }
+        public string TL_TYPE { get; set; }
     }
-    
+
 }

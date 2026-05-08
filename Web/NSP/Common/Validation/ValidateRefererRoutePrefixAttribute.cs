@@ -1,5 +1,5 @@
-﻿using System.Web.Mvc;
-using System.Linq;
+﻿using System.Linq;
+using System.Web.Mvc;
 
 namespace NSP.Common.Validation
 {
@@ -13,7 +13,7 @@ namespace NSP.Common.Validation
 
             if (referer == null || referer.IndexOf(routePrefix, 1) < 0)
             {
-                filterContext.HttpContext.Response.StatusCode = 403;                 
+                filterContext.HttpContext.Response.StatusCode = 403;
                 filterContext.Result = new HttpStatusCodeResult(403);
             }
         }

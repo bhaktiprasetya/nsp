@@ -1,8 +1,4 @@
-﻿using NSP.Models.Ordering.ServicePartOrder;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
@@ -44,6 +40,8 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                         param.ASN_NO,
                         param.ETD_FR,
                         param.ETD_TO,
+                        param.COMPLETE_DT_FR,
+                        param.COMPLETE_DT_TO,
                         param.CREATED_DT_FR,
                         param.CREATED_DT_TO,
                         param.SEND_DT_FR,
@@ -70,6 +68,8 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                         param.ASN_NO,
                         param.ETD_FR,
                         param.ETD_TO,
+                        param.RECEIVE_DT_FR,
+                        param.RECEIVE_DT_TO,
                         param.CREATED_DT_FR,
                         param.CREATED_DT_TO,
                         param.SEND_DT_FR,
@@ -77,6 +77,7 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                         param.SUB_MANIFEST_NO,
                         param.COMPANY_CD,
                         param.ROUTE_RATE,
+                        param.CASE_NO,
                         RowStart = rowStart,
                         RowEnd = rowEnd
                     };
@@ -101,12 +102,12 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
             IList<DeliveryNoteASN> Result;
             try
             {
-                    dynamic args = new
-                    {
-                        ASN_NO = ASN_NO,
-                    };
+                dynamic args = new
+                {
+                    ASN_NO = ASN_NO,
+                };
 
-                    Result = db.Fetch<DeliveryNoteASN>("ASN/DeliveryNoteASNInquiry/GetSubManifestNoByASNO", args);
+                Result = db.Fetch<DeliveryNoteASN>("ASN/DeliveryNoteASNInquiry/GetSubManifestNoByASNO", args);
             }
             finally
             {
@@ -152,6 +153,8 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                        param.ASN_NO,
                        param.ETD_FR,
                        param.ETD_TO,
+                       param.COMPLETE_DT_FR,
+                       param.COMPLETE_DT_TO,
                        param.CREATED_DT_FR,
                        param.CREATED_DT_TO,
                        param.SEND_DT_FR,
@@ -174,6 +177,8 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                        param.ASN_NO,
                        param.ETD_FR,
                        param.ETD_TO,
+                       param.RECEIVE_DT_FR,
+                       param.RECEIVE_DT_TO,
                        param.CREATED_DT_FR,
                        param.CREATED_DT_TO,
                        param.SEND_DT_FR,
@@ -181,7 +186,8 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
                        param.REF_NO,
                        param.SUB_MANIFEST_NO,
                        param.COMPANY_CD,
-                       param.ROUTE_RATE
+                       param.ROUTE_RATE,
+                       param.CASE_NO
                    });
                 }
                 else
@@ -195,5 +201,70 @@ namespace NSP.Models.ASN.DeliveryNoteASNInquiry
             }
             return result;
         }
+
+
+        public string IsETDInRange(DeliveryNoteASNSearch param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            string Result;
+            try
+            {
+                Result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNInquiry/IsETDInRange",
+                new
+                {
+                    param.ETD_FR,
+                    param.ETD_TO
+                });
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
+        public string IsReceiveDateInRange(DeliveryNoteASNSearch param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            string Result;
+            try
+            {
+                Result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNInquiry/IsReceiveDateInRange",
+                new
+                {
+                    param.RECEIVE_DT_FR,
+                    param.RECEIVE_DT_TO
+                });
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
+        public string IsCompleteDateInRange(DeliveryNoteASNSearch param)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            string Result;
+            try
+            {
+                Result = db.SingleOrDefault<string>("ASN/DeliveryNoteASNInquiry/IsCompleteDateInRange",
+                new
+                {
+                    param.COMPLETE_DT_FR,
+                    param.COMPLETE_DT_TO
+                });
+
+            }
+            finally
+            {
+                db.Close();
+            }
+            return Result;
+        }
+
     }
 }

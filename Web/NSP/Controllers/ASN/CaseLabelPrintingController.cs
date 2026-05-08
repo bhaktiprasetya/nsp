@@ -1,26 +1,17 @@
-﻿using NPOI.POIFS.Crypt.Dsig;
-using NSP.Common;
+﻿using NSP.Common;
 using NSP.Common.ExceptionHandler;
-using NSP.Common.Helpers;
 using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.ASN.CaseLabelPrinting;
 using NSP.Models.Common;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Security.Cryptography;
-using System.ServiceModel.Channels;
 using System.Web;
 using System.Web.Mvc;
-using System.Windows.Forms;
 using Telerik.Reporting;
 using Telerik.Reporting.Processing;
-using Toyota.Common;
 using Toyota.Common.Credential;
 
 namespace NSP.Controllers.ASN
@@ -100,6 +91,57 @@ namespace NSP.Controllers.ASN
             return View();
         }
 
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
+        [SanitizeInput]
+        public ActionResult InitializeSequences(CaseLabelPrintingSearch param)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    User currentUser = Lookup.Get<User>();
+                    string UserName = currentUser.Username;
+                    string Company = currentUser.Company.Id;
+
+                    // Only admin can initialize sequences
+                    if (!UserName.Contains("admin") && Company != "1000")
+                    {
+                        return ShowErrorMessages("Only administrators can initialize case label sequences.");
+                    }
+
+                    // Extract supplier components
+                    string supplierCd = param.SUPPLIER_CD.Substring(0, 4);
+                    string plantCd = param.SUPPLIER_CD.Substring(5, 1);
+                    string dockCd = param.PALLETE_CD.Substring(0, 1);
+
+                    // Initialize sequences
+                    var initResult = CaseLabelPrintingRepository.Instance.InitializeSequences(
+                        supplierCd, plantCd, dockCd, UserName);
+
+                    if (initResult.ErrorCode != 0)
+                    {
+                        return ShowErrorMessages(initResult.ErrorMessage);
+                    }
+
+                    return Json(new
+                    {
+                        success = true,
+                        message = $"Successfully initialized {initResult.TotalSequences} sequences for {param.SUPPLIER_CD}-{param.PALLETE_CD}"
+                    });
+                }
+                catch (Exception e)
+                {
+                    return ShowErrorMessages("Error initializing sequences: " + e.Message);
+                }
+            }
+            else
+            {
+                return ShowErrorMessages();
+            }
+        }
+
 
         [HttpPost]
         [ValidateJsonAntiForgeryToken]
@@ -111,7 +153,8 @@ namespace NSP.Controllers.ASN
             {
                 string lock_reff = "Generate";
                 string function_id = "ASN01";
-                try {
+                try
+                {
                     User currentUser = Lookup.Get<User>();
                     string UserName = currentUser.Username;
                     string Company = currentUser.Company.Id;
@@ -126,8 +169,16 @@ namespace NSP.Controllers.ASN
                         }
                     }
 
-                    if (param.QTY == "0") {
+                    if (param.QTY == "0")
+                    {
                         return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD107E"));
+                    }
+
+                    // Validate case label sequence using new validation logic
+                    var validationResult = CaseLabelPrintingRepository.Instance.ValidateGenerate(param, UserName);
+                    if (validationResult.ErrorCode != 0)
+                    {
+                        return ShowErrorMessages(validationResult.ErrorMessage);
                     }
 
                     List<SystemMaster> sysQty = SystemMasterRepository.Instance.SearchSystemTypeAndCode("CASE_LABEL", "MAX_PRINT").ToList();
@@ -136,7 +187,6 @@ namespace NSP.Controllers.ASN
                         string qty = sysQty[0].SYSTEM_VALUE;
                         if (qty != null && int.Parse(param.QTY) > int.Parse(qty))
                         {
-
                             return ShowErrorMessages("Quantity must be less than or equal to " + qty);
                         }
                     }
@@ -177,11 +227,20 @@ namespace NSP.Controllers.ASN
                             return ShowErrorMessages(message.MSG_ID + ": " + message.MSG_TEXT);
                     }
 
-                    ReportSource rpt = ReportUtil.CreateReport(Server.MapPath("~/Report/CaseLabel.trdp"), "SP_ASN02_GenerateCaseLabel", null, reportParameters);
+                    // Generate case label data once and store it to ensure PDF and Image are synchronized
+                    var caseLabelData = CaseLabelPrintingRepository.Instance.Generate(param, UserName);
 
+                    if (caseLabelData == null || caseLabelData.Count == 0)
+                    {
+                        return ShowErrorMessages("No case label data generated. Please check the sequence availability.");
+                    }
 
+                    // Create report with static data using ObjectDataSource
+                    ReportSource rpt = CreateReportWithStaticData(Server.MapPath("~/Report/CaseLabel.trdp"), caseLabelData);
 
                     ReportProcessor reportProcess = new ReportProcessor();
+
+                    // Generate PDF using static data
                     RenderingResult result = reportProcess.RenderReport("pdf", rpt, null);
 
                     string outputFile = string.Format("CASELABEL_{0:yyyyMMddHHmmss}", DateTime.Now);
@@ -190,26 +249,15 @@ namespace NSP.Controllers.ASN
                     fs.Flush();
                     fs.Close();
 
-
-                    //Generate image for displaying
-
-
-                    /* var deviceInfo = new System.Collections.Hashtable();
-                     deviceInfo["OutputFormat"] = "JPEG";
-                     RenderingResult resultImage = reportProcess.RenderReport("IMAGE", rpt, deviceInfo);
-                    // FileStream fsImage = new FileStream(Server.MapPath("~/Report/Download") + @"\" + outputFile + ".jpeg", FileMode.Create);
-                     string base64Image = Convert.ToBase64String(resultImage.DocumentBytes);
-                   //  fsImage.Write(resultImage.DocumentBytes, 0, resultImage.DocumentBytes.Length);
-
-                   //  fsImage.Flush();
-                   //  fsImage.Close();*/
-
+                    // Generate image for displaying using the same static data (synchronized)
                     ImageReportExporter img = new ImageReportExporter(rpt, Server.MapPath("~/Report/Download"), outputFile);
                     img.Generate();
                     int counter = img.Counter();
 
 
-                    CaseLabelPrintingRepository.Instance.UpdateLastSeq(param, UserName);
+                    // No need to call UpdateLastSeq anymore as SP_ASN02_GenerateCaseLabel now handles 
+                    // marking sequences as used with USED_FLAG = 1 automatically
+                    // CaseLabelPrintingRepository.Instance.UpdateLastSeq(param, UserName);
 
                     ViewData["FileName"] = outputFile;
                     ViewData["ImageFiles"] = img.ImageFiles();
@@ -218,7 +266,8 @@ namespace NSP.Controllers.ASN
 
                     return PartialView("_CaseLabelPrintingGrid");
                 }
-                catch(Exception e){
+                catch (Exception e)
+                {
                     LockProcess.Instance.ReleaseLock(function_id, lock_reff);
 
                     //ErrorMessage = e.Message;
@@ -253,7 +302,28 @@ namespace NSP.Controllers.ASN
             return File(path, MimeMapping.GetMimeMapping(fileName), fileName);
         }
 
-        
+        private ReportSource CreateReportWithStaticData(string reportPath, IList<CaseLabelPrinting> data)
+        {
+            var reportPackager = new ReportPackager();
+            Telerik.Reporting.Report report = null;
+
+            using (var sourceStream = System.IO.File.OpenRead(reportPath))
+            {
+                report = (Telerik.Reporting.Report)reportPackager.UnpackageDocument(sourceStream);
+            }
+
+            // Create ObjectDataSource with static data
+            var objectDataSource = new Telerik.Reporting.ObjectDataSource();
+            objectDataSource.DataSource = data;
+
+            // Set the ObjectDataSource as the report's data source
+            report.DataSource = objectDataSource;
+
+            var irs = new InstanceReportSource() { ReportDocument = report };
+            return irs;
+        }
+
+
 
     }
 
@@ -303,7 +373,7 @@ namespace NSP.Controllers.ASN
             streams.Clear();
         }
 
-        System.IO.Stream CreateStream( string name, string extension, System.Text.Encoding encoding, string mimeType)
+        System.IO.Stream CreateStream(string name, string extension, System.Text.Encoding encoding, string mimeType)
         {
             string filename = outputFile + "_" + counter.ToString("D2") + ".jpeg";
             string filePath = System.IO.Path.Combine(this.destFolder, filename);

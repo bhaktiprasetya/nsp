@@ -1,11 +1,10 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 @using NSP.Controllers;
 @using NSP.Models.Common;
 
-
+@Html.Partial("_ForecastInquiryButtons")
 @Html.Partial("_ForecastInquirySearch")
 
 <div id="datagrid">
@@ -22,6 +21,7 @@
             transform: scale(1.3);
         }
     </style>
+    <script type="text/javascript" src="@Url.Content("~/Content/js/sweetalert2.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
 
@@ -32,6 +32,7 @@
             $.crud.doInit();
             $("#btnDownload").attr("disabled", true);
             $.dropdown.getSupplier($("#cmbSupplierCd"));
+            $.dropdown.getManualFlag($("#cmbManualFlag"));
         })
 
         function doCheck(data) {
@@ -45,11 +46,18 @@
         }
 
         function checkedChange() {
-            $("#tblDetail tbody .isrow").each(function (i, row) {
+            var hasChecked = false;
+            $("#dynamic-table tbody .isrow").each(function (i, row) {
                 if ($(row).find(".grid-checkbox-body").prop("checked")) {
-                    $('#btnDelete').removeAttr('disabled');
+                    hasChecked = true;
                 }
             });
+            
+            if (hasChecked) {
+                $('#btnDelete').removeAttr('disabled');
+            } else {
+                $('#btnDelete').attr('disabled', 'disabled');
+            }
         }
 
         function doSearch(page) {
@@ -64,7 +72,182 @@
         function doClear() {
             location.reload();
         }
+        function browse() {
+            document.getElementById('fileInput').click();
+        }
+        document.getElementById('fileInput').addEventListener('change', function () {
+            var fileInput = document.getElementById('fileInput');
+            var lblFileName = document.getElementById('lblFileName');
 
+            if (fileInput.files.length > 0) {
+                var selectedFile = fileInput.files[0];
+                lblFileName.value = selectedFile.name;
+                $("#uploadForecast").removeClass("btn-disable");
+            } else {
+                $("#uploadForecast").addClass("btn-disable");
+                $("#lblFileName").val("");
+            }
+        });
+        function downloadTemplate() {
+                    var options = {};
+                    options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.Forecast.ForecastInquiryController._DownloadTemplate, "", null)'
+
+                    $.download.doDownload(
+                        options)
+                    $.messagepanel.show("MNSPSTD013INF: Successfully Download File!!");
+
+                    $.disable_enable_button.enable();
+
+                }
+        function doUpload() {
+            $.messagepanel.close();
+            var status = false;
+            var isValid = false;
+            var allowedExtension = ['xlsx'];
+            var fileExtension = document.getElementById('fileInput').value.split('.').pop().toLowerCase();
+            for (var index in allowedExtension) {
+                if (fileExtension === allowedExtension[index]) {
+                    isValid = true;
+                }
+            }
+            status = isValid;
+            if (status) {
+                //$.messagebox.show("Upload", $.ICS.getMessage(MSLSSTD007C),  "INF", "CONFIRM", "doUploadProcess()","");
+                $.messagebox.show(
+                    "Upload Data",
+                    "MNSPSTD007C: Are you sure you want to upload the file?",
+                    "INF",
+                    "CONFIRM",
+                    "doUploadProcess()",
+                    ""
+                );
+            }
+
+        }
+
+        function doUploadProcess() {
+            var status = 0;
+            var formData = new FormData();
+            var file = $("#fileInput").get(0).files;
+            console.log(file);
+            var l_file = file.length;
+            var base_url = "@Url.Content(NSP.Controllers.Forecast.ForecastInquiryController._Upload)";
+            for (var i = 0; i < l_file; i++) {
+                var file = document.getElementById("fileInput").files[i];
+                formData.append("FileUpload", file);
+            }
+            //formData.append("type", $('input[name="radioUploadType"]:checked').val());
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage);
+                    //$('#refreshASN').removeClass('btn-disable');
+                    //restartUpload();
+                    $('#fileInput').val('');
+                    $('#lblFileName').val('');
+                    //$('.custom-file-label').text('Choose file');
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage.responseText);
+                    $('#fileInput').val('');
+                    $('#lblFileName').val('');
+                }
+            })
+        }
+
+        function doDelete() {
+            // Check if any items are selected
+            var checkedItems = $(".grid-checkbox-body:checked");
+            if (checkedItems.length === 0) {
+                $.messagepanel.show("Please select one record", "error");
+                return;
+            }
+            
+            // Validate each selected item
+            var hasInvalidItem = false;
+            checkedItems.each(function() {
+                var checkboxData = $(this).data();
+                
+                // Validate MANUAL_FLAG and SEND_TO_IPPCS
+                if (checkboxData.manual_flag === 'N') {
+                    $.messagepanel.show("Data cannot be deleted because it comes from GTOPAS. Only manually uploaded data can be deleted.\r\n ", "error");
+                    hasInvalidItem = true;
+                    return false; // Break out of each loop
+                }
+                
+                // if (checkboxData.send_to_ippcs !== 'N') {
+                //    $.messagepanel.show("Data cannot be deleted because it comes from GTOPAS. Only manually uploaded data can be deleted.\r\n ", "error");
+                //    hasInvalidItem = true;
+                //    return false; // Break out of each loop
+                //} 
+                if (checkboxData.manual_flag === 'Y' && checkboxData.send_to_ippcs === 'Y'){
+                    $.messagepanel.show("Data cannot be deleted because it has already been sent to IPPCS.\r\n ", "error");
+                    hasInvalidItem = true;
+                    return false; // Break out of each loop
+                }
+
+                //if (checkboxData.manual_flag === 'Y' && (!checkboxData.send_to_ippcs || checkboxData.send_to_ippcs === 'null')){
+                //    $.messagepanel.show("Data cannot be deleted because it has not been sent to IPPCS (Flag is still NULL).\r\n ", "error");
+                //    hasInvalidItem = true;
+                //    return false; // Break out of each loop
+                //}
+            });
+            
+            if (hasInvalidItem) {
+                return;
+            }
+            
+            // Show confirmation dialog
+            @* if (confirm("Are you sure you want to delete the selected item(s)?")) { *@
+                $.crud.doDelete("@Url.Content(NSP.Controllers.Forecast.ForecastInquiryController._DeleteRow)");
+            @* } *@
+        }
+
+        function doDeleteGrid(obj) {
+            console.log("doDeleteGrid", obj);
+            
+            // Get the checkbox for this row
+            var checkbox = $("#" + $(obj).attr("cb"));
+            var checkboxData = checkbox.data();
+            
+            // Validate MANUAL_FLAG and SEND_TO_IPPCS
+            if (checkboxData.manual_flag === 'N') {
+                $.messagepanel.show("Data cannot be deleted because it comes from GTOPAS. Only manually uploaded data can be deleted.\r\n ", "error");
+                return;
+            }
+            
+            @* if (checkboxData.send_to_ippcs !== 'N') {
+                $.messagepanel.show("Data cannot be deleted because it comes from GTOPAS. Only manually uploaded data can be deleted.\r\n ", "error");
+                return;
+            } *@
+
+            if (checkboxData.manual_flag === 'Y' && checkboxData.send_to_ippcs === 'Y'){
+                    $.messagepanel.show("Data cannot be deleted because it has already been sent to IPPCS.\r\n ", "error");
+                    //hasInvalidItem = true;
+                    return;
+                }
+
+                //if (checkboxData.manual_flag === 'Y' && (!checkboxData.send_to_ippcs || checkboxData.send_to_ippcs === 'null')){
+                //    $.messagepanel.show("Data cannot be deleted because it has not been sent to IPPCS (Flag is still NULL).\r\n ", "error");
+                //    //hasInvalidItem = true;
+                //    return;
+                //}
+
+            
+            // Show confirmation dialog
+            @* if (confirm("Are you sure you want to delete the selected item(s)?")) { *@
+                checkbox.prop("checked", true);
+                $.crud.doDelete("@Url.Content(NSP.Controllers.Forecast.ForecastInquiryController._DeleteRow)");
+            @* } *@
+        }
+        
         function doDownload() {
             var download_parameter = {};
             if ($(".grid-checkbox-body:checked").length == 0) {

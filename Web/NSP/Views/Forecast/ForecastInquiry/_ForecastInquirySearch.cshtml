@@ -24,33 +24,51 @@
 
     <div class="card-body">
         <div class="row">
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+            <!-- Supplier Code -->
+            <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 3px;">Supplier Code</label>
-                    <div class="input-group col-9 col-sm-9 col-md-4">
-                        <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
+                    <label class="col-5 control-label" style="margin-top: 3px;">Supplier Code</label>
+                    <div class="col-7">
+                        <select class="form-control chosen-select _search" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
                             <option />
                         </select>
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+
+            <!-- Manual Flag -->
+            <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 3px;">Part No</label>
-                    <div class="input-group col-9 col-sm-9 col-md-3">
+                    <label class="col-5 control-label" style="margin-top: 3px;">Manual Flag</label>
+                    <div class="col-7">
+                        <select class="form-control chosen-select _search" id="cmbManualFlag" data-name="MANUAL_FLAG" tabindex="3">
+                            <option />
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part No -->
+            <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group row">
+                    <label class="col-4 control-label" style="margin-top: 3px;">Part No</label>
+                    <div class="col-8">
                         <input type="text" class="form-control _search" id="txtPartNo" data-name="PART_NO" tabindex="3" maxlength="20" />
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+
+            <!-- Dock -->
+            <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 3px;">Dock</label>
-                    <div class="input-group col-9 col-sm-9 col-md-3">
+                    <label class="col-4 control-label" style="margin-top: 3px;">Dock</label>
+                    <div class="col-8">
                         <input type="text" class="form-control _search" id="txtDock" data-name="DOCK_CD" tabindex="3" maxlength="20" />
                     </div>
                 </div>
             </div>
         </div>
+
         <div class="row">
             <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;"></div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
@@ -58,6 +76,7 @@
                     <button type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()" tabindex="6">Search</button>
                     <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
                     <button type="button" id="btnDownload" class="btn btn-primary btn-std" onclick="javascript:checkInternetConnection()" tabindex="8">Download</button>
+                    <button id="btnDelete" type="button" class="btn btn-danger btn-std" onclick="javascript:doDelete()" tabindex="12" disabled>Delete</button>
                 </div>
             </div>
         </div>

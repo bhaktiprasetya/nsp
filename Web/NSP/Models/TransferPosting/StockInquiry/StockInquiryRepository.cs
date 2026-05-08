@@ -1,10 +1,4 @@
-﻿using NSP.Models.ASN.DeliveryNoteASNInquiry;
-using NSP.Models.Master.SubSupplierMaintenance;
-using NSP.Models.TransferPosting.StockInquiry;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
@@ -45,6 +39,7 @@ namespace NSP.Models.TransferPosting.StockInquiry
                     param.TRANSACTION_DT_fROM,
                     param.TRANSACTION_DT_TO,
                     param.STATUS_SEND_TP,
+                    param.IFAST_STS,
                     RowStart = rowStart,
                     RowEnd = rowEnd
                 };
@@ -72,8 +67,30 @@ namespace NSP.Models.TransferPosting.StockInquiry
                     param.SLOC_CD_TO,
                     param.TRANSACTION_DT_fROM,
                     param.TRANSACTION_DT_TO,
-                    param.STATUS_SEND_TP
+                    param.STATUS_SEND_TP,
+                    param.IFAST_STS
                 });
+            }
+            finally
+            {
+                db.Close();
+            }
+
+            return Result;
+        }
+
+        public IList<TPMessages> GetTPMessages()
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            IList<TPMessages> Result;
+
+            dynamic args = new
+            {
+            };
+
+            try
+            {
+                Result = db.Fetch<TPMessages>("TransferPosting/StockInquiry/TPMessages", args);
             }
             finally
             {

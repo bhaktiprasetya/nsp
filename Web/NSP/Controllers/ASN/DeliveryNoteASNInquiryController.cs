@@ -9,17 +9,13 @@ using NSP.Models.Common;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using Telerik.Reporting.Processing;
 using Telerik.Reporting;
+using Telerik.Reporting.Processing;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
-using System.Web.Services.Description;
-using System.IO.Compression;
-using iTextSharp.text;
-using Toyota.Common;
 
 namespace NSP.Controllers.ASN
 {
@@ -119,6 +115,29 @@ namespace NSP.Controllers.ASN
                     param.COMPANY_CD = Company;
                 }
 
+
+                string IsETDInRange = DeliveryNoteASNInquiryRepository.Instance.IsETDInRange(param);
+
+                if (!string.IsNullOrEmpty(IsETDInRange))
+                {
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { IsETDInRange }));
+                }
+
+                string IsReceiveDateInRange = DeliveryNoteASNInquiryRepository.Instance.IsReceiveDateInRange(param);
+
+                if (!string.IsNullOrEmpty(IsReceiveDateInRange))
+                {
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { IsReceiveDateInRange }));
+                }
+
+                string IsCompleteDateInRange = DeliveryNoteASNInquiryRepository.Instance.IsCompleteDateInRange(param);
+
+                if (!string.IsNullOrEmpty(IsCompleteDateInRange))
+                {
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { IsCompleteDateInRange }));
+                }
+
+
                 bool IsvalidSupplier = true; //InvoiceCreationRepository.Instance.ValidateSupplierCd(param.Supplier, SuppCdFilter);
                 if (IsvalidSupplier == false)
                 {
@@ -177,6 +196,8 @@ namespace NSP.Controllers.ASN
                         param.ASN_NO,
                         param.ETD_FR,
                         param.ETD_TO,
+                        param.COMPLETE_DT_FR,
+                        param.COMPLETE_DT_TO,
                         param.CREATED_DT_FR,
                         param.CREATED_DT_TO,
                         param.SEND_DT_FR,
@@ -188,8 +209,7 @@ namespace NSP.Controllers.ASN
                         param.REF_NO,
                         param.SUB_MANIFEST_NO_H
                     };
-                    IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Header.xlsx", "ASN/DeliveryNoteASNInquiry/SearchHeader", true, args);
-                    //IWorkbook wb = download.Download( "ASN/DeliveryNoteASNInquiry/SearchHeader", true, args);
+                    IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Header.xlsx", "ASN/DeliveryNoteASNInquiry/SearchHeaderDownload", true, args);
                     return CreateResponse(wb, string.Format("DeliveryNoteASNInquiry_Header_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
                 }
                 else
@@ -202,6 +222,8 @@ namespace NSP.Controllers.ASN
                         param.ASN_NO,
                         param.ETD_FR,
                         param.ETD_TO,
+                        param.RECEIVE_DT_FR,
+                        param.RECEIVE_DT_TO,
                         param.CREATED_DT_FR,
                         param.CREATED_DT_TO,
                         param.SEND_DT_FR,
@@ -209,11 +231,11 @@ namespace NSP.Controllers.ASN
                         param.REF_NO,
                         param.SUB_MANIFEST_NO,
                         param.COMPANY_CD,
-                        param.ROUTE_RATE
+                        param.ROUTE_RATE,
+                        param.CASE_NO
 
                     };
-                    IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Detail.xlsx", "ASN/DeliveryNoteASNInquiry/SearchDetail", true, args);
-                    //IWorkbook wb = download.Download( "ASN/DeliveryNoteASNInquiry/SearchDetail", true, args);
+                    IWorkbook wb = download.Download("Download/ASN/DeliveryNoteASNInquiry/DeliveryNoteASNInquiry_Detail.xlsx", "ASN/DeliveryNoteASNInquiry/SearchDetailDownload", true, args);
                     return CreateResponse(wb, string.Format("DeliveryNoteASNInquiry_Detail_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
 
                 }
@@ -286,7 +308,8 @@ namespace NSP.Controllers.ASN
                 List<RenderingResult> listResult2 = new List<RenderingResult>();
                 List<RenderingResult> listResult3 = new List<RenderingResult>();
                 List<RenderingResult> listResult4 = new List<RenderingResult>();
-                foreach (DeliveryNoteASN dts in data) {
+                foreach (DeliveryNoteASN dts in data)
+                {
                     IDictionary<string, object> reportParameters2 = new Dictionary<string, object>
                     {
                         { "ASNNO", ASN_NO },
@@ -369,7 +392,7 @@ namespace NSP.Controllers.ASN
                     i = 0;
                     foreach (RenderingResult res in listResult3)
                     {
-                        var entry3 = archive.CreateEntry(string.Format("PrePrinted_"+data[i].SUB_MANIFEST_NO + ".pdf"));
+                        var entry3 = archive.CreateEntry(string.Format("PrePrinted_" + data[i].SUB_MANIFEST_NO + ".pdf"));
                         using (Stream entryStream = entry3.Open())
                         {
                             entryStream.Write(res.DocumentBytes, 0, res.DocumentBytes.Length);
@@ -380,7 +403,7 @@ namespace NSP.Controllers.ASN
                     i = 0;
                     foreach (RenderingResult res in listResult4)
                     {
-                        var entry4 = archive.CreateEntry(string.Format("CASELABEL_" + caseLabelData[i].CASE_NO + ".pdf"));
+                        var entry4 = archive.CreateEntry(string.Format("CASELABEL_" + caseLabelData[i].ASN_NO + ".pdf"));
                         using (Stream entryStream = entry4.Open())
                         {
                             entryStream.Write(res.DocumentBytes, 0, res.DocumentBytes.Length);
