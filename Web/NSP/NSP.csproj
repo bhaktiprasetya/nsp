@@ -411,6 +411,8 @@
     <Compile Include="Controllers\Common\SystemMasterMaintenanceController.cs" />
     <Compile Include="Controllers\DefaultController.cs" />
     <Compile Include="Controllers\Forecast\ForecastInquiryController.cs" />
+    <Compile Include="Controllers\InventoryTaking\YellowLineandCYStockController.cs" />
+    <Compile Include="Controllers\InventoryTaking\InTakPeriodMaintenanceController.cs" />
     <Compile Include="Controllers\LoginValidateController.cs" />
     <Compile Include="Controllers\Ordering\ServicePartOrderController.cs" />
     <Compile Include="Controllers\OtpController.cs" />
@@ -435,6 +437,10 @@
     <Compile Include="Models\Common\LockProcess.cs" />
     <Compile Include="Models\Forecast\ForecastInquiry\ForecastInquiry.cs" />
     <Compile Include="Models\Forecast\ForecastInquiry\ForecastInquiryRepository.cs" />
+    <Compile Include="Models\InventoryTaking\InTakPeriodMaintenance\InTakPeriodMaintenance.cs" />
+    <Compile Include="Models\InventoryTaking\InTakPeriodMaintenance\InTakPeriodMaintenanceRepository.cs" />
+    <Compile Include="Models\InventoryTaking\YellowLineandCYStock\YellowLineandCYStock.cs" />
+    <Compile Include="Models\InventoryTaking\YellowLineandCYStock\YellowLineandCYStockRepository.cs" />
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenance.cs" />
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenanceRepository.cs" />
     <Compile Include="Models\Master\PartMasterMaintenance\PartMasterMaintenance.cs" />
@@ -598,6 +604,16 @@
     <Content Include="SQL\Forecast\ForecastInquiry\ForeDeleteRow.sql" />
     <Content Include="SQL\Forecast\ForecastInquiry\Search.sql" />
     <Content Include="SQL\Forecast\ForecastInquiry\SearchCheck.sql" />
+    <Content Include="SQL\InventoryTaking\InTakPeriodMaintenance\Count.sql" />
+    <Content Include="SQL\InventoryTaking\InTakPeriodMaintenance\Delete.sql" />
+    <Content Include="SQL\InventoryTaking\InTakPeriodMaintenance\SaveAdd.sql" />
+    <Content Include="SQL\InventoryTaking\InTakPeriodMaintenance\SaveEdit.sql" />
+    <Content Include="SQL\InventoryTaking\InTakPeriodMaintenance\Search.sql" />
+    <Content Include="SQL\InventoryTaking\YellowLineandCYStock\CountDetail.sql" />
+    <Content Include="SQL\InventoryTaking\YellowLineandCYStock\Count.sql" />
+    <Content Include="SQL\InventoryTaking\YellowLineandCYStock\SaveAdd.sql" />
+    <Content Include="SQL\InventoryTaking\YellowLineandCYStock\SearchDetail.sql" />
+    <Content Include="SQL\InventoryTaking\YellowLineandCYStock\Search.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\DeleteAll.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\DeleteCheck.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEditUpload.sql" />
@@ -696,6 +712,15 @@
     <Content Include="Web.config" />
     <Content Include="Templates\Upload\Forecast\ForecastInquiryUpload.xlsx" />
     <Content Include="Views\Forecast\ForecastInquiry\_ForecastInquiryButtons.cshtml" />
+    <Content Include="Views\InventoryTaking\InTakPeriodMaintenance\_InTakPeriodMaintenanceGrid.cshtml" />
+    <Content Include="Views\InventoryTaking\InTakPeriodMaintenance\_InTakPeriodMaintenanceSearch.cshtml" />
+    <Content Include="Views\InventoryTaking\InTakPeriodMaintenance\InTakPeriodMaintenance.cshtml" />
+    <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockGrid.cshtml" />
+    <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockSearch.cshtml" />
+    <Content Include="Views\InventoryTaking\YellowLineandCYStock\YellowLineandCYStock.cshtml" />
+    <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockDetail.cshtml" />
+    <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockDetailSearch.cshtml" />
+    <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockDetailGrid.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -1,0 +1,111 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_InTakPeriodMaintenanceSearch")
+
+<div id="datagrid">
+    @Html.Partial("_InTakPeriodMaintenanceGrid")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+            $("#btnDownload").hide();
+            $("#btnDelete").hide();
+        })
+        function doCheck(data) {
+            $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
+            checkedChange();
+        }
+
+        function doCheckAll(data) {
+            $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+            checkedChange();
+        }
+
+        function checkedChange() {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                if ($(row).find(".grid-checkbox-body").prop("checked")) {
+                    $('#btnDelete').removeAttr('disabled');
+                }
+            });
+        }
+
+        function doSearch(page) {           
+            $.crud.doSearch("@Url.Content(NSP.Controllers.InventoryTaking.InTakPeriodMaintenanceController._Search)", page)
+        }
+
+        
+
+        function doClear() {
+            location.reload();
+            //$.crud.doClear("@Url.Content(NSP.Controllers.InventoryTaking.InTakPeriodMaintenanceController._Clear)");
+        }
+
+        function doCancel() {
+            $.crud.doCancel("@Url.Content(NSP.Controllers.InventoryTaking.InTakPeriodMaintenanceController._Search)");
+        }
+         function doDeleteGrid(obj) {
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+             $.crud.doDelete("@Url.Content(NSP.Controllers.InventoryTaking.InTakPeriodMaintenanceController._Delete)");
+        }
+
+
+
+        function doDelete(obj) {
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+             $.crud.doDelete("@Url.Content(NSP.Controllers.InventoryTaking.InTakPeriodMaintenanceController._Delete)");
+        }
+
+        function doSave() {
+            if ($('#form-mode').val() == 'ADD') {
+
+                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.InventoryTaking.InTakPeriodMaintenanceController._SaveAdd)");
+
+            } else if ($('#form-mode').val() == 'EDIT') {
+                 $.crud.doSaveEdit("@Url.Content(NSP.Controllers.InventoryTaking.InTakPeriodMaintenanceController._SaveEdit)");
+            }
+        }
+
+        function doAdd() {
+            $("#btnDelete").hide();
+            $(".actBtnEditDelete").hide();
+
+            $.crud.doAdd();
+
+            $("#txtIntakPeriod").focus();
+        }
+
+        function doEditGrid(obj) {
+            //$("#btnAdd").hide();
+            //$("#btnDownload").hide();
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                $(row).find(".grid-checkbox-body").prop("checked", false);
+            });
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+            $("#actBtnSaveCan").show();
+            doEdit();
+
+        }
+
+        function doEdit() {
+            $.crud.doEdit();
+        }
+
+
+    </script>
+}

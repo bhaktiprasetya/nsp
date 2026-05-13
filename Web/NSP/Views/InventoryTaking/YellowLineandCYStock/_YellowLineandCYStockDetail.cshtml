@@ -1,0 +1,19 @@
+﻿
+<div id="DetailPopUp" class="modal fade" data-backdrop="static" style="overflow-y: auto">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title" id="popup-title">Yellow Line and CY Stock Detail</h4>
+                <button type="button" class="close" data-dismiss="modal" onclick="closePopUp()"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="table-responsive">
+                <div class="modal-body">
+                    <div id="messageContainerPopUp">
+                        @Html.Partial("_MessagePanel")
+                    </div>
+                    @Html.Partial("_YellowLineandCYStockDetailSearch")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

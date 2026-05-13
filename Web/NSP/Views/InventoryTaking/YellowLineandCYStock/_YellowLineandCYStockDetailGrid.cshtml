@@ -1,0 +1,232 @@
+﻿@using NSP.Models.Common
+@using NSP.Models.InventoryTaking.YellowLineandCYStock
+@using NSP.Controllers;
+
+@{
+
+    PagingModel pg = ViewData["Paging"] != null ? (PagingModel)ViewData["Paging"]
+                                                : new PagingModel(0, 1, 10);
+
+    pg.DataName = "PopUp";
+
+    List<YellowLineandCYStockDetail> DataDetail = (List<YellowLineandCYStockDetail>)ViewData["Detail"] != null ? (List<YellowLineandCYStockDetail>)ViewData["Detail"] : new List<YellowLineandCYStockDetail>();
+
+    string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "dd-MM-yyyy";
+    string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "dd-MM-yyyy";
+}
+<style>
+    .bootstrap-table .fixed-table-container .fixed-table-body {
+        overflow-y: inherit !important;
+        overflow-x: inherit !important;
+        height: 100%;
+    }
+
+    .bootstrap-table .fixed-table-toolbar .columns .dropdown-menu {
+        z-index: 1100;
+    }
+
+    .table-total {
+        background: #d9edf7 !important;
+        font-weight: bold;
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+    }
+
+        .table-total td {
+            border-top: 2px solid #000 !important;
+            background: #d9edf7 !important;
+        }
+</style>
+<div class="row">
+    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
+        <div id="tScrollBody" style="overflow: scroll; height: 325px;">
+            <table id="tblDetailPopUp" class="table table-bordered w-auto" style="min-width: 100%; " data-mobile-responsive="true" data-field-start="7">
+                <thead class="sticky-top">
+                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
+                        <th rowspan="2" class="text-center control-label" data-field="PART_NO">Part Number</th>
+                        <th rowspan="2" class="text-center control-label" data-field="PART_NAME">Part Name</th>
+                        <th rowspan="2" class="text-center control-label" data-field="SOURCE_TYPE">ST</th>
+                        <th rowspan="2" class="text-center control-label" data-field="PROD_PURPOSE_CD">PP</th>
+                        <th rowspan="2" class="text-center control-label" data-field="STANDARD_PRICE">Std Price</th>
+                        <th colspan="2" class="text-center control-label" data-field="">Intial Stock</th>
+                        <th colspan="2" class="text-center control-label" data-field="">Yellow Line (A)</th>
+                        <th colspan="2" class="text-center control-label" data-field="">Ready Cargo (B)</th>
+                        <th colspan="2" class="text-center control-label" data-field="">Invoiced (C)</th>
+                        <th colspan="2" class="text-center control-label" data-field="">Good Issue</th>
+                        <th rowspan="2" class="text-center control-label" data-field="TOTAL_QTY">Total Qty</th>
+                        <th rowspan="2" class="text-center control-label" data-field="TOTAL_AMOUNT">Total Amount</th>
+                        <th rowspan="2" class="text-center control-label" data-field="CREATED_BY">Created By</th>
+                        <th rowspan="2" class="text-center control-label" data-field="CREATED_DT">Created Date</th>
+                        <th rowspan="2" class="text-center control-label" data-field="CHANGED_BY">Changed By</th>
+                        <th rowspan="2" class="text-center control-label" data-field="CHANGED_DT">Changed Date</th>
+                    </tr>
+                    <tr>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="hiddenrow" class="d-none"></tr>
+                    @if (DataDetail.Count > 0)
+                    {
+                        int i = 0;
+
+                        foreach (var item in DataDetail)
+                        {
+                            <tr class="removed isrow" id="row-@item.SEQ_NO">
+                                <td class="text-left">@item.PART_NO</td>
+                                <td class="text-left">@item.PART_NAME</td>
+                                <td class="text-center">@item.SOURCE_TYPE</td>
+                                <td class="text-center">@item.PROD_PURPOSE_CD</td>
+                                <td class="text-right">@item.STANDARD_PRICE</td>
+                                <td class="text-center">@item.INTIAL_QTY</td>
+                                <td class="text-right">@item.INTIAL_AMOUNT</td>
+                                <td class="text-center">@item.YL_QTY</td>
+                                <td class="text-right">@item.YL_AMOUNT</td>
+                                <td class="text-center">@item.RC_QTY</td>
+                                <td class="text-right">@item.RC_AMOUNT</td>
+                                <td class="text-center">@item.INV_QTY</td>
+                                <td class="text-right">@item.INV_AMOUNT</td>
+                                <td class="text-center">@item.GI_QTY</td>
+                                <td class="text-right">@item.GI_AMOUNT</td>
+                                <td class="text-center">@item.TOTAL_QTY</td>
+                                <td class="text-right">@item.TOTAL_AMOUNT</td>
+                                <td class="text-left">
+                                    @item.CREATED_BY
+                                </td>
+                                <td class="text-center">
+                                    @if (item.CREATED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.CREATED_DT).ToString(CommonDateTime);
+                                    }
+                                    else
+                                    {
+                                        @item.CREATED_DT;
+                                    }
+                                </td>
+                                <td class="text-left">
+                                    @item.CHANGED_BY
+                                </td>
+                                <td class="text-center">
+                                    @if (item.CHANGED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.CHANGED_DT).ToString(CommonDateTime);
+                                    }
+                                    else
+                                    {
+                                        @item.CHANGED_DT;
+                                    }
+                                </td>
+                            </tr>
+                            i++;
+                        }
+
+                        <tr class="table-total">
+
+                            <td colspan="5" class="text-center">
+                                Total
+                            </td>
+
+                            <td class="text-center">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.INTIAL_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-right">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.INTIAL_AMOUNT_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-center">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.YL_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-right">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.YL_AMOUNT_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-center">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.RC_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-right">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.RC_AMOUNT_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-center">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.INV_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-right">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.INV_AMOUNT_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-center">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.GI_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-right">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.GI_AMOUNT_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-center">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.TOTAL_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td class="text-right">
+                                @DataDetail.Max(x => Convert.ToDecimal(x.TOTAL_AMOUNT_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
+                            </td>
+
+                            <td colspan="4"></td>
+
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr class="removed text-center">
+                            <td colspan="22">No Data Found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+                <tfoot>
+                    <tr>
+                        <td colspan="8">
+                            @Html.Partial("_UIPaging", pg)
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(".fas fa-filter").on("click", function () {
+        $(".dropdown-menu").slideToggle();
+        $(".fas fa-filter").slideToggle();
+        return false;
+    });
+
+
+    $(".fas fa-filter").on("click", function () {
+        $(".fas fa-filter").slideToggle();
+        $("..dropdown-menu").slideToggle();
+        return false;
+    });
+
+    $(function () {
+        $('#tblDetailPopUp').bootstrapTable()
+    })
+
+</script>

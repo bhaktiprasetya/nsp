@@ -45,4 +45,11 @@
 		<menu-item Id="ForecastInquiry" Enabled="True" Visible="True" Url="Forecast/ForecastInquiry" Text="Forecast Inquiry" Description="Forecast Inquiry" Glyph="file">
 		</menu-item>
 	</menu-item>
+  
+  <menu-item Id="InventoryTaking" Enabled="True" Visible="True" Url="#" Text="Inventory Taking" Description="Inventory Taking" Glyph="cubes">
+    <menu-item Id="InTakPeriodMaintenance" Enabled="True" Visible="True" Url="InventoryTaking/InTakPeriodMaintenance" Text="Intak Period Maintenance" Description="Intak Period Maintenance" Glyph="file">
+    </menu-item>
+    <menu-item Id="YellowLineandCYStock" Enabled="True" Visible="True" Url="InventoryTaking/YellowLineandCYStock" Text="Yellow Line and CY Stock" Description="Yellow Line and CY Stock" Glyph="file">
+    </menu-item>
+  </menu-item>
 </menu>

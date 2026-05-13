@@ -1,0 +1,145 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_YellowLineandCYStockSearch")
+
+<div id="datagrid">
+    @Html.Partial("_YellowLineandCYStockGrid")
+</div>
+@Html.Partial("_YellowLineandCYStockDetail")
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+            $("#btnDownload").hide();
+            $("#btnDelete").hide();
+        })
+        function doCheck(data) {
+            $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
+            checkedChange();
+        }
+
+        function doCheckAll(data) {
+            $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+            checkedChange();
+        }
+
+        function checkedChange() {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                if ($(row).find(".grid-checkbox-body").prop("checked")) {
+                    $('#btnDelete').removeAttr('disabled');
+                }
+            });
+        }
+
+        function doSearch(page) {
+            $.crud.doSearch("@Url.Content(NSP.Controllers.InventoryTaking.YellowLineandCYStockController._Search)", page)
+        }
+
+
+
+        function doClear() {
+            location.reload();
+            //$.crud.doClear("@Url.Content(NSP.Controllers.InventoryTaking.YellowLineandCYStockController._Clear)");
+        }
+
+        function doCancel() {
+            $.crud.doCancel("@Url.Content(NSP.Controllers.InventoryTaking.YellowLineandCYStockController._Search)");
+        }
+
+        function doCalculate() {
+            if ($(".grid-checkbox-body:checked").length == 0 || $(".grid-checkbox-body:checked").length > 1) {
+                $.messagepanel.show("MVISSTD008E:Only one data can be selected for calculate operation ");
+            } else {
+                $.messagebox.show(
+                    "Calculate Process",
+                    "MNSPSTD007C: Are you sure want to calculate data?",
+                    "INF",
+                    "CONFIRM",
+                    "doCalculateProcess()",
+                    ""
+                );
+            }
+
+        }
+
+        function doCalculateProcess() {
+            var checkedData = [];
+            var checkboxes = document.querySelectorAll('.grid-checkbox-body:checked');
+
+            var Parameter = {};
+            checkboxes.forEach(function (checkbox) {
+                Parameter["INTAK_PERIOD"] = checkbox.getAttribute('data-INTAK_PERIOD');
+                Parameter["CHANGED_DT_STR"] = checkbox.getAttribute('data-CHANGED_DT_STR');
+            });
+
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $.ajax({
+                url: "@Url.Content(NSP.Controllers.InventoryTaking.YellowLineandCYStockController._Calculate)",
+                headers: headers,
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(Parameter),
+                success: function (response) {
+                    $.messagepanel.showContent(response);
+                    console.log(response);
+                },
+                error: function (xhr, status, error) {
+
+                    $.messagepanel.showContent(error);
+                    console.error(error);
+                }
+            });
+        }
+
+
+        function onDetailPopUp(obj) {
+            $('#messageContainerPopUp').empty();
+
+            let INTAK_PERIOD = $(obj).attr("data-INTAK_PERIOD");
+            let DATE_FROM = $(obj).attr("data-DATE_FROM");
+            let DATE_TO = $(obj).attr("data-DATE_TO");
+
+            $('#txt_PopUpINTAK_PERIOD').val(INTAK_PERIOD)
+            $('#txt_PopUpDATE_FROM').val(DATE_FROM)
+            $('#txt_PopUpDATE_TO').val(DATE_TO)
+
+            $('#DetailPopUp').modal('show');
+            doSearchPopUp(1);
+        }
+
+        function closePopUp() {
+            $('#DetailPopUp').modal('hide');
+            $('#DetailPopUp').on('hidden.bs.modal', () => { });
+        }
+
+        function doSearchPopUp(page) {
+            $.crud.doSearch("@Url.Content(NSP.Controllers.InventoryTaking.YellowLineandCYStockController._SearchDetail)", page, 'PopUp');
+        }
+
+        function doDownloadDetail() {
+            var period = $('#txt_PopUpINTAK_PERIOD').val();
+            var dateFrom = $('#txt_PopUpDATE_FROM').val();
+            var dateTo = $('#txt_PopUpDATE_TO').val();
+
+            window.location.href =
+                '/InventoryTaking/YellowLineandCYStock/DownloadDetail?IntakPeriod=' + period + '&fromDate=' + dateFrom + '&toDate=' + dateTo;
+        }
+
+    </script>
+}

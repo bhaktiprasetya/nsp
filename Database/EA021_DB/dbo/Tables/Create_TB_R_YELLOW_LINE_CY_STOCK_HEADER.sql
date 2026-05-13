@@ -1,0 +1,37 @@
+USE [EA021_NSP_DB_QAS]
+GO
+
+/****** Object:  Table [dbo].[TB_R_YELLOW_LINE_CY_STOCK_HEADER]    Script Date: 12/05/2026 14:15:18 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[TB_R_YELLOW_LINE_CY_STOCK_HEADER](
+	[INTAK_PERIOD] [varchar](50) NOT NULL,
+	[DATE_FROM] [date] NOT NULL,
+	[DATE_TO] [date] NOT NULL,
+	[INTIAL_QTY] [int] NULL,
+	[INTIAL_AMOUNT] [numeric](13,3) NULL,
+	[YL_QTY] [int] NULL,
+	[YL_AMOUNT] [numeric](13,3) NULL,
+	[RC_QTY] [int] NULL,
+	[RC_AMOUNT] [numeric](13,3) NULL,
+	[INV_QTY] [int] NULL,
+	[INV_AMOUNT] [numeric](13,3) NULL,
+	[GI_QTY] [int] NULL,
+	[GI_AMOUNT] [numeric](13,3) NULL,
+	[TOTAL_QTY] [int] NULL,
+	[TOTAL_AMOUNT] [numeric](13,3) NULL,
+	[CREATED_DT] [datetime] NOT NULL,
+	[CREATED_BY] [varchar](20) NOT NULL,
+	[CHANGED_DT] [datetime] NULL,
+	[CHANGED_BY] [varchar](20) NULL,
+ CONSTRAINT [TB_R_YELLOW_LINE_CY_STOCK_HEADER_PK] PRIMARY KEY CLUSTERED 
+(
+	[INTAK_PERIOD] ASC
+)
+) ON [PRIMARY]
+GO
+

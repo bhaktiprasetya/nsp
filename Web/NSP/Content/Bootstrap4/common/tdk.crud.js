@@ -106,7 +106,7 @@
                 }
             });
 
-            $(obj).val('');
+            //$(obj).val('');
         },
 
         doInitMonthPicker: function () {

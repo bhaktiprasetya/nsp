@@ -1,0 +1,311 @@
+﻿@using NSP.Models.Common
+@using NSP.Models.InventoryTaking.InTakPeriodMaintenance
+@using NSP.Controllers;
+
+@{
+
+    PagingModel pg = ViewData["Paging"] != null ? (PagingModel)ViewData["Paging"]
+                                                : new PagingModel(0, 1, 10);
+
+    List<InTakPeriodMaintenance> DataHeader = (List<InTakPeriodMaintenance>)ViewData["Header"] != null ? (List<InTakPeriodMaintenance>)ViewData["Header"] : new List<InTakPeriodMaintenance>();
+
+    string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "dd-MM-yyyy";
+    string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "dd-MM-yyyy";
+}
+<style>
+    #templaterow {
+        display: none;
+    }
+</style>
+<div class="row">
+    <div class="col-12 col-sm-6 col-md-6">
+
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 text-right">
+        <div class="form-group-sm">
+
+            <button title="Add" id="btnAdd" class="btn btn-std btn-primary" onclick="javascript:doAdd()">Add</button>
+
+            @*@if (DataHeader.Count > 0)
+            {
+                <button id="btnDelete" class="btn btn-danger btn-std" onclick="javascript:doDelete()">Delete</button>
+            }*@
+        </div>
+    </div>
+</div>
+<div class="row" style="margin-top:10px">
+    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
+        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+                   data-mobile-responsive="true">
+                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
+                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
+                        <th style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col" ></th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label " >Action</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label "  data-field="INTAK_PERIOD">Intak Period</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label "  data-field="DATE_FROM">Date From</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label "  data-field="DATE_TO">Date To</th>
+                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label " data-field="CREATED_BY">Created By</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label  col-9" data-field="CREATED_DT">Created Date</th>
+                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label "  data-field="CHANGED_BY">Changed By</th>
+                        <th style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label  col-9" data-field="CHANGED_DT">Changed Date</th>
+                    </tr>
+                </thead>
+                <tbody class="col-3 col-sm-3">
+
+                    <tr id="hiddenrow" class="d-none"></tr>
+                    <tr id="hiddenrow" class="d-none"></tr>
+                    <tr id="hiddenrow" class="d-none"></tr>
+
+                    <tr id="templaterow" class="form-group form-group-xs">
+                        <td style="width: 20px" class="text-center grid-checkbox-col">
+                            <input type="checkbox" class="grid-checkbox grid-checkbox-body" onclick="doCheck(this)" />
+                        </td>
+                        <td style="width: 100px" class="text-center" id="row_col_1">
+                           
+                                <button type="button" class="btn btn-primary btn-std " id="btnSave" onclick="javascript: doSave()" data-enabled="ADD EDIT">
+                                    <i class="fas fa-save"></i>
+                                </button>
+                            
+                                <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="ADD EDIT">
+                                    <i class="fas fa-window-close"></i>
+                                </button>
+                           
+                        </td>
+                        <td style="width: 150px" id="row_col_2">
+                            <div class="input-group">
+                                <input type="text" class="form-control  _add _edit" id="txtIntakPeriod" data-name="INTAK_PERIOD" maxlength="50" data-enabled="ADD" data-mandatory="ADD" />
+                            </div>
+                        </td>
+
+                        <td style="width: 150px" id="row_col_3">
+                            <div class="input-group">
+                                <input type="text" class="form-control  _add _edit date-picker" id="txtDateFrom" data-name="DATE_FROM_CRUD" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" />
+                            </div>
+                        </td>
+                        
+                        <td style="width: 150px " id="row_col_4">
+                            <div class="input-group">
+                                <input type="text" class="form-control  _add _edit date-picker" id="txtDateTo" data-name="DATE_TO_CRUD" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" />
+                            </div>
+                        </td>
+                        
+                        <td style="width: 120px" class="text-left" id="row_col_26">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="lblCreatedBy" data-name="CREATED_BY" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_27">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="lblCreatedDt" data-name="CREATED_DT" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 120px" class="text-left" id="row_col_28">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="lblChangedBy" data-name="CHANGED_BY" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="" id="row_col_29">
+                            <div class="input-group">
+                                <input type="text" class="form-control _add _edit" id="lblChangedDt" data-name="CHANGED_DT" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                    </tr>
+
+                    @if (DataHeader.Count > 0)
+                    {
+                        int i = 0;
+                        foreach (var item in DataHeader)
+                        {
+                            <tr class="removed isrow" id="row-@item.SEQ_NO">
+
+                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                    <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
+                                           data-INTAK_PERIOD="@item.INTAK_PERIOD"
+                                           data-CHANGED_DT_STR="@item.CHANGED_DT_STR"
+                                           style="display: none;"
+                                           onclick="doCheck(this)" />
+                                </td>
+                                <td style="width: 100px" class="actBtnGrid">
+                                    <div class="actBtnEditDelete text-center">
+                                       
+                                            <button type="button" class="btn btn-primary btn-std" id="btnEditGrid" cb="cb-@i" onclick="javascript: doEditGrid(this)">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </button>
+                                       
+                                            <button type="button" class="btn btn-danger btn-std" id="btnDeleteGrid" cb="cb-@i" onclick="javascript: doDeleteGrid(this)">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                       
+                                    </div>
+                                    <div class="actBtnSaveCanCel text-center" style="display: none; width: 150px">
+                                        
+                                            <button type="button" class="btn btn-primary btn-std" id="btnSave" onclick="javascript: doSave()" data-enabled="ADD EDIT">
+                                                <i class="fas fa-save"></i>
+                                            </button>
+                                       
+                                            <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="ADD EDIT">
+                                                <i class="fas fa-window-close"></i>
+                                            </button>
+                                       
+                                        
+
+                                    </div>
+                                </td>
+                                <td class="text-left" style="word-wrap: break-word; width: 150px">
+                                    @item.INTAK_PERIOD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 150px">
+                                    @if (item.DATE_FROM != null)
+                                    {
+                                        @Convert.ToDateTime(item.DATE_FROM).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.DATE_FROM;
+                                    }
+                                </td>
+                                
+                                <td class="text-center" style="word-wrap: break-word; width: 150px">
+                                    @if (item.DATE_TO != null)
+                                    {
+                                        @Convert.ToDateTime(item.DATE_TO).ToString(CommonDate);
+                                    }
+                                    else
+                                    {
+                                        @item.DATE_TO;
+                                    }
+                                </td>
+                                
+                                <td class="text-left" style="word-wrap: break-word; width: 120px">
+                                    @item.CREATED_BY
+                                </td>
+                                <td class="text-center col-9" style="word-wrap: break-word; width: 150px">
+                                    @if (item.CREATED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.CREATED_DT).ToString(CommonDateTime);
+                                    }
+                                    else
+                                    {
+                                        @item.CREATED_DT;
+                                    }
+                                </td>
+                                <td class="text-left" style="word-wrap: break-word; width: 120px">
+                                    @item.CHANGED_BY
+                                </td>
+                                <td class="text-center col-9" style="word-wrap: break-word; width: 150px">
+                                    @if (item.CHANGED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.CHANGED_DT).ToString(CommonDateTime);
+                                    }
+                                    else
+                                    {
+                                        @item.CHANGED_DT;
+                                    }
+                                </td>
+
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr class="removed text-center">
+                            <td colspan="9"> MNSPSTD006E : No Data Found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+        <div>
+            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+                <tfoot>
+                    <tr>
+                        <td colspan="8">
+                            @Html.Partial("_UIPaging", pg)
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script type="text/javascript">
+  $(".fas fa-filter").on("click", function() {
+      $(".dropdown-menu").slideToggle();
+      $(".fas fa-filter").slideToggle();
+      return false;
+  });
+
+
+  $(".fas fa-filter").on("click", function() {
+      $(".fas fa-filter").slideToggle();
+      $("..dropdown-menu").slideToggle();
+      return false;
+  });
+
+    
+    function doSearchFilter(url, page, dataName, dataSort, dataFilter, dataFocus, dataReload, countReload)
+{
+ $.messagepanel.close();
+ if (typeof dataName == 'undefined')
+                        {
+     dataName = '';
+ }
+ var searchParameter = { };
+ $('._search' + dataName).each(function(i, obj) {
+     searchParameter[$(obj).data('name')] = $(obj).val();
+ });
+ searchParameter['page'] = page;
+ searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
+ $.disable_enable_button.disable();
+ $.ajax({
+     type: "POST",
+     url: url,
+     data: JSON.stringify(searchParameter),
+     contentType: "application/json; charset=utf-8",
+     success: function(resultMessage) {
+         var maxperpage = $('.page-size' + dataName).val() || 10;
+         $('#datagrid' + dataName).html(resultMessage);
+         $('.page-size' + dataName).val(maxperpage);
+         $.disable_enable_button.enable();
+         $.crud.doInit();
+         var dataReloadSplit = dataReload.split('|');
+
+         for (var i = 0; i < countReload * 2; i++)
+                            {
+
+             var Id = dataReloadSplit[i];
+             i++;
+             var Value = dataReloadSplit[i];
+             console.log(i)
+             console.log(Value)
+             if (Value != 'undefined')
+                                {
+                 $('#' + Id).val(Value);
+             }
+
+
+         }
+         if (dataFocus != null || dataFocus != '')
+                            {
+             $('#' + dataFocus).focus();
+         }
+     },
+     error: function(resultMessage) {
+         $.disable_enable_button.enable();
+         $.messagepanel.showContent(resultMessage.responseText);
+         $.crud.doInit();
+     }
+ });
+
+    }
+
+    
+</script>
