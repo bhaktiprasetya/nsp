@@ -28,6 +28,7 @@ namespace NSP.Models.InventoryTaking.InTakPeriodMaintenance
         public string DATE_TO_CRUD { get; set; }
         public string DATE_FROM_PARAM { get; set; }
         public string DATE_TO_PARAM { get; set; }
+        public string DATE_PARAM { get; set; }
         public int page { get; set; }
         public int pageSize { get; set; }
 

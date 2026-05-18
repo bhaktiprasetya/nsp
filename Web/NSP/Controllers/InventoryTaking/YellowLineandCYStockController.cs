@@ -268,8 +268,8 @@ namespace NSP.Controllers.InventoryTaking
 
             #endregion
 
-            decimal intialQty = 0;
-            decimal intialAmount = 0;
+            decimal initialQty = 0;
+            decimal initialAmount = 0;
             decimal ylQty = 0;
             decimal ylAmount = 0;
             decimal rcQty = 0;
@@ -310,9 +310,9 @@ namespace NSP.Controllers.InventoryTaking
                             row.CreateCell(4).SetCellValue(Convert.ToDouble(dr["STANDARD_PRICE"]));
                             row.GetCell(4).CellStyle = numberStyle;
 
-                            row.CreateCell(5).SetCellValue(Convert.ToDouble(dr["INTIAL_QTY"]));
+                            row.CreateCell(5).SetCellValue(Convert.ToDouble(dr["INITIAL_QTY"]));
                             row.GetCell(5).CellStyle = bodyStyle;
-                            row.CreateCell(6).SetCellValue(Convert.ToDouble(dr["INTIAL_AMOUNT"]));
+                            row.CreateCell(6).SetCellValue(Convert.ToDouble(dr["INITIAL_AMOUNT"]));
                             row.GetCell(6).CellStyle = numberStyle;
 
                             row.CreateCell(7).SetCellValue(Convert.ToDouble(dr["YL_QTY"]));
@@ -349,8 +349,8 @@ namespace NSP.Controllers.InventoryTaking
                             row.CreateCell(20).SetCellValue(Convert.ToDateTime(dr["CHANGED_DT"]).ToString(Constant.FormatDateTime));
                             row.GetCell(20).CellStyle = bodyStyle;
 
-                            intialQty += Convert.ToDecimal(dr["INTIAL_QTY"]);
-                            intialAmount += Convert.ToDecimal(dr["INTIAL_AMOUNT"]);
+                            initialQty += Convert.ToDecimal(dr["INITIAL_QTY"]);
+                            initialAmount += Convert.ToDecimal(dr["INITIAL_AMOUNT"]);
                             ylQty += Convert.ToDecimal(dr["YL_QTY"]);
                             ylAmount += Convert.ToDecimal(dr["YL_AMOUNT"]);
                             rcQty += Convert.ToDecimal(dr["RC_QTY"]);
@@ -384,9 +384,9 @@ namespace NSP.Controllers.InventoryTaking
             //    )
             //);
 
-            totalRow.CreateCell(5).SetCellValue((double)intialQty);
+            totalRow.CreateCell(5).SetCellValue((double)initialQty);
             totalRow.GetCell(5).CellStyle = totalStyle;
-            totalRow.CreateCell(6).SetCellValue((double)intialAmount);
+            totalRow.CreateCell(6).SetCellValue((double)initialAmount);
             totalRow.GetCell(6).CellStyle = numberStyleTotal;
             totalRow.CreateCell(7).SetCellValue((double)ylQty);
             totalRow.GetCell(7).CellStyle = totalStyle;

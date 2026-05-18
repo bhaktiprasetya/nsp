@@ -38,9 +38,7 @@
                 <div class="form-group row">
                     <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 4px;">Date From</label>
                     <div class="input-group col-8 col-sm-8 col-md-8 d-flex">
-                        <input type="text" class="form-control flatpickr-one _search" id="txtValidFrom" data-name="DATE_FROM_PARAM" tabindex="2" style="flex: 1;" />
-                        <label class="control-label mx-2" style="margin-top: 5px;">To</label>
-                        <input type="text" class="form-control flatpickr-one _search" id="txtValidTo" data-name="DATE_TO_PARAM" tabindex="3" style="flex: 1;" />
+                        <input type="text" class="form-control flatpickr-one _search" id="txtValidFrom" data-name="DATE_PARAM" tabindex="2" style="flex: 1;" />
                     </div>
                 </div>
             </div>
@@ -89,6 +87,14 @@
             $('#internetConnectionModalSearch').modal('show');
         }
     });
+
+    $(document).ready(function () {
+        $('<div><button class="btn btn-primary btn-std" onclick="setToday()">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
+    });
+
+    function setToday() {
+        $('.open .today').click();
+    }
 
 </script>
 

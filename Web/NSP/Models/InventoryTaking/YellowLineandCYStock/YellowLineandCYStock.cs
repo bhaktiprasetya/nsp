@@ -15,8 +15,9 @@ namespace NSP.Models.InventoryTaking.YellowLineandCYStock
         public DateTime? DATE_TO { get; set; }
         public string DATE_FROM_PARAM { get; set; }
         public string DATE_TO_PARAM { get; set; }
-        public int? INTIAL_QTY { get; set; }
-        public string INTIAL_AMOUNT { get; set; }
+        public string DATE_PARAM { get; set; }
+        public int? INITIAL_QTY { get; set; }
+        public string INITIAL_AMOUNT { get; set; }
         public int? YL_QTY { get; set; }
         public string YL_AMOUNT { get; set; }
         public int? RC_QTY { get; set; }
@@ -42,8 +43,8 @@ namespace NSP.Models.InventoryTaking.YellowLineandCYStock
         public string SOURCE_TYPE { get; set; }
         public string PROD_PURPOSE_CD { get; set; }
         public string STANDARD_PRICE { get; set; }
-        public int? INTIAL_QTY { get; set; }
-        public string INTIAL_AMOUNT { get; set; }
+        public int? INITIAL_QTY { get; set; }
+        public string INITIAL_AMOUNT { get; set; }
         public int? YL_QTY { get; set; }
         public string YL_AMOUNT { get; set; }
         public int? RC_QTY { get; set; }
@@ -56,8 +57,8 @@ namespace NSP.Models.InventoryTaking.YellowLineandCYStock
         public string TOTAL_AMOUNT { get; set; }
 
 
-        public int? INTIAL_QTY_HEADER { get; set; }
-        public decimal? INTIAL_AMOUNT_HEADER { get; set; }
+        public int? INITIAL_QTY_HEADER { get; set; }
+        public decimal? INITIAL_AMOUNT_HEADER { get; set; }
         public int? YL_QTY_HEADER { get; set; }
         public decimal? YL_AMOUNT_HEADER { get; set; }
         public int? RC_QTY_HEADER { get; set; }

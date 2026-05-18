@@ -38,8 +38,7 @@ namespace NSP.Models.InventoryTaking.InTakPeriodMaintenance
                 dynamic args = new
                 {
                     param.INTAK_PERIOD,
-                    DATE_FROM = param.DATE_FROM_PARAM,
-                    DATE_TO = param.DATE_TO_PARAM,
+                    DATE_PARAM = param.DATE_PARAM,
                     RowStart = rowStart,
                     PageSize = pageSize
 
@@ -68,8 +67,7 @@ namespace NSP.Models.InventoryTaking.InTakPeriodMaintenance
                    new
                    {
                        param.INTAK_PERIOD,
-                       DATE_FROM = param.DATE_FROM_PARAM,
-                       DATE_TO = param.DATE_TO_PARAM,
+                       DATE_PARAM = param.DATE_PARAM,
 
                    });
             }
