@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="YellowLineCYStockCalculationSpex"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<alias>
+		<typeAlias alias="YellowLineCYStockCalculationDTO" type="NSPBatch.YellowLineCYStockCalculation.YellowLineCYStockCalculationDTO"/>
+		<typeAlias alias="YellowLineCYStockCalculationMainDTO" type="NSPBatch.YellowLineCYStockCalculation.YellowLineCYStockCalculationMainDTO"/>
+	</alias>
+
+  <resultMaps>
+
+    <resultMap id="GetParameterIntakResult" class="YellowLineCYStockCalculationDTO">
+
+      <result property="DateFrom" column="DateFrom"/>
+      <result property="DateTo" column="DateTo"/>
+
+    </resultMap>
+
+    <resultMap id="GetDataAreaBResult" class="YellowLineCYStockCalculationMainDTO">
+
+      <result property="SHIPPING_CONTAINER_NO" column="SHIPPING_CONTAINER_NO"/>
+      <result property="SHIPPING_CASE_NO" column="SHIPPING_CASE_NO"/>
+      <result property="PART_NO" column="PART_NO"/>
+      <result property="PICKING_QTY" column="PICKING_QTY"/>
+
+    </resultMap>
+
+    <resultMap id="GetDataAreaB3Result" class="YellowLineCYStockCalculationMainDTO">
+
+      <result property="SHIPPING_CONTAINER_NO" column="SHIPPING_CONTAINER_NO"/>
+      <result property="SHIPPING_CASE_NO" column="SHIPPING_CASE_NO"/>
+      <result property="PART_NO" column="PART_NO"/>
+      <result property="INVOICE_NO" column="INVOICE_NO"/>
+      <result property="INVOICE_DT" column="INVOICE_DT"/>
+      <result property="VANNING_DATE" column="VANNING_DATE"/>
+      <result property="PICKING_QTY" column="PICKING_QTY"/>
+      <result property="ORIGINAL_DEST_CD" column="ORIGINAL_DEST_CD"/>
+      <result property="ITEM_NO" column="ITEM_NO"/>
+      <result property="ORDER_NO" column="ORDER_NO"/>
+
+    </resultMap>
+
+  </resultMaps>
+
+	<statements>
+    <delete id="YellowLineCYStockCalculationSpex.DeleteTemp" parameterClass="System.String">
+      DELETE FROM spex.TMP_FILTER_BC
+    </delete>
+
+    <select id="YellowLineCYStockCalculationSpex.GetDataAreaB2" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataAreaBResult">
+      SELECT
+      SHIPPING_CONTAINER_NO,
+      A.SHIPPING_CASE_NO,
+      LEFT(SHIPPING_PART_NO,10) AS PART_NO,
+      SUM(PICKING_QTY) AS PICKING_QTY
+      FROM spex.TB_T_E01_DELIVERY_NOTE A
+      JOIN spex.TMP_FILTER_BC  B ON  B.PART_NO = LEFT (A.SHIPPING_PART_NO,10)
+      AND B.ORIGINAL_DEST_CD = A.ORIGINAL_DEST_CD
+      AND B.ORDER_ITEM_NO = A.ORDER_ITEM_NO
+      AND B.CUSTOMER_ORDER_NO = A.CUSTOMER_ORDER_NO
+      AND B.SHIPPING_CASE_NO = A.SHIPPING_CASE_NO
+      WHERE 1 = 1
+      AND NOT EXISTS (SELECT 1 FROM spex.TB_R_READYCARGO_PART C
+      WHERE LEFT(A.SHIPPING_PART_NO,10) = LEFT(C.PART_NO,10)
+      AND A.ORIGINAL_DEST_CD = C.BUYER_CD+C.PD_CD
+      AND A.ORDER_ITEM_NO = C.ITEM_NO
+      AND A.CUSTOMER_ORDER_NO = C.ORDER_NO
+      AND A.SHIPPING_CASE_NO = C.CASE_NO)
+      AND B.[PROCESS_ID] = #ProcessId#
+      GROUP BY
+      SHIPPING_CONTAINER_NO,
+      A.SHIPPING_CASE_NO,
+      LEFT(SHIPPING_PART_NO,10)
+    </select>
+
+    <select id="YellowLineCYStockCalculationSpex.GetDataAreaB3" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataAreaB3Result">
+      SELECT CONTAINER_NO SHIPPING_CONTAINER_NO
+      , C.CASE_NO SHIPPING_CASE_NO
+      ,LEFT(C.PART_NO,10) AS PART_NO
+      ,INVOICE_NO
+      , INVOICE_DT
+      , VANNING_DATE
+      , SUM(PART_QTY) AS PICKING_QTY
+      , C.BUYER_CD+C.PD_CD AS ORIGINAL_DEST_CD
+      , C.ITEM_NO
+      , C.ORDER_NO
+      FROM spex.TB_R_READYCARGO_PART C
+      JOIN spex.TMP_FILTER_BC B ON B.PART_NO = LEFT(C.PART_NO,10)
+      AND B.ORIGINAL_DEST_CD = C.BUYER_CD+C.PD_CD
+      AND B.ORDER_ITEM_NO = C.ITEM_NO
+      AND B.CUSTOMER_ORDER_NO = C.ORDER_NO
+      AND B.SHIPPING_CASE_NO = C.CASE_NO
+      WHERE INVOICE_NO IS NULL
+      AND B.[PROCESS_ID] = #ProcessId#
+      GROUP BY C.CONTAINER_NO, C.CASE_NO,LEFT(C.PART_NO,10),INVOICE_NO, INVOICE_DT, VANNING_DATE
+      , C.BUYER_CD+C.PD_CD
+      , C.ITEM_NO
+      , C.ORDER_NO
+    </select>
+
+    <select id="YellowLineCYStockCalculationSpex.GetDataAreaC" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataAreaB3Result">
+      SELECT A.CONTAINER_NO SHIPPING_CONTAINER_NO,
+      A.CASE_NO SHIPPING_CASE_NO,
+      LEFT(A.PART_NO,10) AS PART_NO,
+      C.INVOICE_NO,
+      NULL INVOICE_DT,
+      NULL VANNING_DATE,
+      SUM(INVOICE_QTY) AS PICKING_QTY
+      ,A.BUYER_CODE+A.BUYER_PD AS ORIGINAL_DEST_CD
+      ,A.ITEM_NO
+      ,A.ORDER_NO
+      FROM SPEX.TB_R_INVOICE_DETAIL A
+      JOIN spex.TMP_FILTER_BC B ON B.PART_NO = LEFT(A.PART_NO,10)
+      AND B.ORIGINAL_DEST_CD = A.BUYER_CODE+A.BUYER_PD
+      AND B.ORDER_ITEM_NO = A.ITEM_NO
+      AND B.CUSTOMER_ORDER_NO = A.ORDER_NO
+      AND B.SHIPPING_CASE_NO = A.CASE_NO
+      JOIN SPEX.TB_R_INVOICE_HEADER C ON A.INVOICE_NO = C.INVOICE_NO
+      WHERE 1 = 1
+      AND B.[PROCESS_ID] = #ProcessId#
+      GROUP BY
+      C.INVOICE_NO, A.CONTAINER_NO, A.CASE_NO, LEFT(A.PART_NO,10)
+      ,A.BUYER_CODE+A.BUYER_PD
+      ,A.ITEM_NO
+      ,A.ORDER_NO
+      , A.CASE_NO
+    </select>
+
+  </statements>
+</sqlMap>

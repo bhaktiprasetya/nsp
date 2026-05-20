@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="YellowLineCYStockCalculationOracle"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<alias>
+		<typeAlias alias="YellowLineCYStockCalculationDTO" type="NSPBatch.YellowLineCYStockCalculation.YellowLineCYStockCalculationDTO"/>
+	</alias>
+
+  <resultMaps>
+
+    <resultMap id="GetSurroundingResult" class="YellowLineCYStockCalculationDTO">
+
+      <result property="PART_NO" column="PART_NO"/>
+      <result property="SHIPPING_DT" column="SHIPPING_DT"/>
+      <result property="SHIPPING_CONTAINER_NO" column="SHIPPING_CONTAINER_NO"/>
+      <result property="SHIPPING_CASE_NO" column="SHIPPING_CASE_NO"/>
+      <result property="PROCESS_FLAG_RC01" column="PROCESS_FLAG_RC01"/>
+      <result property="PART_QTY" column="PART_QTY"/>
+      <result property="MEASUREMENTS_UPDATE_DT" column="MEASUREMENTS_UPDATE_DT"/>
+
+    </resultMap>
+
+  </resultMaps>
+
+	<statements>
+		<select id="YellowLineCYStockCalculationOracle.GetSurrounding" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetSurroundingResult">
+      WITH DATA_PACKING AS
+      (
+      SELECT
+      B.*,
+      SUBSTR(B.SHIPPING_PNO, 1, 10) AS PART_NO,
+
+      MAX(B.MEASUREMENTS_UPDATE_DT) OVER
+      (
+      PARTITION BY
+      SUBSTR(B.SHIPPING_PNO, 1, 10),
+      B.SHIPPING_CASE_NO
+      ) AS MAX_MEASUREMENTS_UPDATE_DT
+
+      FROM TB_R_E08_PACKING_COMPLETION_DATA B
+      WHERE B.MEASUREMENTS_UPDATE_DT BETWEEN
+      TO_DATE(#DateFrom#, 'YYYY-MM-DD') + #DateFromRange#
+      AND
+      TO_DATE(#DateTo#,'YYYY-MM-DD')
+      )
+
+      SELECT
+      B.PART_NO,
+      A.SHIPPING_DT,
+      A.SHIPPING_CONTAINER_NO,
+      A.SHIPPING_CASE_NO,
+      A.PROCESS_FLAG_RC01,
+      SUM(B.PICKING_QTY) AS PART_QTY,
+      MAX(B.MEASUREMENTS_UPDATE_DT) AS MEASUREMENTS_UPDATE_DT
+
+      FROM DATA_PACKING B
+
+      LEFT JOIN TB_R_E01_DELIVERY_NOTE A
+      ON A.SHIPPING_CASE_NO = B.SHIPPING_CASE_NO
+      AND (A.PICKING_CYCLE_NO || A.PICKING_CYCLE_ITEM_NO)
+      = (B.PICKING_CYCLE_NO || B.PICKING_CYCLE_SERIAL_NO)
+
+      WHERE B.MEASUREMENTS_UPDATE_DT = B.MAX_MEASUREMENTS_UPDATE_DT
+
+      GROUP BY
+      B.PART_NO,
+      A.SHIPPING_DT,
+      A.SHIPPING_CONTAINER_NO,
+      A.SHIPPING_CASE_NO,
+      A.PROCESS_FLAG_RC01
+    </select>
+
+    <select id="YellowLineCYStockCalculationOracle.GetSurroundingAreaBC" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetSurroundingResult">
+      <![CDATA[
+      WITH DATA_PACKING AS
+      (
+          SELECT
+              B.*,
+              SUBSTR(B.SHIPPING_PNO, 1, 10) AS PART_NO,
+
+              MAX(B.MEASUREMENTS_UPDATE_DT) OVER
+              (
+                  PARTITION BY
+                  SUBSTR(B.SHIPPING_PNO, 1, 10),
+                  B.SHIPPING_CASE_NO
+              ) AS MAX_MEASUREMENTS_UPDATE_DT
+
+          FROM TB_R_E08_PACKING_COMPLETION_DATA B
+          WHERE B.MEASUREMENTS_UPDATE_DT BETWEEN
+              TO_DATE(#DateFrom#,'YYYY-MM-DD') + #DateFromRange#
+              AND
+              TO_DATE(#DateTo#,'YYYY-MM-DD')
+      )
+
+      SELECT
+          B.PART_NO,
+          A.SHIPPING_DT,
+          A.SHIPPING_CONTAINER_NO,
+          A.SHIPPING_CASE_NO,
+          A.PROCESS_FLAG_RC01,
+          A.ORIGINAL_DEST_CD,
+          A.ORDER_ITEM_NO,
+          A.CUSTOMER_ORDER_NO,
+          SUM(B.PICKING_QTY) AS PART_QTY,
+          MAX(B.MEASUREMENTS_UPDATE_DT) AS MEASUREMENTS_UPDATE_DT
+
+      FROM DATA_PACKING B
+
+      LEFT JOIN TB_R_E01_DELIVERY_NOTE A
+          ON A.SHIPPING_CASE_NO = B.SHIPPING_CASE_NO
+          AND (A.PICKING_CYCLE_NO || A.PICKING_CYCLE_ITEM_NO)
+          = (B.PICKING_CYCLE_NO || B.PICKING_CYCLE_SERIAL_NO)
+
+      WHERE B.MEASUREMENTS_UPDATE_DT = B.MAX_MEASUREMENTS_UPDATE_DT
+          AND A.SHIPPING_DT < TO_DATE(#DateTo#,'YYYY-MM-DD')
+          AND A.SHIPPING_CASE_NO IS NOT NULL
+
+      GROUP BY
+          B.PART_NO,
+          A.SHIPPING_DT,
+          A.SHIPPING_CONTAINER_NO,
+          A.SHIPPING_CASE_NO,
+          A.PROCESS_FLAG_RC01,
+          A.ORIGINAL_DEST_CD,
+          A.ORDER_ITEM_NO,
+          A.CUSTOMER_ORDER_NO
+      ]]>
+    </select>
+	</statements>
+</sqlMap>

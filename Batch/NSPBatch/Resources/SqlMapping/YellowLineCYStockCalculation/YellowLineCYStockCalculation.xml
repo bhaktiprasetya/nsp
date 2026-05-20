@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="YellowLineCYStockCalculation"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <alias>
+    <typeAlias alias="YellowLineCYStockCalculationDTO" type="NSPBatch.YellowLineCYStockCalculation.YellowLineCYStockCalculationDTO"/>
+    <typeAlias alias="YellowLineCYStockCalculationMainDTO" type="NSPBatch.YellowLineCYStockCalculation.YellowLineCYStockCalculationMainDTO"/>
+  </alias>
+
+  <resultMaps>
+
+    <resultMap id="GetParameterIntakResult" class="YellowLineCYStockCalculationDTO">
+
+      <result property="DateFrom" column="DateFrom"/>
+      <result property="DateTo" column="DateTo"/>
+
+    </resultMap>
+
+    <resultMap id="GetDataAreaAResult" class="YellowLineCYStockCalculationMainDTO">
+
+      <result property="PART_NO" column="PART_NO"/>
+      <result property="SHIPPING_DT" column="SHIPPING_DT"/>
+      <result property="SHIPPING_CONTAINER_NO" column="SHIPPING_CONTAINER_NO"/>
+      <result property="SHIPPING_CASE_NO" column="SHIPPING_CASE_NO"/>
+      <result property="PICKING_QTY" column="PICKING_QTY"/>
+      <result property="MEASUREMENT_UPDATE_DT" column="MEASUREMENT_UPDATE_DT"/>
+
+    </resultMap>
+
+    <resultMap id="GetDataFilterAreaBResult" class="YellowLineCYStockCalculationDTO">
+
+      <result property="PART_NO" column="PART_NO"/>
+      <result property="ORIGINAL_DEST_CD" column="ORIGINAL_DEST_CD"/>
+      <result property="ORDER_ITEM_NO" column="ORDER_ITEM_NO"/>
+      <result property="CUSTOMER_ORDER_NO" column="CUSTOMER_ORDER_NO"/>
+      <result property="SHIPPING_CASE_NO" column="SHIPPING_CASE_NO"/>
+
+    </resultMap>
+
+    <resultMap id="GetDataFilterIfastResult" class="YellowLineCYStockCalculationDTO">
+
+      <result property="PART_NO" column="PART_NO"/>
+
+    </resultMap>
+
+  </resultMaps>
+
+  <statements>
+    <select id="YellowLineCYStockCalculation.GetParameterIntak" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetParameterIntakResult">
+      SELECT CONVERT(VARCHAR(10), DATE_FROM, 23) DateFrom, CONVERT(VARCHAR(10), DATE_TO, 23) DateTo fROM TB_R_YELLOW_LINE_CY_STOCK_HEADER WHERE INTAK_PERIOD = #IntakPeriod#
+    </select>
+
+
+    <delete id="YellowLineCYStockCalculation.DeleteTemp" parameterClass="System.String">
+      DELETE FROM TB_T_1900_E01_E08
+      DELETE FROM TB_T_1900_IN_AREA_A1
+      DELETE FROM TB_T_1900_IN_AREA_A2
+      DELETE FROM TB_T_DATUM_BC
+      DELETE FROM TB_T_1900_IN_AREA_B1
+      DELETE FROM TB_T_1900_IN_AREA_B2
+      DELETE FROM TB_T_1900_IN_AREA_B3
+      DELETE FROM TB_T_1900_IN_AREA_C
+      DELETE FROM TB_T_1900_GI
+      DELETE FROM TB_T_MATERIAL_VALUATION
+      DELETE FROM TB_T_INITIAL_QTY
+    </delete>
+
+    <select id="YellowLineCYStockCalculation.GetDataAreaA1" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataAreaAResult">
+      SELECT
+      PART_NO,
+      SHIPPING_DT,
+      SHIPPING_CONTAINER_NO,
+      SHIPPING_CASE_NO,
+      PICKING_QTY,
+      MEASUREMENT_UPDATE_DT
+      FROM TB_T_1900_E01_E08
+      WHERE SHIPPING_CASE_NO IS NOT NULL
+      AND SHIPPING_DT >= DATEADD(DAY, #DateToRange#, CAST(#DateTo# AS DATE))
+      AND PROCESS_ID = #ProcessId#
+    </select>
+
+    <select id="YellowLineCYStockCalculation.GetDataAreaA2" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataAreaAResult">
+      SELECT
+      PART_NO,
+      SHIPPING_DT,
+      SHIPPING_CONTAINER_NO,
+      SHIPPING_CASE_NO,
+      PICKING_QTY,
+      MEASUREMENT_UPDATE_DT
+      FROM TB_T_1900_E01_E08
+      WHERE SHIPPING_CASE_NO IS NULL
+      AND PROCESS_ID = #ProcessId#
+    </select>
+
+    <select id="YellowLineCYStockCalculation.GetDataAreaB1" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataAreaAResult">
+      SELECT
+      PART_NO,
+      SHIPPING_DT,
+      SHIPPING_CONTAINER_NO,
+      SHIPPING_CASE_NO,
+      PICKING_QTY,
+      MEASUREMENT_UPDATE_DT
+      FROM TB_T_1900_E01_E08
+      WHERE SHIPPING_CASE_NO IS NOT NULL
+      AND SHIPPING_DT >= DATEADD(DAY, #DateToRange#, CAST(#DateTo# AS DATE))
+      AND PROCESS_ID = #ProcessId#
+    </select>
+
+    <select id="YellowLineCYStockCalculation.GetDataFilterAreaB" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataFilterAreaBResult">
+      SELECT PART_NO,
+      ORIGINAL_DEST_CD,
+      ORDER_ITEM_NO,
+      CUSTOMER_ORDER_NO,
+      SHIPPING_CASE_NO
+      FROM TB_T_DATUM_BC
+      WHERE PROCESS_ID = #ProcessId#
+    </select>
+
+    <select id="YellowLineCYStockCalculation.GetDataFilterIfast" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataFilterIfastResult">
+      <![CDATA[
+      SELECT
+      PART_NO
+      FROM
+      (
+      SELECT
+      LEFT(PART_NO, 10) PART_NO,
+      PART_NAME,
+      SUPPLIER_CD,
+      ROW_NUMBER() OVER
+      (
+      PARTITION BY LEFT(PART_NO, 10)
+				ORDER BY VALID_TO DESC, 
+					LEN(PART_NAME) DESC
+      ) AS RN
+      FROM TB_M_PART_MASTER
+      WHERE VALID_FROM >= #DateFrom#
+      AND VALID_TO <= #DateTo#
+        ) A
+        WHERE RN = 1
+      ]]>
+    </select>
+
+    <select id="YellowLineCYStockCalculation.ExecCalculation" parameterClass="YellowLineCYStockCalculationDTO">
+      EXEC Sp_YellowLineandCYStock_Calculation
+      #IntakPeriod#,
+      #DateFrom#,
+      #DateTo#,
+      #ProcessId#,
+      #UserId#
+    </select>
+
+  </statements>
+</sqlMap>

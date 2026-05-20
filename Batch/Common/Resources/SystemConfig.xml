@@ -2,6 +2,7 @@
 <root>
   <!--FID-->
  
+
   <add key="db_server" value="203.0.113.184" />
   <add key="db_catalog" value="EA021_DB" />
   <add key="db_user" value="nsp_user" />
@@ -10,6 +11,23 @@
   <add key="bfw_db_catalog" value="EA021_ODB" />
   <add key="bfw_db_user" value="nsp_odb_user" />
   <add key="bfw_db_password" value="fid123!!" />
+
+  <!--Surrounding-->
+  <add key="surrounding_db_server" value="(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST = 203.0.113.184)(PORT = 1521)))(CONNECT_DATA=(SERVICE_NAME=DB01)))" />
+  <add key="surrounding_db_user" value="LN0USER00" />
+  <add key="surrounding_db_password" value="LN0USER00" />
+
+  <!--SPEX-->
+  <add key="spex_db_server" value="203.0.113.183" />
+  <add key="spex_db_catalog" value="SPEX_DB" />
+  <add key="spex_db_user" value="sa" />
+  <add key="spex_db_password" value="fid123!!" />
+
+  <!--IFAST-->
+  <add key="ifast_db_server" value="203.0.113.183" />
+  <add key="ifast_db_catalog" value="ICS_DB" />
+  <add key="ifast_db_user" value="sa" />
+  <add key="ifast_db_password" value="fid123!!" />
 
   <add key="ftp_server" value="10.165.8.68" />
   <add key="ftp_user" value="iami" />

@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
+using Oracle.ManagedDataAccess.Client;
 
 namespace Common.STD.Util
 {
@@ -34,6 +35,31 @@ namespace Common.STD.Util
             get
             {
                 return new SqlConnection(CSTDMapper.BatchInstance().DataSource.ConnectionString);
+            }
+        }
+
+        //FID.Ridwan: 202605015
+        public static SqlConnection GetSpexConnection
+        {
+            get
+            {
+                return new SqlConnection(CSTDMapper.SpexInstance().DataSource.ConnectionString);
+            }
+        }
+
+        public static OracleConnection GetSurroundingConnection
+        {
+            get
+            {
+                return new OracleConnection(CSTDMapper.SurroundingInstance().DataSource.ConnectionString);
+            }
+        }
+
+        public static SqlConnection GetIfastConnection
+        {
+            get
+            {
+                return new SqlConnection(CSTDMapper.IfastInstance().DataSource.ConnectionString);
             }
         }
 

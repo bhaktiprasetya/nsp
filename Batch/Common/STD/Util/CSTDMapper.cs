@@ -17,6 +17,17 @@ namespace Common.STD.Util
         public static String SqlBatchMapConfigLocation { get; set; }
         private static volatile ISqlMapper _mapper = null;
         private static volatile ISqlMapper _BatchMapper = null;
+
+        //FID.Ridwan: 202605015
+        public static String SqlSpexMapConfigLocation { get; set; }
+        private static volatile ISqlMapper _SpexMapper = null;
+
+        public static String OracleSurroundingMapConfigLocation { get; set; }
+        private static volatile ISqlMapper _SurroundingMapper = null;
+
+        public static String SqlIfastMapConfigLocation { get; set; }
+        private static volatile ISqlMapper _IfastMapper = null;
+
         protected static void Configure(object value)
         {
             _mapper = null;
@@ -39,6 +50,29 @@ namespace Common.STD.Util
             DomSqlMapBuilder builder = new DomSqlMapBuilder();
             _BatchMapper = builder.ConfigureAndWatch(SqlBatchMapConfigLocation, handler);
         }
+
+        //FID.Ridwan: 202605015
+        protected static void InitSpexMapper()
+        {
+            ConfigureHandler handler = new ConfigureHandler(Configure);
+            DomSqlMapBuilder builder = new DomSqlMapBuilder();
+            _SpexMapper = builder.ConfigureAndWatch(SqlSpexMapConfigLocation, handler);
+        }
+
+        protected static void InitSurroundingMapper()
+        {
+            ConfigureHandler handler = new ConfigureHandler(Configure);
+            DomSqlMapBuilder builder = new DomSqlMapBuilder();
+            _SurroundingMapper = builder.ConfigureAndWatch(OracleSurroundingMapConfigLocation, handler);
+        }
+
+        protected static void InitIfastMapper()
+        {
+            ConfigureHandler handler = new ConfigureHandler(Configure);
+            DomSqlMapBuilder builder = new DomSqlMapBuilder();
+            _IfastMapper = builder.ConfigureAndWatch(SqlIfastMapConfigLocation, handler);
+        }
+
 
         public static ISqlMapper Instance()
         {
@@ -68,6 +102,52 @@ namespace Common.STD.Util
                 }
             }
             return _BatchMapper;
+        }
+
+        //FID.Ridwan: 202605015
+        public static ISqlMapper SpexInstance()
+        {
+            if (_SpexMapper == null)
+            {
+                lock (typeof(SqlMapper))
+                {
+                    if (_SpexMapper == null) // double-check
+                    {
+                        InitSpexMapper();
+                    }
+                }
+            }
+            return _SpexMapper;
+        }
+
+        public static ISqlMapper SurroundingInstance()
+        {
+            if (_SurroundingMapper == null)
+            {
+                lock (typeof(SqlMapper))
+                {
+                    if (_SurroundingMapper == null) // double-check
+                    {
+                        InitSurroundingMapper();
+                    }
+                }
+            }
+            return _SurroundingMapper;
+        }
+
+        public static ISqlMapper IfastInstance()
+        {
+            if (_IfastMapper == null)
+            {
+                lock (typeof(SqlMapper))
+                {
+                    if (_IfastMapper == null) // double-check
+                    {
+                        InitIfastMapper();
+                    }
+                }
+            }
+            return _IfastMapper;
         }
 
 

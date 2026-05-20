@@ -27,6 +27,9 @@ namespace NSPBatch
 
                 //if (args.Length == 0) args = new String[] { "SubManifestUpload", "nsp.admin", "7299", @"D:\download\Submanifest_Template.xlsx", "5309" };
                 //if (args.Length == 0) args = new String[] { "TM01", "nsp.admin", "7299", @"D:\download\TM01.xlsx", "5309" }; 
+
+                //if (args.Length == 0) args = new String[] { "YellowLineCYStockCalculation", "nsp.admin", "350", "FY_2026;2026-05-12 18:03:23.667", "5309" };
+
                 string batchId = GetValue(args, 0);
                 string userId = GetValue(args, 1);
                 string processId = GetValue(args, 2);
@@ -37,6 +40,11 @@ namespace NSPBatch
                     Assembly assembly = typeof(Program).Assembly; // in the same assembly!
                     CSTDProperties.PropertiesPath = CSTDStringUtil.GetApplicationResourcesPath;
                     CSTDMapper.SqlMapConfigLocation = "Resources/IBatisNetConfig/SqlMapReport.config";
+
+                    //FID.Ridwan: 202605015
+                    CSTDMapper.SqlSpexMapConfigLocation = "Resources/IBatisNetConfig/SqlSpexMap.config";
+                    CSTDMapper.OracleSurroundingMapConfigLocation = "Resources/IBatisNetConfig/SqlSurroundingMap.config";
+                    CSTDMapper.SqlIfastMapConfigLocation = "Resources/IBatisNetConfig/SqlIfastMap.config";
 
                     //Change File Log Location
                     XmlConfigurator.Configure();

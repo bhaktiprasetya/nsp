@@ -141,8 +141,8 @@
       <HintPath>..\packages\NPOI.2.5.1\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Oracle.ManagedDataAccess, Version=2.0.19.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
-      <HintPath>..\packages\Oracle.ManagedDataAccess.Core.2.19.270\lib\netstandard2.0\Oracle.ManagedDataAccess.dll</HintPath>
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.122.1.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <HintPath>..\packages\Oracle.ManagedDataAccess.12.2.20230118\lib\net40\Oracle.ManagedDataAccess.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Buffers, Version=4.0.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
@@ -270,6 +270,8 @@
     <Compile Include="Util\MimeUtil.cs" />
     <Compile Include="Util\PrintReport.cs" />
     <Compile Include="Util\WebAPIUtil.cs" />
+    <Compile Include="YellowLineCYStockCalculation\YellowLineCYStockCalculationDTO.cs" />
+    <Compile Include="YellowLineCYStockCalculation\YellowLineCYStockCalculationMain.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Common\Common.csproj">
@@ -289,7 +291,9 @@
       <SubType>Designer</SubType>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\SqlMapping\ForecastInquiryUpload\ForecastInquiryUpload.xml" />
+    <Content Include="Resources\SqlMapping\ForecastInquiryUpload\ForecastInquiryUpload.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\SqlMapping\Master.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -304,6 +308,18 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\SqlMapping\UPLOAD_CONFIG.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\SqlMapping\YellowLineCYStockCalculation\YellowLineCYStockCalculationIfast.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\SqlMapping\YellowLineCYStockCalculation\YellowLineCYStockCalculationSpex.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\SqlMapping\YellowLineCYStockCalculation\YellowLineCYStockCalculationOracle.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\SqlMapping\YellowLineCYStockCalculation\YellowLineCYStockCalculation.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Sql\TransferPostingToIFAST\GetMInterface.sql" />
@@ -339,6 +355,18 @@
     <None Include="app.config" />
     <None Include="NSPBatch_TemporaryKey.pfx" />
     <None Include="packages.config" />
+    <Content Include="Resources\IBatisNetConfig\SqlSurroundingMap.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\IBatisNetConfig\SqlSpexMap.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\IBatisNetConfig\SqlIfastMap.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />

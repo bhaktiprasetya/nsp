@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="YellowLineCYStockCalculationIfast"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<alias>
+		<typeAlias alias="YellowLineCYStockCalculationDTO" type="NSPBatch.YellowLineCYStockCalculation.YellowLineCYStockCalculationDTO"/>
+		<typeAlias alias="YellowLineCYStockCalculationMainDTO" type="NSPBatch.YellowLineCYStockCalculation.YellowLineCYStockCalculationMainDTO"/>
+	</alias>
+
+  <resultMaps>
+
+    <resultMap id="GetDataGIResult" class="YellowLineCYStockCalculationMainDTO">
+
+      <result property="INVOICE_NO" column="INVOICE_NO"/>
+      <result property="POSTING_DT" column="POSTING_DT"/>
+      <result property="MAT_DOC_NO" column="MAT_DOC_NO"/>
+      <result property="MAT_DOC_YEAR" column="MAT_DOC_YEAR"/>
+      <result property="TRANSACTION_TYPE" column="TRANSACTION_TYPE"/>
+      <result property="PART_NO" column="PART_NO"/>
+      <result property="ITEM_QUANTITY" column="ITEM_QUANTITY"/>
+
+    </resultMap>
+
+    <resultMap id="GetDataMatValResult" class="YellowLineCYStockCalculationMainDTO">
+
+      <result property="PART_NO" column="PART_NO"/>
+      <result property="PROD_PURPOSE_CD" column="PROD_PURPOSE_CD"/>
+      <result property="SOURCE_TYPE" column="SOURCE_TYPE"/>
+      <result property="PLANT_CD" column="PLANT_CD"/>
+      <result property="DELETION_FLAG" column="DELETION_FLAG"/>
+      <result property="STANDARD_PRICE" column="STANDARD_PRICE"/>
+
+    </resultMap>
+
+    <resultMap id="GetDataInitialQtyResult" class="YellowLineCYStockCalculationMainDTO">
+
+      <result property="PART_NO" column="PART_NO"/>
+      <result property="PROD_PURPOSE_CD" column="PROD_PURPOSE_CD"/>
+      <result property="SOURCE_TYPE" column="SOURCE_TYPE"/>
+      <result property="PLANT_CD" column="PLANT_CD"/>
+      <result property="PART_QTY" column="PART_QTY"/>
+
+    </resultMap>
+
+  </resultMaps>
+
+	<statements>
+    <delete id="YellowLineCYStockCalculationIfast.DeleteTemp" parameterClass="System.String">
+      DELETE FROM TMP_NSP_FILTER_PART
+    </delete>
+    
+    <select id="YellowLineCYStockCalculationIfast.GetDataGI" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataGIResult">
+      ;WITH MATDOCH AS (
+      SELECT MAT_DOC_NO,
+      MAT_DOC_YEAR,
+      REMARK_1 INVOICE_NO,
+      POSTING_DT,
+      TRANSACTION_TYPE
+      FROM TB_R_MAT_DOC_H WITH (NOLOCK)
+      WHERE CAST(POSTING_DT AS DATE) BETWEEN DATEADD(DAY, #DateFromRange#, CAST(#DateFrom# AS DATE)) AND CAST(#DateTo# AS DATE)
+      )
+      ,MATDOCD AS (
+      SELECT D.MAT_DOC_NO,
+      D.MAT_DOC_YEAR,
+      D.MAT_NO,
+      SUM(ABS(D.ITEM_QUANTITY)) ITEM_QUANTITY
+      FROM TB_R_MAT_DOC_D D WITH (NOLOCK)
+      JOIN MATDOCH H ON D.MAT_DOC_NO = H.MAT_DOC_NO
+      AND D.MAT_DOC_YEAR = H.MAT_DOC_YEAR
+      JOIN TMP_NSP_FILTER_PART F ON LEFT(D.MAT_NO, 10) = F.PART_NO
+      WHERE 1 = 1
+      AND D.PROD_PURPOSE_CD = #ProdPurpose#
+      AND D.PLANT_CD = #PlantCd#
+      AND D.SLOC_CD = #SlocCd#
+      AND D.SOURCE_TYPE IN (SELECT Item FROM fn_Split_String(#SourceType#,';'))
+      AND D.MOVEMENT_TYPE IN (SELECT Item FROM fn_Split_String(#MovementType#,';'))
+      GROUP BY D.MAT_DOC_NO,
+      D.MAT_DOC_YEAR,
+      D.MAT_NO
+      )
+      SELECT A.INVOICE_NO
+      ,A.POSTING_DT
+      ,A.MAT_DOC_NO
+      ,A.MAT_DOC_YEAR
+      ,A.TRANSACTION_TYPE
+      ,B.MAT_NO PART_NO
+      ,B.ITEM_QUANTITY
+      FROM MATDOCH A
+      JOIN MATDOCD B ON A.MAT_DOC_NO = B.MAT_DOC_NO
+      AND A.MAT_DOC_YEAR = B.MAT_DOC_YEAR
+    </select>
+    
+    <select id="YellowLineCYStockCalculationIfast.GetDataMatVal" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataMatValResult">
+      SELECT
+      MAT_NO PART_NO
+      ,PROD_PURPOSE_CD
+      ,SOURCE_TYPE
+      ,PLANT_CD
+      ,DELETION_FLAG
+      ,STANDARD_PRICE
+      FROM TB_R_MATERIAL_VALUATION D
+      JOIN TMP_NSP_FILTER_PART F ON LEFT(D.MAT_NO, 10) = F.PART_NO
+      WHERE PROD_PURPOSE_CD = #ProdPurpose#
+      AND SOURCE_TYPE IN (SELECT Item FROM fn_Split_String(#SourceType#,';'))
+      AND PLANT_CD = #PlantCd#
+      AND DELETION_FLAG = 'N'
+    </select>
+
+    <select id="YellowLineCYStockCalculationIfast.GetDataInitialQty" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataInitialQtyResult">
+      select a.PLANT_CD,
+      a.SLOC_CD,
+      b.MAT_NO PART_NO,
+      b.SOURCE_TYPE,
+      b.PROD_PURPOSE_CD ,
+      a.PLAN_COUNT_DT,
+      sum(b.COUNTED_QUANTITY) as QTY
+      from TB_R_PHYSICAL_INVENTORY_DOC_H a
+      inner join TB_R_PHYSICAL_INVENTORY_DOC_D b on A.PHYSICAL_INVENTORY_DOC_NO = B.PHYSICAL_INVENTORY_DOC_NO
+      JOIN TMP_NSP_FILTER_PART F ON LEFT(B.MAT_NO, 10) = F.PART_NO
+      where a.PLANT_CD = #PlantCd#
+      and a.SLOC_CD = #SlocCd#
+      and b.PROD_PURPOSE_CD = #ProdPurpose#
+      and b.SOURCE_TYPE in (SELECT Item FROM fn_Split_String(#SourceType#,';'))
+      and a.PLAN_COUNT_DT = DATEADD(DAY, #DateFromRange#, CAST(#DateFrom# AS DATE))
+      group by a.PLANT_CD,
+      a.SLOC_CD,
+      b.MAT_NO,
+      b.SOURCE_TYPE,
+      b.PROD_PURPOSE_CD ,
+      a.PLAN_COUNT_DT
+    </select>
+
+  </statements>
+</sqlMap>
