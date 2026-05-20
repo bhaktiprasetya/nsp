@@ -75,7 +75,7 @@
                         </td>
                         <td style="width: 150px" id="row_col_2">
                             <div class="input-group">
-                                <input type="text" class="form-control  _add _edit" id="txtIntakPeriod" data-name="INTAK_PERIOD" maxlength="50" data-enabled="ADD" data-mandatory="ADD" />
+                                <input type="text" class="form-control  _add _edit" id="txtIntakPeriod" data-name="INTAK_PERIOD" maxlength="50" data-enabled="ADD" data-mandatory="ADD" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase();"/>
                             </div>
                         </td>
 
@@ -251,61 +251,101 @@
   });
 
     
-    function doSearchFilter(url, page, dataName, dataSort, dataFilter, dataFocus, dataReload, countReload)
-{
- $.messagepanel.close();
- if (typeof dataName == 'undefined')
-                        {
-     dataName = '';
- }
- var searchParameter = { };
- $('._search' + dataName).each(function(i, obj) {
-     searchParameter[$(obj).data('name')] = $(obj).val();
- });
- searchParameter['page'] = page;
- searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
- $.disable_enable_button.disable();
- $.ajax({
-     type: "POST",
-     url: url,
-     data: JSON.stringify(searchParameter),
-     contentType: "application/json; charset=utf-8",
-     success: function(resultMessage) {
-         var maxperpage = $('.page-size' + dataName).val() || 10;
-         $('#datagrid' + dataName).html(resultMessage);
-         $('.page-size' + dataName).val(maxperpage);
-         $.disable_enable_button.enable();
-         $.crud.doInit();
-         var dataReloadSplit = dataReload.split('|');
+    function doSearchFilter(url, page, dataName, dataSort, dataFilter, dataFocus, dataReload, countReload) {
+        $.messagepanel.close();
+        if (typeof dataName == 'undefined') {
+            dataName = '';
+        }
+        var searchParameter = {};
+        $('._search' + dataName).each(function (i, obj) {
+            searchParameter[$(obj).data('name')] = $(obj).val();
+        });
+        searchParameter['page'] = page;
+        searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
+        $.disable_enable_button.disable();
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: JSON.stringify(searchParameter),
+            contentType: "application/json; charset=utf-8",
+            success: function (resultMessage) {
+                var maxperpage = $('.page-size' + dataName).val() || 10;
+                $('#datagrid' + dataName).html(resultMessage);
+                $('.page-size' + dataName).val(maxperpage);
+                $.disable_enable_button.enable();
+                $.crud.doInit();
+                var dataReloadSplit = dataReload.split('|');
 
-         for (var i = 0; i < countReload * 2; i++)
-                            {
+                for (var i = 0; i < countReload * 2; i++) {
 
-             var Id = dataReloadSplit[i];
-             i++;
-             var Value = dataReloadSplit[i];
-             console.log(i)
-             console.log(Value)
-             if (Value != 'undefined')
-                                {
-                 $('#' + Id).val(Value);
-             }
+                    var Id = dataReloadSplit[i];
+                    i++;
+                    var Value = dataReloadSplit[i];
+                    console.log(i)
+                    console.log(Value)
+                    if (Value != 'undefined') {
+                        $('#' + Id).val(Value);
+                    }
 
 
-         }
-         if (dataFocus != null || dataFocus != '')
-                            {
-             $('#' + dataFocus).focus();
-         }
-     },
-     error: function(resultMessage) {
-         $.disable_enable_button.enable();
-         $.messagepanel.showContent(resultMessage.responseText);
-         $.crud.doInit();
-     }
- });
+                }
+                if (dataFocus != null || dataFocus != '') {
+                    $('#' + dataFocus).focus();
+                }
+            },
+            error: function (resultMessage) {
+                $.disable_enable_button.enable();
+                $.messagepanel.showContent(resultMessage.responseText);
+                $.crud.doInit();
+            }
+        });
 
     }
 
-    
+    $(document).on('click', '.date-picker', function () {
+
+        const currentInput = $(this);
+
+        setTimeout(function () {
+
+            const picker = currentInput.data('daterangepicker');
+
+            if (!picker)
+                return;
+
+            if ($(picker.container).find('.btn-today').length === 0) {
+
+                $(picker.container).append(`
+                <div style="
+                    padding:8px;
+                    text-align:center;
+                    border-top:1px solid #ddd;
+                    background:#fff;
+                ">
+                    <button type="button"
+                            class="btn btn-sm btn-primary btn-today">
+                        Today
+                    </button>
+                </div>
+            `);
+
+                $(picker.container)
+                    .find('.btn-today')
+                    .on('click', function () {
+
+                        const today = moment();
+
+                        picker.setStartDate(today);
+                        picker.setEndDate(today);
+
+                        currentInput.val(
+                            today.format('YYYY-MM-DD')
+                        );
+
+                        picker.hide();
+                    });
+            }
+
+        }, 100);
+    });
 </script>

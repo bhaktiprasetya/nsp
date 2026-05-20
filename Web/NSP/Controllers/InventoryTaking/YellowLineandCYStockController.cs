@@ -307,60 +307,60 @@ namespace NSP.Controllers.InventoryTaking
                             row.CreateCell(3).SetCellValue(dr["PROD_PURPOSE_CD"].ToString());
                             row.GetCell(3).CellStyle = bodyStyle;
 
-                            row.CreateCell(4).SetCellValue(Convert.ToDouble(dr["STANDARD_PRICE"]));
+                            row.CreateCell(4).SetCellValue(ToDouble(dr["STANDARD_PRICE"]));
                             row.GetCell(4).CellStyle = numberStyle;
 
-                            row.CreateCell(5).SetCellValue(Convert.ToDouble(dr["INITIAL_QTY"]));
+                            row.CreateCell(5).SetCellValue(ToDouble(dr["INITIAL_QTY"]));
                             row.GetCell(5).CellStyle = bodyStyle;
-                            row.CreateCell(6).SetCellValue(Convert.ToDouble(dr["INITIAL_AMOUNT"]));
+                            row.CreateCell(6).SetCellValue(ToDouble(dr["INITIAL_AMOUNT"]));
                             row.GetCell(6).CellStyle = numberStyle;
 
-                            row.CreateCell(7).SetCellValue(Convert.ToDouble(dr["YL_QTY"]));
+                            row.CreateCell(7).SetCellValue(ToDouble(dr["YL_QTY"]));
                             row.GetCell(7).CellStyle = bodyStyle;
-                            row.CreateCell(8).SetCellValue(Convert.ToDouble(dr["YL_AMOUNT"]));
+                            row.CreateCell(8).SetCellValue(ToDouble(dr["YL_AMOUNT"]));
                             row.GetCell(8).CellStyle = numberStyle;
 
-                            row.CreateCell(9).SetCellValue(Convert.ToDouble(dr["RC_QTY"]));
+                            row.CreateCell(9).SetCellValue(ToDouble(dr["RC_QTY"]));
                             row.GetCell(9).CellStyle = bodyStyle;
-                            row.CreateCell(10).SetCellValue(Convert.ToDouble(dr["RC_AMOUNT"]));
+                            row.CreateCell(10).SetCellValue(ToDouble(dr["RC_AMOUNT"]));
                             row.GetCell(10).CellStyle = numberStyle;
 
-                            row.CreateCell(11).SetCellValue(Convert.ToDouble(dr["INV_QTY"]));
+                            row.CreateCell(11).SetCellValue(ToDouble(dr["INV_QTY"]));
                             row.GetCell(11).CellStyle = bodyStyle;
-                            row.CreateCell(12).SetCellValue(Convert.ToDouble(dr["INV_AMOUNT"]));
+                            row.CreateCell(12).SetCellValue(ToDouble(dr["INV_AMOUNT"]));
                             row.GetCell(12).CellStyle = numberStyle;
 
-                            row.CreateCell(13).SetCellValue(Convert.ToDouble(dr["GI_QTY"]));
+                            row.CreateCell(13).SetCellValue(ToDouble(dr["GI_QTY"]));
                             row.GetCell(13).CellStyle = bodyStyle;
-                            row.CreateCell(14).SetCellValue(Convert.ToDouble(dr["GI_AMOUNT"]));
+                            row.CreateCell(14).SetCellValue(ToDouble(dr["GI_AMOUNT"]));
                             row.GetCell(14).CellStyle = numberStyle;
 
-                            row.CreateCell(15).SetCellValue(Convert.ToDouble(dr["TOTAL_QTY"]));
+                            row.CreateCell(15).SetCellValue(ToDouble(dr["TOTAL_QTY"]));
                             row.GetCell(15).CellStyle = bodyStyle;
-                            row.CreateCell(16).SetCellValue(Convert.ToDouble(dr["TOTAL_AMOUNT"]));
+                            row.CreateCell(16).SetCellValue(ToDouble(dr["TOTAL_AMOUNT"]));
                             row.GetCell(16).CellStyle = numberStyle;
 
                             row.CreateCell(17).SetCellValue(dr["CREATED_BY"].ToString());
                             row.GetCell(17).CellStyle = bodyStyle;
-                            row.CreateCell(18).SetCellValue(Convert.ToDateTime(dr["CREATED_DT"]).ToString(Constant.FormatDateTime));
+                            row.CreateCell(18).SetCellValue(ToDateString(dr["CREATED_DT"], Constant.FormatDateTime));
                             row.GetCell(18).CellStyle = bodyStyle;
                             row.CreateCell(19).SetCellValue(dr["CHANGED_BY"].ToString());
                             row.GetCell(19).CellStyle = bodyStyle;
-                            row.CreateCell(20).SetCellValue(Convert.ToDateTime(dr["CHANGED_DT"]).ToString(Constant.FormatDateTime));
+                            row.CreateCell(20).SetCellValue(ToDateString(dr["CHANGED_DT"], Constant.FormatDateTime));
                             row.GetCell(20).CellStyle = bodyStyle;
 
                             initialQty += Convert.ToDecimal(dr["INITIAL_QTY"]);
-                            initialAmount += Convert.ToDecimal(dr["INITIAL_AMOUNT"]);
-                            ylQty += Convert.ToDecimal(dr["YL_QTY"]);
-                            ylAmount += Convert.ToDecimal(dr["YL_AMOUNT"]);
-                            rcQty += Convert.ToDecimal(dr["RC_QTY"]);
-                            rcAmount += Convert.ToDecimal(dr["RC_AMOUNT"]);
-                            invQty += Convert.ToDecimal(dr["INV_QTY"]);
-                            invAmount += Convert.ToDecimal(dr["INV_AMOUNT"]);
-                            giQty += Convert.ToDecimal(dr["GI_QTY"]);
-                            giAmount += Convert.ToDecimal(dr["GI_AMOUNT"]);
-                            totalQty += Convert.ToDecimal(dr["TOTAL_QTY"]);
-                            totalAmount += Convert.ToDecimal(dr["TOTAL_AMOUNT"]);
+                            initialAmount += ToDecimal(dr["INITIAL_AMOUNT"]);
+                            ylQty += ToDecimal(dr["YL_QTY"]);
+                            ylAmount += ToDecimal(dr["YL_AMOUNT"]);
+                            rcQty += ToDecimal(dr["RC_QTY"]);
+                            rcAmount += ToDecimal(dr["RC_AMOUNT"]);
+                            invQty += ToDecimal(dr["INV_QTY"]);
+                            invAmount += ToDecimal(dr["INV_AMOUNT"]);
+                            giQty += ToDecimal(dr["GI_QTY"]);
+                            giAmount += ToDecimal(dr["GI_AMOUNT"]);
+                            totalQty += ToDecimal(dr["TOTAL_QTY"]);
+                            totalAmount += ToDecimal(dr["TOTAL_AMOUNT"]);
 
                             rowIndex++;
                         }
@@ -436,6 +436,34 @@ namespace NSP.Controllers.InventoryTaking
                     fileName
                 );
             }
+        }
+
+        public static double ToDouble(object value)
+        {
+            return value == DBNull.Value || value == null
+                ? 0
+                : Convert.ToDouble(value);
+        }
+
+        public static decimal ToDecimal(object value)
+        {
+            return value == DBNull.Value || value == null
+                ? 0
+                : Convert.ToDecimal(value);
+        }
+
+        public static string ToStringValue(object value)
+        {
+            return value == DBNull.Value || value == null
+                ? ""
+                : value.ToString();
+        }
+
+        public static string ToDateString(object value, string format)
+        {
+            return value == DBNull.Value || value == null
+                ? ""
+                : Convert.ToDateTime(value).ToString(format);
         }
 
     }
