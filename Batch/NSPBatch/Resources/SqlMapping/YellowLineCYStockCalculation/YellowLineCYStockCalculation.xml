@@ -40,6 +40,9 @@
     <resultMap id="GetDataFilterIfastResult" class="YellowLineCYStockCalculationDTO">
 
       <result property="PART_NO" column="PART_NO"/>
+      <result property="PART_NAME" column="PART_NAME"/>
+      <result property="SUPPLIER_CD" column="SUPPLIER_CD"/>
+      <result property="SOURCE_TYPE" column="SOURCE_TYPE"/>
 
     </resultMap>
 
@@ -117,27 +120,7 @@
     </select>
 
     <select id="YellowLineCYStockCalculation.GetDataFilterIfast" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataFilterIfastResult">
-      <![CDATA[
-      SELECT
-      PART_NO
-      FROM
-      (
-      SELECT
-      LEFT(PART_NO, 10) PART_NO,
-      PART_NAME,
-      SUPPLIER_CD,
-      ROW_NUMBER() OVER
-      (
-      PARTITION BY LEFT(PART_NO, 10)
-				ORDER BY VALID_TO DESC, 
-					LEN(PART_NAME) DESC
-      ) AS RN
-      FROM TB_M_PART_MASTER
-      WHERE VALID_FROM >= #DateFrom#
-      AND VALID_TO <= #DateTo#
-        ) A
-        WHERE RN = 1
-      ]]>
+      EXEC [dbo].[Sp_YellowLineandCYStock_GetMasterPart] #DateFrom#, #DateTo#
     </select>
 
     <select id="YellowLineCYStockCalculation.ExecCalculation" parameterClass="YellowLineCYStockCalculationDTO">

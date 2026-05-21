@@ -50,6 +50,8 @@ namespace NSPBatch.YellowLineCYStockCalculation
         public string SLOC_CD { get; set; }
         public string SOURCE_TYPE { get; set; }
         public string MOVEMENT_TYPE { get; set; }
+        public string PART_NAME { get; set; }
+        public string SUPPLIER_CD { get; set; }
     }
 
     public class YellowLineCYStockCalculationMainDTO

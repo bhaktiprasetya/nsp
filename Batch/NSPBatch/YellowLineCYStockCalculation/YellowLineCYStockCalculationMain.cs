@@ -109,10 +109,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
 
                 dtAreaB.Columns.Add("PROCESS_ID", typeof(long));
                 dtAreaB.Columns.Add("SEQ_NO", typeof(int));
+                dtAreaB.Columns.Add("SHIPPING_CONTAINER_NO", typeof(string));
+                dtAreaB.Columns.Add("SHIPPING_CASE_NO", typeof(string));
                 dtAreaB.Columns.Add("PART_NO", typeof(string));
                 dtAreaB.Columns.Add("MEASUREMENT_UPDATE_DT", typeof(DateTime));
-                dtAreaB.Columns.Add("SHIPPING_CASE_NO", typeof(string));
-                dtAreaB.Columns.Add("SHIPPING_CONTAINER_NO", typeof(string));
                 dtAreaB.Columns.Add("INVOICE_NO", typeof(string));
                 dtAreaB.Columns.Add("INVOICE_DT", typeof(DateTime));
                 dtAreaB.Columns.Add("VANNING_DATE", typeof(DateTime));
@@ -250,8 +250,8 @@ namespace NSPBatch.YellowLineCYStockCalculation
                                 item.PART_NO,
                                 item.MEASUREMENTS_UPDATE_DT,
                                 item.SHIPPING_DT,
-                                null,
-                                null,
+                                DBNull.Value,
+                                DBNull.Value,
                                 item.PART_QTY,
                                 item.PROCESS_FLAG_RC01,
                                 item.SHIPPING_CASE_NO,
@@ -311,8 +311,8 @@ namespace NSPBatch.YellowLineCYStockCalculation
                                 item.PART_NO,
                                 item.MEASUREMENT_UPDATE_DT,
                                 item.SHIPPING_DT,
-                                null,
-                                null,
+                                DBNull.Value,
+                                DBNull.Value,
                                 item.PICKING_QTY,
                                 item.SHIPPING_CASE_NO,
                                 item.SHIPPING_CONTAINER_NO,
@@ -352,8 +352,8 @@ namespace NSPBatch.YellowLineCYStockCalculation
                                 item.PART_NO,
                                 item.MEASUREMENT_UPDATE_DT,
                                 item.SHIPPING_DT,
-                                null,
-                                null,
+                                DBNull.Value,
+                                DBNull.Value,
                                 item.PICKING_QTY,
                                 item.SHIPPING_CASE_NO,
                                 item.SHIPPING_CONTAINER_NO,
@@ -414,8 +414,8 @@ namespace NSPBatch.YellowLineCYStockCalculation
                                 item.PART_NO,
                                 item.MEASUREMENTS_UPDATE_DT,
                                 item.SHIPPING_DT,
-                                null,
-                                null,
+                                DBNull.Value,
+                                DBNull.Value,
                                 item.PART_QTY,
                                 item.PROCESS_FLAG_RC01,
                                 item.SHIPPING_CASE_NO,
@@ -457,13 +457,13 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             dtAreaB.Rows.Add(
                                 processId,
                                 seqNo++,
+                                item.SHIPPING_CONTAINER_NO,
+                                item.SHIPPING_CASE_NO,
                                 item.PART_NO,
                                 item.MEASUREMENT_UPDATE_DT,
-                                item.SHIPPING_CASE_NO,
-                                item.SHIPPING_CONTAINER_NO,
-                                null,
-                                null,
-                                null,
+                                DBNull.Value,
+                                DBNull.Value,
+                                DBNull.Value,
                                 item.PICKING_QTY,
                                 DateTime.Now,
                                 userId
@@ -543,13 +543,13 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             dtAreaB.Rows.Add(
                                 processId,
                                 seqNo++,
-                                item.PART_NO,
-                                null,
-                                item.SHIPPING_CASE_NO,
                                 item.SHIPPING_CONTAINER_NO,
-                                null,
-                                null,
-                                null,
+                                item.SHIPPING_CASE_NO,
+                                item.PART_NO,
+                                DBNull.Value,
+                                DBNull.Value,
+                                DBNull.Value,
+                                DBNull.Value,
                                 item.PICKING_QTY,
                                 DateTime.Now,
                                 userId
@@ -585,10 +585,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             dtAreaB.Rows.Add(
                                 processId,
                                 seqNo++,
+                                item.SHIPPING_CONTAINER_NO,
+                                item.SHIPPING_CASE_NO,
                                 item.PART_NO,
                                 item.MEASUREMENT_UPDATE_DT,
-                                item.SHIPPING_CASE_NO,
-                                item.SHIPPING_CONTAINER_NO,
                                 item.INVOICE_NO,
                                 item.INVOICE_DT,
                                 item.VANNING_DATE,
@@ -647,7 +647,7 @@ namespace NSPBatch.YellowLineCYStockCalculation
                                 processId,
                                 seqNo++,
                                 item.INVOICE_NO,
-                                null,
+                                DBNull.Value,
                                 item.SHIPPING_CONTAINER_NO,
                                 item.SHIPPING_CASE_NO,
                                 item.PART_NO,

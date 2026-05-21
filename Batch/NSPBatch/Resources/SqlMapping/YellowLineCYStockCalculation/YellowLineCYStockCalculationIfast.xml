@@ -107,27 +107,52 @@
     </select>
 
     <select id="YellowLineCYStockCalculationIfast.GetDataInitialQty" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataInitialQtyResult">
-      select a.PLANT_CD,
-      a.SLOC_CD,
-      b.MAT_NO PART_NO,
-      b.SOURCE_TYPE,
-      b.PROD_PURPOSE_CD ,
-      a.PLAN_COUNT_DT,
-      sum(b.COUNTED_QUANTITY) as QTY
-      from TB_R_PHYSICAL_INVENTORY_DOC_H a
-      inner join TB_R_PHYSICAL_INVENTORY_DOC_D b on A.PHYSICAL_INVENTORY_DOC_NO = B.PHYSICAL_INVENTORY_DOC_NO
-      JOIN TMP_NSP_FILTER_PART F ON LEFT(B.MAT_NO, 10) = F.PART_NO
-      where a.PLANT_CD = #PlantCd#
-      and a.SLOC_CD = #SlocCd#
-      and b.PROD_PURPOSE_CD = #ProdPurpose#
-      and b.SOURCE_TYPE in (SELECT Item FROM fn_Split_String(#SourceType#,';'))
-      and a.PLAN_COUNT_DT = DATEADD(DAY, #DateFromRange#, CAST(#DateFrom# AS DATE))
-      group by a.PLANT_CD,
-      a.SLOC_CD,
-      b.MAT_NO,
-      b.SOURCE_TYPE,
-      b.PROD_PURPOSE_CD ,
-      a.PLAN_COUNT_DT
+      <![CDATA[
+      ;WITH CTE AS (
+          SELECT 
+              a.PLANT_CD,
+              a.SLOC_CD,
+              b.MAT_NO AS PART_NO,
+              b.SOURCE_TYPE,
+              b.PROD_PURPOSE_CD,
+              a.PLAN_COUNT_DT,
+              b.COUNTED_QUANTITY,
+              ROW_NUMBER() OVER (
+                  PARTITION BY 
+                      a.PLANT_CD,
+                      a.SLOC_CD,
+                      b.MAT_NO,
+                      b.SOURCE_TYPE,
+                      b.PROD_PURPOSE_CD
+                  ORDER BY a.PLAN_COUNT_DT DESC
+              ) AS rn
+          FROM TB_R_PHYSICAL_INVENTORY_DOC_H a
+          INNER JOIN TB_R_PHYSICAL_INVENTORY_DOC_D b 
+              ON a.PHYSICAL_INVENTORY_DOC_NO = b.PHYSICAL_INVENTORY_DOC_NO
+          JOIN TMP_NSP_FILTER_PART f 
+              ON LEFT(b.MAT_NO, 10) = f.PART_NO
+          where a.PLANT_CD = #PlantCd#
+            and a.SLOC_CD = #SlocCd#
+            and b.PROD_PURPOSE_CD = #ProdPurpose#
+            and b.SOURCE_TYPE in (SELECT Item FROM fn_Split_String(#SourceType#,';'))
+            and a.PLAN_COUNT_DT <= DATEADD(DAY, #DateFromRange#, CAST(#DateFrom# AS DATE))
+      )
+      SELECT
+          PLANT_CD,
+          PART_NO,
+          SOURCE_TYPE,
+          PROD_PURPOSE_CD,
+          SUM(COUNTED_QUANTITY) AS PART_QTY
+      FROM CTE
+      WHERE rn = 1
+      GROUP BY
+          PLANT_CD,
+          SLOC_CD,
+          PART_NO,
+          SOURCE_TYPE,
+          PROD_PURPOSE_CD,
+          PLAN_COUNT_DT;
+      ]]>
     </select>
 
   </statements>
