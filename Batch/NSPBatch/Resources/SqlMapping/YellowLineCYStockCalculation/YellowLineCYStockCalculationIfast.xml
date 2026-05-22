@@ -124,7 +124,7 @@
                       b.MAT_NO,
                       b.SOURCE_TYPE,
                       b.PROD_PURPOSE_CD
-                  ORDER BY a.PLAN_COUNT_DT DESC
+                  ORDER BY a.PLAN_COUNT_DT ASC
               ) AS rn
           FROM TB_R_PHYSICAL_INVENTORY_DOC_H a
           INNER JOIN TB_R_PHYSICAL_INVENTORY_DOC_D b 
@@ -135,7 +135,7 @@
             and a.SLOC_CD = #SlocCd#
             and b.PROD_PURPOSE_CD = #ProdPurpose#
             and b.SOURCE_TYPE in (SELECT Item FROM fn_Split_String(#SourceType#,';'))
-            and a.PLAN_COUNT_DT <= DATEADD(DAY, #DateFromRange#, CAST(#DateFrom# AS DATE))
+            and a.PLAN_COUNT_DT >= DATEADD(DAY, #DateFromRange#, CAST(#DateFrom# AS DATE))
       )
       SELECT
           PLANT_CD,
