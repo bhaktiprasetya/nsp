@@ -106,7 +106,6 @@
       FROM TB_T_1900_E01_E08
       WHERE SHIPPING_CASE_NO IS NOT NULL
       AND RC_FLAG IS NULL
-      AND SHIPPING_DT >= DATEADD(DAY, #DateToRange#, CAST(#DateTo# AS DATE))
       AND PROCESS_ID = #ProcessId#
     </select>
 
