@@ -292,6 +292,7 @@ namespace NSPBatch.YellowLineCYStockCalculation
 
                     try
                     {
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data Area A1" }, "Area A1", userId);
                         seqNo = 1;
 
                         CSTDMapper.Instance().QueryWithRowDelegate(
@@ -332,7 +333,9 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             BulkInsert(dtAreaA, con, "TB_T_1900_IN_AREA_A1");
                             dtAreaA.Clear();
                         }
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "Succesfully Get Data Area A1" }, "Area A1", userId);
 
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data Area A2" }, "Area A2", userId);
                         seqNo = 1;
 
                         CSTDMapper.Instance().QueryWithRowDelegate(
@@ -373,6 +376,7 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             BulkInsert(dtAreaA, con, "TB_T_1900_IN_AREA_A2");
                             dtAreaA.Clear();
                         }
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "Succesfully Get Data Area A2" }, "Area A2", userId);
 
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "Succesfully Get Data All Area A" }, "Area A", userId);
                     }
@@ -390,11 +394,9 @@ namespace NSPBatch.YellowLineCYStockCalculation
                 //6. Get Data All Area B
                 if (!isError)
                 {
-                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data All Area B" }, "Area B", userId);
-
                     try
                     {
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data Area BC" }, "Area B", userId);
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data Area BC" }, "Area BC", userId);
                         seqNo = 1;
 
                         CSTDMapper.SurroundingInstance().QueryWithRowDelegate(
@@ -440,7 +442,11 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             dtOraB.Clear();
                         }
 
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data Area B1" }, "Area B", userId);
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "Succesfully Get Data Area BC" }, "Area BC", userId);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data All Area B" }, "Area B", userId);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data Area B1" }, "Area B1", userId);
                         seqNo = 1;
 
                         CSTDMapper.Instance().QueryWithRowDelegate(
@@ -482,7 +488,8 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             dtAreaB.Clear();
                         }
 
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data Area B2" }, "Area B", userId);
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "Succesfully Get Data Area B1" }, "Area B1", userId);
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data Area B2" }, "Area B2", userId);
                         seqNo = 1;
 
                         spexcon = CSTDDBUtil.GetSpexConnection;
@@ -568,6 +575,7 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             dtAreaB.Clear();
                         }
 
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "Succesfully Get Data Area B2" }, "Area B2", userId);
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Get Data Area B3" }, "Area B", userId);
                         seqNo = 1;
 
@@ -609,6 +617,7 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             BulkInsert(dtAreaB, con, "TB_T_1900_IN_AREA_B3");
                             dtAreaB.Clear();
                         }
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "Succesfully Get Data Area B3" }, "Area B3", userId);
 
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { "Succesfully Get Data All Area B" }, "Area B", userId);
                     }
