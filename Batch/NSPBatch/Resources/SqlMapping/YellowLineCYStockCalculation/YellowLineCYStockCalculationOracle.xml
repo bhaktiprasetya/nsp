@@ -20,6 +20,21 @@
 
     </resultMap>
 
+    <resultMap id="GetSurroundingBCResult" class="YellowLineCYStockCalculationDTO">
+
+      <result property="PART_NO" column="PART_NO"/>
+      <result property="SHIPPING_DT" column="SHIPPING_DT"/>
+      <result property="SHIPPING_CONTAINER_NO" column="SHIPPING_CONTAINER_NO"/>
+      <result property="SHIPPING_CASE_NO" column="SHIPPING_CASE_NO"/>
+      <result property="PROCESS_FLAG_RC01" column="PROCESS_FLAG_RC01"/>
+      <result property="ORIGINAL_DEST_CD" column="ORIGINAL_DEST_CD"/>
+      <result property="ORDER_ITEM_NO" column="ORDER_ITEM_NO"/>
+      <result property="CUSTOMER_ORDER_NO" column="CUSTOMER_ORDER_NO"/>
+      <result property="PART_QTY" column="PART_QTY"/>
+      <result property="MEASUREMENTS_UPDATE_DT" column="MEASUREMENTS_UPDATE_DT"/>
+
+    </resultMap>
+
   </resultMaps>
 
 	<statements>
@@ -70,7 +85,7 @@
       A.PROCESS_FLAG_RC01
     </select>
 
-    <select id="YellowLineCYStockCalculationOracle.GetSurroundingAreaBC" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetSurroundingResult">
+    <select id="YellowLineCYStockCalculationOracle.GetSurroundingAreaBC" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetSurroundingBCResult">
       <![CDATA[
       WITH DATA_PACKING AS
       (
