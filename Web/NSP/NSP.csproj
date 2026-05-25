@@ -721,6 +721,7 @@
     <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockDetail.cshtml" />
     <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockDetailSearch.cshtml" />
     <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockDetailGrid.cshtml" />
+    <Content Include="Templates\Download\InventoryTaking\YellowLineandCYStock\YellowLineandCYStockDetail.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

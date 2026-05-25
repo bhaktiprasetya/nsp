@@ -551,5 +551,143 @@ namespace NSP.Controllers.InventoryTaking
                 : Convert.ToDateTime(value).ToString(format);
         }
 
+        public ActionResult DownloadWorksheet(string IntakPeriod)
+        {
+            string templatePath = Server.MapPath("~/Templates/Download/InventoryTaking/YellowLineandCYStock/YellowLineandCYStockDetail.xlsx");
+
+            IWorkbook workbook;
+
+            using (FileStream fs = new FileStream(templatePath, FileMode.Open, FileAccess.Read))
+            {
+                workbook = new XSSFWorkbook(fs);
+            }
+
+            ISheet sheet = workbook.GetSheetAt(0);
+
+            int templateRowIndex = 28;
+            int rowIndex = templateRowIndex;
+
+            IRow templateRow = sheet.GetRow(templateRowIndex);
+
+            using (SqlConnection conn = new SqlConnection(DatabaseManager.Instance.GetConnectionDescriptor("NSP").ConnectionString))
+            {
+                conn.Open();
+
+                using (SqlCommand cmd = new SqlCommand("Sp_YellowLineandCYStock_DownloadWorksheet", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@INTAK_PERIOD", IntakPeriod);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        int no = 1;
+
+                        while (reader.Read())
+                        {
+                            IRow row;
+
+                            if (rowIndex == templateRowIndex)
+                            {
+                                row = templateRow;
+                            }
+                            else
+                            {
+                                row = sheet.CreateRow(rowIndex);
+
+                                row.Height = templateRow.Height;
+
+                                for (int i = 0; i < templateRow.LastCellNum; i++)
+                                {
+                                    ICell templateCell = templateRow.GetCell(i);
+
+                                    if (templateCell == null)
+                                        continue;
+
+                                    ICell cell = row.GetCell(i);
+
+                                    if (cell == null)
+                                        cell = row.CreateCell(i);
+
+                                    cell.CellStyle = templateCell.CellStyle;
+
+                                    cell.SetCellType(templateCell.CellType);
+
+                                    if (templateCell.CellType == CellType.Formula)
+                                    {
+                                        cell.SetCellFormula(templateCell.CellFormula);
+                                    }
+                                }
+
+                                // B:C
+                                sheet.AddMergedRegion(
+                                    new NPOI.SS.Util.CellRangeAddress(
+                                        rowIndex,
+                                        rowIndex,
+                                        1,
+                                        2
+                                    )
+                                );
+
+                                // Q:R
+                                sheet.AddMergedRegion(
+                                    new NPOI.SS.Util.CellRangeAddress(
+                                        rowIndex,
+                                        rowIndex,
+                                        16,
+                                        17
+                                    )
+                                );
+                            }
+
+                            // A = No
+                            row.GetCell(0).SetCellValue(no);
+
+                            // B:C = Part No
+                            row.GetCell(1).SetCellValue(
+                                reader["PART_NO"]?.ToString() ?? ""
+                            );
+
+                            // D = Part Name
+                            row.GetCell(3).SetCellValue(
+                                reader["PART_NAME"]?.ToString() ?? ""
+                            );
+
+                            // P = Pieces
+                            double qty = 0;
+
+                            if (reader["QTY"] != DBNull.Value)
+                            {
+                                qty = Convert.ToDouble(reader["QTY"]);
+                            }
+
+                            row.GetCell(15).SetCellValue(qty);
+
+                            rowIndex++;
+                            no++;
+                        }
+                    }
+                }
+            }
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                workbook.Write(ms);
+
+                workbook.Close();
+
+                string fileName =
+                    "Worksheet_" +
+                    DateTime.Now.ToString("yyyyMMddHHmmss") +
+                    ".xlsx";
+
+                return File(
+                    ms.ToArray(),
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    fileName
+                );
+            }
+        }
     }
 }
