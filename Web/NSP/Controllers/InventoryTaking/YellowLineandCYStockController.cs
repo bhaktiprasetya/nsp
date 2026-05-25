@@ -1,4 +1,5 @@
 ﻿using NPOI.SS.UserModel;
+using NPOI.SS.Util;
 using NPOI.XSSF.UserModel;
 using NSP.Common;
 using NSP.Common.ExceptionHandler;
@@ -637,18 +638,11 @@ namespace NSP.Controllers.InventoryTaking
                                         cell = row.CreateCell(i);
 
                                     cell.CellStyle = templateCell.CellStyle;
-
-                                    cell.SetCellType(templateCell.CellType);
-
-                                    if (templateCell.CellType == CellType.Formula)
-                                    {
-                                        cell.SetCellFormula(templateCell.CellFormula);
-                                    }
                                 }
 
                                 // B:C
-                                sheet.AddMergedRegion(
-                                    new NPOI.SS.Util.CellRangeAddress(
+                                sheet.AddMergedRegionUnsafe(
+                                    new CellRangeAddress(
                                         rowIndex,
                                         rowIndex,
                                         1,
@@ -657,8 +651,8 @@ namespace NSP.Controllers.InventoryTaking
                                 );
 
                                 // Q:R
-                                sheet.AddMergedRegion(
-                                    new NPOI.SS.Util.CellRangeAddress(
+                                sheet.AddMergedRegionUnsafe(
+                                    new CellRangeAddress(
                                         rowIndex,
                                         rowIndex,
                                         16,
