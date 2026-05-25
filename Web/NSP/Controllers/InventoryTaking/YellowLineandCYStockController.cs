@@ -564,6 +564,32 @@ namespace NSP.Controllers.InventoryTaking
 
             ISheet sheet = workbook.GetSheetAt(0);
 
+            IRow headerRow = sheet.GetRow(7);
+
+            if (headerRow == null)
+                headerRow = sheet.CreateRow(7);
+
+            ICell dateCell = headerRow.GetCell(15);
+
+            if (dateCell == null)
+                dateCell = headerRow.CreateCell(15);
+
+            dateCell.SetCellValue(
+                DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss")
+            );
+
+            IRow userRow = sheet.GetRow(8);
+
+            if (userRow == null)
+                userRow = sheet.CreateRow(8);
+
+            ICell userCell = userRow.GetCell(15);
+
+            if (userCell == null)
+                userCell = userRow.CreateCell(15);
+
+            userCell.SetCellValue(GetCurrentUsername());
+
             int templateRowIndex = 28;
             int rowIndex = templateRowIndex;
 
