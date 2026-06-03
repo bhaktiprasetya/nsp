@@ -275,12 +275,26 @@ namespace NSPBatch.YellowLineCYStockCalculation
 
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { " Succesfully Get data Packing Completion and Delivery Note from Surrounding" }, "Surrounding", userId);
                     }
+                    catch (OracleException ex)
+                    {
+                        isError = true;
+                        processSts = "2";
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get data Packing Completion and Delivery Note from Surrounding" }, "Surrounding", userId);
+
+                        Exception rootEx = GetRootException(ex);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { $"Oracle Error Code : {ex.Number}", ex.Message }, "Surrounding", userId);
+                        CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
+                    }
                     catch (Exception ex)
                     {
                         isError = true;
                         processSts = "2";
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get data Packing Completion and Delivery Note from Surrounding" }, "Surrounding", userId);
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { ex.Message }, "Surrounding", userId);
+
+                        Exception rootEx = GetRootException(ex);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Surrounding", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
                 }
@@ -385,7 +399,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         isError = true;
                         processSts = "2";
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data All Area A" }, "Area A", userId);
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { ex.Message }, "Area A", userId);
+
+                        Exception rootEx = GetRootException(ex);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Area A", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -626,7 +643,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         isError = true;
                         processSts = "2";
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data All Area B" }, "Area B", userId);
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { ex.Message }, "Area B", userId);
+
+                        Exception rootEx = GetRootException(ex);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Area B", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -685,7 +705,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         isError = true;
                         processSts = "2";
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data All Area C" }, "Area C", userId);
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { ex.Message }, "Area C", userId);
+
+                        Exception rootEx = GetRootException(ex);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Area C", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -785,7 +808,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         isError = true;
                         processSts = "2";
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data GI" }, "Data GI", userId);
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { ex.Message }, "Data GI", userId);
+
+                        Exception rootEx = GetRootException(ex);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Data GI", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -844,7 +870,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         isError = true;
                         processSts = "2";
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data Material Price" }, "Data Material Price", userId);
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { ex.Message }, "Data Material Price", userId);
+
+                        Exception rootEx = GetRootException(ex);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Data Material Price", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -902,7 +931,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         isError = true;
                         processSts = "2";
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data Initial Qty" }, "Data Initial Qty", userId);
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { ex.Message }, "Data Initial Qty", userId);
+
+                        Exception rootEx = GetRootException(ex);
+
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Data Initial Qty", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -921,7 +953,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
                 log.Error("", e);
                 processSts = "2";
                 Console.WriteLine(e.Message);
-                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { e.Message }, "", userId);
+
+                Exception rootEx = GetRootException(e);
+
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "", userId);
             }
             finally
             {
@@ -946,6 +981,16 @@ namespace NSPBatch.YellowLineCYStockCalculation
 
                 bulk.WriteToServer(dt);
             }
+        }
+
+        private static Exception GetRootException(Exception ex)
+        {
+            while (ex.InnerException != null)
+            {
+                ex = ex.InnerException;
+            }
+
+            return ex;
         }
     }
 }
