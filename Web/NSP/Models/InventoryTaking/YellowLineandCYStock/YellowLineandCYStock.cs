@@ -16,17 +16,17 @@ namespace NSP.Models.InventoryTaking.YellowLineandCYStock
         public string DATE_FROM_PARAM { get; set; }
         public string DATE_TO_PARAM { get; set; }
         public string DATE_PARAM { get; set; }
-        public int? INITIAL_QTY { get; set; }
+        public string INITIAL_QTY { get; set; }
         public string INITIAL_AMOUNT { get; set; }
-        public int? YL_QTY { get; set; }
+        public string YL_QTY { get; set; }
         public string YL_AMOUNT { get; set; }
-        public int? RC_QTY { get; set; }
+        public string RC_QTY { get; set; }
         public string RC_AMOUNT { get; set; }
-        public int? INV_QTY { get; set; }
+        public string INV_QTY { get; set; }
         public string INV_AMOUNT { get; set; }
-        public int? GI_QTY { get; set; }
+        public string GI_QTY { get; set; }
         public string GI_AMOUNT { get; set; }
-        public int? TOTAL_QTY { get; set; }
+        public string TOTAL_QTY { get; set; }
         public string TOTAL_AMOUNT { get; set; }
         public int page { get; set; }
         public int pageSize { get; set; }
@@ -43,17 +43,17 @@ namespace NSP.Models.InventoryTaking.YellowLineandCYStock
         public string SOURCE_TYPE { get; set; }
         public string PROD_PURPOSE_CD { get; set; }
         public string STANDARD_PRICE { get; set; }
-        public int? INITIAL_QTY { get; set; }
+        public string INITIAL_QTY { get; set; }
         public string INITIAL_AMOUNT { get; set; }
-        public int? YL_QTY { get; set; }
+        public string YL_QTY { get; set; }
         public string YL_AMOUNT { get; set; }
-        public int? RC_QTY { get; set; }
+        public string RC_QTY { get; set; }
         public string RC_AMOUNT { get; set; }
-        public int? INV_QTY { get; set; }
+        public string INV_QTY { get; set; }
         public string INV_AMOUNT { get; set; }
-        public int? GI_QTY { get; set; }
+        public string GI_QTY { get; set; }
         public string GI_AMOUNT { get; set; }
-        public int? TOTAL_QTY { get; set; }
+        public string TOTAL_QTY { get; set; }
         public string TOTAL_AMOUNT { get; set; }
 
 

@@ -559,19 +559,19 @@ namespace Common.STD.Util
 
                 switch (processStatus)
                 {
-                    case "0":
-                        msgId = "MCEDSTD008I";
-                        break;
-                    case "1":
-                        msgId = "MCEDSTD009I";
-                        break;
-                    case "2":
-                        msgId = "MCEDSTD009I";
-                        break;
-                    case "3":
-                        msgId = "MCEDSTD009I";
-                        break;
-                }
+					case "0":
+						msgId = "MNSPSTD004I";
+						break;
+					case "1":
+						msgId = "MNSPSTD003I";
+						break;
+					case "2":
+						msgId = "MNSPSTD003I";
+						break;
+					case "3":
+						msgId = "MCEDSTD009I";
+						break;
+				}
 
                 if (processStatus != "0")
                 {

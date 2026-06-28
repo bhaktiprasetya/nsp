@@ -50,60 +50,61 @@
     </delete>
     
     <select id="YellowLineCYStockCalculationIfast.GetDataGI" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataGIResult">
-      ;WITH MATDOCH AS (
-      SELECT MAT_DOC_NO,
-      MAT_DOC_YEAR,
-      REMARK_1 INVOICE_NO,
-      POSTING_DT,
-      TRANSACTION_TYPE
-      FROM TB_R_MAT_DOC_H WITH (NOLOCK)
-      WHERE CAST(POSTING_DT AS DATE) BETWEEN DATEADD(DAY, #DateFromRange#, CAST(#DateFrom# AS DATE)) AND CAST(#DateTo# AS DATE)
-      )
-      ,MATDOCD AS (
-      SELECT D.MAT_DOC_NO,
-      D.MAT_DOC_YEAR,
-      D.MAT_NO,
-      SUM(ABS(D.ITEM_QUANTITY)) ITEM_QUANTITY
-      FROM TB_R_MAT_DOC_D D WITH (NOLOCK)
-      JOIN MATDOCH H ON D.MAT_DOC_NO = H.MAT_DOC_NO
-      AND D.MAT_DOC_YEAR = H.MAT_DOC_YEAR
-      JOIN TMP_NSP_FILTER_PART F ON LEFT(D.MAT_NO, 10) = F.PART_NO
-      WHERE 1 = 1
-      AND D.PROD_PURPOSE_CD = #ProdPurpose#
-      AND D.PLANT_CD = #PlantCd#
-      AND D.SLOC_CD = #SlocCd#
-      AND D.SOURCE_TYPE IN (SELECT Item FROM fn_Split_String(#SourceType#,';'))
-      AND D.MOVEMENT_TYPE IN (SELECT Item FROM fn_Split_String(#MovementType#,';'))
-      GROUP BY D.MAT_DOC_NO,
-      D.MAT_DOC_YEAR,
-      D.MAT_NO
-      )
-      SELECT A.INVOICE_NO
-      ,A.POSTING_DT
-      ,A.MAT_DOC_NO
-      ,A.MAT_DOC_YEAR
-      ,A.TRANSACTION_TYPE
-      ,B.MAT_NO PART_NO
-      ,B.ITEM_QUANTITY
-      FROM MATDOCH A
-      JOIN MATDOCD B ON A.MAT_DOC_NO = B.MAT_DOC_NO
-      AND A.MAT_DOC_YEAR = B.MAT_DOC_YEAR
-    </select>
+		;WITH MATDOCH AS (
+		SELECT MAT_DOC_NO,
+		MAT_DOC_YEAR,
+		REMARK_1 INVOICE_NO,
+		POSTING_DT,
+		TRANSACTION_TYPE
+		FROM TB_R_MAT_DOC_H WITH (NOLOCK)
+		WHERE CAST(CREATED_DT AS DATE) BETWEEN DATEADD(DAY, #DateFromRange#, CAST(#DateFrom# AS DATE)) AND CAST(#DateTo# AS DATE)
+		)
+		,MATDOCD AS (
+		SELECT D.MAT_DOC_NO,
+		D.MAT_DOC_YEAR,
+		D.MAT_NO,
+		SUM(CASE WHEN D.DIRECTION_OF_MOVEMENT = '+' THEN -D.ITEM_QUANTITY
+		ELSE D.ITEM_QUANTITY END) ITEM_QUANTITY
+		FROM TB_R_MAT_DOC_D D WITH (NOLOCK)
+		JOIN MATDOCH H ON D.MAT_DOC_NO = H.MAT_DOC_NO
+	    AND D.MAT_DOC_YEAR = H.MAT_DOC_YEAR
+		WHERE 1 = 1
+		AND D.PROD_PURPOSE_CD = #ProdPurpose#
+		AND D.PLANT_CD = #PlantCd#
+		AND D.SLOC_CD = #SlocCd#
+		AND D.SOURCE_TYPE IN (SELECT Item FROM fn_Split_String(#SourceType#,';'))
+		AND D.MOVEMENT_TYPE IN (SELECT Item FROM fn_Split_String(#MovementType#,';'))
+		AND EXISTS (SELECT TOP 1 1 FROM TMP_NSP_FILTER_PART WITH (NOLOCK) WHERE PART_NO = LEFT(D.MAT_NO, 10))
+		GROUP BY D.MAT_DOC_NO,
+		D.MAT_DOC_YEAR,
+		D.MAT_NO
+		)
+		SELECT A.INVOICE_NO
+		,A.POSTING_DT
+		,A.MAT_DOC_NO
+		,A.MAT_DOC_YEAR
+		,A.TRANSACTION_TYPE
+		,B.MAT_NO PART_NO
+		,B.ITEM_QUANTITY
+		FROM MATDOCH A
+		JOIN MATDOCD B ON A.MAT_DOC_NO = B.MAT_DOC_NO
+		AND A.MAT_DOC_YEAR = B.MAT_DOC_YEAR
+	</select>
     
     <select id="YellowLineCYStockCalculationIfast.GetDataMatVal" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataMatValResult">
       SELECT
-      MAT_NO PART_NO
-      ,PROD_PURPOSE_CD
-      ,SOURCE_TYPE
-      ,PLANT_CD
-      ,DELETION_FLAG
-      ,STANDARD_PRICE
-      FROM TB_R_MATERIAL_VALUATION D
-      JOIN TMP_NSP_FILTER_PART F ON LEFT(D.MAT_NO, 10) = F.PART_NO
-      WHERE PROD_PURPOSE_CD = #ProdPurpose#
-      AND SOURCE_TYPE IN (SELECT Item FROM fn_Split_String(#SourceType#,';'))
-      AND PLANT_CD = #PlantCd#
-      AND DELETION_FLAG = 'N'
+      D.MAT_NO PART_NO
+      ,D.PROD_PURPOSE_CD
+      ,D.SOURCE_TYPE
+      ,D.PLANT_CD
+      ,D.DELETION_FLAG
+      ,D.STANDARD_PRICE
+      FROM TB_R_MATERIAL_VALUATION D WITH (NOLOCK)
+      JOIN TMP_NSP_FILTER_PART F WITH (NOLOCK) ON LEFT(D.MAT_NO, 10) = F.PART_NO
+      WHERE D.PROD_PURPOSE_CD = #ProdPurpose#
+      AND D.SOURCE_TYPE IN (SELECT Item FROM fn_Split_String(#SourceType#,';'))
+      AND D.PLANT_CD = #PlantCd#
+      AND D.DELETION_FLAG = 'N'
     </select>
 
     <select id="YellowLineCYStockCalculationIfast.GetDataInitialQty" parameterClass="YellowLineCYStockCalculationDTO" resultMap="GetDataInitialQtyResult">
@@ -126,11 +127,14 @@
                       b.PROD_PURPOSE_CD
                   ORDER BY a.PLAN_COUNT_DT ASC
               ) AS rn
-          FROM TB_R_PHYSICAL_INVENTORY_DOC_H a
-          INNER JOIN TB_R_PHYSICAL_INVENTORY_DOC_D b 
+          FROM TB_R_PHYSICAL_INVENTORY_DOC_H a WITH (NOLOCK) 
+          INNER JOIN TB_R_PHYSICAL_INVENTORY_DOC_D b WITH (NOLOCK) 
               ON a.PHYSICAL_INVENTORY_DOC_NO = b.PHYSICAL_INVENTORY_DOC_NO
-          JOIN TMP_NSP_FILTER_PART f 
+          JOIN TMP_NSP_FILTER_PART f WITH (NOLOCK) 
               ON LEFT(b.MAT_NO, 10) = f.PART_NO
+			    AND a.PLANT_CD = f.PLANT_CD
+				AND b.SOURCE_TYPE = f.SOURCE_TYPE
+				AND b.PROD_PURPOSE_CD = f.PROD_PURPOSE_CD
           where a.PLANT_CD = #PlantCd#
             and a.SLOC_CD = #SlocCd#
             and b.PROD_PURPOSE_CD = #ProdPurpose#
@@ -139,7 +143,7 @@
       )
       SELECT
           PLANT_CD,
-          PART_NO,
+          RTRIM(LTRIM (PART_NO)) PART_NO,
           SOURCE_TYPE,
           PROD_PURPOSE_CD,
           SUM(COUNTED_QUANTITY) AS PART_QTY
@@ -148,7 +152,7 @@
       GROUP BY
           PLANT_CD,
           SLOC_CD,
-          PART_NO,
+          RTRIM(LTRIM (PART_NO)),
           SOURCE_TYPE,
           PROD_PURPOSE_CD,
           PLAN_COUNT_DT;

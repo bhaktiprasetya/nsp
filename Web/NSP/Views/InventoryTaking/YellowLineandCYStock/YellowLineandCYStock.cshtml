@@ -141,6 +141,14 @@
                 '/InventoryTaking/YellowLineandCYStock/DownloadDetail?IntakPeriod=' + period + '&fromDate=' + dateFrom + '&toDate=' + dateTo;
         }
 
+        function doDownloadHeader() {
+            var period = $('#INTAK_PERIOD').val();
+            var dateFrom = $('#txtValidFrom').val();
+
+            window.location.href =
+                '/InventoryTaking/YellowLineandCYStock/DownloadHeader?IntakPeriod=' + period + '&fromDate=' + dateFrom;
+        }
+
         function doDownloadWorksheet() {
             var period = $('#txt_PopUpINTAK_PERIOD').val();
 

@@ -137,7 +137,7 @@
                             </td>
 
                             <td class="text-center">
-                                @DataDetail.Max(x => Convert.ToInt32(x.INITIAL_QTY_HEADER)).ToString()
+                                @DataDetail.Max(x => Convert.ToInt32(x.INITIAL_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
                             </td>
 
                             <td class="text-right">
@@ -145,7 +145,7 @@
                             </td>
 
                             <td class="text-center">
-                                @DataDetail.Max(x => Convert.ToInt32(x.YL_QTY_HEADER)).ToString()
+                                @DataDetail.Max(x => Convert.ToInt32(x.YL_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
                             </td>
 
                             <td class="text-right">
@@ -153,7 +153,7 @@
                             </td>
 
                             <td class="text-center">
-                                @DataDetail.Max(x => Convert.ToInt32(x.RC_QTY_HEADER)).ToString()
+                                @DataDetail.Max(x => Convert.ToInt32(x.RC_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
                             </td>
 
                             <td class="text-right">
@@ -161,7 +161,7 @@
                             </td>
 
                             <td class="text-center">
-                                @DataDetail.Max(x => Convert.ToInt32(x.INV_QTY_HEADER)).ToString()
+                                @DataDetail.Max(x => Convert.ToInt32(x.INV_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
                             </td>
 
                             <td class="text-right">
@@ -169,7 +169,7 @@
                             </td>
 
                             <td class="text-center">
-                                @DataDetail.Max(x => Convert.ToInt32(x.GI_QTY_HEADER)).ToString()
+                                @DataDetail.Max(x => Convert.ToInt32(x.GI_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
                             </td>
 
                             <td class="text-right">
@@ -177,7 +177,7 @@
                             </td>
 
                             <td class="text-center">
-                                @DataDetail.Max(x => Convert.ToDecimal(x.TOTAL_QTY_HEADER)).ToString()
+                                @DataDetail.Max(x => Convert.ToDecimal(x.TOTAL_QTY_HEADER)).ToString("N0", new System.Globalization.CultureInfo("en-US"))
                             </td>
 
                             <td class="text-right">

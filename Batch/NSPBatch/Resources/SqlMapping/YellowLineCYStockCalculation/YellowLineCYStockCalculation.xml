@@ -42,7 +42,9 @@
       <result property="PART_NO" column="PART_NO"/>
       <result property="PART_NAME" column="PART_NAME"/>
       <result property="SUPPLIER_CD" column="SUPPLIER_CD"/>
+      <result property="PLANT_CD" column="PLANT_CD"/>
       <result property="SOURCE_TYPE" column="SOURCE_TYPE"/>
+	  <result property="PROD_PURPOSE_CD" column="PROD_PURPOSE_CD"/>
 
     </resultMap>
 

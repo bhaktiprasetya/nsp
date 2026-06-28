@@ -187,11 +187,14 @@ namespace NSPBatch.YellowLineCYStockCalculation
                 dtIfastFilter.Columns.Add("PROCESS_ID", typeof(long));
                 dtIfastFilter.Columns.Add("SEQ_NO", typeof(int));
                 dtIfastFilter.Columns.Add("PART_NO", typeof(string));
+				dtIfastFilter.Columns.Add("PLANT_CD", typeof(string));
+				dtIfastFilter.Columns.Add("SOURCE_TYPE", typeof(string));
+				dtIfastFilter.Columns.Add("PROD_PURPOSE_CD", typeof(string));
 
-                #endregion
+				#endregion
 
 
-                int seqNo = 1;
+				int seqNo = 1;
                 int batchSize = 5000;
 
 
@@ -742,7 +745,10 @@ namespace NSPBatch.YellowLineCYStockCalculation
                             dtIfastFilter.Rows.Add(
                                 processId,
                                 seqNo++,
-                                item.PART_NO
+                                item.PART_NO,
+                                item.PLANT_CD,
+                                item.SOURCE_TYPE,
+                                item.PROD_PURPOSE_CD
                             );
 
                             if (dtIfastFilter.Rows.Count >= batchSize)

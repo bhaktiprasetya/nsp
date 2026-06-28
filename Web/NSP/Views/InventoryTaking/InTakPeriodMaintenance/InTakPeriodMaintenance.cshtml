@@ -72,6 +72,16 @@
         }
 
         function doSave() {
+            var startDateVal = $('#txtDateFrom').val();
+            var endDateVal = $('#txtDateTo').val();
+            var date1 = new Date(startDateVal);
+            var date2 = new Date(endDateVal);
+
+            if (date2 < date1) {
+                $.messagepanel.show("Date To is earlier than Date From.");
+                return;
+            }
+
             if ($('#form-mode').val() == 'ADD') {
 
                  $.crud.doSaveEdit("@Url.Content(NSP.Controllers.InventoryTaking.InTakPeriodMaintenanceController._SaveAdd)");
