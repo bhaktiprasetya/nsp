@@ -768,6 +768,7 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         ifastcon.Dispose();
 
                         seqNo = 1;
+                        var batchSizeGI = 50000;
 
                         CSTDMapper.IfastInstance().QueryWithRowDelegate(
                         "YellowLineCYStockCalculationIfast.GetDataGI",
@@ -794,16 +795,16 @@ namespace NSPBatch.YellowLineCYStockCalculation
                                 userId
                             );
 
-                            if (dtGI.Rows.Count >= batchSize)
+                            if (dtGI.Rows.Count >= batchSizeGI)
                             {
-                                BulkInsert(dtGI, con, "TB_T_1900_GI");
+                                BulkInsert(dtGI, con, "TB_T_1900_GI", 50000);
                                 dtGI.Clear();
                             }
                         });
 
                         if (dtGI.Rows.Count > 0)
                         {
-                            BulkInsert(dtGI, con, "TB_T_1900_GI");
+                            BulkInsert(dtGI, con, "TB_T_1900_GI", 50000);
                             dtGI.Clear();
                         }
 
@@ -976,14 +977,14 @@ namespace NSPBatch.YellowLineCYStockCalculation
             return result;
         }
 
-        private static void BulkInsert( DataTable dt, SqlConnection sqlCon, string destinationTable)
+        private static void BulkInsert( DataTable dt, SqlConnection sqlCon, string destinationTable, int batchSize = 5000)
         {
             using (SqlBulkCopy bulk =
                 new SqlBulkCopy(sqlCon))
             {
                 bulk.DestinationTableName = destinationTable;
 
-                bulk.BatchSize = 5000;
+                bulk.BatchSize = batchSize;
 
                 bulk.WriteToServer(dt);
             }
