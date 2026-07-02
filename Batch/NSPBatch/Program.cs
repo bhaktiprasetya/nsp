@@ -28,7 +28,7 @@ namespace NSPBatch
                 //if (args.Length == 0) args = new String[] { "SubManifestUpload", "nsp.admin", "7299", @"D:\download\Submanifest_Template.xlsx", "5309" };
                 //if (args.Length == 0) args = new String[] { "TM01", "nsp.admin", "7299", @"D:\download\TM01.xlsx", "5309" }; 
 
-                //if (args.Length == 0) args = new String[] { "YellowLineCYStockCalculation", "nsp.admin", "350", "EM 2026", "5309" };
+                //if (args.Length == 0) args = new String[] { "YellowLineCYStockCalculation", "nsp.admin", "350", "MY 2026", "5309" };
 
                 string batchId = GetValue(args, 0);
                 string userId = GetValue(args, 1);

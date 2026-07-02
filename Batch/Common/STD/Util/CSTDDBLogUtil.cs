@@ -247,13 +247,13 @@ namespace Common.STD.Util
         {
             String msgType = msgId.Substring(msgId.Length - 1);
 
-            String insertQuery = "insert into tb_r_log_d(process_id, seq_no, MSG_ID, MSG_TYPE, LOC, MSG_TEXT, err_dt)" +
+            String insertQuery = "insert into tb_r_log_d(process_id, seq_no, MSG_ID, MSG_TYPE, LOC, MSG_TEXT, err_dt, USER_ID)" +
                 " values(" + CSTDBaseDAO.LeadingSQLParameter + "processId, (select isnull(count(1),0)+1 from tb_r_log_d a where a.process_id = " +
                 CSTDBaseDAO.LeadingSQLParameter + "processId), " +
                 CSTDBaseDAO.LeadingSQLParameter + "msgId, " +
                 CSTDBaseDAO.LeadingSQLParameter + "msgType, " +
                 CSTDBaseDAO.LeadingSQLParameter + "logLocation, " +
-                CSTDBaseDAO.LeadingSQLParameter + "message, CURRENT_TIMESTAMP)";
+                CSTDBaseDAO.LeadingSQLParameter + "message, CURRENT_TIMESTAMP, (SELECT USER_ID FROM TB_R_LOG_H WHERE PROCESS_ID = " + CSTDBaseDAO.LeadingSQLParameter + "processId))";
 
             Hashtable queryParams = new Hashtable();
             queryParams[CSTDBaseDAO.LeadingSQLParameter + "processId"] = processId;

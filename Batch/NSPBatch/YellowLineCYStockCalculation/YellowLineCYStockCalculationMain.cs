@@ -296,8 +296,12 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get data Packing Completion and Delivery Note from Surrounding" }, "Surrounding", userId);
 
                         Exception rootEx = GetRootException(ex);
-
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Surrounding", userId);
+                        var msgError = rootEx.Message;
+                        if (msgError.Contains("listener") || msgError.Contains("connection") || msgError.Contains("network"))
+                        {
+							msgError = "Connection failed to DB surrounding";
+						}
+                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { msgError }, "Surrounding", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
                 }
@@ -404,8 +408,13 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data All Area A" }, "Area A", userId);
 
                         Exception rootEx = GetRootException(ex);
+						var msgError = rootEx.Message;
+						if (msgError.Contains("listener") || msgError.Contains("connection") || msgError.Contains("network"))
+						{
+							msgError = "Connection failed to DB NSP";
+						}
 
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Area A", userId);
+						CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { msgError }, "Area A", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -648,8 +657,12 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data All Area B" }, "Area B", userId);
 
                         Exception rootEx = GetRootException(ex);
-
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Area B", userId);
+						var msgError = rootEx.Message;
+						if (msgError.Contains("listener") || msgError.Contains("connection") || msgError.Contains("network"))
+						{
+							msgError = "Connection failed to DB spex";
+						}
+						CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { msgError }, "Area B", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -710,8 +723,12 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data All Area C" }, "Area C", userId);
 
                         Exception rootEx = GetRootException(ex);
-
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Area C", userId);
+						var msgError = rootEx.Message;
+						if (msgError.Contains("listener") || msgError.Contains("connection") || msgError.Contains("network"))
+						{
+							msgError = "Connection failed to DB spex";
+						}
+						CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { msgError }, "Area C", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -817,8 +834,12 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data GI" }, "Data GI", userId);
 
                         Exception rootEx = GetRootException(ex);
-
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Data GI", userId);
+						var msgError = rootEx.Message;
+						if (msgError.Contains("listener") || msgError.Contains("connection") || msgError.Contains("network"))
+						{
+							msgError = "Connection failed to DB ifast";
+						}
+						CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { msgError }, "Data GI", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -879,8 +900,12 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data Material Price" }, "Data Material Price", userId);
 
                         Exception rootEx = GetRootException(ex);
-
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Data Material Price", userId);
+						var msgError = rootEx.Message;
+						if (msgError.Contains("listener") || msgError.Contains("connection") || msgError.Contains("network"))
+						{
+							msgError = "Connection failed to DB ifast";
+						}
+						CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { msgError }, "Data Material Price", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
@@ -940,8 +965,12 @@ namespace NSPBatch.YellowLineCYStockCalculation
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Error Get Data Initial Qty" }, "Data Initial Qty", userId);
 
                         Exception rootEx = GetRootException(ex);
-
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { rootEx.Message }, "Data Initial Qty", userId);
+						var msgError = rootEx.Message;
+						if (msgError.Contains("listener") || msgError.Contains("connection") || msgError.Contains("network"))
+						{
+							msgError = "Connection failed to DB ifast";
+						}
+						CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { msgError }, "Data Initial Qty", userId);
                         CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
                     }
 
