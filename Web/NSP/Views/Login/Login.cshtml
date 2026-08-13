@@ -177,7 +177,7 @@
                                 <form id="login-form" role="form" class="form" method="post">
                                     <fieldset>
                                         <div class="input-group mb-3">
-                                            <input type="text" id="tfUsername" class="form-control" placeholder="Username">
+                                            <input type="text" id="tfUsername" class="form-control" placeholder="Username" maxlength="20">
                                             <div class="input-group-append">
                                                 <div class="input-group-text">
                                                     <span class="fas fa-user"></span>
@@ -186,7 +186,7 @@
                                         </div>
 
                                         <div class="input-group mb-3">
-                                            <input type="password" id="tfPassword" class="form-control" placeholder="Password" autocomplete="off">
+                                            <input type="password" id="tfPassword" class="form-control" placeholder="Password" autocomplete="off" maxlength="130">
                                             <div class="input-group-append">
                                                 <div class="input-group-text">
                                                     <span class="fas fa-lock"></span>
@@ -273,113 +273,80 @@
 		        }
             });
 
+        function Callajaxlogin(user, pass) {
+            say('Please Wait ...').with("tell").to("#feedback");
+            $("#login-button").prop('disabled', true);
 
-            function ReleaseLock(user)
-            {
-                 $.ajax({
-                    method: "POST",
-                    url: "/Login/ReleaseLock",
-                    data:
-                    {
-                        username: user
+
+            // $.ajax({
+            //     method: "POST",
+            //     url: "/Login/LoginAttempt",
+            //     data:
+            //     {
+            //         username: tfu
+            //     },
+            //     success: function (resp) {
+            //         if (resp.message == "ReLogin") {
+            $("#login-button").prop('disabled', true);
+            var bu = 'login-button';
+
+            $.ajax({
+                method: "POST",
+                url: "/Login/Auth",
+                data:
+                {
+                    username: user,
+                    password: pass
+                },
+
+                beforeSend:
+                    function () {
+                        $('#' + bu).button('loading');
                     },
-                    success: function (feedback) {
 
-                    }
-                 });
-            }
-
-
-            function Callajaxlogin(user, pass)
-            {
-                say('Please Wait ...').with("tell").to("#feedback");
-                $("#login-button").prop('disabled', true);
-
-
-                $.ajax({
-                    method: "POST",
-                    url: "/Login/LoginAttempt",
-                    data:
-                    {
-                        username: tfu
-                    },
-                    success: function (resp) {
-                        if (resp.message == "ReLogin") {
-                                $("#login-button").prop('disabled', true);
-				                var bu = 'login-button';
-
-                                $.ajax({
-                                    method: "POST",
-                                    //                        url: "@Html.Toyota().Page.AjaxLoginActionUrl",
-                                    //url: "/Login/AjaxLogin",
-                                    url: "/Login/Auth",
-                                    data:
-                                    {
-                                        username: tfu,
-                                        password: tfp
-                                    },
-
-                                    beforeSend:
-                                        function () {
-                                            $('#' + bu).button('loading');
-                                        },
-
-                                    success:
-                                        function (feedback) {
-                                            if (feedback.status) {
-                                                say('Redirecting to Homepage.');
-                                                window.location.href = feedback.data.url;
-
-                                                ReleaseLock(tfu);
-                                            } else {
-                                                say('Incorrect Username and/or password.').with("yell").to("#feedback");
-                                            }
-                                            return;
-                                            if (feedback == "true") {
-                                                say('Redirecting to Homepage.');
-                                                $('#login-button').hide();
-                                                //                                    window.location.href = "@Html.Toyota().Page.HomeUrl";
-                                                window.location.href = "/Home";
-
-                                                $.ajax({
-                                                    method: "POST",
-                                                    url: "/Login/ReleaseLock",
-                                                    data:
-                                                    {
-                                                        username: tfu
-                                                    },
-                                                    success: function (feedback) {
-
-                                                    }
-                                                });
-
-                                            } else {
-                                                say('Incorrect Username and/or password.').with("yell").to("#feedback");
-                                            }
-                                        },
-
-                                    error:
-                                        function (x, t, e) {
-                                            //say('.yell <a id="pope" href="#">Error</a> saat login');
-                                            //var o = document.getElementById('errorframe');
-                                            //o.contentDocument.write(x.responseText);
-                                            say(x.responseJSON.message).with("yell").to("#feedback");
-                                            $('#titel').html(' ' + x.status + ' ' + x.statusText);
-                                            $('#pope').unbind();
-                                            $('#pope').click(function () { errModal(); });
-                                        },
-
-                                    complete:
-                                        function (x, t, e) {
-                                            $("#login-button").prop('disabled', false);
-                                        }
-                                });
+                success:
+                    function (feedback) {
+                        if (feedback.status) {
+                            say('Redirecting to Homepage.');
+                            window.location.href = feedback.data.url;
                         } else {
-                            $("#login-button").prop('disabled', false);
-                            say(resp.message).with("yell").to("#feedback");
+                            say('Login failed. Please check your credentials.').with("yell").to("#feedback");
                         }
+                        // return;
+                        // if (feedback == "true") {
+                        //     say('Redirecting to Homepage.');
+                        //     $('#login-button').hide();
+                        //     window.location.href = "/Home";
+
+                        // } else {
+                        //     say('Login failed. Please check your credentials.').with("yell").to("#feedback");
+                        // }
+                    },
+
+                error:
+                    function (x, t, e) {
+                        // say('.yell <a id="pope" href="#">Error</a> saat login');
+                        // var o = document.getElementById('errorframe');
+                        // o.contentDocument.write(x.responseText);
+                        say(x.responseJSON.message).with("yell").to("#feedback");
+                        // say(x.responseText).with("yell").to("#feedback");
+                        $('#titel').html(' ' + x.status + ' ' + x.statusText);
+                        $('#pope').unbind();
+                        $('#pope').click(function () { errModal(); });
+                    },
+
+                complete:
+                    function (x, t, e) {
+                        $("#login-button").prop('disabled', false);
                     }
-                });
+            });
+        // }
+                        //} else {
+                        //    $("#login-button").prop('disabled', false);
+                        //    say(resp.message).with("yell").to("#feedback");
+                        //}
+                    //}
+                //});
 
 
 
@@ -425,7 +392,7 @@
                         }
                 });*@
 
-            }
+         }
 
             jQuery(function ($) {
                 $(document).on('click', '.toolbar a[data-target]', function (e) {
@@ -482,8 +449,9 @@
                 say('Please Wait ...').with("tell").to("#feedback");
                 $("#login-button").prop('disabled', true);
 
+                Callajaxlogin(tfu, tfp)
 
-                $.ajax({
+                @*$.ajax({
                     method: "POST",
                     url: "/Login/LoginAttempt",
                     data:
@@ -519,7 +487,8 @@
 
                                                 ReleaseLock(tfu);
                                             } else {
-                                                say('Incorrect Username and/or password.').with("yell").to("#feedback");
+                                                // say('Incorrect Username and/or password.').with("yell").to("#feedback");
+                                                say(feedback.message).with("yell").to("#feedback");
                                             }
                                             return;
                                             if (feedback == "true") {
@@ -566,8 +535,8 @@
                             say(resp.message).with("yell").to("#feedback");
                         }
                     }, error:
-                        function (x, t, e) {
-                            say(x.responseJSON.message).with("yell").to("#feedback");
+                        function(x, t, e) {
+                            say(x.responseText).with("yell").to("#feedback");
                             $('#titel').html(' ' + x.status + ' ' + x.statusText);
                             $('#pope').unbind();
                             $('#pope').click(function () { errModal(); });
@@ -577,7 +546,7 @@
                         function (x, t, e) {
                             $("#login-button").prop('disabled', false);
                         }
-                });
+                });*@
 
 				@*$.ajax({
                     method: "POST",

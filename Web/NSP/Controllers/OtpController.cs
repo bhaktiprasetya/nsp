@@ -9,7 +9,10 @@ using System;
 using System.Configuration;
 using System.Security.Cryptography;
 using System.Text;
+using System.Web;
 using System.Web.Mvc;
+using System.Web.SessionState;
+
 //using hrportal.Models;
 //using hrportal.ApiModels;
 //using hrportal.ApiRepository;
@@ -20,7 +23,7 @@ namespace hrportal.Controllers
 {
     [NSP.Controllers.Common.BaseController.EnableCors]
     [CustomFilter]
-    public class OtpController : LoginPageController
+    public class OtpController : LoginPageV2Controller
     {
         static byte[] entropy = Encoding.Unicode.GetBytes(ConfigurationManager.AppSettings["MfaSecretKey"]);
         private string appId = "NSP";
@@ -46,6 +49,15 @@ namespace hrportal.Controllers
 
         public ActionResult Auth(string username, string password)
         {
+            if (!string.IsNullOrEmpty(username) && username.Length > 20)
+            {
+                username = username.Substring(0, 20);
+            }
+
+            if (!string.IsNullOrEmpty(password) && password.Length > 130)
+            {
+                password = password.Substring(0, 130);
+            }
 
             bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]);
             if (!IsValidReferer)
@@ -54,14 +66,15 @@ namespace hrportal.Controllers
             }
 
             MobileOutputModel output = new MobileOutputModel();
+            
 
             MvcHtmlString str = AjaxLogin(username, password);
             string mfaPath = ConfigurationManager.AppSettings["MfaUrl"];
 
-            string LockTimeLogin = Constant.LockLogin;
-            string MaxLogin = Constant.MaxLoginFalse;
+            int LockTimeLogin = Constant.MAX_LOCK_TIME_LOGIN;
+            int MaxLogin = Constant.MAX_TRY_LOGIN;
             long ProcessId = LogMonitoringRepository.Instance.GetProcessId();
-            int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, Int32.Parse(MaxLogin), Int32.Parse(LockTimeLogin));
+            int CheckLockLogin = LoginRepository.Instance.CheckLockLogin(ProcessId.ToString(), username, LockTimeLogin, MaxLogin);
 
             if (CheckLockLogin == 1)
             {
@@ -72,6 +85,8 @@ namespace hrportal.Controllers
             {
                 if (str.ToString() == "true")
                 {
+
+                    LoginRepository.Instance.ReleaseLockLogin(username);
                     string OtpConfig = "0";// SystemMasterRepository.Instance.Search("SETTING", "OTP_ENABLE").SYSTEM_VAL_TXT;
 
                     var url = new Uri(Request.Url, Url.Content("~"));
@@ -98,10 +113,9 @@ namespace hrportal.Controllers
                 else
                 {
                     Response.StatusCode = 403;
-                    output.message = "Invalid username and password";
+                    output.message = "Login failed. Please check your credentials.";
                 }
             }
-            //throw new HttpResponseException(HttpStatusCode.Unauthorized);
             return Json(output, JsonRequestBehavior.DenyGet);
         }
 

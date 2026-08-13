@@ -68,6 +68,9 @@
         public const string LockLogin = "1";
         public const string MaxLoginFalse = "100";
 
+        public const int MAX_TRY_LOGIN = 5;
+        public const int MAX_LOCK_TIME_LOGIN = 1; // in minute
+
         public class Length
         {
             private const int DEFAULT_LENGTH = 0;

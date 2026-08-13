@@ -99,7 +99,7 @@ namespace NSP
             //    // Don't fail application startup if database scripts fail
             //    // Log the error and continue
             //}
-
+            GlobalFilters.Filters.Add(new AntiSessionFixationAttribute());
             GlobalFilters.Filters.Add(new ExceptionHandlerAttribute());
             ViewEngines.Engines.Insert(0, new CustomViewEngine());
             MessageListWriter.write();
