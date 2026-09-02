@@ -1,0 +1,190 @@
+﻿
+
+@using NSP.Controllers;
+@using NSP.Models.Common;
+@using NSP.Models.ReportPainterMaintenance;
+@{
+    List<string> dataList = ViewData["ListUser"] != null ? (List<string>)ViewData["ListUser"] : new List<string>();
+}
+
+
+<form role="form" class="form-horizontal" id="popup" enctype="multipart/form-data">
+    <div class="card-body">
+        <div id="modalMessagePanelUserParam" class="alert" style="color:red;font-weight:bold;"></div>
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-6 col-lg-6">
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Report ID</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control" id="REPORT_PAINTER_ID" data-name="REPORT_PAINTER_ID" tabindex="1" value="@ViewData["Id"]" readonly="readonly" />
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-12 text-center">
+                <table id="tableUser" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!dataList.Any())
+                        {
+                            <tr>
+                                <td colspan="2">No User</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            var counter = 1;
+                            foreach (var p in dataList)
+                            {
+                                <tr idx="@counter" id="truser-@counter">
+                                    <td>
+                                        <span id="userLbl_@counter" class="table_userLbl_@counter">@p</span><input type='text' id="table_userForm_@counter" class='usrName mandatory form-control d-none table_userForm_class_@counter' value="@p" />
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary table_userLbl table_userLbl_@counter" id="btnEditUserGrid" onclick="$('.table_userLbl_@counter').addClass('d-none');$('.table_userForm_class_@counter').removeClass('d-none');$('#btnAddUser').addClass('d-none');$('.table_userLbl').addClass('d-none'); return false;">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-danger table_userLbl table_userLbl_@counter" onclick="doConfirmDeleteUser(@counter);return false;">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+
+                                        <button type="button" class="btn btn-primary d-none table_userForm_class_@counter" id="btnSaveRowUser" onclick="
+                                                confirmSaveUser(@counter);
+                                                return false;">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-danger d-none table_userForm_class_@counter" id="btnCancelRowUser" onclick="confirmCancelUser('@counter', false); return false;">
+                                            <i class="fas fa-window-close"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                counter++;
+                            }
+                            <input type="hidden" id="last_index_user" value="@counter" />
+                        }
+
+
+                    </tbody>
+                </table>
+                <button class="button btn-primary" id="btnAddUser" onclick="doAddUser(); return false;">Add User</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<script type="text/javascript">
+    function confirmSaveUserData() {
+        var totalParam = @dataList.Count();
+        var paramStr = '';
+        var valid = true;
+        if (valid) {
+            $('#modalMessagePanelParam').removeClass('alert-danger');
+            var allText = '';
+            $('.usrName').each(function (i, obj) {
+                if ($(obj).val())
+                    allText += $(obj).val() + ';';
+            });
+            if (allText) {
+                allText = allText.slice(0, -1);
+            }
+            $('textarea#USER_DATA').val(allText);
+            $('#viewUserPopup').modal('hide');
+        }
+
+    }
+
+    function doAddUser() {
+
+            var last_index_user = $('#last_index_user').val();
+            last_index_user = last_index_user + 1;
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Content(ReportPainterMaintenanceController._NewUser)",
+                data: JSON.stringify({
+                    index: last_index_user
+
+                }),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    $('#tableUser').find('tbody').append(resultMessage);
+                    $('#last_index_user').val(last_index_user);
+                    $('#btnAddUser').addClass('d-none');
+                    $('.table_userLbl').addClass('d-none');
+                    $('#table_userForm_' + last_index_user).focus();
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                }
+            });
+            return false;
+    }
+    function confirmSaveUser(index) {
+        $.messagebox.show(
+            "Confirm Save", "MVISSTD003C: Are you sure you want to save the data?", "INF", "CONFIRM", "doSaveUser(" + index + ")", ""
+        );
+    }
+    function doSaveUser(index) {
+        var valid = true;
+        if (!$('#table_userForm_' + index).val()) {
+            $('#modalMessagePanelUserParam').html("MVISSTD010E: username should not be empty");
+            $('#modalMessagePanelUserParam').addClass('alert-danger');
+            valid = false;
+            return;
+        }
+
+        if (valid) {
+            $('#modalMessagePanelUserParam').removeClass('alert-danger');
+            $('#modalMessagePanelUserParam').empty();
+            $('#userLbl_' + index).html($('#table_userForm_'+index).val());
+            $('.table_userForm_class_'+index).addClass('d-none');
+            $('.table_userLbl_' + index).removeClass('d-none');
+            $('#btnAddUser').removeClass('d-none');
+            $('.table_userLbl').removeClass('d-none');
+        }
+    }
+
+    function doConfirmDeleteUser(index) {
+        $.messagebox.show(
+            "Confirm Delete", "MVISSTD003C: Are you sure you want to delete the data?", "INF", "CONFIRM", "doDeleteUser(" + index + ")", ""
+        );
+    }
+
+    function doDeleteUser(index) {
+        $('#truser-' + index).remove();
+    }
+
+    function confirmCancelUser(index, isAdd) {
+        if (isAdd) {
+            $.messagebox.show(
+                "Confirm Cancel", "MVISSTD003C: Are you sure you want to cancel add the data?", "INF", "CONFIRM", "doCancelUser(" + index + "," + isAdd + ")", ""
+            );
+        }
+        else {
+            $.messagebox.show(
+                "Confirm Cancel", "MVISSTD003C: Are you sure you want to cancel modify the data?", "INF", "CONFIRM", "doCancelUser(" + index + "," + isAdd + ")", ""
+            );
+        }
+    }
+
+    function doCancelUser(index, isAdd) {
+        $('.table_userForm_class_' + index).addClass('d-none');
+        $('.table_userLbl_' + index).removeClass('d-none');
+        $('#btnAddUser').removeClass('d-none');
+        $('.table_userLbl').removeClass('d-none');
+        if (isAdd) {
+            $('#truser-' + index).remove();
+        }
+    }
+</script>

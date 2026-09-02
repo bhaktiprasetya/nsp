@@ -1,0 +1,447 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+@using NSP.Models.ReportPainterMaintenance;
+@{
+    ReportPainterMaintenance obj = ViewData["obj"] != null ? (ReportPainterMaintenance)ViewData["obj"] : new ReportPainterMaintenance();
+}
+@{
+    var mode = String.IsNullOrEmpty(obj.REPORT_PAINTER_ID) ? "add" : "edit";
+    var comboStyle = mode == "add" ? "" : "readonly=readonly";
+}
+
+<form role="form" class="form-horizontal _criteria" action="@Html.Toyota().Page.GetActionUrl("Search")">
+    
+    <div class="card-body">
+        <div id="modalMessagePanelParam" class="alert" style="color:red;font-weight:bold;"></div>
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Category</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        @if (mode == "add")
+                        {
+                            <select class="form-control  chosen-select mandatory" style="width: 100%;" id="cmbCat" value="@obj.REPORT_PAINTER_CAT" data-name="REPORT_PAINTER_CAT" data-dropdown-id="REPORT_PAINTER_CAT" data-dropdown-child="#cmbSubCat" tabindex="1">
+                                <option />
+                            </select>
+                        }
+                        else
+                        {
+                            <input type="text" class="form-control" id="cmbCat" data-name="REPORT_PAINTER_CAT" tabindex="1" value="@obj.REPORT_PAINTER_CAT" readonly="readonly" />
+                        }
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Sub Category</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+
+                        @if (mode == "add")
+                        {
+                            <select class="form-control  chosen-select mandatory" value="@obj.REPORT_PAINTER_SUB_CAT" style="width: 100%;" id="cmbSubCat" data-name="REPORT_PAINTER_SUB_CAT" data-dropdown-id="REPORT_PAINTER_SUB_CAT" data-dropdown-parent="#cmbCat" tabindex="2">
+                                <option />
+                            </select>
+                        }
+                        else
+                        {
+                            <input type="text" class="form-control" id="cmbSubCat" data-name="REPORT_PAINTER_SUB_CAT" tabindex="2" value="@obj.REPORT_PAINTER_SUB_CAT" readonly="readonly" />
+                        }
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Report ID</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control" id="REPORT_PAINTER_ID" data-name="REPORT_PAINTER_ID" tabindex="3" value="@obj.REPORT_PAINTER_ID" readonly="readonly" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Report Name</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control mandatory" id="REPORT_PAINTER_NM" data-name="REPORT_PAINTER_NM" tabindex="4" value="@obj.REPORT_PAINTER_NM" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Limit Row</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        @{
+                            var limitRow = obj.LIMIT_ROW == 0 ? "" : obj.LIMIT_ROW.ToString();
+                        }
+                        <input type="text" class="form-control mandatory" id="LIMIT_ROW" data-name="LIMIT_ROW" tabindex="5" value="@limitRow" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Username</label>
+
+                    <div class="input-group  col-6 col-sm-6 col-md-6">
+                        <textarea style="width:100%" class="form-control mandatory" name="USER_DATA" id="USER_DATA" readonly="readonly">@obj.UserDataView</textarea>
+                    </div>
+                    <div class="input-group  col-3 col-sm-3 col-md-3">
+                        <button class="button btn-primary" id="btnViewUser" style="max-height:25px" onclick="doViewUser(); return false;">View User</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-8 col-lg-8">
+                <table id="tableParam" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Parameter Name</th>
+                            <th>Variable Name</th>
+                            <th>Mandatory Flag</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            var idx = 0;
+                            foreach (var o in obj.Param)
+                            {
+                                <tr idx="@idx" id="trparameter_@idx">
+                                    <td><span id="parameter_name_label_@idx" class="table_param_label_@idx">@o.PARAMETER_NM</span><input type='text' id="parameter_name_form_@idx" class='paramName mandatory form-control d-none table_param_form_@idx' value="@o.PARAMETER_NM" /></td>
+                                    <td><span id="variable_name_label_@idx" class="table_param_label_@idx">@o.VARIABLE_NM</span><input type='text' id="variable_name_form_@idx" class='varName mandatory form-control d-none table_param_form_@idx' value="@o.VARIABLE_NM" /></td>
+                                    <td>
+                                        <span id="mandatory_label_@idx" class="table_param_label_@idx">@o.MANDATORY_FLAG</span>
+                                        <select id="mandatory_form_@idx" class='isMandatory mandatory form-control d-none table_param_form_@idx'>
+                                            @if (o.MANDATORY_FLAG == "Y")
+                                            {
+                                                <option value='Y' selected="selected">Y</option>
+                                                <option value='N'>N</option>
+                                            }
+                                            else
+                                            {
+                                                <option value='Y'>Y</option>
+                                                <option value='N' selected="selected">N</option>
+                                            }
+
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary table_param_label table_param_label_@idx" id="btnEditGrid" onclick="$('.table_param_label_@idx').addClass('d-none'); $('.table_param_form_@idx').removeClass('d-none'); $('#btnAddParam').addClass('d-none'); $('#parameter_name_form_@idx').focus(); return false;">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-danger table_param_label table_param_label_@idx" onclick="confirmDeleteParameter(@idx);return false;">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+
+                                        <button type="button" class="btn btn-primary d-none table_param_form_@idx" id="btnSaveRow" onclick="
+                                                confirmSaveParameter(@idx);
+                                                return false;">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-danger d-none table_param_form_@idx" id="btnCancelRow" onclick="confirmCancelParameter('@idx',false); return false;">
+                                            <i class="fas fa-window-close"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                idx++;
+                            }
+
+                            <input type="hidden" id="last_index" value="@idx" />
+                        }
+                    </tbody>
+                </table>
+                @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterMaintenance", "Add"))
+                {*@
+                    <button class="button btn-primary" id="btnAddParam" onclick="doAddParam(); return false;">Add Param</button>
+                @*}*@
+                </div>
+            <input type="hidden" id="CHANGED_DT" value="@obj.LAST_UPDATE" />
+        </div>
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+                <textarea name="TEXT_QUERY" id="TEXT_QUERY" style="width:70%" rows=15>@obj.TEXT_QUERY</textarea>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;">
+
+            </div>
+            <div class="col-6 col-sm-6 col-md-6 text-right">
+                <div class="form-group-sm">
+                    @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterMaintenance", "Simulate"))
+                    {*@
+                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:confirmSimulate()" tabindex="9">Simulate</button>
+                    @*}
+                    @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterMaintenance", "Save"))
+                    {*@
+                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:confirmSave()" tabindex="9">Save</button>
+                    @*}*@
+                    <button type="reset" class="btn btn-default btn-std" onclick="javascript:confirmBack()" tabindex="10">Back</button>
+                    </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div id="viewUserPopup" class="modal fade" style="padding-left: 0px !important; width:100%" ;>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title" id="popup-title">View User</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+
+            <div class="modal-body" id="viewUserPopupForm">
+
+            </div>
+
+            <div class="modal-footer content-header">
+                <button type="submit" class="btn btn-primary btn-std" id="btnFormSave" style="margin-right: 5px; width: 90px" onclick="javascript:confirmSaveUserData()">Save</button>
+                <button type="button" class="btn btn-danger btn-std" id="btnFormCancel" style="margin-right: 5px; width: 90px" data-dismiss="modal">Close</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+
+            //$('#cmbSubCat').val($('#cmbSubCat').attr('value')).trigger("chosen:updated");
+            //$('#cmbCat').val($('#cmbCat').attr('value')).trigger("chosen:updated");
+        })
+
+        function confirmSave() {
+            $.messagebox.show(
+                "Confirm Save", "MVISSTD003C: Are you sure you want to save this data?", "INF", "CONFIRM", "doSave()", ""
+            );
+        }
+
+        function doSave() {
+            var formData = buildFormData();
+            var base_url = "@Url.Content(ReportPainterMaintenanceController._SaveForm)";
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagebox.show(
+                        "Save", "MVISSTD007I: Save process is completed successfully", "INF", "SINGLE", "", ""
+                    );
+                    console.log('resultMessage :' + resultMessage);
+
+                    setTimeout(function () {
+                        location.href = '/Common/ReportPainterMaintenance/Edit?id=' + resultMessage;;
+                    }, 3000);
+
+                },
+                error: function (resultMessage) {
+
+                    $.disable_enable_button.enable();
+                    console.log(resultMessage);
+                    $.messagepanel.showContent(resultMessage.responseText);
+                }
+            })
+        }
+
+        function confirmSimulate() {
+            $.messagebox.show(
+                "Confirm Save", "MVISSTD003C: Are you sure you want to simulate this data?", "INF", "CONFIRM", "doSimulate()", ""
+            );
+        }
+
+        function doSimulate() {
+            var formData = buildFormData();
+            var base_url = "@Url.Content(ReportPainterMaintenanceController._Simulate)";
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagebox.show(
+                        "Simulate", "MVISSTD004I: Query Simulation is finished successfully", "INF", "SINGLE", "", ""
+                    );
+
+                },
+                error: function (resultMessage) {
+
+                    $.disable_enable_button.enable();
+                    console.log(resultMessage);
+                    $.messagepanel.showContent(resultMessage.responseText);
+                }
+            })
+        }
+
+        function buildFormData() {
+            var formData = new FormData();
+
+            formData.append("REPORT_PAINTER_CAT", $('#cmbCat').val());
+            formData.append("REPORT_PAINTER_SUB_CAT", $('#cmbSubCat').val());
+            formData.append("REPORT_PAINTER_ID", $('#REPORT_PAINTER_ID').val());
+            formData.append("REPORT_PAINTER_NM", $('#REPORT_PAINTER_NM').val());
+            formData.append("LIMIT_ROW", $('#LIMIT_ROW').val());
+            formData.append("UserData", $('textarea#USER_DATA').val().trim());
+            formData.append("TEXT_QUERY", $('textarea#TEXT_QUERY').val().trim());
+            formData.append("CHANGED_DT", $('#CHANGED_DT').val());
+            var p = [];
+            $('#tableParam > tbody  > tr').each(function (index, tr) {
+                let pObject = { PARAMETER_NM: $(tr).find(".paramName").val(), VARIABLE_NM: $(tr).find(".varName").val(), MANDATORY_FLAG: $(tr).find(".isMandatory").val() };
+                p.push(pObject);
+            });
+            formData.append("ParamString", JSON.stringify(p));
+            return formData;
+        }
+
+        function doBack() {
+            location.href = '/Common/ReportPainterRetrieval';
+        }
+
+        function confirmBack() {
+            $.messagebox.show(
+                "Back", "MVISSTD003C: Are you sure you want to back?", "INF", "CONFIRM", "doBack()", ""
+            );
+        }
+
+        function confirmSaveParameter(index) {
+            $.messagebox.show(
+                "Confirm Save", "MVISSTD003C: Are you sure you want to save the data?", "INF", "CONFIRM", "doSaveParameter("+index+")", ""
+            );
+        }
+
+        function confirmDeleteParameter(index) {
+            $.messagebox.show(
+                "Confirm Delete", "MVISSTD003C: Are you sure you want to delete the data?", "INF", "CONFIRM", "doDeleteParameter(" + index + ")", ""
+            );
+        }
+
+        function confirmSaveParameter(index) {
+            $.messagebox.show(
+                "Confirm Save", "MVISSTD003C: Are you sure you want to save the data?", "INF", "CONFIRM", "doSaveParameter(" + index + ")", ""
+            );
+        }
+
+        function confirmCancelParameter(index, isAdd) {
+            if (isAdd) {
+                $.messagebox.show(
+                    "Confirm Cancel", "MVISSTD003C: Are you sure you want to cancel add the data?", "INF", "CONFIRM", "doCancelParameter(" + index + "," + isAdd + ")", ""
+                );
+            }
+            else {
+                $.messagebox.show(
+                    "Confirm Cancel", "MVISSTD003C: Are you sure you want to cancel modify the data?", "INF", "CONFIRM", "doCancelParameter(" + index + ","+isAdd+")", ""
+                );
+            }
+        }
+
+       function doDeleteParameter(index) {
+            $('#trparameter_'+index).remove();
+        }
+
+        function doCancelParameter(index, isAdd) {
+            $('#modalMessagePanelParam').removeClass('alert-danger');
+            $('#modalMessagePanelParam').empty();
+            $('.table_param_form_' + index).addClass('d-none');
+            $('.table_param_label_' + index).removeClass('d-none');
+            $('#btnAddParam').removeClass('d-none');
+            $('.table_param_label').removeClass('d-none');
+
+            if (isAdd) {
+                $('#trparameter_' + index).remove();
+            }
+        }
+
+        function doSaveParameter(index) {
+
+            var valid = true;
+            if (!$('#parameter_name_form_' + index).val()) {
+                $('#modalMessagePanelParam').html("MVISSTD010E: parameter should not be empty");
+                $('#modalMessagePanelParam').addClass('alert-danger');
+                valid = false;
+                return;
+            }
+
+            if (!$('#variable_name_form_' + index).val()) {
+                $('#modalMessagePanelParam').html("MVISSTD010E: variable should not be empty");
+                $('#modalMessagePanelParam').addClass('alert-danger');
+                valid = false;
+                return;
+            }
+
+            if (valid) {
+                $('#modalMessagePanelParam').removeClass('alert-danger');
+                $('#modalMessagePanelParam').empty();
+                $('#parameter_name_label_' + index).html($('#parameter_name_form_' + index).val());
+                $('#variable_name_label_' + index).html($('#variable_name_form_' + index).val());
+                $('#mandatory_label_' + index).html($('#mandatory_form_' + index).val());
+                $('.table_param_form_' + index).addClass('d-none');
+                $('.table_param_label_' + index).removeClass('d-none');
+                $('#btnAddParam').removeClass('d-none');
+                $('.table_param_label').removeClass('d-none');
+            }
+        }
+
+        function doAddParam() {
+
+            var lastIndex = $('#last_index').val();
+            lastIndex = lastIndex + 1;
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Content(ReportPainterMaintenanceController._NewParameter)",
+                data: JSON.stringify({
+                    index: lastIndex
+
+                }),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    $('#tableParam').find('tbody').append(resultMessage);
+                    $('#last_index').val(lastIndex);
+                    $('#btnAddParam').addClass('d-none');
+                    $('.table_param_label').addClass('d-none');
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                }
+            });
+            return false;
+        }
+
+        function doViewUser() {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Content(ReportPainterMaintenanceController._ViewUser)",
+                data: JSON.stringify({
+                    Id: $('#REPORT_PAINTER_ID').val(),
+                    UserData: $('textarea#USER_DATA').val().trim()
+
+                }),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    $('#viewUserPopupForm').html(resultMessage);
+                    $('#viewUserPopup').modal('show');
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                }
+            });
+        }
+
+    </script>
+}
