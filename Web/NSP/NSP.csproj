@@ -398,6 +398,7 @@
     <Compile Include="Common\Validation\NumericPrecisionAndScale.cs" />
     <Compile Include="Common\Validation\RegexAtt.cs" />
     <Compile Include="Common\Validation\SanitizeInput.cs" />
+    <Compile Include="Common\Validation\SqlValidation.cs" />
     <Compile Include="Common\Validation\StringDateFormat.cs" />
     <Compile Include="Common\Validation\StringDateLessThan.cs" />
     <Compile Include="Common\Validation\ValidateRefererRoutePrefixAttribute.cs" />

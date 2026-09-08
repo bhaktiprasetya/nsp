@@ -31,7 +31,7 @@
     <MapFileExtensions>true</MapFileExtensions>
     <WebPage>publish.htm</WebPage>
     <AutorunEnabled>true</AutorunEnabled>
-    <ApplicationRevision>2</ApplicationRevision>
+    <ApplicationRevision>3</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -63,10 +63,10 @@
     </StartupObject>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>B91A9B19C65A38AD11C801B83B7832A75C404BCE</ManifestCertificateThumbprint>
+    <ManifestCertificateThumbprint>FF21548CC7594F83FA060CB796A34A3AB3ED0D23</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestKeyFile>NSPBatch_TemporaryKey.pfx</ManifestKeyFile>
+    <ManifestKeyFile>NSPBatch_1_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <GenerateManifests>true</GenerateManifests>
@@ -375,6 +375,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="NSPBatch_1_TemporaryKey.pfx" />
     <None Include="NSPBatch_TemporaryKey.pfx" />
     <None Include="packages.config" />
     <Content Include="Resources\IBatisNetConfig\SqlSurroundingMap.config">

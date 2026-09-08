@@ -1,5 +1,4 @@
-﻿using OfficeOpenXml;
-using Common.STD.Base;
+﻿using Common.STD.Base;
 using Common.STD.Util;
 using IBatisNet.Common.Logging;
 using Microsoft.Office.Interop.Excel;
@@ -9,6 +8,8 @@ using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using NSPBatch.Common.Upload;
 using NSPBatch.InvoiceVerification;
+using OfficeOpenXml;
+using Oracle.ManagedDataAccess.Client;
 //using Spire.Pdf.Exporting.XPS.Schema;
 using System;
 using System.Collections;
@@ -81,6 +82,8 @@ namespace NSPBatch.ReportPainter
                     var reportId = parameter[0];
                     ReportPainterDTO dtx = new ReportPainterDTO();
                     dtx.ReportPainterId = reportId;
+                    // Ambil 3 digit pertama sebagai dbKey
+                    string dbKey = reportId.Substring(0, 3).ToLower();
                     dtx.UserId = userId;
                     var header = CSTDMapper.Instance().QueryForObject<ReportPainterHeader>("ReportPainter.GetHeader", dtx);
 
@@ -98,29 +101,118 @@ namespace NSPBatch.ReportPainter
                         CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Query Generator" }, "Query Generator", userId);
 
 
-                        CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Query Generator" }, "Validate Query", userId);
+                        //CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Query Generator" }, "Validate Query", userId);
 
-                        var listWord = resChar.Split(';');
-                        foreach (var w in listWord)
-                        {
-                            if (header.Query.Contains(w))
-                            {
-                                ErrorFlag = 1;
-                                break;
-                            }
-                        }
+                        //var listWord = resChar.Split(';');
+                        //foreach (var w in listWord)
+                        //{
+                        //    if (header.Query.Contains(w))
+                        //    {
+                        //        ErrorFlag = 1;
+                        //        break;
+                        //    }
+                        //}
 
-                        if (ErrorFlag == 1)
-                        {
-                            CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSP0401002E", new String[] { resChar }, "Validate Query", userId);
+                        //if (ErrorFlag == 1)
+                        //{
+                        //    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSP0401002E", new String[] { resChar }, "Validate Query", userId);
 
-                        }
-                        else
-                        {
+                        //}
+                        //else
+                        //{
 
                             CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Query Generator" }, "Get Query Text", userId);
 
-                            var connStr = CSTDMapper.Instance().DataSource.ConnectionString;
+
+                            string connStr;
+                            DbConnection connection;
+                            DbCommand command;
+                            DbDataAdapter adapter;
+
+                            switch (dbKey)
+                            {
+                                case "spe": //spex
+                                    connStr = CSTDMapper.SpexInstance().DataSource.ConnectionString;
+                                    connection = new SqlConnection(connStr);
+                                    command = new SqlCommand();
+                                    adapter = new SqlDataAdapter((SqlCommand)command);
+                                    break;
+
+                                case "ifa": //ifast
+                                    connStr = CSTDMapper.IfastInstance().DataSource.ConnectionString;
+                                    connection = new SqlConnection(connStr);
+                                    command = new SqlCommand();
+                                    adapter = new SqlDataAdapter((SqlCommand)command);
+                                    break;
+
+                                case "rcs": //rcs
+                                    connStr = CSTDMapper.IfastInstance().DataSource.ConnectionString;
+                                    connection = new SqlConnection(connStr);
+                                    command = new SqlCommand();
+                                    adapter = new SqlDataAdapter((SqlCommand)command);
+                                    break;
+
+                                case "ipp": //ipp
+                                    connStr = CSTDMapper.IfastInstance().DataSource.ConnectionString;
+                                    connection = new SqlConnection(connStr);
+                                    command = new SqlCommand();
+                                    adapter = new SqlDataAdapter((SqlCommand)command);
+                                    break;
+
+                                case "nsp":
+                                    connStr = CSTDMapper.Instance().DataSource.ConnectionString; // default NSP
+                                    connection = new SqlConnection(connStr);
+                                    command = new SqlCommand();
+                                    adapter = new SqlDataAdapter((SqlCommand)command);
+                                    break;
+
+                                case "sur": // Oracle surrounding
+                                    connStr = CSTDMapper.SurroundingInstance().DataSource.ConnectionString;
+                                    connection = new OracleConnection(connStr);
+                                    command = new OracleCommand();
+                                    adapter = new OracleDataAdapter((OracleCommand)command);
+                                    break;
+
+                                default:
+                                    throw new Exception($"Unknown dbKey: {dbKey}");
+                            }
+
+                            var dsx = new DataSet();
+                            DataTable dataTable = new DataTable();
+
+                            using (connection)
+                            using (adapter)
+                            {
+                                connection.Open();
+                                command.Connection = connection;
+                                command.CommandText = header.Query;
+                                command.CommandType = CommandType.Text;
+
+                                int index = 1;
+                                foreach (var item in variableList)
+                                {
+                                    var val = "";
+                                    if (parameter.Length > index)
+                                    {
+                                        val = parameter[index];
+                                    }
+
+                                    if (command is SqlCommand sqlCmd)
+                                        sqlCmd.Parameters.AddWithValue(item.VariableName, val);
+                                    else if (command is OracleCommand oraCmd)
+                                        oraCmd.Parameters.Add(new OracleParameter(item.VariableName, val));
+
+                                    index++;
+                                }
+
+                                adapter.Fill(dataTable);
+                            }
+
+
+                            //var connStr = mapper.DataSource.ConnectionString;
+
+
+                            //var connStr = CSTDMapper.Instance().DataSource.ConnectionString;
                             /*
                             var dsx = new DataSet();
 
@@ -163,34 +255,36 @@ namespace NSPBatch.ReportPainter
                             int totalData = dsx.Tables[0].Rows.Count;
                             */
 
-                            var dsx = new DataSet();
-                            DataTable dataTable = new DataTable();
-                            using (SqlConnection connection = new SqlConnection(connStr))
-                            {
-                                connection.Open();
+                            //var dsx = new DataSet();
+                            //DataTable dataTable = new DataTable();
+                            //using (SqlConnection connection = new SqlConnection(connStr))
+                            //{
+                            //    connection.Open();
 
-                                SqlCommand command = new SqlCommand();
-                                command.Connection = connection;
-                                command.CommandText = header.Query;
-                                command.CommandTimeout = 0;
-                                int index = 1;
-                                foreach (var item in variableList)
-                                {
-                                    var val = "";
-                                    if (parameter.Length > index)
-                                    {
-                                        val = parameter[index];
-                                    }
-                                    command.Parameters.AddWithValue(item.VariableName, val);
-                                    index++;
-                                }
+                            //    SqlCommand command = new SqlCommand();
+                            //    command.Connection = connection;
+                            //    command.CommandText = header.Query;
+                            //    command.CommandTimeout = 0;
+                            //    int index = 1;
+                            //    foreach (var item in variableList)
+                            //    {
+                            //        var val = "";
+                            //        if (parameter.Length > index)
+                            //        {
+                            //            val = parameter[index];
+                            //        }
+                            //        command.Parameters.AddWithValue(item.VariableName, val);
+                            //        index++;
+                            //    }
 
-                                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
-                                {
-                                    adapter.Fill(dataTable);
-                                    
-                                }
-                            }
+                            //    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                            //    {
+                            //        adapter.Fill(dataTable);
+
+                            //    }
+                            //}
+
+
 
                             //int totalData = dsx.Tables[0].Rows.Count;
                             int totalData = dataTable.Rows.Count;
@@ -270,7 +364,7 @@ namespace NSPBatch.ReportPainter
 
                                 CSTDMapper.Instance().QueryForObject<ReportPainterHeader>("ReportPainter.UpdateLastDownload", dtx);
                             }
-                        }
+                        //}
                     }
                 }
                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Release Lock" }, "Release Lock", userId);
@@ -297,16 +391,51 @@ namespace NSPBatch.ReportPainter
 
                 }
             }
+            //catch (Exception e)
+            //{
+            //    log.Error("", e);
+            //    ProcessSts = "2";
+            //    Console.WriteLine(e.Message);
+            //    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Delete data from lock table" }, "Release Lock", userId);
+            //    //CSTDMapper.Instance().QueryForList<InvoiceVerificationDTO>("InvoiceVerification.ReleaseLock", commonDto);
+            //    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD019E", new String[] { e.Message }, "", userId);
+            //     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD003I", new String[] { reportBatchName }, "End Process", userId);
+            //        CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, ProcessSts, userId);
+            //}
+
             catch (Exception e)
             {
                 log.Error("", e);
                 ProcessSts = "2";
-                Console.WriteLine(e.Message);
+
+                string userFriendlyMessage = e.Message;
+                string tableName = "";
+
+                // Deteksi error permission denied
+                if (e.Message.Contains("The SELECT permission was denied"))
+                {
+                    // Cari nama tabel dari pesan error
+                    int startIndex = e.Message.IndexOf("object '");
+                    if (startIndex >= 0)
+                    {
+                        startIndex += "object '".Length;
+                        int endIndex = e.Message.IndexOf("'", startIndex);
+                        if (endIndex > startIndex)
+                        {
+                            tableName = e.Message.Substring(startIndex, endIndex - startIndex);
+                        }
+                    }
+
+                    userFriendlyMessage = $"You don’t have permission to access data in table '{tableName}'. Please contact the system administrator.";
+                }
+
+                Console.WriteLine(userFriendlyMessage);
+
+                // Log detail proses
                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I", new String[] { "Delete data from lock table" }, "Release Lock", userId);
-                //CSTDMapper.Instance().QueryForList<InvoiceVerificationDTO>("InvoiceVerification.ReleaseLock", commonDto);
-                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD019E", new String[] { e.Message }, "", userId);
-                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD003I", new String[] { reportBatchName }, "End Process", userId);
-                    CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, ProcessSts, userId);
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD019E", new String[] { userFriendlyMessage }, "", userId);
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD003I", new String[] { reportBatchName }, "End Process", userId);
+                CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, ProcessSts, userId);
             }
             finally
             {

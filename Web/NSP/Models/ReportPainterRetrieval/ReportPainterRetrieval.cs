@@ -10,6 +10,7 @@ namespace NSP.Models.ReportPainterRetrieval
         public string REPORT_PAINTER_NM { get; set; }
         public string REPORT_PAINTER_SUB_CAT { get; set; }
         public string REPORT_PAINTER_CAT { get; set; }
+        public bool CANEDIT { get; set; }
         public int LIMIT_ROW { get; set; }
         public string LAST_DOWNLOAD_BY { get; set; }
         public DateTime? LAST_DOWNLOAD_DT { get; set; }

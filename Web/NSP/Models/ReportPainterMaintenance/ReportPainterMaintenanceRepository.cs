@@ -1,4 +1,5 @@
 ﻿using NPOI.SS.Formula.PTG;
+using NSP.Common;
 using System;
 using System.Collections.Generic;
 using Toyota.Common.Credential;
@@ -59,6 +60,7 @@ namespace NSP.Models.ReportPainterMaintenance
             {
                 dynamic args = new
                 {
+                    obj.REPORT_PAINTER_SYSTEM_ID,
                     obj.REPORT_PAINTER_NM,
                     obj.REPORT_PAINTER_CAT,
                     obj.REPORT_PAINTER_SUB_CAT,
@@ -173,9 +175,36 @@ namespace NSP.Models.ReportPainterMaintenance
             }
         }
 
-        public string Simulate(string query, List<ReportPainterVariable> detailList)
+        public string Simulate(string query, string systemId, List<ReportPainterVariable> detailList)
         {
-            IDBContext db = DatabaseManager.Instance.GetContext();
+            IDBContext db = DatabaseManager.Instance.GetContext(); // NSP (2)
+            if (systemId == "1")
+            {
+                db = DatabaseManager.Instance.GetContext(Constant.DBContextSurrounding);
+            }
+            else
+                if (systemId == "3") // SPEX
+                {
+                    db = DatabaseManager.Instance.GetContext(Constant.DBContextSpex);
+
+                }
+                else
+                    if (systemId == "4") // IPPCS
+                    {
+                        db = DatabaseManager.Instance.GetContext(Constant.DBContextIppcs);
+                    }
+                    else
+                        if (systemId == "5") // IFAST
+                        {
+                            db = DatabaseManager.Instance.GetContext(Constant.DBContextIfast);
+                        }
+                        else
+                            if (systemId == "6") // RCS
+                            {
+                                db = DatabaseManager.Instance.GetContext(Constant.DBContextRCS);
+                            }
+
+
             try
             {
                 foreach (var d in detailList)

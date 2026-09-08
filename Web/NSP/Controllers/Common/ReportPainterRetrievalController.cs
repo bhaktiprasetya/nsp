@@ -33,14 +33,18 @@ namespace NSP.Controllers
         protected override void Startup()
         {
             Settings.Title = "Report Painter Retrieval";
-            GetDropdownFilter();
             bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]); ;
             if (IsValidReferer == false)
             {
                 throw new RefererException();
             }
+
+            GetDropdownFilter();
         }
 
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
         private void GetDropdownFilter()
         {
             List<String> DropdownFilter = SystemMasterRepository.Instance.SearchSystemCode("OPR_FILTER");
@@ -156,6 +160,9 @@ namespace NSP.Controllers
             return View();
         }
 
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
         public ActionResult Download(ReportPainterRetrieval param)
         {
             //DownloadConfig downloadConfig = param.DownloadConfig;
@@ -179,6 +186,9 @@ namespace NSP.Controllers
 
         }
 
+        [HttpPost]
+        //[ValidateJsonAntiForgeryToken]
+        //[ValidateExtraPayload]
         public ActionResult Delete(string id, DateTime? updateDt)
         {
             try
@@ -200,18 +210,27 @@ namespace NSP.Controllers
             }
         }
 
+        [HttpPost]
+        //[ValidateJsonAntiForgeryToken]
+        //[ValidateExtraPayload]
         public ActionResult ShowParameter(string id)
         {
             ViewData["obj"] = ReportPainterMaintenanceRepository.Instance.Search(id);
             return PartialView("_ShowParameter");
         }
 
+        [HttpPost]
+        //[ValidateJsonAntiForgeryToken]
+        //[ValidateExtraPayload]
         public ActionResult RunBatch(string Id, string Parameter)
         {
             int processId = LogMonitoringRepository.Instance.StartLog("0403", "04", GetCurrentUsername());
             return RegisterODBInvoice("0403", "Report Painter Batch", "ReportPainter",Id+"#"+Parameter, processId);
         }
 
+        [HttpPost]
+        [ValidateJsonAntiForgeryToken]
+        [ValidateExtraPayload]
         public ActionResult FilterGrid(ReportPainterRetrieval param, string TypeKey, string Sort = null)
         {
             try
@@ -271,6 +290,9 @@ namespace NSP.Controllers
             }
         }
 
+        [HttpPost]
+        //[ValidateJsonAntiForgeryToken]
+        //[ValidateExtraPayload]
         public ActionResult OpenDetail(LogHeader param, int page = 1, int pageSize = 10)
         {
             LogHeader header = LogMonitoringRepository.Instance.SearchLogHeader(param, 1, 1).FirstOrDefault();

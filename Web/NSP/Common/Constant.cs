@@ -56,6 +56,14 @@
         public const string DBContextODB = "ODB";
         public const string DBContextSurrounding = "ORACLE";
 
+        public const string DBContextSpex = "SPEX";
+
+        public const string DBContextIppcs = "IPPCS";
+
+        public const string DBContextIfast = "IFAST";
+
+        public const string DBContextRCS = "RCS";
+
         public const string FormatDate = "yyyy-MM-dd";
         public const string FormatDateTime = "yyyy-MM-dd HH:mm:ss";
         public const string FormatTime = "HH:mm";

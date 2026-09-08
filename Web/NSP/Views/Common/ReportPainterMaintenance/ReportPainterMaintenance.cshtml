@@ -13,6 +13,25 @@
     var comboStyle = mode == "add" ? "" : "readonly=readonly";
 }
 
+<style>
+    .legend-inline {
+        background-color: yellow;
+        padding: 6px 8px;
+        font-size: 11px; /* font kecil */
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    code {
+        background: #f4f4f4;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+</style>
+
 <form role="form" class="form-horizontal _criteria" action="@Html.Toyota().Page.GetActionUrl("Search")">
     
     <div class="card-body">
@@ -20,12 +39,29 @@
         <div class="row">
             <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                 <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">System ID</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        @if (mode == "add")
+                        {
+                            <select class="form-control  chosen-select mandatory" style="width: 100%;" id="cmbSysId" value="@obj.REPORT_PAINTER_SYSTEM_ID" data-name="REPORT_PAINTER_SYSTEM_ID" data-dropdown-id="REPORT_PAINTER_SYSTEM_ID" data-dropdown-child="#cmbSysId" tabindex="1">
+                                <option />
+                            </select>
+                        }
+                        else
+                        {
+                            <input type="text" class="form-control" id="cmbSysId" data-name="REPORT_PAINTER_SYSTEM_ID" tabindex="1" value="@obj.REPORT_PAINTER_SYSTEM_ID" readonly="readonly" />
+                        }
+
+                    </div>
+                </div>
+                <div class="form-group row">
                     <label class="col-3 col-sm-3 col-md-3 control-label ">Category</label>
 
                     <div class="input-group  col-9 col-sm-9 col-md-9">
                         @if (mode == "add")
                         {
-                            <select class="form-control  chosen-select mandatory" style="width: 100%;" id="cmbCat" value="@obj.REPORT_PAINTER_CAT" data-name="REPORT_PAINTER_CAT" data-dropdown-id="REPORT_PAINTER_CAT" data-dropdown-child="#cmbSubCat" tabindex="1">
+                            <select class="form-control  chosen-select mandatory" style="width: 100%;" id="cmbCat" value="@obj.REPORT_PAINTER_CAT" data-name="REPORT_PAINTER_CAT" data-dropdown-id="REPORT_PAINTER_CAT" data-dropdown-child="#cmbSubCat" tabindex="2">
                                 <option />
                             </select>
                         }
@@ -43,7 +79,7 @@
 
                         @if (mode == "add")
                         {
-                            <select class="form-control  chosen-select mandatory" value="@obj.REPORT_PAINTER_SUB_CAT" style="width: 100%;" id="cmbSubCat" data-name="REPORT_PAINTER_SUB_CAT" data-dropdown-id="REPORT_PAINTER_SUB_CAT" data-dropdown-parent="#cmbCat" tabindex="2">
+                            <select class="form-control  chosen-select mandatory" value="@obj.REPORT_PAINTER_SUB_CAT" style="width: 100%;" id="cmbSubCat" data-name="REPORT_PAINTER_SUB_CAT" data-dropdown-id="REPORT_PAINTER_SUB_CAT" data-dropdown-parent="#cmbCat" tabindex="3">
                                 <option />
                             </select>
                         }
@@ -92,6 +128,12 @@
                 </div>
             </div>
             <div class="col-12 col-sm-12 col-md-8 col-lg-8">
+                <div class="legend-inline">
+                    <i class="fa fa-database"></i>
+                    <code>SQL Server: @@variable_name</code> |
+                    <i class="fa fa-server"></i>
+                    <code>Oracle: :variable_name</code>
+                </div>
                 <table id="tableParam" class="table table-bordered">
                     <thead>
                         <tr>
@@ -152,10 +194,10 @@
                     </tbody>
                 </table>
                 @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterMaintenance", "Add"))
-                {*@
-                    <button class="button btn-primary" id="btnAddParam" onclick="doAddParam(); return false;">Add Param</button>
+        {*@
+                <button class="button btn-primary" id="btnAddParam" onclick="doAddParam(); return false;">Add Param</button>
                 @*}*@
-                </div>
+            </div>
             <input type="hidden" id="CHANGED_DT" value="@obj.LAST_UPDATE" />
         </div>
         <div class="row">
@@ -171,7 +213,7 @@
                 <div class="form-group-sm">
                     @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterMaintenance", "Simulate"))
                     {*@
-                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:confirmSimulate()" tabindex="9">Simulate</button>
+                        @*<button type="button" class="btn btn-primary btn-std" onclick="javascript:confirmSimulate()" tabindex="9">Simulate</button>*@
                     @*}
                     @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterMaintenance", "Save"))
                     {*@
@@ -244,7 +286,8 @@
                     console.log('resultMessage :' + resultMessage);
 
                     setTimeout(function () {
-                        location.href = '/Common/ReportPainterMaintenance/Edit?id=' + resultMessage;;
+                        location.href = '/Common/ReportPainterRetrieval/'
+                        //Edit?id=' + resultMessage;;
                     }, 3000);
 
                 },
@@ -292,6 +335,7 @@
         function buildFormData() {
             var formData = new FormData();
 
+            formData.append("REPORT_PAINTER_SYSTEM_ID", $('#cmbSysId').val());
             formData.append("REPORT_PAINTER_CAT", $('#cmbCat').val());
             formData.append("REPORT_PAINTER_SUB_CAT", $('#cmbSubCat').val());
             formData.append("REPORT_PAINTER_ID", $('#REPORT_PAINTER_ID').val());

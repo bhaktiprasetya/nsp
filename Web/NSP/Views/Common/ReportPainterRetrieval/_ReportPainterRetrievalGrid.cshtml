@@ -35,7 +35,8 @@
 <div class="row mb-2">
     <div class="col-12  text-right">
         <div class="form-group " style="margin-bottom: 3px; margin-top: 3px;">
-            @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Add"))
+            @*
+            @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Add"))
             {*@
                 <button id="btnAdd" class="btn btn-primary btn-std" onclick="javascript:doAdd()">
                     Add
@@ -204,18 +205,21 @@
                                 </td>
                                 <td style="width: 100px">
                                     <div class="text-center">
+                                        @if (item.CANEDIT)
+                                        {
                                         @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Edit"))
-                {*@
+                                         {*@
                                         <button type="button" class="btn btn-primary" id="btnEditGrid" cb="cb-@i" onclick="javascript: doEditGrid('@item.REPORT_PAINTER_ID')">
                                             <i class="fas fa-pencil-alt"></i>
                                         </button>
                                         @*}*@
                                         @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Delete"))
-                {*@
+                                        {*@
                                         <button type="button" class="btn btn-danger" id="btnDeleteGrid" cb="cb-@i" onclick="javascript: confirmDelete('@item.REPORT_PAINTER_ID', '@item.LAST_UPDATE')">
                                             <i class="fa fa-trash"></i>
                                         </button>
                                         @*}*@
+                                        }
                                     </div>
                                 </td>
                                 <td class="text-left">
@@ -297,7 +301,7 @@
                     <button id="btnAdd" class="btn btn-primary btn-std" onclick="javascript:doDownload()">
                         Download
                     </button>
-                @*}*@
+               @*}*@
             </div>
         </div>
     </div>

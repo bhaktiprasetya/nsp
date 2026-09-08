@@ -7,6 +7,7 @@ namespace NSP.Models.ReportPainterMaintenance
     public class ReportPainterMaintenance
     {
         public string SEQ_NO { get; set; }
+        public string REPORT_PAINTER_SYSTEM_ID { get; set; }
         public string REPORT_PAINTER_ID { get; set; }
         public string REPORT_PAINTER_NM { get; set; }
         public string REPORT_PAINTER_SUB_CAT { get; set; }
