@@ -6,25 +6,21 @@ public static class SqlValidator
 
         var normalized = sql.Trim().ToUpperInvariant();
 
-        // Harus mulai dengan SELECT
-        if (!normalized.StartsWith("SELECT")) return false;
+        if (!(normalized.StartsWith("SELECT") || normalized.StartsWith("WITH")))
+            return false;
 
-        // Tidak boleh ada SELECT *
         if (normalized.Contains("SELECT *")) return false;
 
-        // Tolak jika ada keyword berbahaya sebagai statement
         string[] forbiddenKeywords = { "INSERT", "UPDATE", "DELETE", "DROP", "ALTER", "TRUNCATE" };
-
         foreach (var keyword in forbiddenKeywords)
         {
-            // Gunakan regex untuk cek kata berdiri sendiri (bukan bagian dari nama kolom)
-            var pattern = $@"\b{keyword}\b";
-            if (System.Text.RegularExpressions.Regex.IsMatch(normalized, pattern))
-            {
+            // Pastikan hanya menolak keyword sebagai statement, bukan bagian dari nama kolom
+            // Gunakan regex word boundary agar tidak false positive
+            if (System.Text.RegularExpressions.Regex.IsMatch(normalized, $@"\b{keyword}\b"))
                 return false;
-            }
         }
 
+        // Kalau lolos semua, berarti valid
         return true;
     }
 }
