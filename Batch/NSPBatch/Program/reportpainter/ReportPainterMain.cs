@@ -153,7 +153,7 @@ namespace NSPBatch.ReportPainter
                                     break;
 
                                 case "ipp": //ipp
-                                    connStr = CSTDMapper.IfastInstance().DataSource.ConnectionString;
+                                    connStr = CSTDMapper.IppcsInstance().DataSource.ConnectionString;
                                     connection = new SqlConnection(connStr);
                                     command = new SqlCommand();
                                     adapter = new SqlDataAdapter((SqlCommand)command);

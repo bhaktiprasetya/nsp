@@ -4,6 +4,17 @@
 }
 
 <tr idx="@idx" id="trparameter_@idx">
+    <td> 
+        <span id="parameter_no_label_@idx" class="table_param_label_@idx d-none"></span> 
+ 
+        <input type="number" 
+                id="parameter_no_form_@idx" 
+                class="parameterNo mandatory form-control table_param_form_@idx" 
+                value="" 
+                min="1" 
+                max="999" 
+                step="1" /> 
+    </td> 
     <td><span id="parameter_name_label_@idx" class="table_param_label_@idx d-none"></span><input type='text' id="parameter_name_form_@idx" class='paramName mandatory form-control table_param_form_@idx' value="" /></td>
     <td><span id="variable_name_label_@idx" class="table_param_label_@idx d-none"></span><input type='text' id="variable_name_form_@idx" class='varName mandatory form-control table_param_form_@idx' value="" /></td>
     <td>

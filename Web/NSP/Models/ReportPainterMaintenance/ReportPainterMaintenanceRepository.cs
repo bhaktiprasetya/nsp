@@ -158,6 +158,7 @@ namespace NSP.Models.ReportPainterMaintenance
 
                     args = new
                     {
+                        NO = d.NO,
                         REPORT_PAINTER_ID = reportId,
                         PARAMETER_NM = d.PARAMETER_NM,
                         MANDATORY_FLAG = d.MANDATORY_FLAG,

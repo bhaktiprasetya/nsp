@@ -1,5 +1,7 @@
 ﻿INSERT INTO [dbo].[TB_M_REPORT_PAINTER_D]
-           ([REPORT_PAINTER_ID]
+           (
+            [NO]
+           ,[REPORT_PAINTER_ID]
            ,[PARAMETER_NM]
            ,[VARIABLE_NM]
            ,[MANDATORY_FLAG]
@@ -7,7 +9,8 @@
            ,[CREATED_DT])
      VALUES
            (
-            @REPORT_PAINTER_ID
+           @NO
+           ,@REPORT_PAINTER_ID
            ,@PARAMETER_NM
            ,@VARIABLE_NM
            ,@MANDATORY_FLAG

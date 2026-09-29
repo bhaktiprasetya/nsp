@@ -67,18 +67,16 @@
                         }
                         else
                         {
-                            var counter = 1;
-                            foreach (var p in obj.Param)
+                            foreach (var p in obj.Param.OrderBy(x => x.NO))
                             {
                                 <tr>
-                                    <td width="50px">@counter</td>
+                                    <td width="50px">@p.NO</td>
                                     <td>@p.PARAMETER_NM</td>
                                     @{
                                         var mandatoryClass = p.MANDATORY_FLAG == "Y" ? "mandatory" : "";
                                     }
-                                    <td><input type="text" class="dataparam form-control @mandatoryClass" id="param_@counter" value="" mandatory="@p.MANDATORY_FLAG" parname="@p.PARAMETER_NM" /></td>
+                                    <td><input type="text" class="dataparam form-control @mandatoryClass" id="param_@p.NO" value="" mandatory="@p.MANDATORY_FLAG" parname="@p.PARAMETER_NM" /></td>
                                 </tr>
-                                counter++;
                             }
                         }
                     </tbody>

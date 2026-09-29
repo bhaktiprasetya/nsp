@@ -49,6 +49,7 @@ namespace NSP.Models.ReportPainterMaintenance
 
     public class ReportPainterVariable
     {
+        public string NO { get; set; }
         public string PARAMETER_NM { get; set; }
         public string VARIABLE_NM { get; set; }
         public string MANDATORY_FLAG { get; set; }

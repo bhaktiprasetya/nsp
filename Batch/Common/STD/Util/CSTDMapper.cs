@@ -28,6 +28,9 @@ namespace Common.STD.Util
         public static String SqlIfastMapConfigLocation { get; set; }
         private static volatile ISqlMapper _IfastMapper = null;
 
+        public static String SqlIppcsMapConfigLocation { get; set; }
+        private static volatile ISqlMapper _IppcsMapper = null;
+
         protected static void Configure(object value)
         {
             _mapper = null;
@@ -73,6 +76,12 @@ namespace Common.STD.Util
             _IfastMapper = builder.ConfigureAndWatch(SqlIfastMapConfigLocation, handler);
         }
 
+        protected static void InitIppcsMapper()
+        {
+            ConfigureHandler handler = new ConfigureHandler(Configure);
+            DomSqlMapBuilder builder = new DomSqlMapBuilder();
+            _IppcsMapper = builder.ConfigureAndWatch(SqlIppcsMapConfigLocation, handler);
+        }
 
         public static ISqlMapper Instance()
         {
@@ -148,6 +157,21 @@ namespace Common.STD.Util
                 }
             }
             return _IfastMapper;
+        }
+
+        public static ISqlMapper IppcsInstance()
+        {
+            if (_IppcsMapper == null)
+            {
+                lock (typeof(SqlMapper))
+                {
+                    if (_IppcsMapper == null) // double-check
+                    {
+                        InitIppcsMapper();
+                    }
+                }
+            }
+            return _IppcsMapper;
         }
 
 

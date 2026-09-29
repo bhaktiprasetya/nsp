@@ -45,6 +45,7 @@ namespace NSPBatch
                     CSTDMapper.SqlSpexMapConfigLocation = "Resources/IBatisNetConfig/SqlSpexMap.config";
                     CSTDMapper.OracleSurroundingMapConfigLocation = "Resources/IBatisNetConfig/SqlSurroundingMap.config";
                     CSTDMapper.SqlIfastMapConfigLocation = "Resources/IBatisNetConfig/SqlIfastMap.config";
+                    CSTDMapper.SqlIppcsMapConfigLocation = "Resources/IBatisNetConfig/SqlIppcsMap.config";
 
                     //Change File Log Location
                     XmlConfigurator.Configure();
@@ -54,40 +55,40 @@ namespace NSPBatch
                     //28-09-2020
                     //CSTDDBLogUtil.CreateLogDetail(CSTDDBUtil.GetNonPooledConnection, processId, "MCSTSTD144I", new String[] { "Batch Execution" }, " Start Batch Excecution", userId);
                     // Create Log File By Function Id and Process Id
-                    foreach (IAppender a in h.Root.Appenders)
-                    {
-                        if (a is FileAppender)
-                        {
-                            FileAppender fa = (FileAppender)a;
-                            string sNowDate = CSTDDateUtil.GetCurrentDBDate().ToLongDateString();
-                            // Programmatically set this to the desired location here
-                            string FileLocationinWebConfig = fa.File;
-                            string logFileLocation = FileLocationinWebConfig.Substring(0, FileLocationinWebConfig.LastIndexOf('\\')) + "\\Logs\\NSPBatch_" + batchId + "_" + processId + "_" + CSTDDateUtil.GetCurrentDBDate().ToString("yyyyMMddHHmmssfff") + ".log";// +_Project + "\\" + _CustomerName + "\\" + sNowDate + ".log";
+                    //foreach (IAppender a in h.Root.Appenders)
+                    //{
+                    //    if (a is FileAppender)
+                    //    {
+                    //        FileAppender fa = (FileAppender)a;
+                    //        string sNowDate = CSTDDateUtil.GetCurrentDBDate().ToLongDateString();
+                    //        // Programmatically set this to the desired location here
+                    //        string FileLocationinWebConfig = fa.File;
+                    //        string logFileLocation = FileLocationinWebConfig.Substring(0, FileLocationinWebConfig.LastIndexOf('\\')) + "\\Logs\\NSPBatch_" + batchId + "_" + processId + "_" + CSTDDateUtil.GetCurrentDBDate().ToString("yyyyMMddHHmmssfff") + ".log";// +_Project + "\\" + _CustomerName + "\\" + sNowDate + ".log";
 
-                            fa.File = logFileLocation;
-                            fa.ActivateOptions();
-                            break;
-                        }
-                    }
+                    //        fa.File = logFileLocation;
+                    //        fa.ActivateOptions();
+                    //        break;
+                    //    }
+                    //}
 
-                    log.Info("======================================================================================");
-                    log.Info("Start Executing Batch: " + batchId + ", Process ID: " + processId + ", Requested By: " + userId);
+                    //log.Info("======================================================================================");
+                    //log.Info("Start Executing Batch: " + batchId + ", Process ID: " + processId + ", Requested By: " + userId);
 
                     // string reportType = "Report." + "IPOMS" + "." + batchId + "." + batchId + "Main";// full name - i.e. with namespace (perhaps concatenate)
                     string batchType = batchId + "Main";
-                    log.Info(batchType);
+                    //log.Info(batchType);
                     Type type = getTypeByName(batchType)[0];
 
                     CSTDBaseReport report = (CSTDBaseReport)Activator.CreateInstance(type);
 
                     Dictionary<string, object> result = report.ExecuteReport(processId, batchId, userId, args, userLocation);
 
-                    log.Info("Finished Execute Report " + batchId);
+                    //log.Info("Finished Execute Report " + batchId);
                 }
                 else
                 {
-                    log.Info("ERROR --> Execute Report " + (batchId ?? "") + " FAILED due to report argument is not setup properly!");
-                    log.Info("Function ID: " + batchId + ", Process ID: " + processId + ", Requested By: " + userId);
+                    //log.Info("ERROR --> Execute Report " + (batchId ?? "") + " FAILED due to report argument is not setup properly!");
+                    //log.Info("Function ID: " + batchId + ", Process ID: " + processId + ", Requested By: " + userId);
                 }
                 if (wait)
                 {
