@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="ReportPainter"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <alias>
+    <typeAlias alias="ReportPainterDTO" type="NSPBatch.ReportPainter.ReportPainterDTO"/>
+	  <typeAlias alias="ReportPainterHeader" type="NSPBatch.ReportPainter.ReportPainterHeader"/>
+	  <typeAlias alias="ReportPainterDetail" type="NSPBatch.ReportPainter.ReportPainterDetail"/>
+  </alias>
+
+	<resultMaps>
+		<resultMap id="ResultReportPainterHeader" class="ReportPainterHeader">
+			<result property="ReportName" column="REPORT_PAINTER_NM"/>
+			<result property="ReportPainterId" column="REPORT_PAINTER_ID"/>
+			<result property="Query" column="TEXT_QUERY"/>
+			<result property="Limit" column="LIMIT_ROW"/>
+		</resultMap>
+
+		<resultMap id="ResultReportPainterDetail" class="ReportPainterDetail">
+			<result property="ParameterName" column="PARAMETER_NM"/>
+			<result property="ReportPainterId" column="REPORT_PAINTER_ID"/>
+			<result property="VariableName" column="VARIABLE_NM"/>
+			<result property="MandatoryFlag" column="MANDATORY_FLAG"/>
+		</resultMap>
+	</resultMaps>
+
+  <statements>
+  
+    <select id="ReportPainter.GetHeader" parameterClass="ReportPainterDTO" resultMap="ResultReportPainterHeader" >
+		SELECT REPORT_PAINTER_ID,
+		REPORT_PAINTER_NM,
+		TEXT_QUERY,
+		LIMIT_ROW
+		FROM TB_M_REPORT_PAINTER_H WHERE REPORT_PAINTER_ID=#ReportPainterId#
+	</select>
+	  <select id="ReportPainter.GetDetail" parameterClass="ReportPainterDTO" resultMap="ResultReportPainterDetail" >
+		  SELECT REPORT_PAINTER_ID,
+		  PARAMETER_NM,
+		  VARIABLE_NM,
+		  MANDATORY_FLAG
+		  FROM TB_M_REPORT_PAINTER_D WHERE REPORT_PAINTER_ID=#ReportPainterId#
+		  ORDER BY NO ASC
+	  </select>
+	  <select id="ReportPainter.UpdateLastDownload" parameterClass="ReportPainterDTO">
+       UPDATE TB_M_REPORT_PAINTER_H 
+       SET LAST_DOWNLOAD_BY = #UserId#,
+	   LAST_DOWNLOAD_DT=getdate()
+       WHERE REPORT_PAINTER_ID  = #ReportPainterId#
+     </select>
+	  
+  </statements>
+</sqlMap>

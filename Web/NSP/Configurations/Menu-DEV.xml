@@ -20,6 +20,10 @@
 		</menu-item>
 		<menu-item Id="SystemMasterMaintenance" Enabled="True" Visible="True" Url="Common/SystemMasterMaintenance" Text="System Master Maintenance" Description="System Master Maintenance" Glyph="file">
 		</menu-item>
+		<menu-item Id="ReportPainterRetrieval" Enabled="True" Visible="True" Url="Common/ReportPainterRetrieval" Text="Report Painter Retrieval" Description="Report Painter Retrieval" Glyph="file">
+		</menu-item>
+		<menu-item Id="ReportPainterMaintenance" Enabled="True" Visible="True" Url="Common/ReportPainterMaintenance" Text="Report Painter Maintenance" Description="Report Painter Maintenance" Glyph="file">
+		</menu-item>
 	</menu-item>
 	<menu-item Id="Master" Enabled="True" Visible="True" Url="#" Text="Master" Description="Master" Glyph="cubes">
 		

@@ -1,0 +1,297 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+
+@Html.Partial("_ReportPainterRetrievalSearch")
+
+@*<div class="text-center" style="margin-bottom: 3px">
+        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+    </div>*@
+
+<div id="datagrid">
+    @Html.Partial("_ReportPainterRetrievalGrid")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+
+<div id="downloadPopup" class="modal fade" style="padding-left: 0px !important; width:100%" ;>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title" id="popup-title">Download Confirmation</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+
+            <div class="modal-body" id="downloadPopupForm">
+
+            </div>
+
+            <div class="modal-footer content-header">
+                <button type="submit" class="btn btn-primary btn-std" id="btnFormSave" style="margin-right: 5px; width: 90px" onclick="javascript:confirmRunDownload()">Confirm</button>
+                <button type="button" class="btn btn-danger btn-std" id="btnFormCancel" style="margin-right: 5px; width: 90px" data-dismiss="modal">Close</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="logdetail-container-inv" class="modal fade" style="padding-left: 0px !important; width:100%" ;>
+</div>
+
+
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    @*<script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>*@
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/common/tdk.dropdown.js")"></script>
+    <script type="text/javascript">
+
+        function doGetToken() {
+            var token = '@Html.AntiForgeryToken()';
+            token = $(token).val();
+            return token;
+        }
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+            $('#cmbCat').trigger('chosen:activate');
+        })
+
+        function doSearch(page) {
+            //$.crud.doSearch("@Url.Content(ReportPainterRetrievalController._Search)", page, '');
+            doSearchReportPainter("@Url.Content(ReportPainterRetrievalController._Search)", page, '');
+        }
+
+        function doSearchReportPainter(url, page, dataName, dataSort, dataFilter) {
+            $.messagepanel.close();
+            if (typeof dataName == 'undefined') {
+                dataName = '';
+            }
+            var searchParameter = {};
+            $('._search' + dataName).each(function (i, obj) {
+                searchParameter[$(obj).data('name')] = $(obj).val();
+            });
+            searchParameter['page'] = page;
+            searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
+            searchParameter['dataSort'] = dataSort;
+            searchParameter['dataFilter'] = dataFilter;
+
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+
+            $.disable_enable_button.disable();
+            $.ajax({
+                type: "POST",
+                url: url,
+                headers: headers,
+                data: JSON.stringify(searchParameter),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    var maxperpage = $('.page-size' + dataName).val() || 10;
+                    $('#datagrid' + dataName).html(resultMessage);
+                    $('.page-size' + dataName).val(maxperpage);
+                    $.disable_enable_button.enable();
+                    $.crud.doInit();
+                },
+                error: function (resultMessage) {
+                    if (resultMessage.responseText.includes("messageCollapse")) {
+                        $.disable_enable_button.enable();
+                        $.messagepanel.showContent(resultMessage.responseText);
+                        $.crud.doInit();
+                    }
+                    else {
+                        $.disable_enable_button.enable();
+                        $.crud.ParseErrorPage();
+                        $.crud.doInit();
+
+                    }
+
+                }
+            });
+
+        }
+
+
+        function doClear() {
+            location.reload();
+            //$.crud.doClear("@Url.Content(ReportPainterRetrievalController._Clear)");
+        }
+
+        function doCancel() {
+            //$.crud.doCancel("@Url.Content(ReportPainterRetrievalController._Search)");
+            var url = "@Url.Content(ReportPainterRetrievalController._Search)";
+            var dataname = '';
+            if ($('#form-mode').val() == 'ADD') {
+                $.messagebox.show(
+                    "Cancel Add",
+                    "MVISSTD002C: Are you sure you want to cancel the operation?",
+                    "INF",
+                    "CONFIRM",
+                    "doSearchReportPainter('" + url + "',1,'" + dataname + "')",
+                    ""
+                );
+            } else if ($('#form-mode').val() == 'EDIT') {
+                $.messagebox.show(
+                    "Cancel Edit",
+                    "MVISSTD002C: Are you sure you want to cancel the operation?",
+                    "INF",
+                    "CONFIRM",
+                    "doSearchReportPainter('" + url + "',1,'" + dataname + "')",
+                    ""
+                );
+            }
+        }
+
+
+        function doDownload() {
+            if ($(".grid-checkbox-body:checked").length != 1) {
+                $.messagepanel.show("MCSTSTD009E: Only one data can be selected for download operation.");
+                return;
+            }
+            else {
+                var id = '';
+                $(".grid-checkbox-body").each(function (i, obj) {
+                    if (obj.id != null && obj.id.length > 0 && obj.checked) {
+                        id = $(obj).attr('value');
+
+                        $.ajax({
+                            type: "POST",
+                            url: "@Url.Content(ReportPainterRetrievalController._ShowParameter)",
+                            data: JSON.stringify({
+                                Id: id
+
+                            }),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (resultMessage) {
+                                $('#downloadPopupForm').html(resultMessage);
+                                $('#downloadPopup').modal('show');
+                            },
+                            error: function (resultMessage) {
+                                $.disable_enable_button.enable();
+                            }
+                        });
+                    }
+                });
+
+            }
+        }
+
+        function doAdd() {
+            location.href = '/Common/ReportPainterMaintenance';
+        }
+        function doEditGrid(i) {
+            location.href = '/Common/ReportPainterMaintenance/Edit?id='+ i;
+        }
+
+        function confirmDelete(i, updateDt) {
+            $.messagebox.show(
+                "Confirm Delete", "MVISSTD001C: Are you sure you want to delete this data?", "INF", "CONFIRM", "doDelete('"+i+"','"+updateDt+"')", ""
+            );
+        }
+
+        function doDelete(i,updateDt) {
+            var formData = new FormData();
+            formData.append("id", i);
+            formData.append("updateDt", updateDt);
+            var base_url = "@Url.Content(ReportPainterRetrievalController._Delete)";
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagebox.show(
+                        "Info", "MVISSTD005I: Data is deleted successfully", "INF", "SINGLE", "", ""
+                    );
+                    doSearch(1);
+                },
+                error: function (resultMessage) {
+
+                    $.disable_enable_button.enable();
+                    console.log(resultMessage);
+                    $.messagepanel.showContent(resultMessage.responseText);
+                }
+            })
+        }
+
+
+
+
+    function doSearchFilter(url, page, dataName, dataSort, dataFilter, arrayState) {
+        $.messagepanel.close();
+        if (typeof dataName == 'undefined') {
+            dataName = '';
+        }
+        var searchParameter = {};
+
+        $('._search' + dataName).each(function (i, obj) {
+            searchParameter[$(obj).data('name')] = $(obj).val();
+        });
+        searchParameter['page'] = page;
+        searchParameter['pageSize'] = $('.page-size' + dataName).val() || 10;
+        searchParameter['dataSort'] = dataSort;
+        searchParameter['dataFilter'] = dataFilter;
+        searchParameter['countFilter'] = arrayState.length / 2;
+        $.disable_enable_button.disable();
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: JSON.stringify(searchParameter),
+            contentType: "application/json; charset=utf-8",
+            success: function (resultMessage) {
+                $.disable_enable_button.enable();
+                $('#datagrid').html(resultMessage);
+                var maxperpage = $('.page-size').val() || 10;
+                $('.page-size').val(maxperpage);
+                $.crud.doInit();
+                arrayState.forEach((d) => {
+                    $('#'+d.id).val(d.val);
+                    console.log(d.id);
+                    console.log(d.val);
+                });
+            },
+            error: function (resultMessage) {
+                $.disable_enable_button.enable();
+                $.messagepanel.showContent(resultMessage.responseText);
+                $.crud.doInit();
+            }
+        });
+        }
+
+        function doOpenLogDetail(processId) {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Content(ReportPainterRetrievalController._OpenDetail)",
+                data: JSON.stringify({
+                    processId: processId,
+                    page: 1,
+                    pageSize: 10,
+                }),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    var maxperpage = $('.page-sizeLogDetail').val() || 10;
+                    $('#logdetail-container-inv').html(resultMessage);
+                    $('.page-sizeLogDetail').val(maxperpage);
+                    $.disable_enable_button.enable();
+                    $('#logdetail-container-inv').on('shown.bs.modal', function () {
+                        $("#cmbMessageType").focus();
+                    });
+                    $('#logdetail-container-inv').modal();
+
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                }
+            })
+        }
+
+    </script>
+}

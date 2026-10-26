@@ -246,20 +246,22 @@ namespace Common.STD.Util
         public static void CreateLogDetail(SqlConnection con, SqlTransaction sqlTrans, String processId, String msgId, String message, String logLocation)
         {
             String msgType = msgId.Substring(msgId.Length - 1);
-
-            String insertQuery = "insert into tb_r_log_d(process_id, seq_no, MSG_ID, MSG_TYPE, LOC, MSG_TEXT, err_dt, USER_ID)" +
+            String userId = "SYSTEM";
+            String insertQuery = "insert into tb_r_log_d(process_id, seq_no, MSG_ID, MSG_TYPE, LOC, MSG_TEXT, USER_ID, err_dt)" +
                 " values(" + CSTDBaseDAO.LeadingSQLParameter + "processId, (select isnull(count(1),0)+1 from tb_r_log_d a where a.process_id = " +
                 CSTDBaseDAO.LeadingSQLParameter + "processId), " +
                 CSTDBaseDAO.LeadingSQLParameter + "msgId, " +
                 CSTDBaseDAO.LeadingSQLParameter + "msgType, " +
                 CSTDBaseDAO.LeadingSQLParameter + "logLocation, " +
-                CSTDBaseDAO.LeadingSQLParameter + "message, CURRENT_TIMESTAMP, (SELECT USER_ID FROM TB_R_LOG_H WHERE PROCESS_ID = " + CSTDBaseDAO.LeadingSQLParameter + "processId))";
+                CSTDBaseDAO.LeadingSQLParameter + "userId, " +
+                CSTDBaseDAO.LeadingSQLParameter + "message, CURRENT_TIMESTAMP)";
 
             Hashtable queryParams = new Hashtable();
             queryParams[CSTDBaseDAO.LeadingSQLParameter + "processId"] = processId;
             queryParams[CSTDBaseDAO.LeadingSQLParameter + "msgId"] = msgId;
             queryParams[CSTDBaseDAO.LeadingSQLParameter + "msgType"] = msgType;
             queryParams[CSTDBaseDAO.LeadingSQLParameter + "logLocation"] = logLocation;
+            queryParams[CSTDBaseDAO.LeadingSQLParameter + "userId"] = userId;
             queryParams[CSTDBaseDAO.LeadingSQLParameter + "message"] = (message == null) ? "" : message;
             if (sqlTrans == null)
             {
@@ -512,7 +514,7 @@ namespace Common.STD.Util
 
                 switch (processStatus)
                 {
-                   
+
                     case "0":
                         msgId = "MNSPSTD004I";
                         break;
@@ -559,19 +561,19 @@ namespace Common.STD.Util
 
                 switch (processStatus)
                 {
-					case "0":
-						msgId = "MNSPSTD004I";
-						break;
-					case "1":
-						msgId = "MNSPSTD003I";
-						break;
-					case "2":
-						msgId = "MNSPSTD003I";
-						break;
-					case "3":
-						msgId = "MCEDSTD009I";
-						break;
-				}
+                    case "0":
+                        msgId = "MCEDSTD008I";
+                        break;
+                    case "1":
+                        msgId = "MCEDSTD009I";
+                        break;
+                    case "2":
+                        msgId = "MCEDSTD009I";
+                        break;
+                    case "3":
+                        msgId = "MCEDSTD009I";
+                        break;
+                }
 
                 if (processStatus != "0")
                 {
@@ -718,7 +720,7 @@ namespace Common.STD.Util
                 CreateLogDetail(con, processId, messageId, messageParam, logLocation);
 
             }
-            catch 
+            catch
             {
                 processId = "";
             }

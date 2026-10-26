@@ -398,6 +398,7 @@
     <Compile Include="Common\Validation\NumericPrecisionAndScale.cs" />
     <Compile Include="Common\Validation\RegexAtt.cs" />
     <Compile Include="Common\Validation\SanitizeInput.cs" />
+    <Compile Include="Common\Validation\SqlValidation.cs" />
     <Compile Include="Common\Validation\StringDateFormat.cs" />
     <Compile Include="Common\Validation\StringDateLessThan.cs" />
     <Compile Include="Common\Validation\ValidateRefererRoutePrefixAttribute.cs" />
@@ -411,6 +412,8 @@
     <Compile Include="Controllers\Common\ErrorHandlerController.cs" />
     <Compile Include="Controllers\Common\GlobalConstants.cs" />
     <Compile Include="Controllers\Common\LoginPageV2Controller.cs" />
+    <Compile Include="Controllers\Common\ReportPainterMaintenanceController.cs" />
+    <Compile Include="Controllers\Common\ReportPainterRetrievalController.cs" />
     <Compile Include="Controllers\Common\SSOSession.cs" />
     <Compile Include="Controllers\Common\SystemMasterMaintenanceController.cs" />
     <Compile Include="Controllers\DefaultController.cs" />
@@ -481,6 +484,10 @@
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrder.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\ServicePartOrderRepository.cs" />
     <Compile Include="Models\Ordering\ServicePartOrder\SPEXDailyOrderRAWData.cs" />
+    <Compile Include="Models\ReportPainterMaintenance\ReportPainterMaintenance.cs" />
+    <Compile Include="Models\ReportPainterMaintenance\ReportPainterMaintenanceRepository.cs" />
+    <Compile Include="Models\ReportPainterRetrieval\ReportPainterRetrieval.cs" />
+    <Compile Include="Models\ReportPainterRetrieval\ReportPainterRetrievalRepository.cs" />
     <Compile Include="Models\TimelineParent\Timeline\TimelineData.cs" />
     <Compile Include="Models\TimelineParent\Timeline\TimelineDriver.cs" />
     <Compile Include="Models\TimelineParent\Timeline\TimelineOrderAssignment.cs" />
@@ -519,6 +526,19 @@
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SearchHeaderDownload.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNInquiry\SubmanifestSearch.sql" />
     <Content Include="SQL\Common\Lookup\GetManualFlagDropdown.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\AddDetail.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\AddHeader.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\AddUser.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\DeleteDetail.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\DeleteUser.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\Search.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\SearchDetail.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\SearchUser.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\Simulate.sql" />
+    <Content Include="SQL\Common\ReportPainterMaintenance\UpdateHeader.sql" />
+    <Content Include="SQL\Common\ReportPainterRetrieval\Count.sql" />
+    <Content Include="SQL\Common\ReportPainterRetrieval\Delete.sql" />
+    <Content Include="SQL\Common\ReportPainterRetrieval\Search.sql" />
     <Content Include="SQL\Common\Transaction\GetLock.sql" />
     <Content Include="Configurations\Menu-DEV.xml" />
     <Content Include="Content\Bootstrap4\common\tdk.dropdown.js" />
@@ -727,6 +747,15 @@
     <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockDetailSearch.cshtml" />
     <Content Include="Views\InventoryTaking\YellowLineandCYStock\_YellowLineandCYStockDetailGrid.cshtml" />
     <Content Include="Templates\Download\InventoryTaking\YellowLineandCYStock\YellowLineandCYStockDetail.xlsx" />
+    <Content Include="Views\Common\ReportPainterMaintenance\ReportPainterMaintenance.cshtml" />
+    <Content Include="Views\Common\ReportPainterMaintenance\_NewParameter.cshtml" />
+    <Content Include="Views\Common\ReportPainterMaintenance\_NewUser.cshtml" />
+    <Content Include="Views\Common\ReportPainterMaintenance\_ViewUser.cshtml" />
+    <Content Include="Views\Common\ReportPainterRetrieval\ReportPainterRetrieval.cshtml" />
+    <Content Include="Views\Common\ReportPainterRetrieval\_LogMonitoring.cshtml" />
+    <Content Include="Views\Common\ReportPainterRetrieval\_ReportPainterRetrievalGrid.cshtml" />
+    <Content Include="Views\Common\ReportPainterRetrieval\_ReportPainterRetrievalSearch.cshtml" />
+    <Content Include="Views\Common\ReportPainterRetrieval\_ShowParameter.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

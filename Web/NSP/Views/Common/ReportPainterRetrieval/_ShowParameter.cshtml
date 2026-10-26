@@ -1,0 +1,131 @@
+﻿
+
+@using NSP.Controllers;
+@using NSP.Models.Common;
+@using NSP.Models.ReportPainterMaintenance;
+@{
+    ReportPainterMaintenance obj = ViewData["obj"] != null ? (ReportPainterMaintenance)ViewData["obj"] : new ReportPainterMaintenance();
+}
+@{
+    var mode = String.IsNullOrEmpty(obj.REPORT_PAINTER_ID) ? "add" : "edit";
+    var comboStyle = mode == "add" ? "" : "readonly=readonly";
+}
+
+
+<form role="form" class="form-horizontal" id="popup" enctype="multipart/form-data">
+    <div class="card-body">
+        <div id="modalMessagePanelParam" class="alert" style="color:red;font-weight:bold;"></div>
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-6 col-lg-6">
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">System ID</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control" id="REPORT_PAINTER_SYSTEM_ID" data-name="REPORT_PAINTER_SYSTEM_ID" tabindex="1" value="@obj.REPORT_PAINTER_SYSTEM_ID" readonly="readonly" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Report ID</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control" id="REPORT_PAINTER_ID" data-name="REPORT_PAINTER_ID" tabindex="2" value="@obj.REPORT_PAINTER_ID" readonly="readonly" />
+
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-3 col-sm-3 col-md-3 control-label ">Report Name</label>
+
+                    <div class="input-group  col-9 col-sm-9 col-md-9">
+                        <input type="text" class="form-control" id="REPORT_PAINTER_NM" data-name="REPORT_PAINTER_NM" tabindex="3" value="@obj.REPORT_PAINTER_NM" />
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md-6 col-lg-6">
+                Date Format YYYYMMDD
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-12 text-center">
+                <table id="tableParam" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th width="50px">No</th>
+                            <th>Parameter Name</th>
+                            <th>Parameter Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!obj.Param.Any())
+                        {
+                            <tr>
+                                <td colspan="3">No Parameter Needed</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var p in obj.Param.OrderBy(x => x.NO))
+                            {
+                                <tr>
+                                    <td width="50px">@p.NO</td>
+                                    <td>@p.PARAMETER_NM</td>
+                                    @{
+                                        var mandatoryClass = p.MANDATORY_FLAG == "Y" ? "mandatory" : "";
+                                    }
+                                    <td><input type="text" class="dataparam form-control @mandatoryClass" id="param_@p.NO" value="" mandatory="@p.MANDATORY_FLAG" parname="@p.PARAMETER_NM" /></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<script type="text/javascript">
+    function confirmRunDownload() {
+        var totalParam = @obj.Param.Count();
+        var paramStr = '';
+        var valid = true;
+        for (let i = 1; i <= totalParam; i++) {
+            let fm = $('#param_' + i);
+            if (fm) {
+                if (fm.attr('mandatory') == 'Y' && fm.val() == '') {
+                    $('#modalMessagePanelParam').html("MVISSTD010E: parameter " + fm.attr('parname') + " should not be empty");
+                    $('#modalMessagePanelParam').addClass('alert-danger');
+                    valid = false;
+                    break;
+                }
+                paramStr = paramStr + fm.val() + "#";
+            }
+        }
+
+        if (valid) {
+            $('#modalMessagePanelParam').removeClass('alert-danger');
+            $.ajax({
+                type: "POST",
+                url: "@Url.Content(ReportPainterRetrievalController._RunBatch)",
+                data: JSON.stringify({
+                    Id: $('#REPORT_PAINTER_ID').val(),
+                    Parameter:paramStr
+
+                }),
+                contentType: "application/json; charset=utf-8",
+                success: function (resultMessage) {
+                    $('#modalMessagePanelParam').empty();
+                    $.messagepanel.showContent(resultMessage);
+                    $('#downloadPopup').modal('hide');
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                }
+            });
+        }
+
+    }
+</script>

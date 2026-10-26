@@ -1,0 +1,48 @@
+﻿
+@{ 
+    var idx = ViewData["IndexTable"] != null ? (int)ViewData["IndexTable"] : 0;
+}
+
+<tr idx="@idx" id="trparameter_@idx">
+    <td> 
+        <span id="parameter_no_label_@idx" class="table_param_label_@idx d-none"></span> 
+ 
+        <input type="number" 
+                id="parameter_no_form_@idx" 
+                class="parameterNo mandatory form-control table_param_form_@idx" 
+                value="" 
+                min="1" 
+                max="999" 
+                step="1" /> 
+    </td> 
+    <td><span id="parameter_name_label_@idx" class="table_param_label_@idx d-none"></span><input type='text' id="parameter_name_form_@idx" class='paramName mandatory form-control table_param_form_@idx' value="" /></td>
+    <td><span id="variable_name_label_@idx" class="table_param_label_@idx d-none"></span><input type='text' id="variable_name_form_@idx" class='varName mandatory form-control table_param_form_@idx' value="" /></td>
+    <td>
+        <span id="mandatory_label_@idx" class="table_param_label_@idx d-none"></span>
+        <select id="mandatory_form_@idx" class='isMandatory mandatory form-control table_param_form_@idx'>
+                <option value='Y' selected="selected">Y</option>
+                <option value='N'>N</option>
+        </select>
+    </td>
+    <td>
+        <button type="button" class="btn btn-primary d-none table_param_label table_param_label_@idx" id="btnEditGrid" onclick="$('.table_param_label_@idx').addClass('d-none'); $('.table_param_form_@idx').removeClass('d-none'); $('#btnAddParam').addClass('d-none'); $('#parameter_name_form_@idx').focus(); return false;">
+            <i class="fas fa-pencil-alt"></i>
+        </button>
+        <button type="button" class="btn btn-danger d-none table_param_label table_param_label_@idx" onclick="confirmDeleteParameter(@idx);return false;">
+            <i class="fa fa-trash"></i>
+        </button>
+
+        <button type="button" class="btn btn-primary table_param_form_@idx" id="btnSaveRow" onclick="
+                confirmSaveParameter(@idx);
+                                                
+                                                return false;">
+            <i class="fas fa-save"></i>
+        </button>
+        <button type="button" class="btn btn-danger table_param_form_@idx" id="btnCancelRow" onclick="
+                    confirmCancelParameter('@idx',true);
+
+                    return false;" >
+            <i class="fas fa-window-close"></i>
+        </button>
+    </td>
+</tr>

@@ -63,6 +63,14 @@ namespace Common.STD.Util
             }
         }
 
+        public static SqlConnection GetIppcsConnection
+        {
+            get
+            {
+                return new SqlConnection(CSTDMapper.IppcsInstance().DataSource.ConnectionString);
+            }
+        }
+
         public static DataTable ExecuteQuery(String query)
         {
             SqlConnection con = null;

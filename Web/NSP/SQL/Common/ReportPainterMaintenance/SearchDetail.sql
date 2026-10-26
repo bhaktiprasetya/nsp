@@ -1,0 +1,8 @@
+﻿SELECT 
+       [NO]  
+      ,[PARAMETER_NM]
+      ,[VARIABLE_NM]
+      ,[MANDATORY_FLAG]
+  FROM [dbo].[TB_M_REPORT_PAINTER_D]
+  WHERE REPORT_PAINTER_ID=@Id
+  ORDER BY [NO] ASC
