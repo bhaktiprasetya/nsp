@@ -24,7 +24,8 @@
 
 @{
     FunctionID param = new FunctionID();
-    string title = Html.Toyota().Page.Title.ToString();
+    string pageTitle = Html.Toyota().Page.Title.ToString();
+    string title = pageTitle;
     try
     {
         title = FunctionIDRepository.Instance.GetFunctionID(param, title);
@@ -33,9 +34,14 @@
         title = null;
     }
 
-    if (title == null)
+    if (string.IsNullOrWhiteSpace(title))
     {
-        title = Html.Toyota().Page.Title.ToString();
+        title = Convert.ToString(ViewBag.Title);
+    }
+
+    if (string.IsNullOrWhiteSpace(title))
+    {
+        title = pageTitle;
     }
 }
 

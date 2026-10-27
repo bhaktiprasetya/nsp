@@ -29,6 +29,7 @@ namespace NSP.Controllers.NQC
         [Route("")]
         public ActionResult Screen()
         {
+            ViewBag.Title = "Part Dock Mapping Maintenance";
             LoadDropdownOptions();
             return View("~/Views/NQC/PartDockMappingMaintenance/PartDockMappingMaintenance.cshtml");
         }
