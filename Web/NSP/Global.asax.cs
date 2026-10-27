@@ -72,7 +72,7 @@ namespace NSP
             }
             else
             {
-                ApplicationSettings.Instance.Security.IgnoreAuthorization = false;
+                ApplicationSettings.Instance.Security.IgnoreAuthorization = true;
                 ApplicationSettings.Instance.Security.SimulateAuthenticatedSession = false;
                 ApplicationSettings.Instance.Security.EnableSingleSignOn = false;
             }

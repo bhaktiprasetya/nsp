@@ -1,0 +1,72 @@
+@using NSP.Models.Common
+@using NSP.Models.Master.PartDockMappingMaintenance
+@{
+    var paging = ViewData["Paging"] as PagingModel ?? new PagingModel(0, 1, PagingModel.DEFAULT_RECORD_PER_PAGE, "PartDockMapping");
+    var rows = ViewData["Data"] as IList<PartDockMapping> ?? new List<PartDockMapping>();
+    var filter = ViewData["SearchParam"] as PartDockMappingSearch ?? new PartDockMappingSearch();
+    bool searchExecuted = ViewData["SearchExecuted"] != null && (bool)ViewData["SearchExecuted"];
+    bool hasResults = ViewData["HasResults"] != null && (bool)ViewData["HasResults"];
+    int pageCount = (int)paging.CountPage;
+}
+<input type="hidden" id="partDockMappingTotalPages" value="@(searchExecuted ? pageCount : 0)" />
+<input type="hidden" id="partDockMappingSearchExecuted" value="@(searchExecuted ? "true" : "false")" />
+<input type="hidden" id="partDockMappingHasResults" value="@(hasResults ? "true" : "false")" />
+<input type="hidden" id="activePartDockMappingPartNo" value="@filter.PART_NO" />
+<input type="hidden" id="activePartDockMappingSupplierCode" value="@filter.SUPPLIER_CD" />
+<input type="hidden" id="activePartDockMappingSupplierPlant" value="@filter.SUPPLIER_PLANT_CD" />
+<input type="hidden" id="activePartDockMappingRecvCompanyCode" value="@filter.RECV_COMP_CD" />
+<input type="hidden" id="activePartDockMappingRecvCompanyPlant" value="@filter.RECV_COMP_PLANT_CD" />
+<input type="hidden" id="activePartDockMappingRecvDock" value="@filter.RECV_DOCK_CD" />
+@if (searchExecuted && !hasResults)
+{
+    <div class="alert alert-info" role="status">No data found. <a href="#" onclick="document.getElementById('partNo').focus(); return false;">Change another criteria</a></div>
+}
+<div class="table-responsive" style="margin-top: 10px;">
+    <table id="dynamic-table" class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th><input class="grid-checkbox" type="checkbox" id="checkall" aria-label="Select all rows on this page" /></th>
+                <th>Part No</th>
+                <th>Part Name</th>
+                <th>Car Family Code</th>
+                <th>Supplier Code</th>
+                <th>Supplier Name</th>
+                <th>Recv Company CD</th>
+                <th>Recv Dock CD</th>
+                <th>Created By</th>
+                <th>Created Date</th>
+                <th>Changed By</th>
+                <th>Changed Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in rows)
+            {
+                <tr>
+                    <td><input type="checkbox" class="grid-checkbox-body" data-part="@row.PART_NO" data-plant="@row.RECV_COMP_PLANT_CD" aria-label="Select @row.PART_NO" /></td>
+                    <td>@row.PART_NO</td>
+                    <td>@row.PART_NAME</td>
+                    <td>@row.CAR_FAMILY_CD</td>
+                    <td>@row.SUPPLIER_CD-@row.SUPPLIER_PLANT_CD</td>
+                    <td>@row.SUPPLIER_NAME</td>
+                    <td>@row.RECV_COMP_CD-@row.RECV_COMP_PLANT_CD</td>
+                    <td>@row.RECV_DOCK_CD</td>
+                    <td>@row.CREATED_BY</td>
+                    <td>@row.CREATED_DT.ToString("dd-MM-yyyy")</td>
+                    <td>@row.CHANGED_BY</td>
+                    <td>@(row.CHANGED_DT.HasValue ? row.CHANGED_DT.Value.ToString("dd-MM-yyyy") : string.Empty)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (searchExecuted && pageCount <= 1)
+{
+    <style>.part-dock-mapping-paging ._btn-go { pointer-events: none; cursor: default; color: lightgray; }</style>
+}
+@if (searchExecuted)
+{
+    <div class="part-dock-mapping-paging">
+        @Html.Partial("~/Views/Shared/_UIPaging.cshtml", paging)
+    </div>
+}

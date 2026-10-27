@@ -1,0 +1,187 @@
+@using NSP.Models.Master.PartDockMappingMaintenance
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var suppliers = ViewData["SupplierOptions"] as IList<PartDockMappingOption> ?? new List<PartDockMappingOption>();
+    var recvCompanies = ViewData["RecvCompanyOptions"] as IList<PartDockMappingOption> ?? new List<PartDockMappingOption>();
+    var recvDocks = ViewData["RecvDockOptions"] as IList<string> ?? new List<string>();
+}
+
+<div class="card-body">
+    <form id="partDockMappingSearchForm" class="form-horizontal _criteria">
+        @Html.AntiForgeryToken()
+        <div class="row">
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="form-group row">
+                    <label class="col-5 control-label" for="partNo">Part No</label>
+                    <div class="col-7">
+                        <input id="partNo" type="text" maxlength="15" class="form-control _search _searchPartDockMapping" data-name="PART_NO" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="form-group row">
+                    <label class="col-5 control-label" for="supplierOption">Supplier</label>
+                    <div class="col-7">
+                        <select id="supplierOption" class="form-control" onchange="syncPartDockMappingPair(this, 'supplierCode', 'supplierPlant')">
+                            <option value="" data-code="" data-plant="">--All--</option>
+                            @foreach (var option in suppliers)
+                            {
+                                <option value="@suppliers.IndexOf(option)" data-code="@option.Code" data-plant="@option.PlantCode">@option.Code-@option.PlantCode</option>
+                            }
+                        </select>
+                        <input id="supplierCode" type="hidden" class="_search _searchPartDockMapping" data-name="SUPPLIER_CD" />
+                        <input id="supplierPlant" type="hidden" class="_search _searchPartDockMapping" data-name="SUPPLIER_PLANT_CD" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="form-group row">
+                    <label class="col-5 control-label" for="recvCompanyOption">Recv Company</label>
+                    <div class="col-7">
+                        <select id="recvCompanyOption" class="form-control" onchange="syncPartDockMappingPair(this, 'recvCompanyCode', 'recvCompanyPlant')">
+                            <option value="" data-code="" data-plant="">--All--</option>
+                            @foreach (var option in recvCompanies)
+                            {
+                                <option value="@recvCompanies.IndexOf(option)" data-code="@option.Code" data-plant="@option.PlantCode">@option.Code-@option.PlantCode</option>
+                            }
+                        </select>
+                        <input id="recvCompanyCode" type="hidden" class="_search _searchPartDockMapping" data-name="RECV_COMP_CD" />
+                        <input id="recvCompanyPlant" type="hidden" class="_search _searchPartDockMapping" data-name="RECV_COMP_PLANT_CD" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="form-group row">
+                    <label class="col-5 control-label" for="recvDockCode">Recv Dock Code</label>
+                    <div class="col-7">
+                        <select id="recvDockCode" class="form-control _search _searchPartDockMapping" data-name="RECV_DOCK_CD">
+                            <option value="">--All--</option>
+                            @foreach (var dock in recvDocks)
+                            {
+                                <option value="@dock">@dock</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 text-right">
+                <button type="button" class="btn btn-primary btn-std" onclick="doPartDockMappingSearch()">Search</button>
+                <button type="button" class="btn btn-default btn-std" onclick="doPartDockMappingClear()">Clear</button>
+                <button type="button" class="btn btn-primary btn-std" onclick="doPartDockMappingDownload()">Download</button>
+            </div>
+        </div>
+    </form>
+    @if (ViewData["ScreenError"] != null)
+    {
+        <div class="alert alert-danger" role="alert">@ViewData["ScreenError"]</div>
+    }
+    <div id="datagridPartDockMapping">
+        @Html.Partial("_PartDockMappingGrid")
+    </div>
+</div>
+
+@section BodyScript {
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript">
+        var selectedPartDockMappingKeys = {};
+        var partDockMappingSearchExecuted = false;
+
+        function syncPartDockMappingPair(select, codeId, plantId) {
+            var option = select.options[select.selectedIndex];
+            $('#' + codeId).val(option.getAttribute('data-code') || '');
+            $('#' + plantId).val(option.getAttribute('data-plant') || '');
+        }
+
+        function doPartDockMappingSearch() {
+            selectedPartDockMappingKeys = {};
+            partDockMappingSearchExecuted = true;
+            doPartDockMappingPage(1, true);
+        }
+
+        function doSearchPartDockMapping(page) {
+            doPartDockMappingPage(page, false);
+        }
+
+        function doPartDockMappingPage(page, resetSelection) {
+            var totalPages = parseInt($('#partDockMappingTotalPages').val() || '0', 10);
+            var pageNumber = parseInt(page, 10);
+            if (!pageNumber || pageNumber < 1 || (totalPages > 0 && pageNumber > totalPages && !resetSelection)) {
+                return;
+            }
+            if (!resetSelection && !partDockMappingSearchExecuted) {
+                return;
+            }
+            $.crud.doSearch('@Url.Content("~/Master/PartDockMappingMaintenance/Search")', pageNumber, 'PartDockMapping', restorePartDockMappingSelection);
+        }
+
+        function restorePartDockMappingSelection() {
+            partDockMappingSearchExecuted = $('#partDockMappingSearchExecuted').val() === 'true';
+            $('#dynamic-table .grid-checkbox-body').each(function () {
+                var key = JSON.stringify([$(this).data('part'), $(this).data('plant')]);
+                $(this).prop('checked', !!selectedPartDockMappingKeys[key]);
+            });
+            $('#checkall').prop('checked', $('.grid-checkbox-body:not(:checked)').length === 0 && $('.grid-checkbox-body').length > 0);
+        }
+
+        $(document).on('change', '.grid-checkbox-body', function () {
+            var key = JSON.stringify([$(this).data('part'), $(this).data('plant')]);
+            if (this.checked) {
+                selectedPartDockMappingKeys[key] = { PART_NO: $(this).data('part'), RECV_COMP_PLANT_CD: $(this).data('plant') };
+            } else {
+                delete selectedPartDockMappingKeys[key];
+            }
+            $('#checkall').prop('checked', $('.grid-checkbox-body:not(:checked)').length === 0 && $('.grid-checkbox-body').length > 0);
+        });
+
+        $(document).on('change', '#checkall', function () {
+            var checked = this.checked;
+            $('.grid-checkbox-body').each(function () {
+                $(this).prop('checked', checked).trigger('change');
+            });
+        });
+
+        function doPartDockMappingClear() {
+            window.location.href = '@Url.Content("~/Master/PartDockMappingMaintenance/Clear")';
+        }
+
+        function doPartDockMappingDownload() {
+            if ($('#partDockMappingSearchExecuted').val() !== 'true' || $('#partDockMappingHasResults').val() !== 'true') {
+                $.messagepanel.show('No search results are available to download.');
+                return;
+            }
+
+            var data = {
+                HasSearched: true,
+                __RequestVerificationToken: $('#partDockMappingSearchForm input[name="__RequestVerificationToken"]').val(),
+                PART_NO: $('#activePartDockMappingPartNo').val(),
+                SUPPLIER_CD: $('#activePartDockMappingSupplierCode').val(),
+                SUPPLIER_PLANT_CD: $('#activePartDockMappingSupplierPlant').val(),
+                RECV_COMP_CD: $('#activePartDockMappingRecvCompanyCode').val(),
+                RECV_COMP_PLANT_CD: $('#activePartDockMappingRecvCompanyPlant').val(),
+                RECV_DOCK_CD: $('#activePartDockMappingRecvDock').val()
+            };
+            var keys = Object.keys(selectedPartDockMappingKeys);
+            for (var i = 0; i < keys.length; i++) {
+                data['SelectedKeys[' + i + '].PART_NO'] = selectedPartDockMappingKeys[keys[i]].PART_NO;
+                data['SelectedKeys[' + i + '].RECV_COMP_PLANT_CD'] = selectedPartDockMappingKeys[keys[i]].RECV_COMP_PLANT_CD;
+            }
+
+            $.fileDownload('@Url.Content("~/Master/PartDockMappingMaintenance/Download")', {
+                httpMethod: 'POST',
+                data: data,
+                successCallback: function () {
+                    $.messagepanel.show('Part Dock Mapping file downloaded successfully.');
+                },
+                failCallback: function (responseText) {
+                    if (responseText) {
+                        $.messagepanel.showContent(responseText);
+                    } else {
+                        $.messagepanel.show('System error has occurred : {0}');
+                    }
+                }
+            });
+        }
+    </script>
+}
