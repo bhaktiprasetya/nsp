@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace NSP.Models.Master.PartDockMappingMaintenance
+namespace NSP.Models.NQC.PartDockMappingMaintenance
 {
     public class PartDockMappingDownloadRequest : PartDockMappingSearch
     {

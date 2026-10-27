@@ -3,15 +3,15 @@ using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.Common;
-using NSP.Models.Master.PartDockMappingMaintenance;
+using NSP.Models.NQC.PartDockMappingMaintenance;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 
-namespace NSP.Controllers.Master
+namespace NSP.Controllers.NQC
 {
-    [RoutePrefix("Master/PartDockMappingMaintenance")]
+    [RoutePrefix("NQC/PartDockMappingMaintenance")]
     public class PartDockMappingMaintenanceController : BaseController
     {
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
@@ -30,7 +30,7 @@ namespace NSP.Controllers.Master
         public ActionResult Screen()
         {
             LoadDropdownOptions();
-            return View("PartDockMappingMaintenance");
+            return View("~/Views/NQC/PartDockMappingMaintenance/PartDockMappingMaintenance.cshtml");
         }
 
         [HttpGet]
@@ -82,7 +82,7 @@ namespace NSP.Controllers.Master
                 ViewData["Paging"] = new PagingModel(result.TotalCount, param.CurrentPage, pageSize, "PartDockMapping");
                 ViewData["SearchExecuted"] = true;
                 ViewData["HasResults"] = result.TotalCount > 0;
-                return PartialView("_PartDockMappingGrid");
+                return PartialView("~/Views/NQC/PartDockMappingMaintenance/_PartDockMappingGrid.cshtml");
             }
             catch (Exception ex)
             {

@@ -1,5 +1,5 @@
 @using NSP.Models.Common
-@using NSP.Models.Master.PartDockMappingMaintenance
+@using NSP.Models.NQC.PartDockMappingMaintenance
 @{
     var paging = ViewData["Paging"] as PagingModel ?? new PagingModel(0, 1, PagingModel.DEFAULT_RECORD_PER_PAGE, "PartDockMapping");
     var rows = ViewData["Data"] as IList<PartDockMapping> ?? new List<PartDockMapping>();
@@ -19,10 +19,13 @@
 <input type="hidden" id="activePartDockMappingRecvDock" value="@filter.RECV_DOCK_CD" />
 @if (searchExecuted && !hasResults)
 {
-    <div class="alert alert-info" role="status">No data found. <a href="#" onclick="document.getElementById('partNo').focus(); return false;">Change another criteria</a></div>
+    <div class="alert alert-info part-dock-mapping-empty-state" role="status">
+        <strong>No data found.</strong>
+        <a href="#" onclick="document.getElementById('partNo').focus(); return false;">Change another criteria</a>
+    </div>
 }
-<div class="table-responsive" style="margin-top: 10px;">
-    <table id="dynamic-table" class="table table-bordered table-striped">
+<div class="table-responsive part-dock-mapping-table-wrap">
+    <table id="dynamic-table" class="table table-bordered table-striped table-hover part-dock-mapping-table">
         <thead>
             <tr>
                 <th><input class="grid-checkbox" type="checkbox" id="checkall" aria-label="Select all rows on this page" /></th>
@@ -70,3 +73,69 @@
         @Html.Partial("~/Views/Shared/_UIPaging.cshtml", paging)
     </div>
 }
+<style>
+    .part-dock-mapping-empty-state {
+        margin: 12px 0;
+        padding: 12px 16px;
+        border: 1px solid #cfe2f3;
+        border-radius: 4px;
+        background-color: #f4f8fc;
+        color: #35556f;
+    }
+
+    .part-dock-mapping-empty-state a {
+        margin-left: 6px;
+        font-weight: 600;
+    }
+
+    .part-dock-mapping-table-wrap {
+        margin-top: 12px;
+        border-radius: 4px;
+        box-shadow: 0 2px 8px rgba(31, 45, 61, 0.08);
+    }
+
+    .part-dock-mapping-table {
+        margin-bottom: 0;
+        background-color: #fff;
+    }
+
+    .part-dock-mapping-table thead th {
+        padding: 10px 12px;
+        border-bottom: 2px solid #d7e1eb;
+        background-color: #f1f5f9;
+        color: #34495e;
+        font-weight: 600;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    .part-dock-mapping-table tbody td {
+        padding: 9px 12px;
+        vertical-align: middle;
+    }
+
+    .part-dock-mapping-table thead th:first-child,
+    .part-dock-mapping-table tbody td:first-child {
+        width: 42px;
+        min-width: 42px;
+        padding-right: 8px;
+        padding-left: 8px;
+        text-align: center;
+    }
+
+    .part-dock-mapping-table input[type="checkbox"].grid-checkbox,
+    .part-dock-mapping-table input[type="checkbox"].grid-checkbox-body {
+        display: inline-block;
+        width: 13px !important;
+        height: 13px !important;
+        margin: 0 !important;
+        padding: 0;
+        vertical-align: middle;
+        accent-color: #2874a6;
+        cursor: pointer;
+    }
+
+    .part-dock-mapping-paging {
+        padding-top: 8px;
+    }
+</style>

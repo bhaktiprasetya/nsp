@@ -1,4 +1,4 @@
-@using NSP.Models.Master.PartDockMappingMaintenance
+@using NSP.Models.NQC.PartDockMappingMaintenance
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
     var suppliers = ViewData["SupplierOptions"] as IList<PartDockMappingOption> ?? new List<PartDockMappingOption>();
@@ -78,7 +78,7 @@
         <div class="alert alert-danger" role="alert">@ViewData["ScreenError"]</div>
     }
     <div id="datagridPartDockMapping">
-        @Html.Partial("_PartDockMappingGrid")
+        @Html.Partial("~/Views/NQC/PartDockMappingMaintenance/_PartDockMappingGrid.cshtml")
     </div>
 </div>
 
@@ -113,7 +113,7 @@
             if (!resetSelection && !partDockMappingSearchExecuted) {
                 return;
             }
-            $.crud.doSearch('@Url.Content("~/Master/PartDockMappingMaintenance/Search")', pageNumber, 'PartDockMapping', restorePartDockMappingSelection);
+            $.crud.doSearch('@Url.Content("~/NQC/PartDockMappingMaintenance/Search")', pageNumber, 'PartDockMapping', restorePartDockMappingSelection);
         }
 
         function restorePartDockMappingSelection() {
@@ -143,7 +143,7 @@
         });
 
         function doPartDockMappingClear() {
-            window.location.href = '@Url.Content("~/Master/PartDockMappingMaintenance/Clear")';
+            window.location.href = '@Url.Content("~/NQC/PartDockMappingMaintenance/Clear")';
         }
 
         function doPartDockMappingDownload() {
@@ -168,11 +168,11 @@
                 data['SelectedKeys[' + i + '].RECV_COMP_PLANT_CD'] = selectedPartDockMappingKeys[keys[i]].RECV_COMP_PLANT_CD;
             }
 
-            $.fileDownload('@Url.Content("~/Master/PartDockMappingMaintenance/Download")', {
+            $.fileDownload('@Url.Content("~/NQC/PartDockMappingMaintenance/Download")', {
                 httpMethod: 'POST',
                 data: data,
                 successCallback: function () {
-                    $.messagepanel.show('Part Dock Mapping file downloaded successfully.');
+                    $.messagepanel.show("MNSPSTD013INF: Successfully Download File!!");
                 },
                 failCallback: function (responseText) {
                     if (responseText) {

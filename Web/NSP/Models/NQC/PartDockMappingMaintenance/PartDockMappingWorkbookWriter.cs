@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace NSP.Models.Master.PartDockMappingMaintenance
+namespace NSP.Models.NQC.PartDockMappingMaintenance
 {
     public static class PartDockMappingWorkbookWriter
     {

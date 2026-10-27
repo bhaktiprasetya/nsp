@@ -32,7 +32,6 @@
 		
 		<menu-item Id="PartMasterMaintenance" Enabled="True" Visible="True" Url="Master/PartMasterMaintenance" Text="Part Master Maintenance" Description="Part Master Maintenance" Glyph="file">
 		</menu-item>
-		
 
   </menu-item>
 	<menu-item Id="TimelineParent" Enabled="True" Visible="True" Url="#" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="cubes">
@@ -60,5 +59,7 @@
 	<menu-item Id="NQC" Enabled="True" Visible="True" Url="#" Text="NQC" Description="NQC" Glyph="cubes">
 		<menu-item Id="ProductionSchedule" Enabled="True" Visible="True" Url="NQC/ProductionSchedule" Text="Production Schedule Maintenance" Description="Production Schedule Maintenance" Glyph="file">
 		</menu-item>
+    <menu-item Id="PartDockMappingMaintenance" Enabled="True" Visible="True" Url="NQC/PartDockMappingMaintenance" Text="Part Dock Mapping Maintenance" Description="Part Dock Mapping Maintenance" Glyph="file">
+    </menu-item>
 	</menu-item>
 </menu>

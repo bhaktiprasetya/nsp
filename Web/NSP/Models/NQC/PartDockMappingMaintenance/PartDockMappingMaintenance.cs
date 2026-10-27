@@ -2,7 +2,7 @@ using NSP.Commons.Models;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace NSP.Models.Master.PartDockMappingMaintenance
+namespace NSP.Models.NQC.PartDockMappingMaintenance
 {
     public class PartDockMappingSearch : BaseModel
     {

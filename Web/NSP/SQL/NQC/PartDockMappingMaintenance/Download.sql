@@ -1,4 +1,7 @@
-DECLARE @SelectedKeys XML = TRY_CONVERT(XML, NULLIF(@SelectedKeysXml, ''));
+WITH SelectedKeyXml AS
+(
+	SELECT TRY_CONVERT(XML, NULLIF(@SelectedKeysXml, '')) AS XmlData
+)
 
 SELECT M.PART_NO,
 	   M.PART_NAME,
@@ -14,14 +17,15 @@ SELECT M.PART_NO,
 	   M.CHANGED_BY,
 	   M.CHANGED_DT
 FROM TB_M_PART_DOCK_MAPPING AS M
+CROSS JOIN SelectedKeyXml AS K
 WHERE (ISNULL(@PART_NO, '') = '' OR M.PART_NO LIKE '%' + @PART_NO + '%')
   AND (ISNULL(@SUPPLIER_CD, '') = '' OR (M.SUPPLIER_CD = @SUPPLIER_CD AND M.SUPPLIER_PLANT_CD = @SUPPLIER_PLANT_CD))
   AND (ISNULL(@RECV_COMP_CD, '') = '' OR (M.RECV_COMP_CD = @RECV_COMP_CD AND M.RECV_COMP_PLANT_CD = @RECV_COMP_PLANT_CD))
   AND (ISNULL(@RECV_DOCK_CD, '') = '' OR M.RECV_DOCK_CD = @RECV_DOCK_CD)
-  AND (@SelectedKeys IS NULL OR EXISTS
+	  AND (K.XmlData IS NULL OR EXISTS
   (
 	  SELECT 1
-	  FROM @SelectedKeys.nodes('/keys/key') AS Selected(Item)
+		  FROM K.XmlData.nodes('/keys/key') AS Selected(Item)
 	  WHERE Selected.Item.value('(PART_NO/text())[1]', 'varchar(15)') = M.PART_NO
 		AND Selected.Item.value('(RECV_COMP_PLANT_CD/text())[1]', 'varchar(1)') = M.RECV_COMP_PLANT_CD
   ))

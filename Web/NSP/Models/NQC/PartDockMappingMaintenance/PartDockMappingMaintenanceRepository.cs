@@ -4,7 +4,7 @@ using System.Xml.Linq;
 using Toyota.Common.Database;
 using Toyota.Common.Web.Platform;
 
-namespace NSP.Models.Master.PartDockMappingMaintenance
+namespace NSP.Models.NQC.PartDockMappingMaintenance
 {
     public class PartDockMappingMaintenanceRepository
     {
@@ -21,12 +21,12 @@ namespace NSP.Models.Master.PartDockMappingMaintenance
 
         public IList<PartDockMappingOption> GetSupplierOptions()
         {
-            return FetchOptions("Master/PartDockMappingMaintenance/SupplierOptions");
+            return FetchOptions("NQC/PartDockMappingMaintenance/SupplierOptions");
         }
 
         public IList<PartDockMappingOption> GetRecvCompanyOptions()
         {
-            return FetchOptions("Master/PartDockMappingMaintenance/RecvCompanyOptions");
+            return FetchOptions("NQC/PartDockMappingMaintenance/RecvCompanyOptions");
         }
 
         public IList<string> GetRecvDockOptions()
@@ -34,7 +34,7 @@ namespace NSP.Models.Master.PartDockMappingMaintenance
             IDBContext db = DatabaseManager.Instance.GetContext();
             try
             {
-                return db.Fetch<string>("Master/PartDockMappingMaintenance/RecvDockOptions", new { }).ToList();
+                return db.Fetch<string>("NQC/PartDockMappingMaintenance/RecvDockOptions", new { }).ToList();
             }
             finally
             {
@@ -48,7 +48,7 @@ namespace NSP.Models.Master.PartDockMappingMaintenance
             try
             {
                 var args = CreateSearchArguments(param);
-                var rows = db.Fetch<PartDockMapping>("Master/PartDockMappingMaintenance/Search", new
+                var rows = db.Fetch<PartDockMapping>("NQC/PartDockMappingMaintenance/Search", new
                 {
                     args.PART_NO,
                     args.SUPPLIER_CD,
@@ -59,7 +59,7 @@ namespace NSP.Models.Master.PartDockMappingMaintenance
                     RowStart = rowStart,
                     RowEnd = rowEnd
                 }).ToList();
-                int count = db.SingleOrDefault<int>("Master/PartDockMappingMaintenance/Count", args);
+                int count = db.SingleOrDefault<int>("NQC/PartDockMappingMaintenance/Count", args);
                 return new PartDockMappingSearchResult { Rows = rows, TotalCount = count };
             }
             finally
@@ -81,7 +81,7 @@ namespace NSP.Models.Master.PartDockMappingMaintenance
                         new XElement("RECV_COMP_PLANT_CD", key.RECV_COMP_PLANT_CD))))
                         .ToString(SaveOptions.DisableFormatting);
 
-                return db.Fetch<PartDockMapping>("Master/PartDockMappingMaintenance/Download", new
+                return db.Fetch<PartDockMapping>("NQC/PartDockMappingMaintenance/Download", new
                 {
                     args.PART_NO,
                     args.SUPPLIER_CD,
