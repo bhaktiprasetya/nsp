@@ -1,0 +1,143 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+@Html.Partial("_ProductionScheduleButtons")
+@Html.Partial("_ProductionScheduleSearch")
+
+<div id="datagrid">
+    @Html.Partial("_ProductionScheduleGrid")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <style type="text/css">
+
+        input[type=radio] {
+            transform: scale(1.3);
+        }
+    </style>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+            $("#btnDownload").attr("disabled", true);
+        })
+
+        function doSearch(page) {
+            $.crud.doSearch("@Url.Content(NSP.Controllers.NQC.ProductionScheduleController._Search)", page, '', completeCallback)
+                $("#btnDownload").attr("disabled", false);
+        }
+
+        function completeCallback() {
+            console.log("callback");
+        }
+
+        function doClear() {
+            location.reload();
+        }
+        function browse() {
+            document.getElementById('fileInput').click();
+        }
+        document.getElementById('fileInput').addEventListener('change', function () {
+            var fileInput = document.getElementById('fileInput');
+            var lblFileName = document.getElementById('lblFileName');
+
+            if (fileInput.files.length > 0) {
+                var selectedFile = fileInput.files[0];
+                lblFileName.value = selectedFile.name;
+                $("#uploadNQC").removeClass("btn-disable");
+            } else {
+                $("#uploadNQC").addClass("btn-disable");
+                $("#lblFileName").val("");
+            }
+        });
+        function downloadTemplate() {
+            var options = {};
+            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.NQC.ProductionScheduleController._DownloadTemplate, "", null)'
+
+            $.download.doDownload(
+                options)
+            $.messagepanel.show("MNSPSTD013INF: Successfully Download File!!");
+
+            $.disable_enable_button.enable();
+
+        }
+        function doUpload() {
+            $.messagepanel.close();
+            var status = false;
+            var isValid = false;
+            var allowedExtension = ['xlsx'];
+            var fileExtension = document.getElementById('fileInput').value.split('.').pop().toLowerCase();
+            for (var index in allowedExtension) {
+                if (fileExtension === allowedExtension[index]) {
+                    isValid = true;
+                }
+            }
+            status = isValid;
+            if (status) {
+                $.messagebox.show(
+                    "Upload Data",
+                    "MNSPSTD007C: Are you sure you want to upload the file?",
+                    "INF",
+                    "CONFIRM",
+                    "doUploadProcess()",
+                    ""
+                );
+            }
+
+        }
+
+        function doUploadProcess() {
+            var status = 0;
+            var formData = new FormData();
+            var file = $("#fileInput").get(0).files;
+            console.log(file);
+            var l_file = file.length;
+            var base_url = "@Url.Content(NSP.Controllers.NQC.ProductionScheduleController._Upload)";
+            for (var i = 0; i < l_file; i++) {
+                var file = document.getElementById("fileInput").files[i];
+                formData.append("FileUpload", file);
+            }
+
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage);
+                    $('#fileInput').val('');
+                    $('#lblFileName').val('');
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage.responseText);
+                    $('#fileInput').val('');
+                    $('#lblFileName').val('');
+                }
+            })
+        }
+
+        function doDownload() {
+            var options = {};
+            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.NQC.ProductionScheduleController._Download, "", null)'
+            options.searchFormId = 'searchForm';
+            options.gridId = 'tblDetail';
+            options.dataName = '';
+
+            $.download.doDownload(
+                options);
+        }
+    </script>
+}

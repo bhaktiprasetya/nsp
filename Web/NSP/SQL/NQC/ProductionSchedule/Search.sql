@@ -1,0 +1,15 @@
+﻿SELECT * FROM
+(
+    SELECT 
+        ROW_NUMBER() OVER(ORDER BY PART_NO) SEQ_NO, *
+    FROM (
+        SELECT *,
+            FORMAT([CREATED_DT], 'yyyy-MM-dd HH:mm:ss') [CREATED_DT_STR], 
+            FORMAT([CHANGED_DT], 'yyyy-MM-dd HH:mm:ss') [CHANGED_DT_STR]
+        FROM TB_R_PRODUCTION_SCHEDULE A WITH (NOLOCK)
+        WHERE (ISNULL(@PROD_MONTH, '') = '' OR A.PROD_MONTH = @PROD_MONTH)
+	        AND (ISNULL(@PLANT_CD,'') = '' OR A.PLANT_CD = @PLANT_CD)
+    ) X
+) DATA
+WHERE SEQ_NO BETWEEN @RowStart AND @RowEnd
+ORDER BY SEQ_NO ASC;

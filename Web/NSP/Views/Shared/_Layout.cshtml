@@ -98,6 +98,9 @@
     @* Include Flatpickr JavaScript *@
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/flatpickr/flatpickr.min.js")"></script>
 
+    <link rel="stylesheet" href="@Url.Content("~/Content/Bootstrap4/plugins/monthSelect/style.css")">
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/monthSelect/index.js")"></script>
+
     <script>var gRootPath = "@Url.Content("~/")";</script>
     <!-- Google Font: Source Sans Pro -->
 
@@ -490,6 +493,15 @@
             flatpickr(".flatpickr-one", {
                 dateFormat: "Y-m-d",
                 allowInput: true
+            });
+            flatpickr(".flatpickr-ym", {
+                plugins: [
+                    new monthSelectPlugin({
+                        shorthand: true,
+                        dateFormat: "Ym",
+                        altFormat: "F Y"
+                    })
+                ]
             });
         });
 
