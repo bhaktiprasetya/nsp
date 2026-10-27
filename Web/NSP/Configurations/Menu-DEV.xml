@@ -56,4 +56,9 @@
     <menu-item Id="YellowLineandCYStock" Enabled="True" Visible="True" Url="InventoryTaking/YellowLineandCYStock" Text="Yellow Line and CY Stock" Description="Yellow Line and CY Stock" Glyph="file">
     </menu-item>
   </menu-item>
+
+	<menu-item Id="NQC" Enabled="True" Visible="True" Url="#" Text="NQC" Description="NQC" Glyph="cubes">
+		<menu-item Id="ProductionSchedule" Enabled="True" Visible="True" Url="NQC/ProductionSchedule" Text="Production Schedule Maintenance" Description="Production Schedule Maintenance" Glyph="file">
+		</menu-item>
+	</menu-item>
 </menu>
