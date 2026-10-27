@@ -1,0 +1,38 @@
+USE [EA021_DB]
+GO
+
+/****** Object:  Table [dbo].[TB_T_PROD_SCHEDULE]    Script Date: 27/10/2026 11:25:21 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[TB_T_PROD_SCHEDULE](
+	[PROCESS_ID] [varchar](20) NOT NULL,
+	[SEQ_NO] [int] NOT NULL,
+	[PART_NO] [varchar](max) NULL,
+	[PART_NAME] [varchar](max) NULL,
+	[PROD_MONTH] [varchar](max) NULL,
+	[PLANT_CD] [varchar](max) NULL,
+	[SOURCE_TYPE] [varchar](max) NULL,
+	[PROD_PURPOSE_CD] [varchar](max) NULL,
+	[SLOC_CD] [varchar](max) NULL,
+	[TOTAL_ORDER] [varchar](max) NULL,
+	[TOTAL_QUANTITY] [varchar](max) NULL,
+	[DAY] [varchar](10) NOT NULL,
+	[QUANTITY_DAY] [varchar](max) NULL,
+	[CREATED_DT] [datetime] NULL,
+	[CREATED_BY] [varchar](20) NULL,
+	[CHANGED_DT] [datetime] NULL,
+	[CHANGED_BY] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PROCESS_ID] ASC,
+	[SEQ_NO] ASC,
+	[DAY] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+
+
