@@ -249,6 +249,7 @@
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Xml" />
     <Reference Include="Zen.Barcode.Core, Version=3.1.0.0, Culture=neutral, PublicKeyToken=b5ae55aa76d2d9de, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -281,6 +282,7 @@
     <Compile Include="Program\invoiceverification\InvoiceVerificationMain.cs" />
     <Compile Include="Program\reportpainter\ReportPainterDTO.cs" />
     <Compile Include="Program\reportpainter\ReportPainterMain.cs" />
+    <Compile Include="Program\nqcsynchronization\NQCSynchronizationMain.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SubManifestUpload\SubManifestUploadDTO.cs" />
     <Compile Include="SubManifestUpload\SubManifestUploadMain.cs" />
