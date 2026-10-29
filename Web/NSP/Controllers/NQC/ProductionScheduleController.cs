@@ -180,7 +180,7 @@ namespace NSP.Controllers.NQC
 
 		public ActionResult Clear()
 		{
-			return View();
+			return View("~/Views/NQC/ProductionSchedule/ProductionSchedule.cshtml");
 		}
 
 		public ActionResult Download(ProductionScheduleSearch param)

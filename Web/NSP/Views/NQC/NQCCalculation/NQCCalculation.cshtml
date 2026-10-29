@@ -1,0 +1,299 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers;
+@using NSP.Models.Common;
+
+@Html.Partial("_NQCCalculationSearch")
+
+<div id="datagridIPPCS">
+    @Html.Partial("_NQCCalculationGridIPPCS")
+</div>
+<div id="datagridNQC" style="display: none">
+    @Html.Partial("_NQCCalculationGridNQC")
+</div>
+
+<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<input type="hidden" id="form-mode" />
+@section BodyScript{
+    <style type="text/css">
+
+        input[type=radio] {
+            transform: scale(1.3);
+        }
+    </style>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+
+    <script type="text/javascript">
+        var systemCurrent = "IPPCS"
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+            $("#btnDownload").attr("disabled", true);
+            $('#cmbPackMonth').removeAttr("readonly");
+
+            $('.f_NQC').hide();
+            $('input[name="SYSTEM"]').on('change', function () {
+                let selectedValue = $(this).val();
+                systemCurrent = selectedValue;
+                if (systemCurrent == "IPPCS") {
+                    $('.f_IPPCS').show();
+                    $('.f_NQC').hide();
+                    $('#datagridIPPCS').show();
+                    $('#datagridNQC').hide();
+                } else if (systemCurrent == "NQC") {
+                    $('.f_IPPCS').hide();
+                    $('.f_NQC').show();
+                    $('#datagridIPPCS').hide();
+                    $('#datagridNQC').show();
+                }
+            });
+        })
+
+        function doSearch(page) {
+            if (systemCurrent == "IPPCS") {
+                if ($("#cmbPackMonthIPPCS").val() == "") {
+                    $.messagepanel.show("MNSPSTD010E: Pack Month should not be empty");
+                    return;
+                }
+
+                $.crud.doSearch("@Url.Content(NSP.Controllers.NQC.NQCCalculationController._Search)", page, 'IPPCS', completeCallback)
+            }
+            if (systemCurrent == "NQC") {
+                if ($("#cmbPackMonthNQC").val() == "") {
+                    $.messagepanel.show("MNSPSTD010E: Pack Month should not be empty");
+                    return;
+                }
+
+                $.crud.doSearch("@Url.Content(NSP.Controllers.NQC.NQCCalculationController._Search)", page, 'NQC', completeCallback)
+            }
+
+            $("#btnDownload").attr("disabled", false);
+        }
+
+        function completeCallback() {
+            console.log("callback");
+        }
+
+        function doClear() {
+            location.reload();
+        }
+        function doDownload() {
+            var options = {};
+            options.downloadUrl = '@Html.Toyota().Page.GetActionUrl(NSP.Controllers.NQC.NQCCalculationController._Download, "", null)'
+            options.searchFormId = 'searchForm';
+            options.gridId = 'tblDetail';
+            options.dataName = systemCurrent;
+
+            $.download.doDownload(
+                options);
+        }
+
+        function doCalculate() {
+            if ($("#cmbPackMonth").val() == "") {
+                $.messagepanel.show("MNSPSTD010E: Pack Month should not be empty");
+                return;
+            }
+            if ($("#cmbSystem").val() == "") {
+                $.messagepanel.show("MNSPSTD010E: System should not be empty");
+                return;
+            }
+
+            var formData = new FormData();
+            formData.append("PACK_MONTH", $("#cmbPackMonth").val());
+            formData.append("SYSTEM", $("#cmbSystem").val());
+            var base_url = "@Url.Content(NSP.Controllers.NQC.NQCCalculationController._Calculate)";
+
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage);
+                    $('#cmbPackMonth').val('');
+                    $('#cmbSystem').val('').change();
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage.responseText);
+                    $('#cmbPackMonth').val('');
+                    $('#cmbSystem').val('').change();
+                }
+            })
+        }
+
+        function doSend() {
+            var formData = new FormData();
+            formData.append("PACK_MONTH", $("#cmbPackMonth").val());
+            formData.append("SYSTEM", $("#cmbSystem").val());
+            var base_url = "@Url.Content(NSP.Controllers.NQC.NQCCalculationController._Send)";
+
+            $.disable_enable_button.enable();
+            $.ajax({
+                type: "POST",
+                url: base_url,
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage);
+                    $('#cmbPackMonth').val('');
+                    $('#cmbSystem').val('').change();
+                },
+                error: function (resultMessage) {
+                    $.disable_enable_button.enable();
+                    $.messagepanel.showContent(resultMessage.responseText);
+                    $('#cmbPackMonth').val('');
+                    $('#cmbSystem').val('').change();
+                }
+            })
+        }
+
+        function doEditGrid(obj, dataName) {
+            var trs = $(obj).closest("tr");
+            var i = $.map(trs, function (tr) { return $(tr).index(); });
+
+            $(':button.btn-std').addClass('d-none');
+            $(':input:not(:button)').prop('disabled', true);
+            $('.chosen-select').prop('disabled', true).trigger('chosen:updated');
+
+            $(':button.btn-std[data-enabled*="EDIT"]').removeClass('d-none');
+            $(':input:not(:button)[data-enabled*="EDIT"]').prop('disabled', false);
+            $("#hiddenrow" + dataName).empty();
+            $("#hiddenrow" + dataName).html($(trs).html());
+            $(trs).empty();
+            $(trs).html($("#templaterow" + dataName).html());
+            $('#templaterow' + dataName).empty();
+            $(trs).find('td').each(function (i, obj) {
+                var found = false;
+                var tds = $('#hiddenrow' + dataName).find('td').eq(i);
+                $(obj).find('input:text, input:radio, select,input:checkbox, input:file').each(function (j, obj2) {
+                    found = true;
+                    if ($(obj2).hasClass('chosen-select')) {
+                        $.crud.doInitSelectSingle($(obj2));
+                        $(obj2).val(($(tds).text().trim().split('-')[0].trim() != undefined ? $(tds).text().trim().split('-')[0].trim() : $(tds).text().trim())).trigger('chosen:updated');
+                        $(obj2).data('enabled').includes('EDIT') ? $(obj2).prop('disabled', false).trigger('chosen:updated') : $(obj2).prop('disabled', true).trigger('chosen:updated');
+                    }
+                    else if ($(obj2).hasClass('_add') || $(obj2).hasClass('_edit')) {
+                        $(obj2).val($(tds).text().trim());
+                        $(obj2).data('enabled').includes('EDIT') ? $(obj2).prop('disabled', false) : $(obj2).prop('disabled', true);
+                    }
+                    else {
+                        $(obj2).val($(tds).html().trim());
+                    }
+                    if ($(obj2).hasClass('date-picker')) {
+                        $.crud.doInitDatePickerSingle(obj2);
+                    }
+                });
+
+                if (!found) {
+                    if ($(tds)[0].className != "actBtnGrid") {
+                        if ($(tds).text().trim() != "") {
+                            $(obj).text($(tds).text().trim());
+                        }
+                    } else {
+                        $(".actBtnEditDelete" + dataName).hide();
+                    }
+                }
+
+            });
+        }
+
+        function doCancel() {
+            doSearch(1);
+        }
+
+        function doSave(moduleName) {
+            var errMandatory = "";
+            var errValue = "";
+            $('._edit' + moduleName + '[data-mandatory*="EDIT"]').each(function (i, obj) {
+                $(obj).css('border-color', 'none');
+                var lblName = $(obj).attr("data-label");
+                if ($(obj).val() == "") {
+                    errMandatory += lblName + ", ";
+                    $(obj).css('border-color', 'red');
+                }
+
+                if (moduleName == "IPPCS") {
+                    if (lblName == "N Volume" || lblName == "N1 Volume" || lblName == "N2 Volume" || lblName == "N3 Volume") {
+                        if (parseInt($(obj).val()) < 0) {
+                            errValue += lblName + ", ";
+                            $(obj).css('border-color', 'red');
+                        }
+                    }
+                } else if (moduleName == "NQC") {
+                    if (lblName == "N Volume" || lblName == "N1 Volume" || lblName == "N2 Volume") {
+                        if (parseInt($(obj).val()) < 0) {
+                            errValue += lblName + ", ";
+                            $(obj).css('border-color', 'red');
+                        }
+                    }
+                }
+            });
+
+            if (errMandatory != "") {
+                $.messagepanel.show("MNSPSTD010E: " + (errMandatory + '_').replace(', _', '') + " should not be empty");
+                return;
+            }
+
+            if (errValue != "") {
+                $.messagepanel.show("MNSPSTD010E: Can't input value < 0, " + (errValue + '_').replace(', _', '') + " value must be >= 0");
+                return;
+            }
+
+            $.messagebox.show(
+                "Save Data",
+                "MVISSTD002C: Are you sure you want to proceed?",
+                "INF",
+                "CONFIRM",
+                "doSaveEditProcess('" + moduleName + "')",
+                ""
+            );
+        }
+
+        function doSaveEditProcess(moduleName) {
+            var url = "";
+            if (moduleName == "IPPCS") {
+                url = "@Url.Content(NSP.Controllers.NQC.NQCCalculationController._SaveEditIPPCS)";
+            } else if (moduleName == "NQC") {
+                url = "@Url.Content(NSP.Controllers.NQC.NQCCalculationController._SaveEditNQC)";
+            }
+            var editParameter = {};
+            $('._edit' + moduleName).each(function (i, obj) {
+                editParameter[$(obj).data('name')] = $(obj).val();
+            });
+            var a = JSON.stringify(editParameter);
+            var headers = {};
+            headers['__RequestVerificationToken'] = doGetToken();
+            $.progressbox.show("Save Data", "Saving Data onprogress . . .");
+            $.ajax({
+                type: "POST",
+                url: url,
+                headers: headers,
+                data: JSON.stringify(editParameter),
+                contentType: "application/json; charset=utf-8",
+                success: function (res) {
+                    $.progressbox.hide();
+                    if (res.indexOf("Saving data") != -1) {
+                        let searchFunction = window["doSearch"];
+                        searchFunction(1);
+                    }
+                    $.messagepanel.showContent(res);
+                },
+
+                error: function (data) {
+                    $.progressbox.hide();
+                    $.messagepanel.showContent(data.responseText);
+                }
+            });
+            $.progressbox.hide();
+        }
+    </script>
+}

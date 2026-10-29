@@ -421,6 +421,7 @@
     <Compile Include="Controllers\InventoryTaking\YellowLineandCYStockController.cs" />
     <Compile Include="Controllers\InventoryTaking\InTakPeriodMaintenanceController.cs" />
     <Compile Include="Controllers\LoginValidateController.cs" />
+    <Compile Include="Controllers\NQC\NQCCalculationController.cs" />
     <Compile Include="Controllers\NQC\ProductionScheduleController.cs" />
     <Compile Include="Controllers\Ordering\ServicePartOrderController.cs" />
     <Compile Include="Controllers\OtpController.cs" />
@@ -452,6 +453,8 @@
     <Compile Include="Models\InventoryTaking\YellowLineandCYStock\YellowLineandCYStockRepository.cs" />
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenance.cs" />
     <Compile Include="Models\Master\SubSupplierMaintenance\SubSupplierMaintenanceRepository.cs" />
+    <Compile Include="Models\NQC\NQCCalculation\NQCCalculation.cs" />
+    <Compile Include="Models\NQC\NQCCalculation\NQCCalculationRepository.cs" />
     <Compile Include="Models\NQC\PartDockMappingMaintenance\PartDockMappingMaintenance.cs" />
     <Compile Include="Models\NQC\PartDockMappingMaintenance\PartDockMappingMaintenanceRepository.cs" />
     <Compile Include="Models\NQC\PartDockMappingMaintenance\PartDockMappingDownloadRequest.cs" />
@@ -667,6 +670,12 @@
     <Content Include="SQL\Master\PartMasterMaintenance\SaveAdd.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\SaveEdit.sql" />
     <Content Include="SQL\Master\PartMasterMaintenance\Search.sql" />
+    <Content Include="SQL\NQC\NQCCalculation\CountIPPCS.sql" />
+    <Content Include="SQL\NQC\NQCCalculation\CountNQC.sql" />
+    <Content Include="SQL\NQC\NQCCalculation\SaveEditIPPCS.sql" />
+    <Content Include="SQL\NQC\NQCCalculation\SaveEditNQC.sql" />
+    <Content Include="SQL\NQC\NQCCalculation\SearchIPPCS.sql" />
+    <Content Include="SQL\NQC\NQCCalculation\SearchNQC.sql" />
     <Content Include="SQL\NQC\ProductionSchedule\Count.sql" />
     <Content Include="SQL\NQC\ProductionSchedule\Search.sql" />
     <Content Include="SQL\Ordering\ServicePartOrder\CountDetail.sql" />
@@ -782,6 +791,12 @@
     <Content Include="Views\NQC\ProductionSchedule\_ProductionScheduleSearch.cshtml" />
     <Content Include="Templates\Download\NQC\ProductionSchedule\ProductionSchedule.xlsx" />
     <Content Include="Templates\Upload\NQC\ProductionScheduleUpload.xlsx" />
+    <Content Include="Views\NQC\NQCCalculation\NQCCalculation.cshtml" />
+    <Content Include="Views\NQC\NQCCalculation\_NQCCalculationGridIPPCS.cshtml" />
+    <Content Include="Views\NQC\NQCCalculation\_NQCCalculationGridNQC.cshtml" />
+    <Content Include="Views\NQC\NQCCalculation\_NQCCalculationSearch.cshtml" />
+    <Content Include="Templates\Download\NQC\NQCCalculation\NQCCalculation_IPPCS.xlsx" />
+    <Content Include="Templates\Download\NQC\NQCCalculation\NQCCalculation_NQC.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

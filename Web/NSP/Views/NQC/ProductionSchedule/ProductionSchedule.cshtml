@@ -29,6 +29,7 @@
             $.crud.doInitElement();
             $.crud.doInit();
             $("#btnDownload").attr("disabled", true);
+            $('#txtProdMonth').removeAttr("readonly");
         })
 
         function doSearch(page) {
@@ -46,7 +47,7 @@
         }
 
         function doClear() {
-            location.reload();
+            window.location.href = '@Url.Content(NSP.Controllers.NQC.ProductionScheduleController._Clear)';
         }
         function browse() {
             document.getElementById('fileInput').click();

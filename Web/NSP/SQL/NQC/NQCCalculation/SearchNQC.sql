@@ -1,0 +1,17 @@
+﻿SELECT * FROM
+(
+    SELECT 
+        ROW_NUMBER() OVER(ORDER BY PNO) SEQ_NO, *
+    FROM (
+        SELECT *,
+            FORMAT([CREATED_DT], 'yyyy-MM-dd HH:mm:ss') [CREATED_DT_STR], 
+            FORMAT([CHANGED_DT], 'yyyy-MM-dd HH:mm:ss') [CHANGED_DT_STR]
+        FROM TB_R_NQC_CALC A WITH (NOLOCK)
+        WHERE (ISNULL(@DAILY_QTY_START_DT, '') = '' OR FORMAT(A.DAILY_QTY_START_DT, 'yyyyMMdd') = @DAILY_QTY_START_DT)
+	        AND (ISNULL(@PNO,'') = '' OR A.PNO = @PNO)
+            AND (ISNULL(@CAR_FAMILY_CD,'') = '' OR A.CAR_FAMILY_CD = @CAR_FAMILY_CD)
+            AND (ISNULL(@MATCHING_KEY_DOCK,'') = '' OR A.MATCHING_KEY_DOCK = @MATCHING_KEY_DOCK)
+    ) X
+) DATA
+WHERE SEQ_NO BETWEEN @RowStart AND @RowEnd
+ORDER BY SEQ_NO ASC;

@@ -1,0 +1,291 @@
+﻿@using NSP.Models.Common
+@using NSP.Models.NQC.NQCCalculation
+@using NSP.Controllers;
+
+@{
+
+    PagingModel pg = ViewData["Paging"] != null ? (PagingModel)ViewData["Paging"]
+                                                : new PagingModel(0, 1, 10);
+
+    List<NQCCalculationNQC> DataHeader = (List<NQCCalculationNQC>)ViewData["Data"] != null ? (List<NQCCalculationNQC>)ViewData["Data"] : new List<NQCCalculationNQC>();
+    string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "yyyy-MM-dd";
+    string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "yyyy-MM-dd";
+}
+<style>
+    #templaterowNQC {
+        display: none;
+    }
+
+    .btn-disable {
+        cursor: not-allowed;
+        pointer-events: none;
+        opacity: 0.65;
+        box-shadow: none;
+    }
+</style>
+
+<div class="modal fade" id="internetConnectionModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
+            <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+                <h5 class="modal-title" id="exampleModalLabel">Download Failed</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                No internet connection. Please check your connection and try again.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-sm-6 col-md-6">
+
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-6 text-right">
+        <div class="form-group-sm">
+
+            @if (DataHeader.Count > 0)
+            {
+                <button hidden type="button" class="btn btn-warning btn-std" id="btnUpload" onclick="javascript: doUploadModal()">
+                    <i class="fas fa-upload"></i>
+                </button>
+            }
+
+        </div>
+    </div>
+</div>
+<div class="row" style="margin-top:10px">
+    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
+        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
+            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+                   data-mobile-responsive="true">
+                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
+                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Action</th>
+                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Part No</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Dock Code</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Source Type</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">SS No</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Car Code</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Pack Month</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">N Volume</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">N1 Volume</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">N2 Volume</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Send Flag</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Created By</th>
+                        <th style="width: 125px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Created Date</th>
+                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Changed By</th>
+                        <th style="width: 125px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Changed Date</th>
+                    </tr>
+                </thead>
+                <tbody class="col-3 col-sm-3">
+
+                    <tr id="hiddenrowNQC" class="d-none"></tr>
+                    <tr id="templaterowNQC" class="form-group form-group-xs">
+                        <td style="width: 100px" class="text-center">
+                            <button type="button" class="btn btn-primary btn-std " id="btnSaveNQC" onclick="javascript: doSave('NQC')" data-enabled="ADD EDIT">
+                                <i class="fas fa-save"></i>
+                            </button>
+
+                            <button type="button" class="btn btn-danger btn-std" id="btnCancelNQC" onclick="javascript: doCancel()" data-enabled="ADD EDIT">
+                                <i class="fas fa-window-close"></i>
+                            </button>
+                        </td>
+
+                        <td style="width: 100px" class="text-left">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="lblPNO" data-name="PNO" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 65px">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="txtMATCHING_KEY_DOCK" data-name="MATCHING_KEY_DOCK" maxlength="2" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" data-label="Dock Code"
+                                       style="text-transform: uppercase;" autocomplete="off" />
+                            </div>
+                        </td>
+                        <td style="width: 65px" class="text-left">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="lblSOURCE_CD" data-name="SOURCE_CD" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 65px">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="txtSS_NO" data-name="SS_NO" maxlength="2" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" data-label="SS No"
+                                       style="text-transform: uppercase;" autocomplete="off" />
+                            </div>
+                        </td>
+                        <td style="width: 65px">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="txtCAR_FAMILY_CD" data-name="CAR_FAMILY_CD" maxlength="4" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" data-label="Car Code"
+                                       style="text-transform: uppercase;" autocomplete="off" />
+                            </div>
+                        </td>
+                        <td style="width: 65px" class="text-left">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="lblDAILY_QTY_START_DT" data-name="DAILY_QTY_START_DT" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 65px">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="txtQTY_DAY_M1" data-name="QTY_DAY_M1" maxlength="4" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" data-label="N Volume"
+                                       style="text-transform: uppercase;" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                            </div>
+                        </td>
+                        <td style="width: 65px">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="txtQTY_DAY_M2" data-name="QTY_DAY_M2" maxlength="4" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" data-label="N1 Volume"
+                                       style="text-transform: uppercase;" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                            </div>
+                        </td>
+                        <td style="width: 65px">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="txtQTY_DAY_M3" data-name="QTY_DAY_M3" maxlength="4" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" data-label="N2 Volume"
+                                       style="text-transform: uppercase;" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                            </div>
+                        </td>
+                        <td style="width: 65px" class="text-left">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="lblSEND_TO_NQC" data-name="SEND_TO_NQC" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 120px" class="text-left">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="lblCreatedBy" data-name="CREATED_BY" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="lblCreatedDt" data-name="CREATED_DT" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 120px" class="text-left">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="lblChangedBy" data-name="CHANGED_BY" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                        <td style="width: 150px" class="">
+                            <div class="input-group">
+                                <input type="text" class="form-control _editNQC" id="lblChangedDt" data-name="CHANGED_DT" data-enabled="ADD" readonly />
+                            </div>
+                        </td>
+                    </tr>
+
+                    @if (DataHeader.Count > 0)
+                    {
+                        int i = 0;
+                        foreach (var item in DataHeader)
+                        {
+                            <tr class="removed isrow" id="row-@item.PNO">
+                                <td class="text-center actBtnGrid" style="word-wrap: break-word; width: 100px">
+                                    <div class="actBtnEditDeleteNQC text-center">
+                                        <button type="button" class="btn btn-primary btn-std" id="btnEditGridNQC" cb="cb-@i" onclick="javascript: doEditGrid(this, 'NQC')">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 100px">
+                                    @item.PNO
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.MATCHING_KEY_DOCK
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SOURCE_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SS_NO
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.CAR_FAMILY_CD
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @Convert.ToDateTime(item.DAILY_QTY_START_DT).ToString("yyyy-MM-dd")
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.QTY_DAY_M1
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.QTY_DAY_M2
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.QTY_DAY_M3
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.SEND_TO_NQC
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.CREATED_BY
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 125px">
+                                    @if (item.CREATED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.CREATED_DT).ToString(CommonDateTime);
+                                    }
+                                    else
+                                    {
+                                        @item.CREATED_DT;
+                                    }
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                    @item.CHANGED_BY
+                                </td>
+                                <td class="text-center" style="word-wrap: break-word; width: 125px">
+                                    @if (item.CHANGED_DT != null)
+                                    {
+                                        @Convert.ToDateTime(item.CHANGED_DT).ToString(CommonDateTime);
+                                    }
+                                    else
+                                    {
+                                        @item.CHANGED_DT;
+                                    }
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr class="removed text-center">
+                            <td colspan="15"> MNSPSTD006E : No Data Found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div>
+            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+                <tfoot>
+                    <tr>
+                        <td colspan="8">
+                            @Html.Partial("_UIPaging", pg)
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script type="text/javascript">
+
+    function checkInternetConnection() {
+        if (navigator.onLine) {
+            // Internet connection is available
+            doDownload();
+        } else {
+            // No internet connection
+            $('#internetConnectionModal').modal('show');
+        }
+    }
+
+</script>
