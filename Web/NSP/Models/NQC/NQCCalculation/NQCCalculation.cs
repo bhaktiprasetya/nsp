@@ -63,6 +63,6 @@ namespace NSP.Models.NQC.NQCCalculation
 		public string QTY_DAY_M1 { get; set; }
 		public string QTY_DAY_M2 { get; set; }
 		public string QTY_DAY_M3 { get; set; }
-		public string SEND_TO_NQC { get; set; }
+		public string SEND_FLAG_TO_NQC { get; set; }
 	}
 }

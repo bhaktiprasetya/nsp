@@ -149,27 +149,16 @@ namespace NSP.Controllers.NQC
 				string UserName = currentUser.Username;
 				string Company = currentUser.Company.Id;
 
-				bool IsvalidSupplier = true;
-				if (IsvalidSupplier == false)
-				{
-					IList<ProductionSchedule> Result = new List<ProductionSchedule>();
-					ViewData["Data"] = Result;
-					ViewData["Paging"] = new PagingModel(0, page, pageSize);
-					return PartialView("_ProductionScheduleGrid");
-				}
-				else
-				{
-					List<ProductionSchedule> data = ProductionScheduleRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+				List<ProductionSchedule> data = ProductionScheduleRepository.Instance.Search(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
 
-					ViewData["Data"] = data;
-					int count = ProductionScheduleRepository.Instance.Count(param);
-					ViewData["Paging"] = new PagingModel(count, page, pageSize);
+				ViewData["Data"] = data;
+				int count = ProductionScheduleRepository.Instance.Count(param);
+				ViewData["Paging"] = new PagingModel(count, page, pageSize);
 
-					ViewData["CommonDate"] = Constant.FormatDate;
-					ViewData["CommonDateTime"] = Constant.FormatDateTime;
+				ViewData["CommonDate"] = Constant.FormatDate;
+				ViewData["CommonDateTime"] = Constant.FormatDateTime;
 
-					return PartialView("_ProductionScheduleGrid");
-				}
+				return PartialView("_ProductionScheduleGrid");
 			}
 			else
 			{

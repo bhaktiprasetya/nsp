@@ -72,11 +72,11 @@ namespace NSP.Controllers.NQC
 			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 7, ColumnDbField = "QTY_DAY_M1", ColumnHeader = "QTY_DAY_M1" });
 			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 8, ColumnDbField = "QTY_DAY_M2", ColumnHeader = "QTY_DAY_M2" });
 			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 9, ColumnDbField = "QTY_DAY_M3", ColumnHeader = "QTY_DAY_M3" });
-			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "SEND_TO_NQC", ColumnHeader = "SEND_TO_NQC" });
+			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 10, ColumnDbField = "SEND_FLAG_TO_NQC", ColumnHeader = "SEND_FLAG_TO_NQC" });
 			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 11, ColumnDbField = "CREATED_BY", ColumnHeader = "CREATED_BY" });
-			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "CREATED_DT", ColumnHeader = "CREATED_DT" });
+			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 12, ColumnDbField = "CREATED_DT_STR", ColumnHeader = "CREATED_DT" });
 			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 13, ColumnDbField = "CHANGED_BY", ColumnHeader = "CHANGED_BY" });
-			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "CHANGED_DT", ColumnHeader = "CHANGED_DT" });
+			dcNQC.Detail.Add(new DetailConfig { ColumnNo = 14, ColumnDbField = "CHANGED_DT_STR", ColumnHeader = "CHANGED_DT" });
 		}
 
 		[HttpPost]
@@ -92,52 +92,31 @@ namespace NSP.Controllers.NQC
 				string UserName = currentUser.Username;
 				string Company = currentUser.Company.Id;
 
-				bool IsvalidSupplier = true;
-				if (IsvalidSupplier == false)
+				if (param.SYSTEM == "IPPCS")
 				{
-					if (param.SYSTEM == "IPPCS")
-					{
-						IList<NQCCalculationIPPCS> Result = new List<NQCCalculationIPPCS>();
-						ViewData["Data"] = Result;
-						ViewData["Paging"] = new PagingModel(0, page, pageSize);
-						return PartialView("_NQCCalculationGridIPPCS");
-					}
-					else if (param.SYSTEM == "NQC")
-					{
-						IList<NQCCalculationNQC> Result = new List<NQCCalculationNQC>();
-						ViewData["Data"] = Result;
-						ViewData["Paging"] = new PagingModel(0, page, pageSize);
-						return PartialView("_NQCCalculationGridNQC");
-					}
+					List<NQCCalculationIPPCS> data = NQCCalculationRepository.Instance.SearchIPPCS(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+
+					ViewData["Data"] = data;
+					int count = NQCCalculationRepository.Instance.CountIPPCS(param);
+					ViewData["Paging"] = new PagingModel(count, page, pageSize);
+
+					ViewData["CommonDate"] = Constant.FormatDate;
+					ViewData["CommonDateTime"] = Constant.FormatDateTime;
+
+					return PartialView("_NQCCalculationGridIPPCS");
 				}
-				else
+				else if (param.SYSTEM == "NQC")
 				{
-					if (param.SYSTEM == "IPPCS")
-					{
-						List<NQCCalculationIPPCS> data = NQCCalculationRepository.Instance.SearchIPPCS(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
+					List<NQCCalculationNQC> data = NQCCalculationRepository.Instance.SearchNQC(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
 
-						ViewData["Data"] = data;
-						int count = NQCCalculationRepository.Instance.CountIPPCS(param);
-						ViewData["Paging"] = new PagingModel(count, page, pageSize);
+					ViewData["Data"] = data;
+					int count = NQCCalculationRepository.Instance.CountNQC(param);
+					ViewData["Paging"] = new PagingModel(count, page, pageSize);
 
-						ViewData["CommonDate"] = Constant.FormatDate;
-						ViewData["CommonDateTime"] = Constant.FormatDateTime;
+					ViewData["CommonDate"] = Constant.FormatDate;
+					ViewData["CommonDateTime"] = Constant.FormatDateTime;
 
-						return PartialView("_NQCCalculationGridIPPCS");
-					}
-					else if (param.SYSTEM == "NQC")
-					{
-						List<NQCCalculationNQC> data = NQCCalculationRepository.Instance.SearchNQC(param, (((page - 1) * pageSize) + 1), (page * pageSize)).ToList();
-
-						ViewData["Data"] = data;
-						int count = NQCCalculationRepository.Instance.CountNQC(param);
-						ViewData["Paging"] = new PagingModel(count, page, pageSize);
-
-						ViewData["CommonDate"] = Constant.FormatDate;
-						ViewData["CommonDateTime"] = Constant.FormatDateTime;
-
-						return PartialView("_NQCCalculationGridNQC");
-					}
+					return PartialView("_NQCCalculationGridNQC");
 				}
 
 				return null;
@@ -151,7 +130,7 @@ namespace NSP.Controllers.NQC
 
 		public ActionResult Clear()
 		{
-			return View();
+			return View("~/Views/NQC/NQCCalculation/NQCCalculation.cshtml");
 		}
 
 		public ActionResult Download(NQCCalculationSearch param)
@@ -177,7 +156,7 @@ namespace NSP.Controllers.NQC
 						param.DOCK_CD,
 						param.PART_NO
 					};
-					wb = download.Download("Download/NQC/NQCCalculation/NQCCalculation_IPPCS.xlsx", "NQC/NQCCalculation/Search", true, args);
+					wb = download.Download("Download/NQC/NQCCalculation/NQCCalculation_IPPCS.xlsx", "NQC/NQCCalculation/SearchIPPCS", true, args);
 				}
 				else if (param.SYSTEM == "NQC")
 				{
@@ -190,7 +169,7 @@ namespace NSP.Controllers.NQC
 						param.CAR_FAMILY_CD,
 						param.MATCHING_KEY_DOCK
 					};
-					wb = download.Download("Download/NQC/NQCCalculation/NQCCalculation_NQC.xlsx", "NQC/NQCCalculation/Search", true, args);
+					wb = download.Download("Download/NQC/NQCCalculation/NQCCalculation_NQC.xlsx", "NQC/NQCCalculation/SearchNQC", true, args);
 				}
 
 				return CreateResponse(wb, string.Format("NQCCalculation_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
