@@ -132,7 +132,7 @@ namespace NSPBatch.ProductionScheduleUpload
 													dataRow["TOTAL_ORDER"] = !string.IsNullOrEmpty(currentRow.GetCell(7)?.ToString()) ? currentRow.GetCell(7).ToString() : null;
 													dataRow["TOTAL_QUANTITY"] = !string.IsNullOrEmpty(currentRow.GetCell(8)?.ToString()) ? currentRow.GetCell(8).ToString() : null;
 													dataRow["DAY"] = start.ToString("yyyy-MM-dd");
-													var qtyDay = 0;
+													var qtyDay = "0";
 													for (var r = 9; r <= 39; r++)
 													{
 														var dayH = !string.IsNullOrEmpty(rowH.GetCell(r)?.ToString()) ? rowH.GetCell(r).ToString() : "";
@@ -140,12 +140,12 @@ namespace NSPBatch.ProductionScheduleUpload
 														{
 															if (start.ToString("yyyy-MM-dd") == Convert.ToDateTime(dayH).ToString("yyyy-MM-dd"))
 															{
-																qtyDay = !string.IsNullOrEmpty(currentRow.GetCell(r)?.ToString()) ? Convert.ToInt32(currentRow.GetCell(r).ToString()) : 0;
+																qtyDay = !string.IsNullOrEmpty(currentRow.GetCell(r)?.ToString()) ? currentRow.GetCell(r).ToString() : "0";
 																break;
 															}
 														}
 													}
-													dataRow["QUANTITY_DAY"] = qtyDay.ToString();
+													dataRow["QUANTITY_DAY"] = qtyDay;
 													dataRow["CREATED_BY"] = userId;
 													dataRow["CREATED_DT"] = DateTime.Now;
 													dataRow["CHANGED_BY"] = null;
@@ -242,7 +242,7 @@ namespace NSPBatch.ProductionScheduleUpload
 					}
 				}
 
-				CSTDDBLogUtil.CreateLogDetail(con, processId, "MCSTSTD039I", new String[] { reportBatchName }, "End Log", userId);
+				//CSTDDBLogUtil.CreateLogDetail(con, processId, "MCSTSTD039I", new String[] { reportBatchName }, "End Log", userId);
 			}
 			catch (Exception e)
 			{

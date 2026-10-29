@@ -32,6 +32,11 @@
         })
 
         function doSearch(page) {
+            if ($("#txtProdMonth").val() == "") {
+                $.messagepanel.show("MNSPSTD010E: Production Month should not be empty");
+                return;
+            }
+
             $.crud.doSearch("@Url.Content(NSP.Controllers.NQC.ProductionScheduleController._Search)", page, '', completeCallback)
                 $("#btnDownload").attr("disabled", false);
         }

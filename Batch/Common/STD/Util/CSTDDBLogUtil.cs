@@ -575,10 +575,10 @@ namespace Common.STD.Util
                         break;
                 }
 
-                if (processStatus != "0")
-                {
-                    CreateLogDetail(con, processId, msgId, new String[] { batchName }, "End Log");
-                }
+                //if (processStatus != "0")
+                //{
+                //    CreateLogDetail(con, processId, msgId, new String[] { batchName }, "End Log");
+                //}
 
                 UpdateLogHeader(con, null, processId, processStatus, remarks);
             }
