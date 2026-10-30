@@ -103,7 +103,7 @@
 
             var formData = new FormData();
             formData.append("PACK_MONTH", $("#cmbPackMonth").val());
-            formData.append("SYSTEM", $("#cmbSystem").val());
+            formData.append("SYSTEM", $("#cmbSystem").val().join());
             var base_url = "@Url.Content(NSP.Controllers.NQC.NQCCalculationController._Calculate)";
 
             $.disable_enable_button.enable();
@@ -117,13 +117,13 @@
                     $.disable_enable_button.enable();
                     $.messagepanel.showContent(resultMessage);
                     $('#cmbPackMonth').val('');
-                    $('#cmbSystem').val('').change();
+                    $('#cmbSystem').val('').trigger('chosen:updated');
                 },
                 error: function (resultMessage) {
                     $.disable_enable_button.enable();
                     $.messagepanel.showContent(resultMessage.responseText);
                     $('#cmbPackMonth').val('');
-                    $('#cmbSystem').val('').change();
+                    $('#cmbSystem').val('').trigger('chosen:updated');
                 }
             })
         }

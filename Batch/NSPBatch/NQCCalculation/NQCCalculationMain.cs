@@ -60,13 +60,14 @@ namespace NSPBatch.NQCCalculation
 					using (SqlCommand cmd = conIfast.CreateCommand())
 					{
 						cmd.CommandText = @"SELECT A.MAT_NO, A.PROD_PURPOSE_CD, A.SOURCE_TYPE, A.PLANT_CD, A.SLOC_CD, A.PARENT_MAT_NO, A.PARENT_PROD_PURPOSE_CD, A.PARENT_SOURCE_TYPE, A.PARENT_PLANT_CD, A.PART_COLOR_SFX, A.DOCK_CD, A.PROD_MONTH
-						FROM TB_M_PART_LIST A
+						FROM TB_M_PART_LIST A WITH (NOLOCK)
 						WHERE A.PARENT_PROD_PURPOSE_CD IN (SELECT Item FROM fn_Split_String(@PARENT_PROD_PURPOSE_CD, ';'))
 							AND A.PARENT_SOURCE_TYPE IN (SELECT Item FROM fn_Split_String(@PARENT_SOURCE_TYPE, ';'))
 							AND A.PARENT_PLANT_CD IN (SELECT Item FROM fn_Split_String(@PARENT_PLANT_CD, ';'))
 							AND A.SOURCE_TYPE IN (SELECT Item FROM fn_Split_String(@SOURCE_TYPE, ';'))
 							AND A.PROD_MONTH = @PROD_MONTH";
 						cmd.CommandType = CommandType.Text;
+						cmd.CommandTimeout = 3600;
 
 						cmd.Parameters.AddWithValue("@PARENT_PROD_PURPOSE_CD", parentProdPurposeCd);
 						cmd.Parameters.AddWithValue("@PARENT_SOURCE_TYPE", parentSourceType);

@@ -61,5 +61,7 @@
 		</menu-item>
     <menu-item Id="PartDockMappingMaintenance" Enabled="True" Visible="True" Url="NQC/PartDockMappingMaintenance" Text="Part Dock Mapping Maintenance" Description="Part Dock Mapping Maintenance" Glyph="file">
     </menu-item>
+		<menu-item Id="NQCCalculation" Enabled="True" Visible="True" Url="NQC/NQCCalculation" Text="NQC Calculation Retrieval" Description="NQC Calculation Retrieval" Glyph="file">
+		</menu-item>
 	</menu-item>
 </menu>

@@ -197,7 +197,7 @@ namespace NSP.Controllers.NQC
 		{
 			var parameter = Request.Form["PACK_MONTH"].ToString() + ";" + Request.Form["SYSTEM"].ToString();
 
-			return RegisterODB("NQC02", LookupRepository.Instance.GetFunctionName("NQC02"), "NQCCalculation", parameter);
+			return RegisterODB("NQC03", LookupRepository.Instance.GetFunctionName("NQC03"), "NQCCalculation", parameter);
 		}
 
 		public ActionResult Send()
