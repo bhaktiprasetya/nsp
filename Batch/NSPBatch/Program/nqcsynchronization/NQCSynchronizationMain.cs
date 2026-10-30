@@ -102,6 +102,10 @@ namespace NSPBatch.NQCSynchronization
                         {
                             // This group was already handled by another batch, so it is not a business error.
                         }
+                        else if (outcome == RecordOutcome.InformationSkipped)
+                        {
+                            // Consolidated groups are informational and do not affect the batch status.
+                        }
                         else if (outcome == RecordOutcome.BusinessError)
                         {
                             rejectedCount++;
@@ -302,6 +306,13 @@ ORDER BY N.D_ID, N.PACK_MONTH, L.SOURCE_DATA;";
                         "Checked consolidation status in IPPCS.TB_R_LPOP_H. Matching rows: " + consolidationCounts.TotalCount + ", rows with CONSOLIDATION_STATUS = 0: " + consolidationCounts.UnconsolidatedCount + " for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ".");
                 }
 
+                if (consolidationCounts.UnconsolidatedCount == 0 && consolidationCounts.ConsolidatedCount > 0)
+                {
+                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC023I",
+                        "CONSOLIDATION_STATUS = 1 in IPPCS.TB_R_LPOP_H. Synchronization was skipped for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ". No IPPCS rows were deleted or inserted.");
+                    return RecordOutcome.InformationSkipped;
+                }
+
                 WriteLog(processId, userId, GetDataLocation, "NQCSYNC003I",
                     "Processing synchronization for D_ID: " + key.DId + ", PACK_MONTH: " + key.PackMonth + ", and SOURCE_DATA: " + key.SourceData + ".");
 
@@ -447,7 +458,8 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
         {
             const string sql = @"
 SELECT COUNT(1) AS MATCHING_COUNT,
-       COALESCE(SUM(CASE WHEN CONSOLIDATION_STATUS = '0' THEN 1 ELSE 0 END), 0) AS UNCONSOLIDATED_COUNT
+       COALESCE(SUM(CASE WHEN CONSOLIDATION_STATUS = '0' THEN 1 ELSE 0 END), 0) AS UNCONSOLIDATED_COUNT,
+       COALESCE(SUM(CASE WHEN CONSOLIDATION_STATUS = '1' THEN 1 ELSE 0 END), 0) AS CONSOLIDATED_COUNT
 FROM dbo.TB_R_LPOP_H
 WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
   AND SOURCE_DATA = @SOURCE_DATA;";
@@ -468,7 +480,8 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
                     return new ConsolidationRowCounts
                     {
                         TotalCount = Convert.ToInt32(reader["MATCHING_COUNT"], CultureInfo.InvariantCulture),
-                        UnconsolidatedCount = Convert.ToInt32(reader["UNCONSOLIDATED_COUNT"], CultureInfo.InvariantCulture)
+                        UnconsolidatedCount = Convert.ToInt32(reader["UNCONSOLIDATED_COUNT"], CultureInfo.InvariantCulture),
+                        ConsolidatedCount = Convert.ToInt32(reader["CONSOLIDATED_COUNT"], CultureInfo.InvariantCulture)
                     };
                 }
             }
@@ -605,12 +618,14 @@ WHERE D_ID = @D_ID
         {
             public int TotalCount { get; set; }
             public int UnconsolidatedCount { get; set; }
+            public int ConsolidatedCount { get; set; }
         }
 
         private enum RecordOutcome
         {
             Processed,
             Rejected,
+            InformationSkipped,
             BusinessError
         }
     }
