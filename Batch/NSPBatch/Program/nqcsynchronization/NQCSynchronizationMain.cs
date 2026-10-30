@@ -290,23 +290,33 @@ ORDER BY N.D_ID, N.PACK_MONTH, L.SOURCE_DATA;";
                 WriteLog(processId, userId, GetDataLocation, "NQCSYNC014I",
                     "Executing data retrieval from NSP.TB_R_LPOP_H. Retrieved row count: " + lpopData.Rows.Count + " for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ".");
 
-                var eligibleConsolidationCount = GetOpenConsolidationCount(ippcsConnection, ippcsTransaction, key);
-                if (eligibleConsolidationCount == 0)
+                var consolidationCounts = GetConsolidationStatusCounts(ippcsConnection, ippcsTransaction, key);
+                if (consolidationCounts.TotalCount == 0)
                 {
-                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC007E",
-                        "IPPCS.TB_R_LPOP_H has no eligible row with CONSOLIDATION_STATUS = '0' for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ". The group was skipped.");
-                    return RecordOutcome.BusinessError;
+                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC021I",
+                        "No existing IPPCS.TB_R_LPOP_H row was found for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ". The batch will insert the group without deleting existing data.");
                 }
-                WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC015I",
-                    "Executing consolidation status check on IPPCS.TB_R_LPOP_H. Eligible row count: " + eligibleConsolidationCount + " for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ".");
+                else
+                {
+                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC015I",
+                        "Checked consolidation status in IPPCS.TB_R_LPOP_H. Matching rows: " + consolidationCounts.TotalCount + ", rows with CONSOLIDATION_STATUS = 0: " + consolidationCounts.UnconsolidatedCount + " for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ".");
+                }
 
                 WriteLog(processId, userId, GetDataLocation, "NQCSYNC003I",
                     "Processing synchronization for D_ID: " + key.DId + ", PACK_MONTH: " + key.PackMonth + ", and SOURCE_DATA: " + key.SourceData + ".");
 
                 databaseNow = GetDatabaseTime(nspConnection, nspTransaction);
-                var deletedCounts = DeleteExistingData(ippcsConnection, ippcsTransaction, key);
-                WriteLog(processId, userId, DeleteLocation, "NQCSYNC016I",
-                    "Executing delete from IPPCS.TB_R_NCS and IPPCS.TB_R_LPOP_H. Deleted NCS rows: " + deletedCounts.NcsCount + " and deleted LPOP rows: " + deletedCounts.LpopCount + ".");
+                if (consolidationCounts.UnconsolidatedCount > 0)
+                {
+                    var deletedCounts = DeleteExistingData(ippcsConnection, ippcsTransaction, key);
+                    WriteLog(processId, userId, DeleteLocation, "NQCSYNC016I",
+                        "CONSOLIDATION_STATUS = 0. Deleted existing IPPCS.TB_R_NCS rows: " + deletedCounts.NcsCount + " and IPPCS.TB_R_LPOP_H rows: " + deletedCounts.LpopCount + ".");
+                }
+                else
+                {
+                    WriteLog(processId, userId, DeleteLocation, "NQCSYNC022I",
+                        "No matching IPPCS row has CONSOLIDATION_STATUS = 0. Existing IPPCS rows were retained and the group will be inserted without deleting data.");
+                }
                 SetNcsAuditFields(ncsData, userId, databaseNow);
                 var insertedNcsCount = InsertRows(ippcsConnection, ippcsTransaction, NcsTable, ncsData, NcsMappedColumns);
                 var insertedLpopCount = InsertRows(ippcsConnection, ippcsTransaction, LpopTable, lpopData, LpopMappedColumns);
@@ -433,14 +443,14 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
             return "PART_NO: " + partNo;
         }
 
-        private static int GetOpenConsolidationCount(SqlConnection connection, SqlTransaction transaction, NcsKey key)
+        private static ConsolidationRowCounts GetConsolidationStatusCounts(SqlConnection connection, SqlTransaction transaction, NcsKey key)
         {
             const string sql = @"
-SELECT COUNT(1)
+SELECT COUNT(1) AS MATCHING_COUNT,
+       COALESCE(SUM(CASE WHEN CONSOLIDATION_STATUS = '0' THEN 1 ELSE 0 END), 0) AS UNCONSOLIDATED_COUNT
 FROM dbo.TB_R_LPOP_H
 WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
-  AND SOURCE_DATA = @SOURCE_DATA
-  AND CONSOLIDATION_STATUS = '0';";
+  AND SOURCE_DATA = @SOURCE_DATA;";
 
             using (var command = new SqlCommand(sql, connection))
             {
@@ -448,7 +458,19 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
                 command.Transaction = transaction;
                 command.Parameters.Add("@PRODUCTION_MONTH", SqlDbType.VarChar, 6).Value = key.PackMonth;
                 command.Parameters.Add("@SOURCE_DATA", SqlDbType.VarChar, 4).Value = key.SourceData;
-                return Convert.ToInt32(command.ExecuteScalar());
+                using (var reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                    {
+                        return new ConsolidationRowCounts();
+                    }
+
+                    return new ConsolidationRowCounts
+                    {
+                        TotalCount = Convert.ToInt32(reader["MATCHING_COUNT"], CultureInfo.InvariantCulture),
+                        UnconsolidatedCount = Convert.ToInt32(reader["UNCONSOLIDATED_COUNT"], CultureInfo.InvariantCulture)
+                    };
+                }
             }
         }
 
@@ -577,6 +599,12 @@ WHERE D_ID = @D_ID
         {
             public int NcsCount { get; set; }
             public int LpopCount { get; set; }
+        }
+
+        private sealed class ConsolidationRowCounts
+        {
+            public int TotalCount { get; set; }
+            public int UnconsolidatedCount { get; set; }
         }
 
         private enum RecordOutcome
