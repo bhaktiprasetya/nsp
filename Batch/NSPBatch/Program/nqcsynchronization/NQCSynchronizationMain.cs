@@ -12,7 +12,7 @@ namespace NSPBatch.NQCSynchronization
 {
     /// <summary>
     /// Synchronizes eligible NCS/LPOP records from NSP to IPPCS.
-    /// Each D_ID/PACK_MONTH group is committed atomically across both databases.
+    /// Each database uses a local transaction so synchronization does not require MSDTC.
     /// </summary>
     public class NQCSynchronizationMain : CSTDBaseReport
     {
@@ -62,6 +62,7 @@ namespace NSPBatch.NQCSynchronization
             var hasRecordException = false;
             var processedCount = 0;
             var rejectedCount = 0;
+            var businessErrorCount = 0;
             var failedCount = 0;
             var processStatus = "0";
 
@@ -99,7 +100,16 @@ namespace NSPBatch.NQCSynchronization
                         }
                         else if (outcome == RecordOutcome.Rejected)
                         {
+                            // This group was already handled by another batch, so it is not a business error.
+                        }
+                        else if (outcome == RecordOutcome.InformationSkipped)
+                        {
+                            // Consolidated groups are informational and do not affect the batch status.
+                        }
+                        else if (outcome == RecordOutcome.BusinessError)
+                        {
                             rejectedCount++;
+                            businessErrorCount++;
                         }
                     }
                     catch (Exception ex)
@@ -115,16 +125,20 @@ namespace NSPBatch.NQCSynchronization
                         {
                             failedCount++;
                             WriteLog(processId, userId, "Process NCS and LPOP", "NQCSYNC009E",
-                                "Processing failed. Changes to IPPCS.TB_R_NCS, IPPCS.TB_R_LPOP_H, and NSP.TB_R_NCS were rolled back. Key values are D_ID: " + key.DId + ", PACK_MONTH: " + key.PackMonth + ", and SOURCE_DATA: " + key.SourceData + ". Details: " + GetSafeMessage(ex));
+                                "Processing failed. Uncommitted changes were rolled back. If a database commit completed before the error, rerun the group to reconcile it. Key values are D_ID: " + key.DId + ", PACK_MONTH: " + key.PackMonth + ", and SOURCE_DATA: " + key.SourceData + ". Details: " + GetSafeMessage(ex));
                         }
                     }
                 }
 
-                processStatus = hasRecordException ? "2" : "0";
+                processStatus = hasRecordException
+                    ? CSTDDBLogUtil.FinishSystemError
+                    : businessErrorCount > 0
+                        ? CSTDDBLogUtil.FinishBusinessError
+                        : CSTDDBLogUtil.FinishSuccessfully;
             }
             catch (Exception ex)
             {
-                processStatus = "2";
+                processStatus = CSTDDBLogUtil.FinishSystemError;
                 Log.Error("NQC synchronization batch stopped unexpectedly.", ex);
                 WriteLog(processId, userId, EndLocation, "NQCSYNC012E", "The batch stopped because of a system error. Details: " + GetSafeMessage(ex));
             }
@@ -136,11 +150,21 @@ namespace NSPBatch.NQCSynchronization
                     using (var logConnection = CSTDDBUtil.GetNonPooledConnection)
                     {
                         logConnection.Open();
-                        var endMessageId = processStatus == "0" ? "NQCSYNC010I" : "NQCSYNC011E";
-                        var endMessage = (processStatus == "0" ? "Batch completed successfully." : "Batch finished with errors.") +
+                        var isSuccess = processStatus == CSTDDBLogUtil.FinishSuccessfully;
+                        var isBusinessError = processStatus == CSTDDBLogUtil.FinishBusinessError;
+                        var endMessageId = isSuccess ? "NQCSYNC010I" : "NQCSYNC011E";
+                        var endMessage = (isSuccess
+                            ? "Batch completed successfully."
+                            : isBusinessError
+                                ? "Batch completed with business validation errors."
+                                : "Batch finished with system errors.") +
                             " Successful groups: " + processedCount + ", skipped by business validation: " + rejectedCount + ", failed groups: " + failedCount + ".";
                         CSTDDBLogUtil.CreateLogDetail(logConnection, null, processId, endMessageId, endMessage, EndLocation, userId);
-                        var headerRemark = processStatus == "0" ? "Batch completed successfully." : "Batch finished with errors.";
+                        var headerRemark = isSuccess
+                            ? "Batch completed successfully."
+                            : isBusinessError
+                                ? "Batch completed with business errors."
+                                : "Batch finished with system errors.";
                         UpdateProcessLogStatus(logConnection, processId, processStatus, headerRemark);
                         suppressedScope.Complete();
                     }
@@ -148,7 +172,7 @@ namespace NSPBatch.NQCSynchronization
                 catch (Exception ex)
                 {
                     Log.Error("Unable to update NQC synchronization batch status.", ex);
-                    processStatus = "2";
+                    processStatus = CSTDDBLogUtil.FinishSystemError;
                 }
             }
 
@@ -232,25 +256,21 @@ ORDER BY N.D_ID, N.PACK_MONTH, L.SOURCE_DATA;";
             DataTable lpopData;
             DateTime databaseNow;
 
-            using (var transactionScope = new TransactionScope(
-                TransactionScopeOption.Required,
-                new TransactionOptions
-                {
-                    IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted,
-                    Timeout = TimeSpan.FromMinutes(5)
-                }))
+            using (var suppressedScope = new TransactionScope(TransactionScopeOption.Suppress))
             using (var nspConnection = CSTDDBUtil.GetNonPooledConnection)
             using (var ippcsConnection = CSTDDBUtil.GetIppcsConnection)
             {
                 nspConnection.Open();
                 ippcsConnection.Open();
+                using (var nspTransaction = nspConnection.BeginTransaction(System.Data.IsolationLevel.ReadCommitted))
+                using (var ippcsTransaction = ippcsConnection.BeginTransaction(System.Data.IsolationLevel.ReadCommitted))
+                {
 
-                ncsData = GetNcsData(nspConnection, key);
+                ncsData = GetNcsData(nspConnection, nspTransaction, key);
                 if (ncsData.Rows.Count == 0)
                 {
                     WriteLog(processId, userId, GetDataLocation, "NQCSYNC020I",
                         "NSP.TB_R_NCS data was already processed by another batch. Skipped key values are D_ID: " + key.DId + ", PACK_MONTH: " + key.PackMonth + ", and SOURCE_DATA: " + key.SourceData + ".");
-                    transactionScope.Complete();
                     return RecordOutcome.Rejected;
                 }
                 WriteLog(processId, userId, GetDataLocation, "NQCSYNC013I",
@@ -261,46 +281,60 @@ ORDER BY N.D_ID, N.PACK_MONTH, L.SOURCE_DATA;";
                 {
                     WriteLog(processId, userId, GetDataLocation, "NQCSYNC005E",
                         "Validation failed for NSP.TB_R_NCS. Key values are D_ID: " + key.DId + " and PACK_MONTH: " + key.PackMonth + ". Issue: " + invalidNcsRow + ". The group was skipped.");
-                    transactionScope.Complete();
-                    return RecordOutcome.Rejected;
+                    return RecordOutcome.BusinessError;
                 }
 
-                lpopData = GetLpopData(nspConnection, key);
+                lpopData = GetLpopData(nspConnection, nspTransaction, key);
                 if (lpopData.Rows.Count == 0)
                 {
                     WriteLog(processId, userId, GetDataLocation, "NQCSYNC006E",
                         "No matching row was found in NSP.TB_R_LPOP_H for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ". The group was skipped.");
-                    transactionScope.Complete();
-                    return RecordOutcome.Rejected;
+                    return RecordOutcome.BusinessError;
                 }
                 WriteLog(processId, userId, GetDataLocation, "NQCSYNC014I",
                     "Executing data retrieval from NSP.TB_R_LPOP_H. Retrieved row count: " + lpopData.Rows.Count + " for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ".");
 
-                var eligibleConsolidationCount = GetOpenConsolidationCount(ippcsConnection, key);
-                if (eligibleConsolidationCount == 0)
+                var consolidationCounts = GetConsolidationStatusCounts(ippcsConnection, ippcsTransaction, key);
+                if (consolidationCounts.TotalCount == 0)
                 {
-                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC007E",
-                        "IPPCS.TB_R_LPOP_H has no eligible row with CONSOLIDATION_STATUS = '0' for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ". The group was skipped.");
-                    transactionScope.Complete();
-                    return RecordOutcome.Rejected;
+                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC021I",
+                        "No existing IPPCS.TB_R_LPOP_H row was found for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ". The batch will insert the group without deleting existing data.");
                 }
-                WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC015I",
-                    "Executing consolidation status check on IPPCS.TB_R_LPOP_H. Eligible row count: " + eligibleConsolidationCount + " for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ".");
+                else
+                {
+                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC015I",
+                        "Checked consolidation status in IPPCS.TB_R_LPOP_H. Matching rows: " + consolidationCounts.TotalCount + ", rows with CONSOLIDATION_STATUS = 0: " + consolidationCounts.UnconsolidatedCount + " for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ".");
+                }
+
+                if (consolidationCounts.UnconsolidatedCount == 0 && consolidationCounts.ConsolidatedCount > 0)
+                {
+                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC023I",
+                        "CONSOLIDATION_STATUS = 1 in IPPCS.TB_R_LPOP_H. Synchronization was skipped for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ". No IPPCS rows were deleted or inserted.");
+                    return RecordOutcome.InformationSkipped;
+                }
 
                 WriteLog(processId, userId, GetDataLocation, "NQCSYNC003I",
                     "Processing synchronization for D_ID: " + key.DId + ", PACK_MONTH: " + key.PackMonth + ", and SOURCE_DATA: " + key.SourceData + ".");
 
-                databaseNow = GetDatabaseTime(nspConnection);
-                var deletedCounts = DeleteExistingData(ippcsConnection, key);
-                WriteLog(processId, userId, DeleteLocation, "NQCSYNC016I",
-                    "Executing delete from IPPCS.TB_R_NCS and IPPCS.TB_R_LPOP_H. Deleted NCS rows: " + deletedCounts.NcsCount + " and deleted LPOP rows: " + deletedCounts.LpopCount + ".");
+                databaseNow = GetDatabaseTime(nspConnection, nspTransaction);
+                if (consolidationCounts.UnconsolidatedCount > 0)
+                {
+                    var deletedCounts = DeleteExistingData(ippcsConnection, ippcsTransaction, key);
+                    WriteLog(processId, userId, DeleteLocation, "NQCSYNC016I",
+                        "CONSOLIDATION_STATUS = 0. Deleted existing IPPCS.TB_R_NCS rows: " + deletedCounts.NcsCount + " and IPPCS.TB_R_LPOP_H rows: " + deletedCounts.LpopCount + ".");
+                }
+                else
+                {
+                    WriteLog(processId, userId, DeleteLocation, "NQCSYNC022I",
+                        "No matching IPPCS row has CONSOLIDATION_STATUS = 0. Existing IPPCS rows were retained and the group will be inserted without deleting data.");
+                }
                 SetNcsAuditFields(ncsData, userId, databaseNow);
-                var insertedNcsCount = InsertRows(ippcsConnection, NcsTable, ncsData, NcsMappedColumns);
-                var insertedLpopCount = InsertRows(ippcsConnection, LpopTable, lpopData, LpopMappedColumns);
+                var insertedNcsCount = InsertRows(ippcsConnection, ippcsTransaction, NcsTable, ncsData, NcsMappedColumns);
+                var insertedLpopCount = InsertRows(ippcsConnection, ippcsTransaction, LpopTable, lpopData, LpopMappedColumns);
                 WriteLog(processId, userId, InsertLocation, "NQCSYNC017I",
                     "Executing insert into IPPCS.TB_R_NCS and IPPCS.TB_R_LPOP_H. Inserted NCS rows: " + insertedNcsCount + " and inserted LPOP rows: " + insertedLpopCount + ".");
 
-                var updatedCount = UpdateSendFlag(nspConnection, key, userId);
+                var updatedCount = UpdateSendFlag(nspConnection, nspTransaction, key, userId);
                 if (updatedCount != ncsData.Rows.Count)
                 {
                     throw new InvalidOperationException(
@@ -309,13 +343,18 @@ ORDER BY N.D_ID, N.PACK_MONTH, L.SOURCE_DATA;";
                 WriteLog(processId, userId, UpdateFlagLocation, "NQCSYNC018I",
                     "Executing send-flag update on NSP.TB_R_NCS. Updated rows: " + updatedCount + ". SEND_FLAG_TO_IPPCS: Y for D_ID: " + key.DId + " and PACK_MONTH: " + key.PackMonth + ".");
 
-                transactionScope.Complete();
+                // Commit IPPCS first. If the local NSP commit then fails, the unflagged source
+                // rows remain eligible and a rerun can safely replace the same IPPCS key group.
+                ippcsTransaction.Commit();
+                nspTransaction.Commit();
+                }
+                suppressedScope.Complete();
             }
 
             return RecordOutcome.Processed;
         }
 
-        private static DataTable GetNcsData(SqlConnection connection, NcsKey key)
+        private static DataTable GetNcsData(SqlConnection connection, SqlTransaction transaction, NcsKey key)
         {
             var sql = @"
 SELECT " + GetSelectList(NcsMappedColumns) + @"
@@ -323,19 +362,19 @@ FROM dbo.TB_R_NCS WITH (UPDLOCK, ROWLOCK)
 WHERE D_ID = @D_ID
   AND PACK_MONTH = @PACK_MONTH
   AND SEND_FLAG_TO_IPPCS IS NULL;";
-            return ReadTable(connection, sql,
+            return ReadTable(connection, transaction, sql,
                 new SqlParameter("@D_ID", SqlDbType.VarChar, 20) { Value = key.DId },
                 new SqlParameter("@PACK_MONTH", SqlDbType.VarChar, 6) { Value = key.PackMonth });
         }
 
-        private static DataTable GetLpopData(SqlConnection connection, NcsKey key)
+        private static DataTable GetLpopData(SqlConnection connection, SqlTransaction transaction, NcsKey key)
         {
             var sql = @"
 SELECT " + GetSelectList(LpopMappedColumns) + @"
 FROM dbo.TB_R_LPOP_H
 WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
   AND SOURCE_DATA = @SOURCE_DATA;";
-            return ReadTable(connection, sql,
+            return ReadTable(connection, transaction, sql,
                 new SqlParameter("@PRODUCTION_MONTH", SqlDbType.VarChar, 6) { Value = key.PackMonth },
                 new SqlParameter("@SOURCE_DATA", SqlDbType.VarChar, 4) { Value = key.SourceData });
         }
@@ -350,12 +389,13 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
             return string.Join(", ", quotedColumns);
         }
 
-        private static DataTable ReadTable(SqlConnection connection, string sql, params SqlParameter[] parameters)
+        private static DataTable ReadTable(SqlConnection connection, SqlTransaction transaction, string sql, params SqlParameter[] parameters)
         {
             var table = new DataTable();
             using (var command = new SqlCommand(sql, connection))
             {
                 command.CommandTimeout = 120;
+                command.Transaction = transaction;
                 command.Parameters.AddRange(parameters);
                 using (var adapter = new SqlDataAdapter(command))
                 {
@@ -377,8 +417,7 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
             {
                 foreach (var fieldName in mandatoryFields)
                 {
-                    if (!data.Columns.Contains(fieldName) || row.IsNull(fieldName) ||
-                        (row[fieldName] is string && string.IsNullOrWhiteSpace((string)row[fieldName])))
+                    if (!data.Columns.Contains(fieldName) || row.IsNull(fieldName))
                     {
                         return GetRecordIdentity(row, data) + ", required field " + fieldName + " is empty";
                     }
@@ -415,30 +454,45 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
             return "PART_NO: " + partNo;
         }
 
-        private static int GetOpenConsolidationCount(SqlConnection connection, NcsKey key)
+        private static ConsolidationRowCounts GetConsolidationStatusCounts(SqlConnection connection, SqlTransaction transaction, NcsKey key)
         {
             const string sql = @"
-SELECT COUNT(1)
+SELECT COUNT(1) AS MATCHING_COUNT,
+       COALESCE(SUM(CASE WHEN CONSOLIDATION_STATUS = '0' THEN 1 ELSE 0 END), 0) AS UNCONSOLIDATED_COUNT,
+       COALESCE(SUM(CASE WHEN CONSOLIDATION_STATUS = '1' THEN 1 ELSE 0 END), 0) AS CONSOLIDATED_COUNT
 FROM dbo.TB_R_LPOP_H
 WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH
-  AND SOURCE_DATA = @SOURCE_DATA
-  AND CONSOLIDATION_STATUS = '0';";
+  AND SOURCE_DATA = @SOURCE_DATA;";
 
             using (var command = new SqlCommand(sql, connection))
             {
                 command.CommandTimeout = 120;
+                command.Transaction = transaction;
                 command.Parameters.Add("@PRODUCTION_MONTH", SqlDbType.VarChar, 6).Value = key.PackMonth;
                 command.Parameters.Add("@SOURCE_DATA", SqlDbType.VarChar, 4).Value = key.SourceData;
-                return Convert.ToInt32(command.ExecuteScalar());
+                using (var reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                    {
+                        return new ConsolidationRowCounts();
+                    }
+
+                    return new ConsolidationRowCounts
+                    {
+                        TotalCount = Convert.ToInt32(reader["MATCHING_COUNT"], CultureInfo.InvariantCulture),
+                        UnconsolidatedCount = Convert.ToInt32(reader["UNCONSOLIDATED_COUNT"], CultureInfo.InvariantCulture),
+                        ConsolidatedCount = Convert.ToInt32(reader["CONSOLIDATED_COUNT"], CultureInfo.InvariantCulture)
+                    };
+                }
             }
         }
 
-        private static DeleteRowCounts DeleteExistingData(SqlConnection connection, NcsKey key)
+        private static DeleteRowCounts DeleteExistingData(SqlConnection connection, SqlTransaction transaction, NcsKey key)
         {
             int ncsCount;
             using (var command = new SqlCommand(@"
 DELETE FROM dbo.TB_R_NCS
-WHERE D_ID = @D_ID AND PACK_MONTH = @PACK_MONTH;", connection))
+WHERE D_ID = @D_ID AND PACK_MONTH = @PACK_MONTH;", connection, transaction))
             {
                 command.CommandTimeout = 120;
                 command.Parameters.Add("@D_ID", SqlDbType.VarChar, 20).Value = key.DId;
@@ -449,7 +503,7 @@ WHERE D_ID = @D_ID AND PACK_MONTH = @PACK_MONTH;", connection))
             int lpopCount;
             using (var command = new SqlCommand(@"
 DELETE FROM dbo.TB_R_LPOP_H
-WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH AND SOURCE_DATA = @SOURCE_DATA;", connection))
+WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH AND SOURCE_DATA = @SOURCE_DATA;", connection, transaction))
             {
                 command.CommandTimeout = 120;
                 command.Parameters.Add("@PRODUCTION_MONTH", SqlDbType.VarChar, 6).Value = key.PackMonth;
@@ -468,7 +522,7 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH AND SOURCE_DATA = @SOURCE_DATA;", con
             }
         }
 
-        private static int InsertRows(SqlConnection connection, string tableName, DataTable source, string[] mappedColumns)
+        private static int InsertRows(SqlConnection connection, SqlTransaction transaction, string tableName, DataTable source, string[] mappedColumns)
         {
             foreach (var columnName in mappedColumns)
             {
@@ -478,7 +532,7 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH AND SOURCE_DATA = @SOURCE_DATA;", con
                 }
             }
 
-            using (var bulkCopy = new SqlBulkCopy(connection, SqlBulkCopyOptions.CheckConstraints, null))
+            using (var bulkCopy = new SqlBulkCopy(connection, SqlBulkCopyOptions.CheckConstraints, transaction))
             {
                 bulkCopy.DestinationTableName = tableName;
                 bulkCopy.BulkCopyTimeout = 120;
@@ -492,7 +546,7 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH AND SOURCE_DATA = @SOURCE_DATA;", con
             return source.Rows.Count;
         }
 
-        private static int UpdateSendFlag(SqlConnection connection, NcsKey key, string userId)
+        private static int UpdateSendFlag(SqlConnection connection, SqlTransaction transaction, NcsKey key, string userId)
         {
             const string sql = @"
 UPDATE dbo.TB_R_NCS
@@ -506,6 +560,7 @@ WHERE D_ID = @D_ID
             using (var command = new SqlCommand(sql, connection))
             {
                 command.CommandTimeout = 120;
+                command.Transaction = transaction;
                 command.Parameters.Add("@CHANGED_BY", SqlDbType.VarChar, 20).Value = userId ?? "SYSTEM";
                 command.Parameters.Add("@D_ID", SqlDbType.VarChar, 20).Value = key.DId;
                 command.Parameters.Add("@PACK_MONTH", SqlDbType.VarChar, 6).Value = key.PackMonth;
@@ -513,9 +568,9 @@ WHERE D_ID = @D_ID
             }
         }
 
-        private static DateTime GetDatabaseTime(SqlConnection connection)
+        private static DateTime GetDatabaseTime(SqlConnection connection, SqlTransaction transaction)
         {
-            using (var command = new SqlCommand("SELECT GETDATE();", connection))
+            using (var command = new SqlCommand("SELECT GETDATE();", connection, transaction))
             {
                 return Convert.ToDateTime(command.ExecuteScalar());
             }
@@ -559,10 +614,19 @@ WHERE D_ID = @D_ID
             public int LpopCount { get; set; }
         }
 
+        private sealed class ConsolidationRowCounts
+        {
+            public int TotalCount { get; set; }
+            public int UnconsolidatedCount { get; set; }
+            public int ConsolidatedCount { get; set; }
+        }
+
         private enum RecordOutcome
         {
             Processed,
-            Rejected
+            Rejected,
+            InformationSkipped,
+            BusinessError
         }
     }
 }
