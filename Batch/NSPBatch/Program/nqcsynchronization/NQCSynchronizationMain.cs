@@ -102,10 +102,6 @@ namespace NSPBatch.NQCSynchronization
                         {
                             // This group was already handled by another batch, so it is not a business error.
                         }
-                        else if (outcome == RecordOutcome.InformationSkipped)
-                        {
-                            // Consolidated groups are informational and do not affect the batch status.
-                        }
                         else if (outcome == RecordOutcome.BusinessError)
                         {
                             rejectedCount++;
@@ -270,8 +266,8 @@ ORDER BY N.D_ID, N.PACK_MONTH, L.SOURCE_DATA;";
                 if (ncsData.Rows.Count == 0)
                 {
                     WriteLog(processId, userId, GetDataLocation, "NQCSYNC020I",
-                        "NSP.TB_R_NCS data was already processed by another batch. Skipped key values are D_ID: " + key.DId + ", PACK_MONTH: " + key.PackMonth + ", and SOURCE_DATA: " + key.SourceData + ".");
-                    return RecordOutcome.Rejected;
+                        "Data for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + " has SEND_FLAG_TO_IPPCS = 'Y'. Data is already being sent to IPPCS, so this group was not synchronized.");
+                    return RecordOutcome.BusinessError;
                 }
                 WriteLog(processId, userId, GetDataLocation, "NQCSYNC013I",
                     "Executing data retrieval from NSP.TB_R_NCS. Retrieved row count: " + ncsData.Rows.Count + " for D_ID: " + key.DId + " and PACK_MONTH: " + key.PackMonth + ".");
@@ -308,9 +304,9 @@ ORDER BY N.D_ID, N.PACK_MONTH, L.SOURCE_DATA;";
 
                 if (consolidationCounts.UnconsolidatedCount == 0 && consolidationCounts.ConsolidatedCount > 0)
                 {
-                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC023I",
-                        "CONSOLIDATION_STATUS = 1 in IPPCS.TB_R_LPOP_H. Synchronization was skipped for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + ". No IPPCS rows were deleted or inserted.");
-                    return RecordOutcome.InformationSkipped;
+                    WriteLog(processId, userId, ConsolidationLocation, "NQCSYNC023E",
+                        "Data for PRODUCTION_MONTH: " + key.PackMonth + " and SOURCE_DATA: " + key.SourceData + " has CONSOLIDATION_STATUS = 1. The data has already been consolidated in IPPCS.TB_R_LPOP_H. No delete or insert was performed.");
+                    return RecordOutcome.BusinessError;
                 }
 
                 WriteLog(processId, userId, GetDataLocation, "NQCSYNC003I",
@@ -625,7 +621,6 @@ WHERE D_ID = @D_ID
         {
             Processed,
             Rejected,
-            InformationSkipped,
             BusinessError
         }
     }
