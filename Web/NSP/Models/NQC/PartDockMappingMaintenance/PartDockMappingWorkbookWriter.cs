@@ -15,8 +15,10 @@ namespace NSP.Models.NQC.PartDockMappingMaintenance
             "Part Name",
             "Car Family Code",
             "Supplier Code",
+            "Supplier Plant Code",
             "Supplier Name",
-            "Recv Company CD",
+            "Recv Company Code",
+            "Recv Company Plant Code",
             "Recv Dock CD",
             "Created By",
             "Created Date",
@@ -50,9 +52,11 @@ namespace NSP.Models.NQC.PartDockMappingMaintenance
                     mapping.PART_NO,
                     mapping.PART_NAME,
                     mapping.CAR_FAMILY_CD,
-                    mapping.SUPPLIER_CD + "-" + mapping.SUPPLIER_PLANT_CD,
+                    mapping.SUPPLIER_CD,
+                    mapping.SUPPLIER_PLANT_CD,
                     mapping.SUPPLIER_NAME,
-                    mapping.RECV_COMP_CD + "-" + mapping.RECV_COMP_PLANT_CD,
+                    mapping.RECV_COMP_CD,
+                    mapping.RECV_COMP_PLANT_CD,
                     mapping.RECV_DOCK_CD,
                     mapping.CREATED_BY,
                     mapping.CREATED_DT.ToString("dd-MM-yyyy", CultureInfo.InvariantCulture),
@@ -81,7 +85,7 @@ namespace NSP.Models.NQC.PartDockMappingMaintenance
                 ICell cell = header.CreateCell(column);
                 SetTextCell(cell, Headers[column]);
                 cell.CellStyle = headerStyle;
-                sheet.SetColumnWidth(column, column == 1 || column == 4 ? 30 * 256 : 18 * 256);
+                sheet.SetColumnWidth(column, column == 1 || column == 5 ? 30 * 256 : 18 * 256);
             }
             return sheet;
         }
