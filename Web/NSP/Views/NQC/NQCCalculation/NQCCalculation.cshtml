@@ -129,9 +129,37 @@
         }
 
         function doSend() {
+            if (systemCurrent == "IPPCS") {
+                if ($("#cmbPackMonthIPPCS").val() == "") { 
+                    $.messagepanel.show("MNSPSTD010E: Pack Month should not be empty");
+                    return;
+                }
+            } else if (systemCurrent == "NQC") {
+                if ($("#cmbPackMonthNQC").val() == "") { 
+                    $.messagepanel.show("MNSPSTD010E: Pack Month should not be empty");
+                    return;
+                }
+            }
+
+            $.messagebox.show(
+                "Save Data",
+                "MVISSTD002C: Are you sure you want to proceed?",
+                "INF",
+                "CONFIRM",
+                "doSendProcess()",
+                ""
+            );
+        }
+
+        function doSendProcess() {
             var formData = new FormData();
-            formData.append("PACK_MONTH", $("#cmbPackMonth").val());
-            formData.append("SYSTEM", $("#cmbSystem").val());
+            if (systemCurrent == "IPPCS") {
+                formData.append("PACK_MONTH", $("#cmbPackMonthIPPCS").val());
+            } else if (systemCurrent == "NQC") {
+                formData.append("PACK_MONTH", $("#cmbPackMonthNQC").val());
+            }
+
+            formData.append("SYSTEM", systemCurrent);
             var base_url = "@Url.Content(NSP.Controllers.NQC.NQCCalculationController._Send)";
 
             $.disable_enable_button.enable();

@@ -202,9 +202,12 @@ namespace NSP.Controllers.NQC
 
 		public ActionResult Send()
 		{
-			var parameter = Request.Form["PACK_MONTH"].ToString() + ";" + Request.Form["SYSTEM"].ToString();
+			if (Request.Form["SYSTEM"].ToString() == "IPPCS")
+			{
+				return RegisterODB("NQC02", LookupRepository.Instance.GetFunctionName("NQC02"), "NQCSynchronization", Request.Form["PACK_MONTH"].ToString()); 
+			}
 
-			return RegisterODB("NQC02", LookupRepository.Instance.GetFunctionName("NQC02"), "NQCCalculation", parameter);
+			return RegisterODB("NQC04", LookupRepository.Instance.GetFunctionName("NQC04"), "NQCInterfacingNQCBridge", Request.Form["PACK_MONTH"].ToString());
 		}
 
 		[HttpPost]
@@ -212,30 +215,22 @@ namespace NSP.Controllers.NQC
 		[ValidateExtraPayload]
 		public ActionResult SaveEditIPPCS(NQCCalculationIPPCS obj)
 		{
-			if (ModelState.IsValid)
+			try
 			{
-				try
+				var result = NQCCalculationRepository.Instance.SaveEditIPPCS(obj, GetCurrentUsername());
+				if (result[0].MSG == "Success")
 				{
-					var result = NQCCalculationRepository.Instance.SaveEditIPPCS(obj, GetCurrentUsername());
-					if (result[0].MSG == "Success")
-					{
-						return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
-					}
-					else
-					{
-						return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { result[0].MSG }));
-					}
+					return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
 				}
-				catch (Exception ex)
+				else
 				{
-
-					return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
+					return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { result[0].MSG }));
 				}
-
 			}
-			else
+			catch (Exception ex)
 			{
-				return ShowErrorMessages();
+
+				return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
 			}
 		}
 
@@ -244,31 +239,23 @@ namespace NSP.Controllers.NQC
 		[ValidateExtraPayload]
 		public ActionResult SaveEditNQC(NQCCalculationNQC obj)
 		{
-			if (ModelState.IsValid)
+			try
 			{
-				try
+				var result = NQCCalculationRepository.Instance.SaveEditNQC(obj, GetCurrentUsername());
+				if (result[0].MSG == "Success")
 				{
-					var result = NQCCalculationRepository.Instance.SaveEditNQC(obj, GetCurrentUsername());
-					if (result[0].MSG == "Success")
-					{
-						return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
-					}
-					else
-					{
-						return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { result[0].MSG }));
-					}
-
+					return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD007I", new object[] { "Saving data" }));
 				}
-				catch (Exception ex)
+				else
 				{
-
-					return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
+					return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { result[0].MSG }));
 				}
 
 			}
-			else
+			catch (Exception ex)
 			{
-				return ShowErrorMessages();
+
+				return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
 			}
 		}
 	}
