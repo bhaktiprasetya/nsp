@@ -177,7 +177,7 @@
             if (systemCurrent == "IPPCS") {
                 formData.append("PACK_MONTH", $("#cmbPackMonthIPPCS").val());
             } else if (systemCurrent == "NQC") {
-                formData.append("PACK_MONTH", $("#cmbPackMonthNQC").val());
+                formData.append("PACK_MONTH", $("#cmbPackMonthNQC").val() + "01");
             }
 
             formData.append("SYSTEM", systemCurrent);

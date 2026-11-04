@@ -39,7 +39,7 @@ namespace NSPBatch.NQCInterfacingNQCBridge
 				con.Open();
 				CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013I", new String[] { reportBatchName }, "Start log", userId);
 
-				string fn = $"{reportBatchName.Replace(" ", "_")}_{DateTime.Now:yyyyMMddhhmmss}.xlsx";
+				string fn = $"{userId}_NQC_2.xlsx";
 				string prodMonth = reportParameters[3];
 				Console.WriteLine($"Parameter: {prodMonth}");
 
