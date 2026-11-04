@@ -146,7 +146,9 @@ namespace NSP.Models.NQC.NQCCalculation
 					obj.N_1_VOLUME,
 					obj.N_2_VOLUME,
 					obj.N_3_VOLUME,
-					USER_ID = userid
+					USER_ID = userid,
+					obj.DOCK_CD_OLD,
+					obj.CAR_CD_OLD
 				};
 				result = db.Fetch<dynamic>("NQC/NQCCalculation/SaveEditIPPCS", args);
 			}
@@ -173,7 +175,9 @@ namespace NSP.Models.NQC.NQCCalculation
 					obj.QTY_DAY_M1,
 					obj.QTY_DAY_M2,
 					obj.QTY_DAY_M3,
-					USER_ID = userid
+					USER_ID = userid,
+					obj.DOCK_CD_OLD,
+					obj.CAR_CD_OLD
 				};
 				result = db.Fetch<dynamic>("NQC/NQCCalculation/SaveEditNQC", args);
 			}

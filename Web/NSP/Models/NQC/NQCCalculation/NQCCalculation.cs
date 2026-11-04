@@ -137,6 +137,8 @@ namespace NSP.Models.NQC.NQCCalculation
 		public string SEND_FLAG_TO_IPPCS { get; set; }
 
 		public string SUPPLIER { get; set; }
+		public string DOCK_CD_OLD { get; set; }
+		public string CAR_CD_OLD { get; set; }
 	}
 
 	public class NQCCalculationNQC : BaseModel
@@ -251,5 +253,8 @@ namespace NSP.Models.NQC.NQCCalculation
 		public string DOCK_CD_ASSGNMT_FLAG { get; set; }
 		public string VERSION { get; set; }
 		public string SEND_FLAG_TO_NQC { get; set; }
+
+		public string DOCK_CD_OLD { get; set; }
+		public string CAR_CD_OLD { get; set; }
 	}
 }

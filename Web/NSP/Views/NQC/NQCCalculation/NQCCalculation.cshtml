@@ -27,6 +27,8 @@
 
     <script type="text/javascript">
         var systemCurrent = "IPPCS"
+        var dockOld = "";
+        var carOld = "";
 
         $(document).ready(function () {
             $.crud.doInitElement();
@@ -240,6 +242,22 @@
                     if ($(obj2).hasClass('date-picker')) {
                         $.crud.doInitDatePickerSingle(obj2);
                     }
+
+                    if (systemCurrent == "IPPCS") {
+                        if ($(obj2).attr("data-name") == "DOCK_CD") {
+                            dockOld = $(obj2).val();
+                        }
+                        if ($(obj2).attr("data-name") == "CAR_CD") {
+                            carOld = $(obj2).val();
+                        }
+                    } else if (systemCurrent == "NQC") {
+                        if ($(obj2).attr("data-name") == "MATCHING_KEY_DOCK") {
+                            dockOld = $(obj2).val();
+                        }
+                        if ($(obj2).attr("data-name") == "CAR_FAMILY_CD") {
+                            carOld = $(obj2).val();
+                        }
+                    }
                 });
 
                 if (!found) {
@@ -318,6 +336,8 @@
             $('._edit' + moduleName).each(function (i, obj) {
                 editParameter[$(obj).data('name')] = $(obj).val();
             });
+            editParameter["DOCK_CD_OLD"] = dockOld;
+            editParameter["CAR_CD_OLD"] = carOld;
             var a = JSON.stringify(editParameter);
             var headers = {};
             headers['__RequestVerificationToken'] = doGetToken();
