@@ -76,14 +76,39 @@ namespace NSPBatch.NQCSynchronization
                 WriteLog(processId, userId, StartLocation, "NQCSYNC001I", "Starting NCS and LPOP synchronization batch to IPPCS.");
 
                 List<NcsKey> candidateKeys;
-                using (var nspConnection = CSTDDBUtil.GetNonPooledConnection)
+                var packMonth = reportParameters != null && reportParameters.Length > 3
+                    ? reportParameters[3]
+                    : null;
+                DateTime parsedPackMonth;
+                var isValidPackMonth = DateTime.TryParseExact(
+                    packMonth,
+                    "yyyyMM",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out parsedPackMonth);
+                if (!isValidPackMonth)
                 {
-                    nspConnection.Open();
-                    candidateKeys = GetCandidateKeys(nspConnection);
+                    WriteLog(processId, userId, GetDataLocation, "NQCSYNC024E",
+                        "PACK_MONTH is required and must be a valid month in yyyyMM format. No synchronization data was processed.");
+                    candidateKeys = new List<NcsKey>();
+                    rejectedCount++;
+                    businessErrorCount++;
+                }
+                else
+                {
+                    packMonth = parsedPackMonth.ToString("yyyyMM", CultureInfo.InvariantCulture);
+                    using (var nspConnection = CSTDDBUtil.GetNonPooledConnection)
+                    {
+                        nspConnection.Open();
+                        candidateKeys = GetCandidateKeys(nspConnection, packMonth);
+                    }
                 }
 
-                WriteLog(processId, userId, GetDataLocation, "NQCSYNC002I",
-                    "Checked NSP.TB_R_NCS and NSP.TB_R_LPOP_H for records pending synchronization. Found " + candidateKeys.Count + " synchronization group(s). Each group is identified by D_ID, PACK_MONTH, and SOURCE_DATA.");
+                if (isValidPackMonth)
+                {
+                    WriteLog(processId, userId, GetDataLocation, "NQCSYNC002I",
+                        "Checked NSP.TB_R_NCS and NSP.TB_R_LPOP_H for records pending synchronization in PACK_MONTH: " + packMonth + ". Found " + candidateKeys.Count + " synchronization group(s). Each group is identified by D_ID, PACK_MONTH, and SOURCE_DATA.");
+                }
 
                 foreach (var key in candidateKeys)
                 {
@@ -218,7 +243,7 @@ WHERE PROCESS_ID = @PROCESS_ID;";
             }
         }
 
-        private static List<NcsKey> GetCandidateKeys(SqlConnection connection)
+        private static List<NcsKey> GetCandidateKeys(SqlConnection connection, string packMonth)
         {
             const string sql = @"
 SELECT DISTINCT N.D_ID, N.PACK_MONTH, L.SOURCE_DATA
@@ -226,21 +251,25 @@ FROM dbo.TB_R_NCS AS N
 INNER JOIN dbo.TB_R_LPOP_H AS L
     ON L.PRODUCTION_MONTH = N.PACK_MONTH
 WHERE N.SEND_FLAG_TO_IPPCS IS NULL
+  AND N.PACK_MONTH = @PACK_MONTH
   AND L.SOURCE_DATA IS NOT NULL
 ORDER BY N.D_ID, N.PACK_MONTH, L.SOURCE_DATA;";
 
             var keys = new List<NcsKey>();
             using (var command = new SqlCommand(sql, connection))
-            using (var reader = command.ExecuteReader())
             {
-                while (reader.Read())
+                command.Parameters.Add("@PACK_MONTH", SqlDbType.VarChar, 6).Value = packMonth;
+                using (var reader = command.ExecuteReader())
                 {
-                    keys.Add(new NcsKey
+                    while (reader.Read())
                     {
-                        DId = Convert.ToString(reader["D_ID"]),
-                        PackMonth = Convert.ToString(reader["PACK_MONTH"]),
-                        SourceData = Convert.ToString(reader["SOURCE_DATA"])
-                    });
+                        keys.Add(new NcsKey
+                        {
+                            DId = Convert.ToString(reader["D_ID"]),
+                            PackMonth = Convert.ToString(reader["PACK_MONTH"]),
+                            SourceData = Convert.ToString(reader["SOURCE_DATA"])
+                        });
+                    }
                 }
             }
             return keys;
