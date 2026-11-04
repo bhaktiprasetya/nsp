@@ -2,7 +2,7 @@
 	SELECT TOP 1 1 FROM TB_M_PART_DOCK_MAPPING WHERE RECV_DOCK_CD = @DOCK_CD AND CAR_FAMILY_CD = @CAR_CD
 )
 BEGIN
-	SELECT 'The Dock Code ' + @DOCK_CD + ' and Car Code ' + @CAR_CD + ' is not registered in Part Dock Mapping. Please enter a valid value' MSG
+	SELECT 'Error' MSG
 	RETURN
 END
 

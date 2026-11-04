@@ -6,7 +6,7 @@
 
     PagingModel pg = ViewData["Paging"] != null ? (PagingModel)ViewData["Paging"]
                                                 : new PagingModel(0, 1, 10);
-
+    pg.DataName = "NQC";
     List<NQCCalculationNQC> DataHeader = (List<NQCCalculationNQC>)ViewData["Data"] != null ? (List<NQCCalculationNQC>)ViewData["Data"] : new List<NQCCalculationNQC>();
     string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "yyyy-MM-dd";
     string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "yyyy-MM-dd";

@@ -33,6 +33,8 @@
             $.crud.doInit();
             $("#btnDownload").attr("disabled", true);
             $('#cmbPackMonth').removeAttr("readonly");
+            $('#cmbPackMonthIPPCS').removeAttr("readonly");
+            $('#cmbPackMonthNQC').removeAttr("readonly");
 
             $('.f_NQC').hide();
             $('input[name="SYSTEM"]').on('change', function () {
@@ -70,6 +72,25 @@
                 $.crud.doSearch("@Url.Content(NSP.Controllers.NQC.NQCCalculationController._Search)", page, 'NQC', completeCallback)
             }
 
+            $("#btnDownload").attr("disabled", false);
+        }
+
+        function doSearchIPPCS(page) {
+            if ($("#cmbPackMonthIPPCS").val() == "") {
+                $.messagepanel.show("MNSPSTD010E: Pack Month should not be empty");
+                return;
+            }
+
+            $.crud.doSearch("@Url.Content(NSP.Controllers.NQC.NQCCalculationController._Search)", page, 'IPPCS', completeCallback)
+            $("#btnDownload").attr("disabled", false);
+        }
+        function doSearchNQC(page) {
+            if ($("#cmbPackMonthNQC").val() == "") {
+                $.messagepanel.show("MNSPSTD010E: Pack Month should not be empty");
+                return;
+            }
+
+            $.crud.doSearch("@Url.Content(NSP.Controllers.NQC.NQCCalculationController._Search)", page, 'NQC', completeCallback)
             $("#btnDownload").attr("disabled", false);
         }
 
@@ -130,12 +151,12 @@
 
         function doSend() {
             if (systemCurrent == "IPPCS") {
-                if ($("#cmbPackMonthIPPCS").val() == "") { 
+                if ($("#cmbPackMonthIPPCS").val() == "") {
                     $.messagepanel.show("MNSPSTD010E: Pack Month should not be empty");
                     return;
                 }
             } else if (systemCurrent == "NQC") {
-                if ($("#cmbPackMonthNQC").val() == "") { 
+                if ($("#cmbPackMonthNQC").val() == "") {
                     $.messagepanel.show("MNSPSTD010E: Pack Month should not be empty");
                     return;
                 }
@@ -143,7 +164,7 @@
 
             $.messagebox.show(
                 "Save Data",
-                "MVISSTD002C: Are you sure you want to proceed?",
+                "MVISSTD002C: Are you sure you want to Send data to " + systemCurrent + "?",
                 "INF",
                 "CONFIRM",
                 "doSendProcess()",

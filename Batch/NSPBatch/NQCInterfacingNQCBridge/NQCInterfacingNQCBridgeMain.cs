@@ -41,12 +41,16 @@ namespace NSPBatch.NQCInterfacingNQCBridge
 
 				string fn = $"{reportBatchName.Replace(" ", "_")}_{DateTime.Now:yyyyMMddhhmmss}.xlsx";
 				string prodMonth = reportParameters[3];
+				Console.WriteLine($"Parameter: {prodMonth}");
+
 				var p = new DynamicParameters();
 				p.Add("@PROD_MONTH", prodMonth);
 				p.Add("@PROCESS_ID", processId);
 				p.Add("@USERID", userId);
-				var data = con.Query<dynamic>("sp_NQCInterfacing_NQCBridge", p).ToList();
+				//var data = con.Query<dynamic>("sp_NQCInterfacing_NQCBridge", p).ToList();
+				var data = con.Query<dynamic>("sp_NQCInterfacing_NQCBridge '" + prodMonth + "', '" + processId + "', '" + userId + "'", null).ToList();
 				var isResult = data[0].Result;
+				Console.WriteLine($"Result SP: {isResult}");
 				if (isResult == "Success")
 				{
 					processSts = "0";
@@ -224,6 +228,7 @@ namespace NSPBatch.NQCInterfacingNQCBridge
 							ftp.upload(pathReceiveFtp + "/" + fn, FullPath);
 
 							var conStringHub = "Server=" + dbServerHub + ";Database=" + dbNameHub + ";User ID=" + dbUserHub + ";Password=" + dbPassHub + ";";
+							//Console.WriteLine($"DATAHUB : {conStringHub}");
 							using (SqlConnection conHub = new SqlConnection(conStringHub))
 							{
 								conHub.Open();

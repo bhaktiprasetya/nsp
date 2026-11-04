@@ -224,7 +224,7 @@ namespace NSP.Controllers.NQC
 				}
 				else
 				{
-					return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { result[0].MSG }));
+					return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "The Dock Code " + obj.DOCK_CD + " and Car Code " + obj.CAR_CD + " is not registered in Part Dock Mapping. Please enter a valid value" }));
 				}
 			}
 			catch (Exception ex)
@@ -248,7 +248,7 @@ namespace NSP.Controllers.NQC
 				}
 				else
 				{
-					return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { result[0].MSG }));
+					return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "The Dock Code " + obj.MATCHING_KEY_DOCK + " and Car Code " + obj.CAR_FAMILY_CD + " is not registered in Part Dock Mapping. Please enter a valid value" }));
 				}
 
 			}
