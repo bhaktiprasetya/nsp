@@ -393,7 +393,7 @@ namespace NSP.Controllers.NQC
 				return RegisterODB("NQC02", LookupRepository.Instance.GetFunctionName("NQC02"), "NQCSynchronization", Request.Form["PACK_MONTH"].ToString()); 
 			}
 
-			return RegisterODB("NQC04", LookupRepository.Instance.GetFunctionName("NQC04"), "NQCInterfacingNQCBridge", Request.Form["PACK_MONTH"].ToString());
+			return RegisterODB("NQC05", LookupRepository.Instance.GetFunctionName("NQC05"), "NQCInterfacingNQCBridge", Request.Form["PACK_MONTH"].ToString());
 		}
 
 		[HttpPost]
