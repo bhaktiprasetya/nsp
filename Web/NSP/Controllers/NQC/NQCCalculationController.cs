@@ -358,7 +358,8 @@ namespace NSP.Controllers.NQC
 					wb = download.Download("Download/NQC/NQCCalculation/NQCCalculation_NQC.xlsx", "NQC/NQCCalculation/SearchNQC", true, args);
 				}
 
-				AddBordersToColumnsWithoutBorders(wb);
+				int configuredColumnCount = param.SYSTEM == "NQC" ? 114 : 104;
+				AddBordersToColumnsWithoutBorders(wb, configuredColumnCount);
 				return CreateResponse(wb, string.Format("NQCCalculation_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
 			}
 			catch (Exception ex)
@@ -368,7 +369,7 @@ namespace NSP.Controllers.NQC
 			}
 		}
 
-		private static void AddBordersToColumnsWithoutBorders(IWorkbook workbook)
+		private static void AddBordersToColumnsWithoutBorders(IWorkbook workbook, int configuredColumnCount)
 		{
 			if (workbook == null || workbook.NumberOfSheets == 0)
 			{
@@ -385,6 +386,7 @@ namespace NSP.Controllers.NQC
 					lastColumn = Math.Max(lastColumn, row.LastCellNum);
 				}
 			}
+			lastColumn = Math.Max(lastColumn, configuredColumnCount);
 
 			if (lastColumn < 2)
 			{
