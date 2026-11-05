@@ -358,6 +358,8 @@ namespace NSP.Controllers.NQC
 					wb = download.Download("Download/NQC/NQCCalculation/NQCCalculation_NQC.xlsx", "NQC/NQCCalculation/SearchNQC", true, args);
 				}
 
+				int configuredColumnCount = param.SYSTEM == "NQC" ? 114 : 104;
+				AddBordersToColumnsWithoutBorders(wb, configuredColumnCount);
 				return CreateResponse(wb, string.Format("NQCCalculation_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
 			}
 			catch (Exception ex)
@@ -365,6 +367,66 @@ namespace NSP.Controllers.NQC
 
 				return ShowErrorMessages(ex.Message);
 			}
+		}
+
+		private static void AddBordersToColumnsWithoutBorders(IWorkbook workbook, int configuredColumnCount)
+		{
+			if (workbook == null || workbook.NumberOfSheets == 0)
+			{
+				return;
+			}
+
+			ISheet sheet = workbook.GetSheetAt(0);
+			int lastColumn = 0;
+			for (int rowIndex = sheet.FirstRowNum; rowIndex <= sheet.LastRowNum; rowIndex++)
+			{
+				IRow row = sheet.GetRow(rowIndex);
+				if (row != null)
+				{
+					lastColumn = Math.Max(lastColumn, row.LastCellNum);
+				}
+			}
+			lastColumn = Math.Max(lastColumn, configuredColumnCount);
+
+			if (lastColumn < 2)
+			{
+				return;
+			}
+
+			for (int rowIndex = sheet.FirstRowNum; rowIndex <= sheet.LastRowNum; rowIndex++)
+			{
+				IRow row = sheet.GetRow(rowIndex);
+				if (row == null)
+				{
+					continue;
+				}
+
+				ICell referenceCell = null;
+				for (int column = 0; column < lastColumn; column++)
+				{
+					ICell cell = row.GetCell(column) ?? row.CreateCell(column);
+					if (HasBorder(cell.CellStyle))
+					{
+						referenceCell = cell;
+						continue;
+					}
+
+					if (referenceCell == null)
+					{
+						continue;
+					}
+
+					cell.CellStyle = referenceCell.CellStyle;
+				}
+			}
+		}
+
+		private static bool HasBorder(ICellStyle style)
+		{
+			return style.BorderTop != BorderStyle.None
+				|| style.BorderBottom != BorderStyle.None
+				|| style.BorderLeft != BorderStyle.None
+				|| style.BorderRight != BorderStyle.None;
 		}
 
 		private ActionResult CreateResponse(IWorkbook wb, string output)
@@ -393,7 +455,7 @@ namespace NSP.Controllers.NQC
 				return RegisterODB("NQC02", LookupRepository.Instance.GetFunctionName("NQC02"), "NQCSynchronization", Request.Form["PACK_MONTH"].ToString()); 
 			}
 
-			return RegisterODB("NQC04", LookupRepository.Instance.GetFunctionName("NQC04"), "NQCInterfacingNQCBridge", Request.Form["PACK_MONTH"].ToString());
+			return RegisterODB("NQC05", LookupRepository.Instance.GetFunctionName("NQC05"), "NQCInterfacingNQCBridge", Request.Form["PACK_MONTH"].ToString());
 		}
 
 		[HttpPost]
