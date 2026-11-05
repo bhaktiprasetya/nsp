@@ -102,6 +102,14 @@ namespace NSPBatch.NQCSynchronization
                         nspConnection.Open();
                         candidateKeys = GetCandidateKeys(nspConnection, packMonth);
                     }
+
+                    if (candidateKeys.Count == 0)
+                    {
+                        WriteLog(processId, userId, GetDataLocation, "NQCSYNC025E",
+                            "All NCS records for PACK_MONTH: " + packMonth + " already have SEND_FLAG_TO_IPPCS = 'Y'. No records are available for synchronization.");
+                        rejectedCount++;
+                        businessErrorCount++;
+                    }
                 }
 
                 if (isValidPackMonth)
