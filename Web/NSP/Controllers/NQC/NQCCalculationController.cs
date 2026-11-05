@@ -358,6 +358,7 @@ namespace NSP.Controllers.NQC
 					wb = download.Download("Download/NQC/NQCCalculation/NQCCalculation_NQC.xlsx", "NQC/NQCCalculation/SearchNQC", true, args);
 				}
 
+				AddBordersToColumnsWithoutBorders(wb);
 				return CreateResponse(wb, string.Format("NQCCalculation_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
 			}
 			catch (Exception ex)
@@ -365,6 +366,65 @@ namespace NSP.Controllers.NQC
 
 				return ShowErrorMessages(ex.Message);
 			}
+		}
+
+		private static void AddBordersToColumnsWithoutBorders(IWorkbook workbook)
+		{
+			if (workbook == null || workbook.NumberOfSheets == 0)
+			{
+				return;
+			}
+
+			ISheet sheet = workbook.GetSheetAt(0);
+			int lastColumn = 0;
+			for (int rowIndex = sheet.FirstRowNum; rowIndex <= sheet.LastRowNum; rowIndex++)
+			{
+				IRow row = sheet.GetRow(rowIndex);
+				if (row != null)
+				{
+					lastColumn = Math.Max(lastColumn, row.LastCellNum);
+				}
+			}
+
+			if (lastColumn < 2)
+			{
+				return;
+			}
+
+			for (int rowIndex = sheet.FirstRowNum; rowIndex <= sheet.LastRowNum; rowIndex++)
+			{
+				IRow row = sheet.GetRow(rowIndex);
+				if (row == null)
+				{
+					continue;
+				}
+
+				ICell referenceCell = null;
+				for (int column = 0; column < lastColumn; column++)
+				{
+					ICell cell = row.GetCell(column) ?? row.CreateCell(column);
+					if (HasBorder(cell.CellStyle))
+					{
+						referenceCell = cell;
+						continue;
+					}
+
+					if (referenceCell == null)
+					{
+						continue;
+					}
+
+					cell.CellStyle = referenceCell.CellStyle;
+				}
+			}
+		}
+
+		private static bool HasBorder(ICellStyle style)
+		{
+			return style.BorderTop != BorderStyle.None
+				|| style.BorderBottom != BorderStyle.None
+				|| style.BorderLeft != BorderStyle.None
+				|| style.BorderRight != BorderStyle.None;
 		}
 
 		private ActionResult CreateResponse(IWorkbook wb, string output)
