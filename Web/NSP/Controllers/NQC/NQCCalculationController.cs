@@ -7,6 +7,7 @@ using NSP.Models.Common;
 using NSP.Models.NQC.NQCCalculation;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -359,13 +360,59 @@ namespace NSP.Controllers.NQC
 				}
 
 				int configuredColumnCount = param.SYSTEM == "NQC" ? 114 : 104;
+				if (param.SYSTEM == "IPPCS")
+				{
+					FormatSystemDateColumn(wb);
+				}
 				AddBordersToColumnsWithoutBorders(wb, configuredColumnCount);
-				return CreateResponse(wb, string.Format("NQCCalculation_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+				if (param.SYSTEM == "IPPCS") {
+                    return CreateResponse(wb, string.Format("NQCCalculation_IPPCS_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+                } else {
+                    return CreateResponse(wb, string.Format("NQCCalculation_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
+                }
+				
 			}
 			catch (Exception ex)
 			{
 
 				return ShowErrorMessages(ex.Message);
+			}
+		}
+
+		private static void FormatSystemDateColumn(IWorkbook workbook)
+		{
+			if (workbook == null || workbook.NumberOfSheets == 0)
+			{
+				return;
+			}
+
+			ISheet sheet = workbook.GetSheetAt(0);
+			const int systemDateColumnIndex = 88; // SYSTEM_DATE is column 89 in the IPPCS download.
+			for (int rowIndex = sheet.FirstRowNum; rowIndex <= sheet.LastRowNum; rowIndex++)
+			{
+				ICell cell = sheet.GetRow(rowIndex)?.GetCell(systemDateColumnIndex);
+				if (cell == null || cell.CellType == CellType.Blank) continue;
+				if (string.Equals(cell.ToString().Trim(), "SYSTEM_DATE", StringComparison.OrdinalIgnoreCase)) continue;
+
+				double serial;
+				if (cell.CellType == CellType.Numeric)
+				{
+					serial = cell.NumericCellValue;
+				}
+				else if (!double.TryParse(cell.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out serial)
+					&& !double.TryParse(cell.ToString(), NumberStyles.Float, CultureInfo.CurrentCulture, out serial))
+				{
+					continue;
+				}
+
+				try
+				{
+					cell.SetCellValue(DateTime.FromOADate(serial).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
+				}
+				catch (ArgumentException)
+				{
+					// Leave invalid serial values intact rather than failing the entire download.
+				}
 			}
 		}
 
@@ -377,18 +424,7 @@ namespace NSP.Controllers.NQC
 			}
 
 			ISheet sheet = workbook.GetSheetAt(0);
-			int lastColumn = 0;
-			for (int rowIndex = sheet.FirstRowNum; rowIndex <= sheet.LastRowNum; rowIndex++)
-			{
-				IRow row = sheet.GetRow(rowIndex);
-				if (row != null)
-				{
-					lastColumn = Math.Max(lastColumn, row.LastCellNum);
-				}
-			}
-			lastColumn = Math.Max(lastColumn, configuredColumnCount);
-
-			if (lastColumn < 2)
+			if (Math.Max(configuredColumnCount, 0) < 2)
 			{
 				return;
 			}
@@ -402,6 +438,9 @@ namespace NSP.Controllers.NQC
 				}
 
 				ICell referenceCell = null;
+				// The configured width covers the exported columns. Include any extra
+				// cells on this row without scanning every row up front.
+				int lastColumn = Math.Max(configuredColumnCount, row.LastCellNum);
 				for (int column = 0; column < lastColumn; column++)
 				{
 					ICell cell = row.GetCell(column) ?? row.CreateCell(column);
