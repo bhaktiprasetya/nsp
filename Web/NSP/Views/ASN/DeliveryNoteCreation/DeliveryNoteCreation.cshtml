@@ -1,4 +1,4 @@
-﻿
+
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -18,12 +18,12 @@
     </div>*@
 
 
-<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
-<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="logdetail-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
 <input type="hidden" id="form-mode" />
 @section BodyScript{
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js?v=1.0.1")"></script>
 
     <script type="text/javascript">
         var deliveryDate = "";
@@ -34,8 +34,8 @@
             $.crud.doInitElement();
             $.crud.doInit();
 
-            $("#btnDeleteASN").hide();
-            $("#btnSubmitASN").hide();
+            $("#btnDeleteASN").addClass("d-none");
+            $("#btnSubmitASN").addClass("d-none");
 
             console.log(hideBtn);
 
@@ -116,7 +116,7 @@
                 $(row).find(".grid-checkbox-body").prop("checked", false);
             });
             $("#" + $(obj).attr("cb")).prop("checked", true);
-            //$("#actBtnSaveCanCel").show();
+            //$("#actBtnSaveCanCel").removeClass("d-none");
             doEdit();
 
             $("#txtDeliveryQty").each(function () {
@@ -227,15 +227,15 @@
                 contentType: 'application/json',
                 success: function (response) {
                     var totalASN = 0;
-                    var h = $("<table id='dynamic-tableSubmanifest' class= 'table table-bordered w-auto' style = 'border: none !important; padding: 0px !important; width: 100% !important;'"
+                    var h = $("<table id='dynamic-tableSubmanifest' class='table table-bordered w-auto csp-style-55b82d3751d2' "
                         + "        data-mobile-responsive='true'>"
-                        + "     <thead class='sticky-top col-3 col-sm-3' style='border: none !important; padding: 0px !important;'>"
-                        + "         <tr class='text-center' style='border: none !important; padding: 0px !important;'>"
-                        + "             <th style='width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>Supplier Code </th>"
-                        + "             <th style='width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>Sub Supp Code </th>"
-                        + "             <th style='width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>Delivery Date </th>"
-                        + "             <th style='width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>Route</th>"
-                        + "             <th style='width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;' class='text-center control-label '>RIT</th>"
+                        + "     <thead class='sticky-top col-3 col-sm-3 csp-style-a86e75879f5c' >"
+                        + "         <tr class='text-center csp-style-a86e75879f5c' >"
+                        + "             <th  class='text-center control-label  csp-style-bf8375c99487'>Supplier Code </th>"
+                        + "             <th  class='text-center control-label  csp-style-bf8375c99487'>Sub Supp Code </th>"
+                        + "             <th  class='text-center control-label  csp-style-bf8375c99487'>Delivery Date </th>"
+                        + "             <th  class='text-center control-label  csp-style-732375753420'>Route</th>"
+                        + "             <th  class='text-center control-label  csp-style-732375753420'>RIT</th>"
                         + "         </tr>"
                         + "     </thead>")
 
@@ -246,12 +246,12 @@
                             response[i]['DELIVERY_DT'] = moment(response[i]['DELIVERY_DT']).format("DD MM YYYY");
                         }
 
-                        h.append('<tr class="text-center" style="border: none !important; padding: 0px !important;">')
-                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['SUPPLIER_CD'])
-                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['SUB_SUPP_CD'])
-                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['DELIVERY_DT'])
-                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['ROUTE'])
-                        h.append('<td class="text-center" style="word-wrap: break-word; width: 100%"> ' + response[i]['RIT'])
+                        h.append('<tr class="text-center csp-style-a86e75879f5c" >')
+                        h.append('<td class="text-center csp-style-fff62053863b" > ' + response[i]['SUPPLIER_CD'])
+                        h.append('<td class="text-center csp-style-fff62053863b" > ' + response[i]['SUB_SUPP_CD'])
+                        h.append('<td class="text-center csp-style-fff62053863b" > ' + response[i]['DELIVERY_DT'])
+                        h.append('<td class="text-center csp-style-fff62053863b" > ' + response[i]['ROUTE'])
+                        h.append('<td class="text-center csp-style-fff62053863b" > ' + response[i]['RIT'])
                         if (i < 1) totalASN = response[0]['ASN_COUNT']
                     })
                     var j = $("<div>Are you sure want to submit Total " + totalASN + " ASN ?</div>")

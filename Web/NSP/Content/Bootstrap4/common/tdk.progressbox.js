@@ -6,7 +6,7 @@
             if ($("body #progress-spinner").length === 0) {
                 $("body").append(
                     "<div id='progress-spinner' class='modal fade bs-example-modal-lg' data-backdrop='static' data-keyboard='false'>" +
-                    "   <div class='modal-dialog modal-lg' style='width:300px'>" +
+                    "   <div class='modal-dialog modal-lg tdk-progressbox-dialog'>" +
                     "       <div class='modal-content'>" +
                     "           <div class='modal-header'>" +
                     "               <h4 id='progress-title'></h4>" +

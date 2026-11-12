@@ -208,7 +208,7 @@
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
                     var maxperpage = $('.page-size' + dataName).val() || 10;
-                    $('#datagrid' + dataName).html(resultMessage);
+                    $('#datagrid' + dataName).html(cspNonceAjaxHtml(resultMessage));
                     $('.page-size' + dataName).val(maxperpage);
                     $.disable_enable_button.enable();
                     $.crud.doInit();
@@ -267,7 +267,7 @@
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
                     var maxperpage = $('.page-size' + dataName).val() || 10;
-                    $('#datagrid' + dataName).html(resultMessage);
+                    $('#datagrid' + dataName).html(cspNonceAjaxHtml(resultMessage));
                     $('.page-size' + dataName).val(maxperpage);
                     $.disable_enable_button.enable();
                     $.crud.doInit();
@@ -326,7 +326,7 @@
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
                     var maxperpage = $('.page-size').val() || 10;
-                    $('#datagrid').html(resultMessage);
+                    $('#datagrid').html(cspNonceAjaxHtml(resultMessage));
                     $('.page-size').val(maxperpage);
                     $.disable_enable_button.enable();
                     $.crud.doInit();
@@ -376,7 +376,7 @@
                     contentType: "application/json; charset=utf-8",
                     success: function (resultMessage) {
                         var maxperpage = $('.page-size').val() || 10;
-                        $('#datagrid').html(resultMessage);
+                        $('#datagrid').html(cspNonceAjaxHtml(resultMessage));
                         $('.page-size').val(maxperpage);
                         $.disable_enable_button.enable();
                         $.crud.doInit();
@@ -391,7 +391,7 @@
 
         doAdd: function () {
             $('#form-mode').val('ADD');
-            $("#templaterow").show();
+            $("#templaterow").removeClass("d-none");
             $(".chosen-select").chosen();
 
             //$(':button').prop('disabled', true);
@@ -488,7 +488,7 @@
                         if ($(tds)[0].className != "actBtnGrid") {
                             $(obj).text($(tds).text().trim());
                         } else {
-                            $(".actBtnEditDelete" + dataName).hide();
+                            $(".actBtnEditDelete" + dataName).addClass("d-none");
                         }
                     }
 
@@ -786,7 +786,7 @@
                 headers: aHeaders, 
                 success: function (resultMessage) {
                     var maxperpage = $('.page-sizeLogDetail').val() || 10;
-                    $(idContainer).html(resultMessage);
+                    $(idContainer).html(cspNonceAjaxHtml(resultMessage));
                     $('.page-sizeLogDetail').val(maxperpage);
                     $.disable_enable_button.enable();
                     $(idContainer).on('shown.bs.modal', function () {
@@ -815,7 +815,7 @@
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
                     var maxperpage = $('.page-sizeLogDetail').val() || 10;
-                    $('#datagridLogDetail').html(resultMessage);
+                    $('#datagridLogDetail').html(cspNonceAjaxHtml(resultMessage));
                     $('.page-sizeLogDetail').val(maxperpage);
                     $.disable_enable_button.enable();
                 },
@@ -840,7 +840,7 @@
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
                     var maxperpage = $('.page-sizeLogDetail').val() || 10;
-                    $('#datagridLogDetail').html(resultMessage);
+                    $('#datagridLogDetail').html(cspNonceAjaxHtml(resultMessage));
                     $('.page-sizeLogDetail').val(maxperpage);
                     $.disable_enable_button.enable();
                     $.crud.doGetStatusLog($('#processId').val(), 'StatusLog');
@@ -916,7 +916,7 @@
                 headers: headers,
                 contentType: "application/json; charset=utf-8",
                 success: function (response) {
-                    $("#ContainerFluidBody").html(response);
+                    $("#ContainerFluidBody").html(cspNonceAjaxHtml(response));
                 },
 
             })

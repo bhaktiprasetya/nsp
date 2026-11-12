@@ -108,7 +108,7 @@ namespace NSP.Controllers.Common
 
             var messages = MessageRepository.Instance.GetMessage("MNSPSTD008I");
             var message = messages.ToArray()[0];
-            messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" onclick=\"javascript:$.crud.doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
+            messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" data-csp-click=\"csp-run-message-action\" data-csp-action=\"$.crud.doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
 
             messageText = String.Format(messageText, new object[] { FunctionName, processId });
             return ShowInfoMessages(messageText);
@@ -129,7 +129,7 @@ namespace NSP.Controllers.Common
 
             var messages = MessageRepository.Instance.GetMessage("MNSPSTD024I");
             var message = messages.ToArray()[0];
-            messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" onclick=\"javascript:doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
+            messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" data-csp-click=\"csp-run-message-action\" data-csp-action=\"$.crud.doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
 
             messageText = String.Format(messageText, new object[] { FunctionName, processId });
             return ShowInfoMessages(messageText);
@@ -154,7 +154,7 @@ namespace NSP.Controllers.Common
 
             var messages = MessageRepository.Instance.GetMessage("MNSPSTD008I");
             var message = messages.ToArray()[0];
-            messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" onclick=\"javascript:doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
+            messageText = message.MSG_ID + ": " + message.MSG_TEXT.Replace("{1}", "<a href=\"#\" class=\"alert-link\" data-csp-click=\"csp-run-message-action\" data-csp-action=\"$.crud.doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>");
 
             messageText = String.Format(messageText, new object[] { FunctionName, processId });
             return ShowInfoMessages(messageText);

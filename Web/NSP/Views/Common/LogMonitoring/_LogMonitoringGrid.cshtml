@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common;
+@using NSP.Models.Common;
 @using NSP.Models.Common.LogMonitoring;
 
 @{
@@ -12,33 +12,17 @@
     string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "dd-MM-yyyy hh:MM:ss";
 
 }
-<style>
-    #templaterow {
-        display: none;
-    }
 
-    .text-left {
-        word-wrap: break-word;
-    }
-
-    .text-right {
-        word-wrap: break-word;
-    }
-
-    .text-center {
-        word-wrap: break-word;
-    }
-</style>
 
 
 
 <div class="row">
     <div class="col-12  text-right">
-        <div class="form-group " style="margin-bottom: 3px; margin-top: 3px;">
+        <div class="form-group  csp-style-9ff1a891d5a0" >
             @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("LogMonitoring", "Download"))
             {
                 <button data-rel="tooltip" title="Download files" id="btnDownload" class="btn btn-warning btn-std"
-                        onclick="javascript:doDownloadHeader()">
+                         data-csp-click="csp-click-cac9088051c9c2bf">
                     <i class="fas fa-download "></i>
                 </button>
             }
@@ -46,13 +30,13 @@
     </div>
 </div>
 <div class="row">
-    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea" >
 
-        <div style=" border: 0pt solid #ccc;">
-            <div id="tScrollHead" style="width:  calc(100% - 17px); overflow: hidden;">
+        <div  class="csp-style-9ba766763fbb">
+            <div id="tScrollHead"  class="csp-style-621117696922">
                 <table id="dynamic-table"
-                       class="table table-striped table-bordered table-condensed table-fixed"
-                       style="width: initial 1920px auto; max-width: 2560px !important;">
+                       class="table table-striped table-bordered table-condensed table-fixed csp-style-0dabdcb89653"
+                       >
                     <thead>
                         <tr>
 
@@ -71,8 +55,8 @@
                     </thead>
                 </table>
             </div>
-            <div id="tScrollBody" style="overflow: scroll; height: 325px;">
-                <table id="tblDetail" class="table table-striped table-bordered table-condensed table-fixed" style="width: initial 1920px auto; max-width: 2560px !important; table-layout: fixed; ">
+            <div id="tScrollBody"  class="csp-style-6a9281a2db40">
+                <table id="tblDetail" class="table table-striped table-bordered table-condensed table-fixed csp-style-a62c516992e3" >
 
                     <tbody>
                         <tr id="hiddenrow" class="d-none"></tr>
@@ -84,30 +68,30 @@
                             {
                                 <tr class="removed isrow" id="row-@item.SEQ_NO">
 
-                                    <td style="width:50px" class="text-center" id="tno-@item.SEQ_NO">@item.SEQ_NO</td>
+                                    <td  class="text-center csp-style-e05d4a33014e" id="tno-@item.SEQ_NO">@item.SEQ_NO</td>
 
-                                    <td style="width:80px" class="text-center col-@item.SEQ_NO">
-                                        <a href="#" onclick="javascript:doOpenLogDetail('@item.PROCESS_ID')">@item.PROCESS_ID</a>
+                                    <td  class="text-center col-@item.SEQ_NO csp-style-91269935bd91">
+                                        <a href="#" data-csp-click="csp-dynamic-call" data-csp-function="doOpenLogDetail" data-csp-argument-count="1" data-csp-arg-0="@item.PROCESS_ID" data-csp-arg-type-0="string">@item.PROCESS_ID</a>
                                     </td>
-                                    <td style="width:130px" class="text-center col-@item.SEQ_NO">
+                                    <td  class="text-center col-@item.SEQ_NO csp-style-9db3c3232aab">
                                         @Convert.ToDateTime(item.START_DT).ToString(CommonDateTime)
                                     </td>
-                                    <td style="width:180px" class="text-left col-@item.SEQ_NO">
+                                    <td  class="text-left col-@item.SEQ_NO csp-style-e3f447c4f5ee">
                                         @item.MODULE_NM
                                     </td>
-                                    <td style="width:250px" class="text-left col-@item.SEQ_NO">
+                                    <td  class="text-left col-@item.SEQ_NO csp-style-2183199c72d9">
                                         @item.FUNCTION_NM
                                     </td>
-                                    <td style="width:80px" class="text-left col-@item.SEQ_NO">
+                                    <td  class="text-left col-@item.SEQ_NO csp-style-91269935bd91">
                                         @item.PROCESS_STS
                                     </td>
-                                    <td style="width:80px" class="text-left col-@item.SEQ_NO">
+                                    <td  class="text-left col-@item.SEQ_NO csp-style-91269935bd91">
                                         @item.USER_ID
                                     </td>
-                                    <td style="width:130px" class="text-center col-@item.SEQ_NO">
+                                    <td  class="text-center col-@item.SEQ_NO csp-style-9db3c3232aab">
                                         @Convert.ToDateTime(item.END_DT).ToString(CommonDateTime)
                                     </td>
-                                    <td style="width:100px" class="text-left col-@item.SEQ_NO">
+                                    <td  class="text-left col-@item.SEQ_NO csp-style-6d2a18baaea2">
                                         @item.REMARK
                                     </td>
 
@@ -128,7 +112,7 @@
 
 
             <div>
-                <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+                <table class="table table-striped table-bordered table-condensed table-fixed csp-style-20e5983dc72f" >
                     <tfoot>
                         <tr>
                             <td colspan="8">

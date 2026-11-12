@@ -1,12 +1,12 @@
-﻿@using NSP.Models.Common;
+@using NSP.Models.Common;
 @using NSP.Controllers;
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
 
     <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
-            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
-                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+            <div class="modal-content csp-style-e49a50d21e67" >
+                <div class="modal-header csp-style-e49a50d21e67" >
                     <h5 class="modal-title" id="exampleModalLabel">Searching Failed</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -41,25 +41,25 @@
         <div class="row">
             <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 3px;">Order Date From*</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label csp-style-273c6fc681ac" >Order Date From*</label>
                     <div class="input-group col-8 col-sm-8 col-md-7 d-flex">
                         <input type="text" class="form-control flatpickr-one _search" id="txtOrderDtFr" data-name="ORDER_DT_FR" tabindex="1" />
-                        <label class="control-label mx-2" style="margin-top: 5px;">To</label>
+                        <label class="control-label mx-2 csp-style-10e9368789bf" >To</label>
                         <input type="text" class="form-control flatpickr-one _search" id="txtOrderDtTo" data-name="ORDER_DT_TO" tabindex="1" />
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 3px;">Receive Complete Date</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label csp-style-273c6fc681ac" >Receive Complete Date</label>
                     <div class="input-group col-8 col-sm-8 col-md-7 d-flex">
                         <input type="text" class="form-control flatpickr-one _search" id="txtReceivedDtFr" data-name="RECEIVED_DT_FR" tabindex="3" />
-                        <label class="control-label mx-2" style="margin-top: 5px;">To</label>
+                        <label class="control-label mx-2 csp-style-10e9368789bf" >To</label>
                         <input type="text" class="form-control flatpickr-one _search" id="txtReceivedDtTo" data-name="RECEIVED_DT_TO" tabindex="4" />
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 3px;">Supplier Code</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label csp-style-273c6fc681ac" >Supplier Code</label>
                     <div class="input-group col-9 col-sm-9 col-md-4">
-                        <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
+                        <select class="form-control chosen-select _search csp-style-37ab52c9d67a"  id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
                             <option />
                         </select>
                     </div>
@@ -67,13 +67,13 @@
             </div>
             <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 3px;">PO No</label>
+                    <label class="col-3 col-sm-3 col-md-3 control-label csp-style-273c6fc681ac" >PO No</label>
                     <div class="input-group col-9 col-sm-9 col-md-3">
                         <input type="text" class="form-control _search" id="txtPoNo" data-name="PO_NO" tabindex="3" maxlength="20" />
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 3px;">Manifest No</label>
+                    <label class="col-3 col-sm-3 col-md-3 control-label csp-style-273c6fc681ac" >Manifest No</label>
                     <div class="input-group col-9 col-sm-9 col-md-3">
                         <input type="text" class="form-control _search" id="txtManifestNo" data-name="MANIFEST_NO" tabindex="4" maxlength="16" />
                     </div>
@@ -81,22 +81,22 @@
             </div>
             <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 3px;">Order Type</label>
+                    <label class="col-3 col-sm-3 col-md-3 control-label csp-style-273c6fc681ac" >Order Type</label>
                     <div class="input-group col-9 col-sm-9 col-md-4">
-                        <select class="form-control chosen-select _search" style="width: 100%;" id="cmbOrderType" data-name="ORDER_TYPE" data-dropdown-id="ORDER_TYPE" tabindex="5">
+                        <select class="form-control chosen-select _search csp-style-37ab52c9d67a"  id="cmbOrderType" data-name="ORDER_TYPE" data-dropdown-id="ORDER_TYPE" tabindex="5">
                             <option />
                         </select>
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 3px;">Dock Code</label>
+                    <label class="col-3 col-sm-3 col-md-3 control-label csp-style-273c6fc681ac" >Dock Code</label>
                     <div class="input-group col-9 col-sm-9 col-md-3">
                         <input type="text" class="form-control _search" id="cmbDockCd" data-name="DOCK_CD" tabindex="6" maxlength="2" />
                     </div>
                     <div class="form-group row _header">
-                        <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 3px;">Status</label>
+                        <label class="col-3 col-sm-3 col-md-3 control-label csp-style-273c6fc681ac" >Status</label>
                         <div class="input-group col-9 col-sm-9 col-md-9">
-                            <select class="form-control chosen-select _search" style="width: 100%;" id="cmbStatus" data-name="STATUS" data-dropdown-id="ORDER_STATUS" tabindex="7">
+                            <select class="form-control chosen-select _search csp-style-37ab52c9d67a"  id="cmbStatus" data-name="STATUS" data-dropdown-id="ORDER_STATUS" tabindex="7">
                                 <option />
                             </select>
                         </div>
@@ -109,9 +109,9 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-5 col-sm-5 col-md-5 control-label" style="margin-top: 5px;">Remaining Order</label>
-                    <div class="input-group col-7 col-sm-7 col-md-4" style="margin-left: -23px;">
-                        <select class="form-control chosen-select _search" style="width: 100%;" id="cmbAsnRemainOrder" data-name="REMAIN_ORDER" tabindex="20">
+                    <label class="col-5 col-sm-5 col-md-5 control-label csp-style-10e9368789bf" >Remaining Order</label>
+                    <div class="input-group col-7 col-sm-7 col-md-4 csp-style-ef6e9b323ec8" >
+                        <select class="form-control chosen-select _search csp-style-37ab52c9d67a"  id="cmbAsnRemainOrder" data-name="REMAIN_ORDER" tabindex="20">
                             <option value="">All</option>
                             <option value="0">Remaining</option>
                             <option value="1">Delivered</option>
@@ -121,12 +121,12 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;"></div>
+            <div class="col-6 col-sm-6 col-md-6 csp-style-10e9368789bf" ></div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()" tabindex="6">Search</button>
-                    <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
-                    <button type="button"  id="btnDownload" class="btn btn-primary btn-std" onclick="javascript:checkInternetConnection()" tabindex="8">Download</button>
+                    <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-0f1806174f485f62" tabindex="6">Search</button>
+                    <button type="reset" class="btn btn-default btn-std"  data-csp-click="csp-click-2a5e0db51b9af450" tabindex="7">Clear</button>
+                    <button type="button"  id="btnDownload" class="btn btn-primary btn-std"  data-csp-click="csp-click-f5f5cf911e507284" tabindex="8">Download</button>
                 </div>
             </div>
         </div>
@@ -134,17 +134,7 @@
 </form>
 
 <!-- Include Custom CSS for Flatpickr -->
-@*<style>
-        .flatpickr-calendar {
-            font-size: 12px; /* Sesuaikan ukuran font sesuai kebutuhan */
-        }
 
-            .flatpickr-calendar .flatpickr-day,
-            .flatpickr-calendar .flatpickr-month,
-            .flatpickr-calendar .flatpickr-weekday {
-                font-size: 12px; /* Sesuaikan ukuran font sesuai kebutuhan */
-            }
-    </style>*@
 
 <script type="text/javascript">
 
@@ -173,7 +163,7 @@
     });
 
     $(document).ready(function () {
-        $('<div><button class="btn btn-primary btn-std" onclick="setToday()">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
+        $('<div><button class="btn btn-primary btn-std"  data-csp-click="csp-click-cd7e05bd58e527d1">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
     });
 
     function setToday() {

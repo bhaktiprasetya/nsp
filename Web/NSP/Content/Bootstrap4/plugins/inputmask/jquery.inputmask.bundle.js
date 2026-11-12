@@ -905,10 +905,6 @@
         }
         function isInputEventSupported(eventName) {
             var el = document.createElement("input"), evName = "on" + eventName, isSupported = evName in el;
-            if (!isSupported) {
-                el.setAttribute(evName, "return;");
-                isSupported = typeof el[evName] === "function";
-            }
             el = null;
             return isSupported;
         }

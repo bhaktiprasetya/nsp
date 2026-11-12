@@ -1,4 +1,4 @@
-﻿@{ 
+@{ 
     var counter = ViewData["IndexTable"] != null ? (int)ViewData["IndexTable"] : 0;
 }
 <tr idx="@counter" id="truser-@counter">
@@ -6,19 +6,17 @@
         <span id="userLbl_@counter" class="table_userLbl_@counter d-none"></span><input type='text' id="table_userForm_@counter" class='usrName mandatory form-control table_userForm_class_@counter' value="" />
     </td>
     <td>
-        <button type="button" class="btn btn-primary d-none table_userLbl table_userLbl_@counter" id="btnEditUserGrid" onclick="$('.table_userLbl_@counter').addClass('d-none');$('.table_userForm_class_@counter').removeClass('d-none');$('#btnAddUser').addClass('d-none');$('.table_userLbl').addClass('d-none'); return false;">
+        <button type="button" class="btn btn-primary d-none table_userLbl table_userLbl_@counter" id="btnEditUserGrid" data-csp-click="csp-user-edit" data-csp-row-index="@counter">
             <i class="fas fa-pencil-alt"></i>
         </button>
-        <button type="button" class="btn btn-danger table_userLbl table_userLbl_@counter d-none" onclick="doConfirmDeleteUser(@counter);return false;">
+        <button type="button" class="btn btn-danger table_userLbl table_userLbl_@counter d-none" data-csp-click="csp-dynamic-call" data-csp-function="doConfirmDeleteUser" data-csp-argument-count="1" data-csp-arg-0="@counter" data-csp-arg-type-0="number" data-csp-return-false="true">
             <i class="fa fa-trash"></i>
         </button>
 
-        <button type="button" class="btn btn-primary table_userForm_class_@counter" id="btnSaveRowUser" onclick="
-                                                confirmSaveUser(@counter);
-                                                return false;">
+        <button type="button" class="btn btn-primary table_userForm_class_@counter" id="btnSaveRowUser" data-csp-click="csp-dynamic-call" data-csp-function="confirmSaveUser" data-csp-argument-count="1" data-csp-arg-0="@counter" data-csp-arg-type-0="number" data-csp-return-false="true">
             <i class="fas fa-save"></i>
         </button>
-        <button type="button" class="btn btn-danger table_userForm_class_@counter" id="btnCancelRowUser" onclick="confirmCancelUser('@counter', true); return false;">
+        <button type="button" class="btn btn-danger table_userForm_class_@counter" id="btnCancelRowUser" data-csp-click="csp-dynamic-call" data-csp-function="confirmCancelUser" data-csp-argument-count="2" data-csp-arg-0="@counter" data-csp-arg-type-0="string" data-csp-arg-1="true" data-csp-arg-type-1="boolean" data-csp-return-false="true">
             <i class="fas fa-window-close"></i>
         </button>
     </td>

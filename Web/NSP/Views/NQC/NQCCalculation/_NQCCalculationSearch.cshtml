@@ -1,12 +1,12 @@
-﻿@using NSP.Models.Common;
+@using NSP.Models.Common;
 @using NSP.Controllers;
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
 
     <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
-            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
-                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+            <div class="modal-content csp-style-e49a50d21e67" >
+                <div class="modal-header csp-style-e49a50d21e67" >
                     <h5 class="modal-title" id="exampleModalLabel">Searching Failed</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -26,7 +26,7 @@
         <div class="row">
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Pack Month<font color="red">*</font></label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Pack Month<font color="red">*</font></label>
                     <div class="col-7">
                         <input type="text" class="form-control flatpickr-ym" id="cmbPackMonth" data-name="PACK_MONTH" maxlength="6" />
                     </div>
@@ -34,7 +34,7 @@
             </div>
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-5 control-label" style="margin-top: 3px;">System<font color="red">*</font></label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >System<font color="red">*</font></label>
                     <div class="col-7">
                         <select class="form-control chosen-select" multiple id="cmbSystem" data-name="SYSTEM" data-dropdown-id="SYSTEM_NCS">
                             <option />
@@ -45,10 +45,10 @@
         </div>
 
         <div class="row">
-            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;"></div>
+            <div class="col-6 col-sm-6 col-md-6 csp-style-10e9368789bf" ></div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
-                    <button type="button" id="btnCalculate" class="btn btn-primary btn-std" onclick="javascript:doCalculate()">Calculate</button>
+                    <button type="button" id="btnCalculate" class="btn btn-primary btn-std"  data-csp-click="csp-click-6c29965ea07a1b6f">Calculate</button>
                 </div>
             </div>
         </div>
@@ -58,7 +58,7 @@
         <div class="row">
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row f_IPPCS">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Pack Month<font color="red">*</font></label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Pack Month<font color="red">*</font></label>
                     <div class="col-7">
                         @*<select class="form-control chosen-select _searchIPPCS" id="cmbPackMonthIPPCS" data-name="PACK_MONTH" data-dropdown-id="PACK_MONTH_IPPCS">
                             <option />
@@ -67,7 +67,7 @@
                     </div>
                 </div>
                 <div class="form-group row f_NQC">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Part No</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Part No</label>
                     <div class="col-7">
                         <input class="form-control _searchNQC" id="txtPartNoNQC" data-name="PNO" />
                     </div>
@@ -75,7 +75,7 @@
             </div>
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row f_IPPCS">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Recv Company</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Recv Company</label>
                     <div class="col-7">
                         <select class="form-control chosen-select _searchIPPCS" id="cmbCompany" data-name="COMP_CD" data-dropdown-id="COMP_CD_IPPCS">
                             <option />
@@ -83,7 +83,7 @@
                     </div>
                 </div>
                 <div class="form-group row f_NQC">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Car Code</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Car Code</label>
                     <div class="col-7">
                         <select class="form-control chosen-select _searchNQC" id="cmbCarCode" data-name="CAR_FAMILY_CD" data-dropdown-id="CAR_FAMILY_CD_NQC">
                             <option />
@@ -93,7 +93,7 @@
             </div>
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row f_IPPCS">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Part No</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Part No</label>
                     <div class="col-7">
                         <input class="form-control _searchIPPCS" id="txtPartNoIPPCS" data-name="PART_NO" />
                     </div>
@@ -101,7 +101,7 @@
             </div>
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <div style="margin-left: 100px">
+                    <div  class="csp-style-4f62498adcec">
                         <input type="radio" value="IPPCS" name="SYSTEM" checked /> IPPCS
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         <input type="radio" value="NQC" name="SYSTEM" /> NQC
@@ -113,7 +113,7 @@
         <div class="row">
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row f_IPPCS">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Supplier</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Supplier</label>
                     <div class="col-7">
                         <select class="form-control chosen-select _searchIPPCS" id="cmbSupplier" data-name="SUPPLIER" data-dropdown-id="SUPPLIER_IPPCS">
                             <option />
@@ -121,7 +121,7 @@
                     </div>
                 </div>
                 <div class="form-group row f_NQC">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Pack Month<font color="red">*</font></label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Pack Month<font color="red">*</font></label>
                     <div class="col-7">
                         @*<select class="form-control chosen-select _searchNQC" id="cmbPackMonthNQC" data-name="DAILY_QTY_START_DT" data-dropdown-id="PACK_MONTH_NQC">
                             <option />
@@ -132,7 +132,7 @@
             </div>
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row f_IPPCS">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Dock Code</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Dock Code</label>
                     <div class="col-7">
                         <select class="form-control chosen-select _searchIPPCS" id="cmbDockCodeIPPCS" data-name="DOCK_CD" data-dropdown-id="DOCK_CD_IPPCS">
                             <option />
@@ -140,7 +140,7 @@
                     </div>
                 </div>
                 <div class="form-group row f_NQC">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Dock Code</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Dock Code</label>
                     <div class="col-7">
                         <select class="form-control chosen-select _searchNQC" id="cmbDockCodeNQC" data-name="MATCHING_KEY_DOCK" data-dropdown-id="DOCK_CD_NQC">
                             <option />
@@ -151,15 +151,15 @@
         </div>
 
         <div class="row">
-            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;"></div>
+            <div class="col-6 col-sm-6 col-md-6 csp-style-10e9368789bf" ></div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
                     <input type="hidden" class="_searchIPPCS" data-name="SYSTEM" id="hidSystemIPPCS" value="IPPCS" />
                     <input type="hidden" class="_searchNQC" data-name="SYSTEM" id="hidSystemNQC" value="NQC" />
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()">Search</button>
-                    <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()">Clear</button>
-                    <button type="button" id="btnDownload" class="btn btn-primary btn-std" onclick="javascript:checkInternetConnection()">Download</button>
-                    <button type="button" id="btnSend" class="btn btn-success btn-std" onclick="javascript:doSend()">Send</button>
+                    <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-0f1806174f485f62">Search</button>
+                    <button type="reset" class="btn btn-default btn-std"  data-csp-click="csp-click-2a5e0db51b9af450">Clear</button>
+                    <button type="button" id="btnDownload" class="btn btn-primary btn-std"  data-csp-click="csp-click-f5f5cf911e507284">Download</button>
+                    <button type="button" id="btnSend" class="btn btn-success btn-std"  data-csp-click="csp-click-701f8840074e8155">Send</button>
                 </div>
             </div>
         </div>
@@ -193,7 +193,7 @@
     });
 
     $(document).ready(function () {
-        $('<div><button class="btn btn-primary btn-std" onclick="setToday()">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
+        $('<div><button class="btn btn-primary btn-std"  data-csp-click="csp-click-cd7e05bd58e527d1">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
     });
 
     function setToday() {

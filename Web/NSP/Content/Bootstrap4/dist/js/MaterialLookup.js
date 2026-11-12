@@ -15,7 +15,7 @@ function doSearchMaterial(page) {
     contentType: "application/json; charset=utf-8",
     success: function (resultMessage) {
       var maxperpage = $('#cbodisplayMaterial').val() || 10;
-      $('#datagridMaterial').html(resultMessage);
+      $('#datagridMaterial').html(cspNonceAjaxHtml(resultMessage));
       $('#cbodisplayMaterial').val(maxperpage);
       $.disable_enable_button.enable();
       selected_material_lookup.forEach(function (item, index) {
@@ -44,7 +44,7 @@ function doLookupMaterial(type, idText,idUOM, idContainer) {
     contentType: "application/json; charset=utf-8",
     success: function (resultMessage) {
       var maxperpage = $('.page-size-Material').val() || 10;
-      $(idContainer).html(resultMessage);
+      $(idContainer).html(cspNonceAjaxHtml(resultMessage));
       $('.page-size-Material').val(maxperpage);
       $.disable_enable_button.enable();
       $(idContainer).on('shown.bs.modal', function () {

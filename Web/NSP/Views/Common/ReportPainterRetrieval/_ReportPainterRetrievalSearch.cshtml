@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common;
+@using NSP.Models.Common;
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
     
@@ -24,7 +24,7 @@
                 <div class="form-group row">
                     <label class="col-4 col-sm-4 col-md-4 control-label ">Category</label>
                     <div class="input-group  col-8 col-sm-8 col-md-8">
-                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbCat" data-name="REPORT_PAINTER_CAT" data-dropdown-id="REPORT_PAINTER_CAT" data-dropdown-child="#cmbSubCat" tabindex="3">
+                        <select class="form-control  chosen-select _search csp-style-37ab52c9d67a"  id="cmbCat" data-name="REPORT_PAINTER_CAT" data-dropdown-id="REPORT_PAINTER_CAT" data-dropdown-child="#cmbSubCat" tabindex="3">
                             <option />
                         </select>
                     </div>
@@ -48,18 +48,18 @@
            </div>
         </div>
         <div class="row">
-            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;">
+            <div class="col-6 col-sm-6 col-md-6 csp-style-10e9368789bf" >
 
             </div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
                     @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Search"))
                     {*@
-                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:doSearch(1)" tabindex="9">Search</button>
+                        <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-72cf6a4279a932ae" tabindex="9">Search</button>
                     @*}*@
                     @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Clear"))
                     {*@
-                        <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="10">Clear</button>
+                        <button type="reset" class="btn btn-default btn-std"  data-csp-click="csp-click-2a5e0db51b9af450" tabindex="10">Clear</button>
                     @*}*@
                 </div>
             </div>

@@ -18,7 +18,7 @@ function doSearchTaxNo(page, trigger) {
     contentType: "application/json; charset=utf-8",
     success: function (resultMessage) {
         var maxperpage = $('#cbodisplayTaxNo').val() || 10;
-      $('#datagridMaterial').html(resultMessage);
+      $('#datagridMaterial').html(cspNonceAjaxHtml(resultMessage));
         $('#cbodisplayTaxNo').val(maxperpage);
       $.disable_enable_button.enable();
       selected_material_lookup.forEach(function (item, index) {
@@ -57,7 +57,7 @@ function doLookupTaxNo(type, idText1, idUOM, idContainer, idText2, idText3, idTe
     contentType: "application/json; charset=utf-8",
     success: function (resultMessage) {
       var maxperpage = $('.page-size-Material').val() || 10;
-      $(idContainer).html(resultMessage);
+      $(idContainer).html(cspNonceAjaxHtml(resultMessage));
       $('.page-size-Material').val(maxperpage);
       $.disable_enable_button.enable();
       $(idContainer).on('shown.bs.modal', function () {
@@ -265,13 +265,13 @@ function CheckExpiredTaxNo(TaxDt,TaxNo) {
         },
         success: function (resultMessage) {
             console.log('resultMessage info :' + resultMessage);
-            $("#modalMessagePanelPreview").html(resultMessage);
+            $("#modalMessagePanelPreview").html(cspNonceAjaxHtml(resultMessage));
             $('#InvoicePreviewLookup').scrollTop(0);
            /* document.getElementById("VatExpired").focus();*/
         },
         error: function (resultMessage) {
             //console.log('resultMessage error :' + resultMessage);
-            //$("#modalMessagePanelPreview").html(resultMessage);
+            //$("#modalMessagePanelPreview").html(cspNonceAjaxHtml(resultMessage));
             //$('#InvoicePreviewLookup').scrollTop(0);
         }
     });

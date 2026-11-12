@@ -12,13 +12,13 @@
         <div class="form-group row">
             <div class="col-12 col-md-6">
                 <div class="form-group row">
-                    <label class="col-sm-4 control-label" for="partNo" style="margin-top: 5px;">Part No</label>
+                    <label class="col-sm-4 control-label csp-style-10e9368789bf" for="partNo" >Part No</label>
                     <div class="input-group col-sm-7"><input id="partNo" type="text" maxlength="15" class="form-control _search _searchPartDockMapping" data-name="PART_NO" /></div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-sm-4 control-label" for="supplierOption" style="margin-top: 5px;">Supplier</label>
+                    <label class="col-sm-4 control-label csp-style-10e9368789bf" for="supplierOption" >Supplier</label>
                     <div class="input-group col-sm-7">
-                        <select id="supplierOption" class="form-control chosen-select" style="width: 100%;" onchange="syncPartDockMappingPair(this, 'supplierCode', 'supplierPlant')">
+                        <select id="supplierOption" class="form-control chosen-select csp-style-37ab52c9d67a"   data-csp-change="csp-change-d83fd721cc45507e">
                             <option value="" data-code="" data-plant="">--All--</option>
                             @foreach (var option in suppliers)
                             {
@@ -32,9 +32,9 @@
             </div>
             <div class="col-12 col-md-6">
                 <div class="form-group row">
-                    <label class="col-sm-4 control-label" for="recvCompanyOption" style="margin-top: 5px;">Recv Company</label>
+                    <label class="col-sm-4 control-label csp-style-10e9368789bf" for="recvCompanyOption" >Recv Company</label>
                     <div class="input-group col-sm-7">
-                        <select id="recvCompanyOption" class="form-control chosen-select" style="width: 100%;" onchange="syncPartDockMappingPair(this, 'recvCompanyCode', 'recvCompanyPlant')">
+                        <select id="recvCompanyOption" class="form-control chosen-select csp-style-37ab52c9d67a"   data-csp-change="csp-change-6e10be31fa498dd6">
                             <option value="" data-code="" data-plant="">--All--</option>
                             @foreach (var option in recvCompanies)
                             {
@@ -46,9 +46,9 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <label class="col-sm-4 control-label" for="recvDockCode" style="margin-top: 5px;">Recv Dock Code</label>
+                    <label class="col-sm-4 control-label csp-style-10e9368789bf" for="recvDockCode" >Recv Dock Code</label>
                     <div class="input-group col-sm-7">
-                        <select id="recvDockCode" class="form-control chosen-select _search _searchPartDockMapping" style="width: 100%;" data-name="RECV_DOCK_CD">
+                        <select id="recvDockCode" class="form-control chosen-select _search _searchPartDockMapping csp-style-37ab52c9d67a"  data-name="RECV_DOCK_CD">
                             <option value="">--All--</option>
                             @foreach (var dock in recvDocks)
                             {
@@ -62,11 +62,11 @@
     </div>
     <div class="card-footer">
         <div class="form-group row">
-            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;"></div>
+            <div class="col-6 col-sm-6 col-md-6 csp-style-10e9368789bf" ></div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
-                <button type="button" class="btn btn-primary btn-std" onclick="doPartDockMappingSearch()">Search</button>
-                <button type="button" class="btn btn-default btn-std" onclick="doPartDockMappingClear()">Clear</button>
-                <button type="button" class="btn btn-primary btn-std" onclick="doPartDockMappingDownload()">Download</button>
+                <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-88e3a6f9f98f8724">Search</button>
+                <button type="button" class="btn btn-default btn-std"  data-csp-click="csp-click-755d9d264bf51061">Clear</button>
+                <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-869a6bfbe26f0f33">Download</button>
             </div>
         </div>
     </div>
@@ -80,7 +80,7 @@
 </div>
 
 @section BodyScript {
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js?v=1.0.1")"></script>
     <script type="text/javascript">
         var selectedPartDockMappingKeys = {};
         var partDockMappingSearchExecuted = false;

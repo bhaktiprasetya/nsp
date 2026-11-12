@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @using NSP.Controllers.Common;
 @using NSP.Models.Common.LogMonitoring
 @model NSP.Models.Common.LogMonitoring.LogDetail
@@ -6,14 +6,10 @@
 @{
     LogHeader lpr = ViewData["DetailHeader"] != null ? (LogHeader)ViewData["DetailHeader"] : new LogHeader();
 }
-<style>
-    .table {
-        table-layout: fixed;
-    }
-</style>
 
-<div class="modal-dialog modal-xl"
-     @*style="overflow:hidden;width:98%;max-height:98%"*@
+
+<div class="modal-dialog modal-xl csp-style-614a91495460"
+     
      id="log-detail-container">
     <div class="modal-content">
         <div class="modal-header bg-info">
@@ -95,7 +91,7 @@
                                     <label class="col-4 col-sm-4 col-md-4 control-label ">Message Type</label>
 
                                     <div class="input-group  col-8 col-sm-8 col-md-8">
-                                        <select class="form-control  chosen-select _searchLogDetail" data-name="msgType" style="width: 100%;" id="cmbMessageType">
+                                        <select class="form-control  chosen-select _searchLogDetail csp-style-37ab52c9d67a" data-name="msgType"  id="cmbMessageType">
                                             <option value=""></option>
                                             <option value="E">E: Error</option>
                                             <option value="I">I: Info</option>
@@ -109,7 +105,7 @@
                                         <div class="form-group-sm">
                                             @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "SearchLog"))
                                             {*@
-                                                <button type="button" class="btn btn-primary btn-std" onclick="javascript:doSearchLogDetail(1)" tabindex="9">Search</button>
+                                                <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-6a8d687168a79b36" tabindex="9">Search</button>
                                             @*}*@
                                         </div>
                                     </div>
@@ -151,7 +147,7 @@
             contentType: "application/json; charset=utf-8",
             success: function (resultMessage) {
                 var maxperpage = $('.page-sizeLogDetail').val() || 10;
-                $('#datagridLogDetail').html(resultMessage);
+                $('#datagridLogDetail').html(cspNonceAjaxHtml(resultMessage));
                 $('.page-sizeLogDetail').val(maxperpage);
                 $.disable_enable_button.enable();
                 $.crud.doGetStatusLog($('#processId').val(), 'StatusLog');

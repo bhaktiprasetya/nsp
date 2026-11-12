@@ -1,12 +1,12 @@
-﻿@using NSP.Models.Common;
+@using NSP.Models.Common;
 @using NSP.Controllers;
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
 
     <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
-            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
-                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+            <div class="modal-content csp-style-e49a50d21e67" >
+                <div class="modal-header csp-style-e49a50d21e67" >
                     <h5 class="modal-title" id="exampleModalLabel">Searching Failed</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -26,7 +26,7 @@
         <div class="row">
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Production Month<font color="red">*</font></label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Production Month<font color="red">*</font></label>
                     <div class="col-7">
                         <input type="text" class="form-control flatpickr-ym _search" id="txtProdMonth" data-name="PROD_MONTH" maxlength="6" />
                     </div>
@@ -34,7 +34,7 @@
             </div>
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Plant Code</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Plant Code</label>
                     <div class="col-7">
                         <input type="text" class="form-control _search" id="txtPlantCode" data-name="PLANT_CD" maxlength="4" />
                     </div>
@@ -43,12 +43,12 @@
         </div>
 
         <div class="row">
-            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;"></div>
+            <div class="col-6 col-sm-6 col-md-6 csp-style-10e9368789bf" ></div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()">Search</button>
-                    <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()">Clear</button>
-                    <button type="button" id="btnDownload" class="btn btn-primary btn-std" onclick="javascript:checkInternetConnection()">Download</button>
+                    <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-0f1806174f485f62">Search</button>
+                    <button type="reset" class="btn btn-default btn-std"  data-csp-click="csp-click-2a5e0db51b9af450">Clear</button>
+                    <button type="button" id="btnDownload" class="btn btn-primary btn-std"  data-csp-click="csp-click-f5f5cf911e507284">Download</button>
                 </div>
             </div>
         </div>
@@ -82,7 +82,7 @@
     });
 
     $(document).ready(function () {
-        $('<div><button class="btn btn-primary btn-std" onclick="setToday()">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
+        $('<div><button class="btn btn-primary btn-std"  data-csp-click="csp-click-cd7e05bd58e527d1">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
     });
 
     function setToday() {

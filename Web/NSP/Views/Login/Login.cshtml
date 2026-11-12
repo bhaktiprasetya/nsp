@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
@@ -34,75 +34,7 @@
     <!-- Google Font: Source Sans Pro -->
     <link href="@Url.Content("~/Content/Bootstrap4/fonts/sourcesanspro.css")" rel="stylesheet">
     <link href="@Url.Content("~/Content/Bootstrap4/fonts/leaguespartan.css")" rel="stylesheet">
-    <style>
-        .login-container {
-            width: auto;
-            max-width: 900px;
-        }
-
-        #carousel-login {
-            max-width: 470px;
-            margin: 0 auto;
-        }
-
-        #forgot-box, #signup-box {
-            max-width: 375px;
-            margin: 0 auto;
-        }
-
-        .login-main {
-            padding-bottom: 36px !important;
-            padding-top: 36px !important;
-        }
-
-        .logo-title {
-            width: 32px;
-        }
-
-        .login-app {
-            font-family: 'League Spartan Bold', arial;
-        }
-
-        #company-name {
-            font-size: 12px;
-            margin-top: 0px;
-        }
-
-        /* footer login box */
-        .login-box .toolbar {
-            background: #f7f7f7 !important;
-            border-top: 2px solid #bcbcbc;
-        }
-
-        /* no border on the login box */
-
-        .light-login .widget-box.login-box {
-            background-color: inherit !important;
-        }
-
-        .login-block {
-            /*background: #DE6262;  /* fallback for old browsers */
-            /*background: -webkit-linear-gradient(to bottom, #FFB88C, #DE6262);  /* Chrome 10-25, Safari 5.1-6 */
-            /*background: linear-gradient(to bottom, #FFB88C, #DE6262); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-            float: left;
-            width: 100%;
-            padding: 50px 0;
-        }
-
-        /* =============================== say: begin =============================== */
-
-        .warn, .yell {
-            background-color: #d15b47;
-            color: #fff
-        }
-
-        .done {
-            background-color: #629b58;
-            color: #fff
-        }
-
-        /* ================================ say: end ================================ */
-    </style>
+    
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]-->
@@ -140,11 +72,12 @@
     <script src="@Url.Content("~/Content/Bootstrap4/plugins/jquery-mapael/maps/usa_states.min.js")"></script>
     <!-- ChartJS -->
     @*<script src="@Url.Content("~/Content/Bootstrap4/plugins/chart.js/Chart.min.js")"></script>*@
+    <link rel="stylesheet" href="@Url.Content("~/Content/Bootstrap4/dist/css/csp-inline-migration.css?v=1.0.2")">
 </head>
 
 <body class="login-block light-login" id="ceklogin">
     <div>
-        <div class="mb-3" style="text-align: center;">
+        <div class="mb-3 login-text-center">
             <div class="h-100 justify-content-center">
                 <h1>
                     <img src="@Url.Content("~/Content/Bootstrap4/img/app-logo.png")" class="logo-title" alt="ISTD Logo" />
@@ -169,8 +102,8 @@
                                     Login
                                 </h3>
 
-                                <div class="text-center" style="margin-bottom: 15px;">
-                                    <hr id="hrsrc" style="margin:0;padding:0;">
+                                <div class="text-center login-divider-wrap">
+                                    <hr id="hrsrc" class="login-divider">
                                 </div>
                                 <div class="space-6"></div>
 
@@ -239,19 +172,19 @@
     }
     <!--[if !IE]> -->
     <script type="text/javascript">
-        window.jQuery || document.write("<script src='/Content/Bootstrap4/plugins/jquery/jquery.min.js'>" + "<" + "/script>");
-        // if ('ontouchstart' in document.documentElement) document.write("<script src='/Content/Bootstrap4/plugins/jquery.mobile.custom.js'>" + "<" + "/script>");
+        window.jQuery || document.write("<scr" + "ipt src='/Content/Bootstrap4/plugins/jquery/jquery.min.js'>" + "<" + "/script>");
+        // if ('ontouchstart' in document.documentElement) document.write("<scr" + "ipt src='/Content/Bootstrap4/plugins/jquery.mobile.custom.js'>" + "<" + "/script>");
     </script>
     <!--<script type="text/javascript" src="@Url.Content("~/Content/Bootstrap/js/bootstrap.js")"></script>-->
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/bootstrap/js/bootstrap.bundle.min.js")"></script>
     <!-- inline scripts related to this page -->
     <script type="text/javascript">
-            var autologin = '@autolog';
-            var username = '@username';
-            var password = '@password';
+            var autologin = @Html.Raw(Json.Encode(autolog ?? ""));
+            var username = @Html.Raw(Json.Encode(username ?? ""));
+            var password = @Html.Raw(Json.Encode(password ?? ""));
 
             $(document).ready(function () {
-                $("#ceklogin").hide();
+                $("#ceklogin").addClass("d-none");
 
                 if (autologin == 'yes') {
                      //popUpProgressShow();
@@ -269,7 +202,7 @@
 		                window.location = window.location + '#r';
 		                location.reload();
 		            }
-		            $("#ceklogin").show()
+		            $("#ceklogin").removeClass("d-none")
 		        }
             });
 
@@ -315,7 +248,7 @@
                         // return;
                         // if (feedback == "true") {
                         //     say('Redirecting to Homepage.');
-                        //     $('#login-button').hide();
+                        //     $('#login-button').addClass("d-none");
                         //     window.location.href = "/Home";
 
                         // } else {
@@ -363,7 +296,7 @@
                         function (feedback) {
                             if (feedback == "true") {
                                 say('Redirecting to Homepage.').with("done").to("#feedback");
-                                $('#login-button').hide();
+                                $('#login-button').addClass("d-none");
                                 //window.location.href = "@Html.Toyota().Page.HomeUrl";
                                 window.location.href = '@baseurl' + 'Home';
 				                console.log('username login :'+user);
@@ -493,7 +426,7 @@
                                             return;
                                             if (feedback == "true") {
                                                 say('Redirecting to Homepage.');
-                                                $('#login-button').hide();
+                                                $('#login-button').addClass("d-none");
                                                 //                                    window.location.href = "@Html.Toyota().Page.HomeUrl";
                                                 window.location.href = "/Home";
 
@@ -570,7 +503,7 @@
                                         function (feedback) {
                                             if (feedback == "true") {
                                                 say('Redirecting to Homepage.').with("done").to("#feedback");
-                                                $('#login-button').hide();
+                                                $('#login-button').addClass("d-none");
                                                 //window.location.href = "@Html.Toyota().Page.HomeUrl";
                                                 window.location.href = '@baseurl' + 'Home';
                                                 console.log('username login tfu :'+tfu);
@@ -761,5 +694,6 @@
             }*@
             //==================================
     </script>
+    <script src="@Url.Content("~/Content/Bootstrap4/common/csp-inline-handlers.js?v=1.0.5")"></script>
 </body>
 </html>

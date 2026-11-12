@@ -1,4 +1,4 @@
-﻿!function ($) {
+!function ($) {
     "use strict";
 
     $.fn.lookup = function (options) {
@@ -87,7 +87,7 @@
         function InitEvent() {
             var $searchresponse = window["Search" + $dataname + "ResponseCallback"] = function (data) {
                 if (!data.ResponseType) {
-                    $datagrid.html(data);
+                    $datagrid.html(cspNonceAjaxHtml(data));
                     $settings.OnSearchSuccessCallback(data);
                     Init();
                 }
@@ -152,7 +152,7 @@
                         contentType: "application/json; charset=utf-8",
                         success: function (data) {
                             if (!data.ResponseType) {
-                                $popuplookup.html(data);
+                                $popuplookup.html(cspNonceAjaxHtml(data));
                                 $settings.OnLookupSuccessCallback(data);
                                 Init();
                                 $settings.OnLookupButtonClicked();

@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common;
+@using NSP.Models.Common;
 
 <form role="form" class="form-horizontal" id="searchFormEditPopUp" action="@Html.Toyota().Page.GetActionUrl("SearchDetail")">
     <div class="card-body">
@@ -31,14 +31,14 @@
         </div>
         <div class="row">
             <div class="col-12 text-right">
-                <div class="form-group " style="margin-bottom: 10px; margin-top: 10px;">
-                    <button type="button" id="btnSearchPopUp" class="btn btn-primary btn-std text-right" onclick="javascript: doSearchPopUp(1)">Refresh</button>
-                    <button type="button" id="btnDownloadPopUp" class="btn btn-success btn-std text-right" onclick="javascript: doDownloadDetail()">Download</button>
-                    <button type="button" id="btnDownloadPopUp" class="btn btn-warning btn-std text-right" onclick="javascript: doDownloadWorksheet()">Download Worksheet</button>
+                <div class="form-group  csp-style-b252e547af74" >
+                    <button type="button" id="btnSearchPopUp" class="btn btn-primary btn-std text-right"  data-csp-click="csp-click-e676db77659f6184">Refresh</button>
+                    <button type="button" id="btnDownloadPopUp" class="btn btn-success btn-std text-right"  data-csp-click="csp-click-9590b7b05aa4d5a7">Download</button>
+                    <button type="button" id="btnDownloadPopUp" class="btn btn-warning btn-std text-right"  data-csp-click="csp-click-0495e634026e3cd2">Download Worksheet</button>
                 </div>
             </div>
         </div>
-        <div class="row" style="padding-top:0.5rem">
+        <div class="row csp-style-eafc86b9e63d" >
             <div class="col-12 col-sm-12 col-md-12">
                 <div id="datagridPopUp">
                     @Html.Partial("_YellowLineandCYStockDetailGrid")

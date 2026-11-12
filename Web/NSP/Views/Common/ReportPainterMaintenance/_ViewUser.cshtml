@@ -1,4 +1,4 @@
-﻿
+
 
 @using NSP.Controllers;
 @using NSP.Models.Common;
@@ -10,7 +10,7 @@
 
 <form role="form" class="form-horizontal" id="popup" enctype="multipart/form-data">
     <div class="card-body">
-        <div id="modalMessagePanelUserParam" class="alert" style="color:red;font-weight:bold;"></div>
+        <div id="modalMessagePanelUserParam" class="alert csp-style-f866cf9ad590" ></div>
         <div class="row">
             <div class="col-6 col-sm-6 col-md-6 col-lg-6">
                 <div class="form-group row">
@@ -51,19 +51,17 @@
                                         <span id="userLbl_@counter" class="table_userLbl_@counter">@p</span><input type='text' id="table_userForm_@counter" class='usrName mandatory form-control d-none table_userForm_class_@counter' value="@p" />
                                     </td>
                                     <td>
-                                        <button type="button" class="btn btn-primary table_userLbl table_userLbl_@counter" id="btnEditUserGrid" onclick="$('.table_userLbl_@counter').addClass('d-none');$('.table_userForm_class_@counter').removeClass('d-none');$('#btnAddUser').addClass('d-none');$('.table_userLbl').addClass('d-none'); return false;">
+                                        <button type="button" class="btn btn-primary table_userLbl table_userLbl_@counter" id="btnEditUserGrid" data-csp-click="csp-user-edit" data-csp-row-index="@counter">
                                             <i class="fas fa-pencil-alt"></i>
                                         </button>
-                                        <button type="button" class="btn btn-danger table_userLbl table_userLbl_@counter" onclick="doConfirmDeleteUser(@counter);return false;">
+                                        <button type="button" class="btn btn-danger table_userLbl table_userLbl_@counter" data-csp-click="csp-dynamic-call" data-csp-function="doConfirmDeleteUser" data-csp-argument-count="1" data-csp-arg-0="@counter" data-csp-arg-type-0="number" data-csp-return-false="true">
                                             <i class="fa fa-trash"></i>
                                         </button>
 
-                                        <button type="button" class="btn btn-primary d-none table_userForm_class_@counter" id="btnSaveRowUser" onclick="
-                                                confirmSaveUser(@counter);
-                                                return false;">
+                                        <button type="button" class="btn btn-primary d-none table_userForm_class_@counter" id="btnSaveRowUser" data-csp-click="csp-dynamic-call" data-csp-function="confirmSaveUser" data-csp-argument-count="1" data-csp-arg-0="@counter" data-csp-arg-type-0="number" data-csp-return-false="true">
                                             <i class="fas fa-save"></i>
                                         </button>
-                                        <button type="button" class="btn btn-danger d-none table_userForm_class_@counter" id="btnCancelRowUser" onclick="confirmCancelUser('@counter', false); return false;">
+                                        <button type="button" class="btn btn-danger d-none table_userForm_class_@counter" id="btnCancelRowUser" data-csp-click="csp-dynamic-call" data-csp-function="confirmCancelUser" data-csp-argument-count="2" data-csp-arg-0="@counter" data-csp-arg-type-0="string" data-csp-arg-1="false" data-csp-arg-type-1="boolean" data-csp-return-false="true">
                                             <i class="fas fa-window-close"></i>
                                         </button>
                                     </td>
@@ -76,7 +74,7 @@
 
                     </tbody>
                 </table>
-                <button class="button btn-primary" id="btnAddUser" onclick="doAddUser(); return false;">Add User</button>
+                <button class="button btn-primary" id="btnAddUser"  data-csp-click="csp-click-77bd4a11adf7cec1">Add User</button>
             </div>
         </div>
     </div>

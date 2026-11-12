@@ -1,4 +1,4 @@
-﻿@*@using NSP.Models.Common;
+@*@using NSP.Models.Common;
     @using NSP.Controllers;
     @using NSP.Models.ASN.DeliveryNoteCreation;*@
 
@@ -13,9 +13,9 @@
         <div class="row">
             <div class="col-12 col-sm-3 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-6 col-sm-6 col-md-6 control-label" style="margin-top: 5px;">Supplier</label>
+                    <label class="col-6 col-sm-6 col-md-6 control-label csp-style-10e9368789bf" >Supplier</label>
                     <div class="input-group  col-6 col-sm-6 col-md-6">
-                        <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSupplier" data-name="SUPPLIER_CD_SRC" data-dropdown-id="SUPPLIER_CD" tabindex="1">
+                        <select class="form-control chosen-select _search csp-style-37ab52c9d67a"  id="cmbSupplier" data-name="SUPPLIER_CD_SRC" data-dropdown-id="SUPPLIER_CD" tabindex="1">
                             <option></option>
                         </select>
                     </div>
@@ -43,8 +43,8 @@
         </div>*@
             <div class="col-12 col-sm-3 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-6 col-sm-6 col-md-6 control-label" style="margin-top: 5px;">Order Date From*</label>
-                    <div class="input-group col-6 col-sm-6 col-md-6" style="cursor: pointer;">
+                    <label class="col-6 col-sm-6 col-md-6 control-label csp-style-10e9368789bf" >Order Date From*</label>
+                    <div class="input-group col-6 col-sm-6 col-md-6 csp-style-7c0f86ab5456" >
                         <input class="form-control flatpickr-one _search" id="PO_DATE_FROM_SRC" type="text" data-date-format="dd.mm.yyyy" data-name="PO_DATE_FROM_SRC" tabindex="4" />
                     </div>
                 </div>
@@ -52,8 +52,8 @@
 
             <div class="col-12 col-sm-3 col-md-3 col-lg-2">
                 <div class="form-group row">
-                    <label class="col-6 col-sm-3 col-md-3 control-label" style="margin-top: 5px;">To*</label>
-                    <div class="input-group col-6 col-sm-6 col-md-6" style="cursor: pointer;">
+                    <label class="col-6 col-sm-3 col-md-3 control-label csp-style-10e9368789bf" >To*</label>
+                    <div class="input-group col-6 col-sm-6 col-md-6 csp-style-7c0f86ab5456" >
                         <input class="form-control flatpickr-one _search" id="PO_DATE_TO_SRC" type="text" data-date-format="dd.mm.yyyy" data-name="PO_DATE_TO_SRC" tabindex="5" />
                     </div>
                 </div>
@@ -74,7 +74,7 @@
                     <label class="col-6 col-sm-6 col-md-6 control-label ">Order Type</label>
 
                     <div class="input-group  col-6 col-sm-6 col-md-6">
-                        <select class="form-control  chosen-select _search" style="width: 100%;" id="ORDER_TYPE_SRC" data-name="ORDER_TYPE_SRC" data-dropdown-id="ORDER_TYPE" tabindex="6">
+                        <select class="form-control  chosen-select _search csp-style-37ab52c9d67a"  id="ORDER_TYPE_SRC" data-name="ORDER_TYPE_SRC" data-dropdown-id="ORDER_TYPE" tabindex="6">
                             <option />
                         </select>
 
@@ -88,7 +88,7 @@
                     <label class="col-6 col-sm-6 col-md-6 control-label ">Palletize Code</label>
 
                     <div class="input-group  col-6 col-sm-6 col-md-6">
-                        <select class="form-control  chosen-select _search" style="width: 100%;" id="PALLETIZE_CD_SRC" data-name="PALLETIZE_CD_SRC" data-dropdown-id="PALLETIZE_CD" tabindex="7" maxlength="2">
+                        <select class="form-control  chosen-select _search csp-style-37ab52c9d67a"  id="PALLETIZE_CD_SRC" data-name="PALLETIZE_CD_SRC" data-dropdown-id="PALLETIZE_CD" tabindex="7" maxlength="2">
                             <option />
                         </select>
                     </div>
@@ -123,9 +123,9 @@
             </div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:SearchSubmanifest(1)" tabindex="5">Search</button>
-                    <button type="button" class="btn btn-primary btn-std" id="btnSubmit" disabled onclick="javascript:ConfirmSubmit()" tabindex="6">Submit to Draft</button>
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:CancelAddSubmanifest()" tabindex="7" data-dismiss="modal">Back</button>
+                    <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-ff3ead766dafe8ac" tabindex="5">Search</button>
+                    <button type="button" class="btn btn-primary btn-std" id="btnSubmit" disabled  data-csp-click="csp-click-b46813a3e3458a60" tabindex="6">Submit to Draft</button>
+                    <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-f80f448ffb665e2f" tabindex="7" data-dismiss="modal">Back</button>
                 </div>
             </div>
         </div>
@@ -133,7 +133,7 @@
 </form>
 <script type="text/javascript">
 	$(document).ready(function () {
-		$('<div><button class="btn btn-primary btn-std" onclick="setToday()">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
+		$('<div><button class="btn btn-primary btn-std"  data-csp-click="csp-click-cd7e05bd58e527d1">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
 	});
 
 	function setToday() {
@@ -146,8 +146,8 @@
 <div class="modal modal-fullscreen-xl" id="mdl-submanifest" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
     <div class="modal-dialog" role="document">
         <div class="modal-content modal-submanifest">
-            <div class="modal-header" style="background-color: darkblue ">
-                <h3 class="modal-title" style="color:white">Add SubManifest</h3>-->
+            <div class="modal-header csp-style-861be7ac0151" >
+                <h3 class="modal-title csp-style-3714a2074828" >Add SubManifest</h3>-->
                 @*<button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>*@

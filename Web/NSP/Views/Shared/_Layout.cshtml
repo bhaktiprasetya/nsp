@@ -1,4 +1,4 @@
-﻿@using Toyota.Common.Credential
+@using Toyota.Common.Credential
 @using Toyota.Common.Utilities
 @using NSP.Controllers
 @using NSP.Models.Common
@@ -123,120 +123,7 @@
     *@
 
     <!-- CSS -->
-    <style type="text/css">
-        /* some elements used in demo only */
-        .spinner-preview {
-            width: 100px;
-            height: 100px;
-            text-align: center;
-            margin-top: 60px;
-        }
-
-        .dropdown-preview {
-            margin: 0 5px;
-            display: inline-block;
-        }
-
-            .dropdown-preview > .dropdown-menu {
-                display: block;
-                position: static;
-                margin-bottom: 5px;
-            }
-
-        #clock {
-            color: White;
-            padding: 0 10px;
-        }
-
-        .app-title {
-            font-family: 'League Spartan Bold', arial;
-            font-size: 21px;
-            line-height: 1;
-            vertical-align: bottom;
-            color: white;
-        }
-
-        .logo-title {
-            width: 22px;
-        }
-
-        .li-logout {
-            background-color: #2D3E5C;
-        }
-
-        .user-info {
-            line-height: 16px !important;
-        }
-
-        .nav-user-photo {
-            max-width: 35px !important;
-        }
-
-        /* change header navbar default background color */
-        .no-skin .navbar {
-            background: #393939 none repeat scroll 0 0;
-            box-shadow: 0 !important;
-            margin-bottom: 0 !important;
-        }
-
-        /* change free space on the left header navbar */
-        #navbar-container {
-            padding-left: 0;
-        }
-
-        .navbar-brand {
-            padding-left: 8px;
-        }
-
-        /* change padding for page content */
-        .page-content {
-            padding: 8px 8px 0 !important;
-        }
-
-
-        /* table */
-        .table {
-            margin-bottom: 0rem !important;
-            table-layout: fixed;
-        }
-
-        .red {
-            background-color: red;
-        }
-
-        .light-blue {
-            background-color: lightblue;
-        }
-
-        .pre-con {
-            position: fixed;
-            left: 0px;
-            top: 0px;
-            width: 100%;
-            height: 100%;
-            z-index: 9999;
-        }
-
-        @@media screen and (max-width: 768px) {
-            #clock, #contact {
-                visibility: hidden;
-                display: none;
-            }
-        }
-
-        .flatpickr-calendar {
-            font-size: 11px; /* Sesuaikan ukuran font sesuai kebutuhan */
-        }
-
-            .flatpickr-calendar .flatpickr-day,
-            .flatpickr-calendar .flatpickr-month,
-            .flatpickr-calendar .flatpickr-weekday {
-                font-size: 11px; /* Sesuaikan ukuran font sesuai kebutuhan */
-            }
-
-        /* swal2*/
-
-    </style>
+    
 
     @Html.Toyota().Initialize()
 
@@ -254,10 +141,11 @@
     <!-- basic scripts -->
     <!--[if !IE]> -->
     <script type="text/javascript">
-        window.jQuery || document.write("<script src='/Content/Bootstrap4/plugins/jquery/jquery.min.js'>" + "<" + "/script>");
-        //if ('ontouchstart' in document.documentElement) document.write("<script src='/Content/Bootstrap4/plugins/jquery.mobile.custom.js'>" + "<" + "/script>");
+        window.jQuery || document.write("<scr" + "ipt src='/Content/Bootstrap4/plugins/jquery/jquery.min.js'>" + "<" + "/script>");
+        //if ('ontouchstart' in document.documentElement) document.write("<scr" + "ipt src='/Content/Bootstrap4/plugins/jquery.mobile.custom.js'>" + "<" + "/script>");
     </script>
 
+    <link rel="stylesheet" href="@Url.Content("~/Content/Bootstrap4/dist/css/csp-inline-migration.css?v=1.0.2")">
 </head>
 <body class="hold-transition sidebar-mini layout-fixed layout-navbar-fixed layout-footer-fixed">
     <div class="wrapper">
@@ -278,7 +166,7 @@
             <!-- Right navbar links -->
 
             <ul class="navbar-nav ml-auto">
-                <li id="clock" style="margin:auto; font-family: sans-serif; font-size: 13px;"></li>
+                <li id="clock" class="clock-info"></li>
                 <li id="contact" class="nav-item">
                     <a class="nav-link" id="contact-popup-link">
 
@@ -289,7 +177,7 @@
                 <li>
                     <div class="logout">
                         <div class="row justify-content-center align-items-center h-100 bg-danger">
-                            <div class="col bg-danger justify-content-center align-items-center" style="margin-top: auto; margin-bottom: auto;">
+                            <div class="col bg-danger justify-content-center align-items-center logout-col-center">
                                 <a href="@GetBaseUrl()Login/Logout">
                                     <i class="fas fa-2x fa-sign-out-alt"></i> <span class="text">Logout</span>
 
@@ -305,7 +193,7 @@
         </nav>
         @*<div class="logout">
                 <div class="row justify-content-center align-items-center h-100 bg-danger">
-                    <div class="col bg-danger justify-content-center align-items-center" style="margin-top: auto; margin-bottom: auto;">
+                    <div class="col bg-danger justify-content-center align-items-center csp-style-a7e9d3009074" >
                         <a href="@GetBaseUrl()Login/Logout">
                             <i class="fas fa-2x fa-sign-out-alt"></i> <span class="text">Logout</span>
 
@@ -319,8 +207,7 @@
         <aside class="main-sidebar elevation-4 sidebar-light-danger">
             <!-- Brand Logo -->
             <a href="#" class="brand-link navbar-dark-blue">
-                <img src="@Url.Content("~/Content/Bootstrap4/img/app-logo.png")" alt="App Logo" class="brand-image"
-                     style="opacity: .8">
+                <img src="@Url.Content("~/Content/Bootstrap4/img/app-logo.png")" alt="App Logo" class="brand-image brand-image-faded">
                 <span class="brand-text app-title" id="aTitle">@Html.Toyota().Application.Alias</span>
             </a>
 
@@ -406,7 +293,7 @@
     <!-- Bootstrap Switch -->
     <script src="@Url.Content("~/Content/Bootstrap4/plugins/bootstrap-switch/js/bootstrap-switch.min.js")"></script>
 
-    <script src="@Url.Content("~/Content/Bootstrap4/plugins/chosen/chosen.jquery.js")"></script>
+    <script src="@Url.Content("~/Content/Bootstrap4/plugins/chosen/chosen.jquery.js?v=1.0.1")"></script>
 
     <!-- AdminLTE App -->
     <script src="@Url.Content("~/Content/Bootstrap4/dist/js/adminlte.js")"></script>
@@ -417,9 +304,9 @@
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.progressbox.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.messagebox.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.messageboxv2.js")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.messagepanel.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.messagepanel.js?v=1.0.1")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.disable_enable_button.js")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.crud.js?v=1.0.0")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.crud.js?v=1.0.1")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.dropdown.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.download.js")"></script>
     <!-- OPTIONAL SCRIPTS -->
@@ -429,7 +316,7 @@
         <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/RSC.js")"></script>*@
     <script src="~/Content/js/jquery.blockUI.js"></script>
     <script src="~/Content/js/jquery-msgbox/jquery.msgBox.js"></script>
-    <script src="~/Content/js/common.js"></script>
+    <script src="@Url.Content("~/Content/js/common.js?v=1.0.1")"></script>
 
     <!--Dropzone-->
     <script src="@Url.Content("~/Content/Bootstrap4/plugins/dropzone/dist/dropzone.js")"></script>
@@ -594,8 +481,10 @@
         @RenderSection("BodyScript")
     }
     <!-- PAGE SCRIPTS -->
-    <div id="progress-loading" class="pre-con text-center" style="display: none">
-        <img alt="image" style="margin-top: 200px;" width="30" height="30" src="@Url.Content("~/Content/Bootstrap4/img/loading.gif")" />
+    <div id="progress-loading" class="pre-con text-center progress-loading-hidden">
+        <img alt="image" class="progress-loading-image" width="30" height="30" src="@Url.Content("~/Content/Bootstrap4/img/loading.gif")" />
     </div>
+    <script src="@Url.Content("~/Content/Bootstrap4/common/csp-paging.js")"></script>
+    <script src="@Url.Content("~/Content/Bootstrap4/common/csp-inline-handlers.js?v=1.0.5")"></script>
 </body>
 </html>

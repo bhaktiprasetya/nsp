@@ -38,20 +38,20 @@
         }
        
         if (type == 'INF') {
-          content += "<div class=\"alert alert-success alert-dismissible\" style='margin: 0px;'>" +
-            "<button type=\"button\" class=\"close\" data-dismiss=\"alert\" aria-hidden=\"true\" onclick=\"javascript: $.messagepanel.closeMessage()\">×</button>";
+          content += "<div class=\"alert alert-success alert-dismissible messagepanel-alert\">" +
+            "<button type=\"button\" class=\"close\" data-dismiss=\"alert\" aria-hidden=\"true\" data-csp-click=\"csp-close-message\">×</button>";
           content += "<i class=\"far fa-check-circle\">&nbsp;</i>";
           content += value.message;
           content += "</div>"
         } else if (type == 'WRN') {
-          content += "<div class=\"alert alert-warning alert-dismissible\" style='margin: 0px;'>" +
-            "<button type=\"button\" class=\"close\" data-dismiss=\"alert\" aria-hidden=\"true\" onclick=\"javascript: $.messagepanel.closeMessage()\">×</button>";
+          content += "<div class=\"alert alert-warning alert-dismissible messagepanel-alert\">" +
+            "<button type=\"button\" class=\"close\" data-dismiss=\"alert\" aria-hidden=\"true\" data-csp-click=\"csp-close-message\">×</button>";
           content += "<i class=\"fas fa-exclamation-circle\">&nbsp;</i>";
           content += value.message;
           content += "</div>"
         } else {
-          content += "<div class=\"alert alert-danger alert-dismissible\" style='margin: 0px;'>" +
-            "<button type=\"button\" class=\"close\" data-dismiss=\"alert\" aria-hidden=\"true\" onclick=\"javascript: $.messagepanel.closeMessage()\">×</button>";
+          content += "<div class=\"alert alert-danger alert-dismissible messagepanel-alert\">" +
+            "<button type=\"button\" class=\"close\" data-dismiss=\"alert\" aria-hidden=\"true\" data-csp-click=\"csp-close-message\">×</button>";
           content += "<i class=\"far fa-times-circle\">&nbsp;</i>";
           content += value.message;
           content += "</div>"
@@ -59,7 +59,7 @@
       });
       content += "</div>"    
       content += "<div id=\"collapseButton\" class=\"col-12 text-right\"> <a role=\"button\" class=\"collapsed text-right\" data-toggle=\"collapse\" href=\"#messageCollapse\"" +
-        "aria-expanded=\"false\" aria-controls=\"messageCollapse\" style='display: none;'></a></div>";
+        "aria-expanded=\"false\" aria-controls=\"messageCollapse\" class=\"d-none\"></a></div>";
       $("#messageContainer").html(content);
       $("#messageCollapse").collapse('show');
       var mandatoryTimer = setTimeout(function () {
@@ -78,7 +78,8 @@
       }
     },
     showContent: function (content) {
-      $("#messageContainer").html(content);
+      var safeContent = window.cspNonceAjaxHtml ? window.cspNonceAjaxHtml(content) : content;
+      $("#messageContainer").html(safeContent);
       $("#messageCollapse").collapse('show');
       var mandatoryTimer = setTimeout(function () {
         $("#messageCollapse").collapse('hide');

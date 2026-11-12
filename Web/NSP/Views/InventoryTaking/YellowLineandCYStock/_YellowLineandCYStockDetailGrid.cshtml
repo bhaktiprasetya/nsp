@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @using NSP.Models.InventoryTaking.YellowLineandCYStock
 @using NSP.Controllers;
 
@@ -14,38 +14,15 @@
     string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "dd-MM-yyyy";
     string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "dd-MM-yyyy";
 }
-<style>
-    .bootstrap-table .fixed-table-container .fixed-table-body {
-        overflow-y: inherit !important;
-        overflow-x: inherit !important;
-        height: 100%;
-    }
 
-    .bootstrap-table .fixed-table-toolbar .columns .dropdown-menu {
-        z-index: 1100;
-    }
-
-    .table-total {
-        background: #d9edf7 !important;
-        font-weight: bold;
-        position: sticky;
-        bottom: 0;
-        z-index: 2;
-    }
-
-        .table-total td {
-            border-top: 2px solid #000 !important;
-            background: #d9edf7 !important;
-        }
-</style>
 <div class="row">
-    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollBody" style="overflow: scroll; height: 400px;">
-            <table id="tblDetailPopUp" class="table table-bordered w-auto" style="min-width: 100%; " data-mobile-responsive="true" data-field-start="7">
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea" >
+        <div id="tScrollBody"  class="csp-style-3e96c6d882be">
+            <table id="tblDetailPopUp" class="table table-bordered w-auto csp-style-534ed7036bc4"  data-mobile-responsive="true" data-field-start="7">
                 <thead class="sticky-top">
-                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
+                    <tr class="text-center csp-style-a86e75879f5c" >
                         <th rowspan="2" class="text-center control-label" data-field="PART_NO">Part Number</th>
-                        <th rowspan="2" class="text-center control-label" style="min-width: 250px; width: 250px;" data-field="PART_NAME">Part Name</th>
+                        <th rowspan="2" class="text-center control-label csp-style-022e6ac63759"  data-field="PART_NAME">Part Name</th>
                         <th rowspan="2" class="text-center control-label" data-field="SOURCE_TYPE">ST</th>
                         <th rowspan="2" class="text-center control-label" data-field="PROD_PURPOSE_CD">PP</th>
                         <th rowspan="2" class="text-center control-label" data-field="STANDARD_PRICE">Std Price</th>
@@ -84,7 +61,7 @@
                         {
                             <tr class="removed isrow" id="row-@item.SEQ_NO">
                                 <td class="text-left">@item.PART_NO</td>
-                                <td class="text-left" style="min-width: 250px; width: 250px;">@item.PART_NAME</td>
+                                <td class="text-left csp-style-022e6ac63759" >@item.PART_NAME</td>
                                 <td class="text-center">@item.SOURCE_TYPE</td>
                                 <td class="text-center">@item.PROD_PURPOSE_CD</td>
                                 <td class="text-right">@item.STANDARD_PRICE</td>
@@ -198,7 +175,7 @@
             </table>
         </div>
         <div>
-            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+            <table class="table table-striped table-bordered table-condensed table-fixed csp-style-20e5983dc72f" >
                 <tfoot>
                     <tr>
                         <td colspan="8">

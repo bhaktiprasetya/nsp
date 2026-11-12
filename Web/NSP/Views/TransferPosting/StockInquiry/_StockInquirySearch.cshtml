@@ -1,4 +1,4 @@
-﻿@using NSP.Models.TransferPosting.StockInquiry;
+@using NSP.Models.TransferPosting.StockInquiry;
 @using NSP.Models.Common;
 @using NSP.Controllers;
 @using NSP.Controllers.TransferPosting
@@ -7,8 +7,8 @@
 
     <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
-            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
-                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+            <div class="modal-content csp-style-e49a50d21e67" >
+                <div class="modal-header csp-style-e49a50d21e67" >
                     <h5 class="modal-title" id="exampleModalLabel">Searching/Downloading Failed</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -29,38 +29,38 @@
         @*<div class="row">*@
         <div class="form-group row">
 
-            <label class="col-sm-1 control-label"style="margin-top: 5px;">Sloc From</label>
+            <label class="col-sm-1 control-label csp-style-10e9368789bf">Sloc From</label>
             <div class="input-group col-sm-2">
-                <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSlocFrom" data-name="SLOC_CD_FROM" tabindex="1">
+                <select class="form-control chosen-select _search csp-style-37ab52c9d67a"  id="cmbSlocFrom" data-name="SLOC_CD_FROM" tabindex="1">
                     <option value=""></option>
                     <option value="1700">1700</option>
                     <option value="1800">1800</option>
                 </select>
             </div>
 
-            <label class="col-sm-1 control-label"style="margin-top: 5px;">Sloc To</label>
+            <label class="col-sm-1 control-label csp-style-10e9368789bf">Sloc To</label>
             <div class="input-group col-sm-2">
-                <select class="form-control chosen-select _search" style="width: 100%;" id="cmbSlocTo" data-name="SLOC_CD_TO" tabindex="2">
+                <select class="form-control chosen-select _search csp-style-37ab52c9d67a"  id="cmbSlocTo" data-name="SLOC_CD_TO" tabindex="2">
                     <option value=""></option>
                     <option value="1800">1800</option>
                     <option value="1900">1900</option>
                 </select>
             </div>
 
-            <label class="col-sm-2"style="margin-top: 5px;">Transaction Date From*</label>
-            <div class="input-group col-sm-1" style="cursor: pointer;">
+            <label class="col-sm-2 csp-style-10e9368789bf">Transaction Date From*</label>
+            <div class="input-group col-sm-1 csp-style-7c0f86ab5456" >
                 <input class="form-control flatpickr-one _search" id="txtLogDateFrom" type="text" data-date-format="dd.mm.yyyy" data-name="TRANSACTION_DT_fROM" tabindex="3" />
-                @*<div class="input-group-append" style="max-height: 24.8px;">
+                @*<div class="input-group-append csp-style-c56c38e36ab5" >
                         <span class="input-group-text">
                             <i class="far fa-calendar-alt"></i>
                         </span>
                     </div>*@
             </div>
 
-            <label class="col-sm-2"style="margin-top: 5px;">Transaction Date To*</label>
-            <div class="input-group col-sm-1" style="cursor: pointer;">
+            <label class="col-sm-2 csp-style-10e9368789bf">Transaction Date To*</label>
+            <div class="input-group col-sm-1 csp-style-7c0f86ab5456" >
                 <input class="form-control flatpickr-one _search" id="txtLogDateTo" type="text" data-date-format="dd.mm.yyyy" data-name="TRANSACTION_DT_TO" tabindex="4" />
-                @*<div class="input-group-append" style="max-height: 24.8px;">
+                @*<div class="input-group-append csp-style-c56c38e36ab5" >
                         <span class="input-group-text">
                             <i class="far fa-calendar-alt"></i>
                         </span>
@@ -69,15 +69,15 @@
 
         </div>
         <div class="form-group row">
-            <label class="col-sm-1 control-label"style="margin-top: 5px;">Status</label>
-            <div class="input-group col-sm-2" style="max-height: 26px;">
-                <select class="form-control chosen-select _search" style="width: 100%;" id="cmbStatus" data-name="STATUS_SEND_TP" data-dropdown-id="TP_STATUS" tabindex="5">
+            <label class="col-sm-1 control-label csp-style-10e9368789bf">Status</label>
+            <div class="input-group col-sm-2 csp-style-6a5e8e7e991e" >
+                <select class="form-control chosen-select _search csp-style-37ab52c9d67a"  id="cmbStatus" data-name="STATUS_SEND_TP" data-dropdown-id="TP_STATUS" tabindex="5">
                     <option />
                 </select>
             </div>
-            <label class="col-sm-1 control-label" style="margin-top: 5px;">IFAST Status</label>
-            <div class="input-group col-sm-2" style="max-height: 26px;">
-                <select class="form-control chosen-select _search" style="width: 100%; padding: 5px;" id="cmbIfastStatus" data-name="IFAST_STS" data-dropdown-id="IFAST_STATUS" tabindex="6">
+            <label class="col-sm-1 control-label csp-style-10e9368789bf" >IFAST Status</label>
+            <div class="input-group col-sm-2 csp-style-6a5e8e7e991e" >
+                <select class="form-control chosen-select _search csp-style-0ec076fa5083"  id="cmbIfastStatus" data-name="IFAST_STS" data-dropdown-id="IFAST_STATUS" tabindex="6">
                     <option />
                 </select>
             </div>
@@ -87,20 +87,20 @@
 
     <div class="card-footer">
         <div class="form-group row">
-            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;">
+            <div class="col-6 col-sm-6 col-md-6 csp-style-10e9368789bf" >
 
             </div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()" tabindex="9">Search</button>
-                    <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="10">Clear</button>
-                    <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetDownloading()" tabindex="11">Download</button>
+                    <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-0f1806174f485f62" tabindex="9">Search</button>
+                    <button id="btnClear" type="reset" class="btn btn-default btn-std"  data-csp-click="csp-click-2a5e0db51b9af450" tabindex="10">Clear</button>
+                    <button id="btnDownload" type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-466b261f66f99bac" tabindex="11">Download</button>
                    
                         @{ 
                             if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("StockInquiry", "transferposting") || (bool)ViewBag.SystemConfig) 
                              {
                               <button id="btnTransferPosting" type="button" class="btn btn-primary btn-std"
-                                      onclick="javascript:doTransferPosting()" tabindex="12">
+                                       data-csp-click="csp-click-b18ccd5f2b525474" tabindex="12">
                                       Transfer Posting
                               </button>
                                 }
@@ -149,7 +149,7 @@
     });
 	
 	$(document).ready(function () {
-		$('<div><button class="btn btn-primary btn-std" onclick="setToday()">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
+		$('<div><button class="btn btn-primary btn-std"  data-csp-click="csp-click-cd7e05bd58e527d1">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
 	});
 
 	function setToday() {

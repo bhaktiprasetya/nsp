@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @using NSP.Controllers.Common;
 @using NSP.Models.Common.LogMonitoring
 @model NSP.Models.Common.LogMonitoring.LogDetail
@@ -11,13 +11,9 @@
     string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "dd-MM-yyyy";
 }
 
-<style>
-    .table {
-        table-layout: fixed;
-    }
-</style>
 
-<div class="modal-dialog modal-xl" style="overflow:hidden;width:98%;" id="log-detail-container">
+
+<div class="modal-dialog modal-xl csp-style-709f13efbff0"  id="log-detail-container">
     <div class="modal-content">
         <div class="modal-header bg-info">
             <h4 class="modal-title" id="popup-title">Log Monitoring Detail Screen</h4>
@@ -27,7 +23,7 @@
         <div class="modal-body">
             <div id="modalMessagePanel"></div>
             <div class="col-12 ">
-                <div class="form-horizontal _criteria" id="searchDetailForm" style=" margin-right: 7.5px; margin-left: 7.5px;">
+                <div class="form-horizontal _criteria csp-style-7d96500464a0" id="searchDetailForm" >
                     <div class="card-body">
                         <div class="row">
                             <div class="col-12 col-sm-4 col-md-4 col-lg-4">
@@ -98,7 +94,7 @@
                                     <label class="col-4 col-sm-4 col-md-4 control-label ">Message Type</label>
 
                                     <div class="input-group  col-8 col-sm-8 col-md-8">
-                                        <select class="form-control  chosen-select _searchLogDetail" data-name="msgType" style="width: 100%;" id="cmbMessageType">
+                                        <select class="form-control  chosen-select _searchLogDetail csp-style-37ab52c9d67a" data-name="msgType"  id="cmbMessageType">
                                             <option value=""></option>
                                             <option value="E">E: Error</option>
                                             <option value="I">I: Info</option>
@@ -110,7 +106,7 @@
                                 <div class="form-group row">
                                     <div class="col-12 col-sm-12 col-md-12 text-right">
                                         <div class="form-group-sm">
-                                            <button type="button" class="btn btn-primary btn-std" onclick="javascript:doSearchLogDetail(1)" tabindex="9">Search</button>
+                                            <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-6a8d687168a79b36" tabindex="9">Search</button>
 
                                         </div>
                                     </div>
@@ -132,7 +128,7 @@
     </div>
 </div>
 
-<script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js?v=1.0.1")"></script>
 <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.download.js")"></script>
 <script type="text/javascript">
     function doSearchLogDetail(page) {
@@ -156,7 +152,7 @@
             contentType: "application/json; charset=utf-8",
             success: function (resultMessage) {
                 var maxperpage = $('.page-sizeLogDetail').val() || 10;
-                $('#datagridLogDetail').html(resultMessage);
+                $('#datagridLogDetail').html(cspNonceAjaxHtml(resultMessage));
                 $('.page-sizeLogDetail').val(maxperpage);
                 $.disable_enable_button.enable();
                 $.crud.doGetStatusLog($('#processId').val(), 'StatusLog');
@@ -300,13 +296,13 @@
             data: searchParameter,
             httpMethod: "POST",
             successCallback: function (status) {
-                //$('.custom-overlay').hide();
+                //$('.custom-overlay').addClass("d-none");
                 // alert('success');
                 $.disable_enable_button.enable();
 
             },
             failCallback: function (status) {
-                //$('.custom-overlay').hide();
+                //$('.custom-overlay').addClass("d-none");
                 $.disable_enable_button.enable();
                 $("#modalMessagePanel").empty();
                 $("#modalMessagePanel").html(status);

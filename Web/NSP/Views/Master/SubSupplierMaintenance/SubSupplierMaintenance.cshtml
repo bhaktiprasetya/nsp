@@ -1,4 +1,4 @@
-﻿
+
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
@@ -8,26 +8,21 @@
 
 @Html.Partial("_SubSupplierMaintenanceSearch")
 
-@*<div class="text-center" style="margin-bottom: 3px">
-        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+@*<div class="text-center csp-style-39660d031271" >
+        <hr id="hrsrc"  class="csp-style-b5dcd12a66b4" />
     </div>*@
 
 <div id="datagrid">
     @Html.Partial("_SubSupplierMaintenanceGrid")
 </div>
 
-<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
-<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="logdetail-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
 <input type="hidden" id="form-mode" />
 @section BodyScript{
-    <style type="text/css">
-
-        input[type=radio] {
-            transform: scale(1.3);
-        }
-    </style>
+    
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js?v=1.0.1")"></script>
 
     <script type="text/javascript">
 
@@ -36,9 +31,9 @@
             $.crud.doInit();
 
             //hide add action component button
-            $("#btnAddRow").hide();
-            $("#btnSaveRow").hide();
-            $("#removeGridBtn").hide();
+            $("#btnAddRow").addClass("d-none");
+            $("#btnSaveRow").addClass("d-none");
+            $("#removeGridBtn").addClass("d-none");
 
 
             $('input[type=radio][name=SearchType]').click(function () {
@@ -86,15 +81,15 @@
         }
 
         function doSaveRow() {
-            $("#btnAddRow").hide();
-            $("#btnSaveRow").hide();
-            $("#btnCancel").hide();
+            $("#btnAddRow").addClass("d-none");
+            $("#btnSaveRow").addClass("d-none");
+            $("#btnCancel").addClass("d-none");
 
-            $("#btnClear").show();
-            $("#btnAdd").show();
-            $("#btnSearch").show();
+            $("#btnClear").removeClass("d-none");
+            $("#btnAdd").removeClass("d-none");
+            $("#btnSearch").removeClass("d-none");
 
-            $("#searchCriteria").show();
+            $("#searchCriteria").removeClass("d-none");
         }
 
         function completeCallback() {
@@ -110,7 +105,7 @@
                 $(row).find(".grid-checkbox-body").prop("checked", false);
             });
             $("#" + $(obj).attr("cb")).prop("checked", true);
-            $("#actBtnSaveCan").show();
+            $("#actBtnSaveCan").removeClass("d-none");
             doEdit();
 
             $("#txtSupplierCd").each(function () {
@@ -162,7 +157,7 @@
         }
 
         function doAdd() {
-            $(".actBtnEditDelete").hide();
+            $(".actBtnEditDelete").addClass("d-none");
             $('select[id="cmbGTSubSupplierMaintenance"]').val('');
             //$.crud.doSearch();
             $.crud.doAdd();

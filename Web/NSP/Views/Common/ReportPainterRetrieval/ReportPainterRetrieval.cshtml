@@ -1,4 +1,4 @@
-﻿
+
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
@@ -8,18 +8,18 @@
 
 @Html.Partial("_ReportPainterRetrievalSearch")
 
-@*<div class="text-center" style="margin-bottom: 3px">
-        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+@*<div class="text-center csp-style-39660d031271" >
+        <hr id="hrsrc"  class="csp-style-b5dcd12a66b4" />
     </div>*@
 
 <div id="datagrid">
     @Html.Partial("_ReportPainterRetrievalGrid")
 </div>
 
-<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
-<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="logdetail-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
 
-<div id="downloadPopup" class="modal fade" style="padding-left: 0px !important; width:100%" ;>
+<div id="downloadPopup" class="modal fade csp-style-9c418e599d4f"  ;>
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header bg-info">
@@ -32,21 +32,21 @@
             </div>
 
             <div class="modal-footer content-header">
-                <button type="submit" class="btn btn-primary btn-std" id="btnFormSave" style="margin-right: 5px; width: 90px" onclick="javascript:confirmRunDownload()">Confirm</button>
-                <button type="button" class="btn btn-danger btn-std" id="btnFormCancel" style="margin-right: 5px; width: 90px" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary btn-std csp-style-459df3d35a2c" id="btnFormSave"   data-csp-click="csp-click-bc748a373093e050">Confirm</button>
+                <button type="button" class="btn btn-danger btn-std csp-style-459df3d35a2c" id="btnFormCancel"  data-dismiss="modal">Close</button>
 
             </div>
         </div>
     </div>
 </div>
-<div id="logdetail-container-inv" class="modal fade" style="padding-left: 0px !important; width:100%" ;>
+<div id="logdetail-container-inv" class="modal fade csp-style-9c418e599d4f"  ;>
 </div>
 
 
 <input type="hidden" id="form-mode" />
 @section BodyScript{
     @*<script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>*@
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js?v=1.0.1")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/common/tdk.dropdown.js")"></script>
     <script type="text/javascript">
 
@@ -93,7 +93,7 @@
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
                     var maxperpage = $('.page-size' + dataName).val() || 10;
-                    $('#datagrid' + dataName).html(resultMessage);
+                    $('#datagrid' + dataName).html(cspNonceAjaxHtml(resultMessage));
                     $('.page-size' + dataName).val(maxperpage);
                     $.disable_enable_button.enable();
                     $.crud.doInit();
@@ -168,7 +168,7 @@
                             }),
                             contentType: "application/json; charset=utf-8",
                             success: function (resultMessage) {
-                                $('#downloadPopupForm').html(resultMessage);
+                                $('#downloadPopupForm').html(cspNonceAjaxHtml(resultMessage));
                                 $('#downloadPopup').modal('show');
                             },
                             error: function (resultMessage) {
@@ -248,7 +248,7 @@
             contentType: "application/json; charset=utf-8",
             success: function (resultMessage) {
                 $.disable_enable_button.enable();
-                $('#datagrid').html(resultMessage);
+                $('#datagrid').html(cspNonceAjaxHtml(resultMessage));
                 var maxperpage = $('.page-size').val() || 10;
                 $('.page-size').val(maxperpage);
                 $.crud.doInit();
@@ -278,7 +278,7 @@
                 contentType: "application/json; charset=utf-8",
                 success: function (resultMessage) {
                     var maxperpage = $('.page-sizeLogDetail').val() || 10;
-                    $('#logdetail-container-inv').html(resultMessage);
+                    $('#logdetail-container-inv').html(cspNonceAjaxHtml(resultMessage));
                     $('.page-sizeLogDetail').val(maxperpage);
                     $.disable_enable_button.enable();
                     $('#logdetail-container-inv').on('shown.bs.modal', function () {

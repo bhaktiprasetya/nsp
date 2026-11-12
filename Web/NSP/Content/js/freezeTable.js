@@ -77,7 +77,7 @@ function hideLoading(page) {
 function hideColumn(btn) {
 
     if ($("._hide").is(":visible")) {
-        $("._hide").hide();
+        $("._hide").addClass("d-none");
         if (btn != undefined) $(btn).html("Show Detail");
         $(document).find('.fixed-columns').each(function (i, elem) {
             freezeTable.fixColumns(elem);
@@ -85,7 +85,7 @@ function hideColumn(btn) {
         $.initFixedTable();
         $.resetFixedTable();
     } else {
-        $("._hide").show();
+        $("._hide").removeClass("d-none");
         if (btn != undefined) $(btn).html("Hide Detail");
         $(document).find('.fixed-columns').each(function (i, elem) {
             freezeTable.fixColumns(elem);
@@ -100,12 +100,12 @@ function toogleTableMode(mode, table) {
 
     if (mode === "show") {
         $table.find(".toogle-column").each(function (index, element) {
-            $(element).show();
+            $(element).removeClass("d-none");
         });
     }
     else {
         $table.find(".toogle-column").each(function (index, element) {
-            $(element).hide();
+            $(element).addClass("d-none");
         });
     }
 }

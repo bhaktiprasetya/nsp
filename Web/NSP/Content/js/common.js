@@ -1,4 +1,13 @@
-﻿function pad(str, len, pad, dir) {
+function createProcessLogLink(processId) {
+    var id = String(processId);
+    var linkText = $("<div>").text(id).html();
+    var attributeValue = id.replace(/&/g, "&amp;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    return "<a href='#' data-csp-click='csp-open-log-process' data-csp-process-id='" + attributeValue + "'>" + linkText + "</a>";
+}
+function pad(str, len, pad, dir) {
     if (typeof (len) == "undefined") { var len = 0; }
     if (typeof (pad) == "undefined") { var pad = ' '; }
     if (typeof (dir) == "undefined") { var dir = STR_PAD_RIGHT; }
@@ -69,7 +78,7 @@ function handleAjaxResult(returnResult, processName, funcSuccess, funcError, isN
                 }
                 if (typeof returnResult.ProcessId != "undefined" && returnResult.ProcessId != null) {
                     //mesg += "<br/> ProcessId = " + returnResult.ProcessId;
-                    mesg += ("<br/> ProcessId = <a href='#' onclick='openNewWindow(\"" + gRootPath + "LogMonitoring?processId=" + returnResult.ProcessId + "\")'>" + returnResult.ProcessId + "</a>");
+                    mesg += "<br/> ProcessId = " + createProcessLogLink(returnResult.ProcessId);
                 }
                 $.msgBox({
                     title: "SUCCESS",
@@ -94,7 +103,7 @@ function handleAjaxResult(returnResult, processName, funcSuccess, funcError, isN
                 var errMesg = "Process " + processName + " finish with error : <br/>";
                 if (typeof returnResult.ProcessId != "undefined" && returnResult.ProcessId != null) {
                     //errMesg += "ProcessId = " + returnResult.ProcessId + "<br/>";
-                    errMesg += ("ProcessId = <a href='#' onclick='openNewWindow(\"" + gRootPath + "LogMonitoring?processId=" + returnResult.ProcessId + "\")'>" + returnResult.ProcessId + "</a><br/>");
+                    errMesg += "ProcessId = " + createProcessLogLink(returnResult.ProcessId) + "<br/>";
                 }
                 for (i = 0; i < returnResult.ErrMesgs.length; i++) {
                     errMesg += returnResult.ErrMesgs[i] + "<br/>";
@@ -207,51 +216,51 @@ function handleDownloadResponseError(responseHtml, url) {
 }
 
 function popUpProgressShowWithMessage(msg) {
-    $.blockUI({
-        message: '</br></br><div style="font-weight: bold;font-size: 110%;font-family: Sans-Serif;">'+msg+'</div><div style="font-weight: bold;font-size: 110%;font-family: Sans-Serif;">Please wait...</div></br></br><img src="' + gRootPath + 'Content/Images/loading.gif" /></br></br>',
-        css: {
-            padding: 0,
-            margin: 0,
-            width: '22%',
-            top: '33%',
-            left: '39%',
-            border: '1px solid black',
-            backgroundColor: '#FFFFFF',
-            cursor: 'wait'
-        },
-        overlayCSS: {
-            backgroundColor: '#CCCCCC',
-            opacity: 0.6,
-            cursor: 'wait'
-        },
-        baseZ: 99990
-    });
+    showCspProgress(msg);
 }
 
- function popUpProgressShow() {
-    $.blockUI({
-        message: '</br></br><div style="font-weight: bold;font-size: 110%;font-family: Sans-Serif;">Loading</div><div style="font-weight: bold;font-size: 110%;font-family: Sans-Serif;">Please wait...</div></br></br><img src="' + gRootPath + 'Content/Images/loading.gif" /></br></br>',
-        css: {
-            padding: 0,
-            margin: 0,
-            width: '22%',
-            top: '33%',
-            left: '39%',
-            border: '1px solid black',
-            backgroundColor: '#FFFFFF',
-            cursor: 'wait'
-        },
-        overlayCSS: {
-            backgroundColor: '#CCCCCC',
-            opacity: 0.6,
-            cursor: 'wait'
-        },
-        baseZ: 99990
-    });
+function popUpProgressShow() {
+    showCspProgress('Loading');
 }
 
 function popUpProgressHide() {
-    $.unblockUI();
+    var overlay = document.getElementById('csp-progress-overlay');
+    if (overlay && overlay.parentNode) {
+        overlay.parentNode.removeChild(overlay);
+    }
+}
+
+function showCspProgress(message) {
+    if (document.getElementById('csp-progress-overlay')) {
+        return;
+    }
+
+    var overlay = document.createElement('div');
+    overlay.id = 'csp-progress-overlay';
+    overlay.className = 'csp-progress-overlay';
+    overlay.setAttribute('role', 'status');
+    overlay.setAttribute('aria-live', 'polite');
+
+    var dialog = document.createElement('div');
+    dialog.className = 'csp-progress-dialog';
+
+    var messageElement = document.createElement('div');
+    messageElement.className = 'csp-blockui-message';
+    messageElement.textContent = message || 'Loading';
+    dialog.appendChild(messageElement);
+
+    var waitMessage = document.createElement('div');
+    waitMessage.className = 'csp-blockui-message';
+    waitMessage.textContent = 'Please wait...';
+    dialog.appendChild(waitMessage);
+
+    var image = document.createElement('img');
+    image.src = (window.gRootPath || '/') + 'Content/Images/loading.gif';
+    image.alt = '';
+    dialog.appendChild(image);
+
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
 }
 
 // Message type Growl [start]
@@ -272,7 +281,7 @@ function handleAjaxResultGrowl(returnResult, processName, funcSuccess, funcError
                 }
                 if (typeof returnResult.ProcessId != "undefined" && returnResult.ProcessId != null) {
                     //mesg += "<br/> ProcessId = " + returnResult.ProcessId;
-                    mesg += ("<br/> ProcessId = <a href='#' onclick='openNewWindow(\"" + gRootPath + "LogMonitoring?processId=" + returnResult.ProcessId + "\")'>" + returnResult.ProcessId + "</a>");
+                    mesg += "<br/> ProcessId = " + createProcessLogLink(returnResult.ProcessId);
                 }
 
                 showSuccessMesgGrowl(mesg);
@@ -286,7 +295,7 @@ function handleAjaxResultGrowl(returnResult, processName, funcSuccess, funcError
                 var errMesg = "Process " + processName + " finish with error : <br/>";
                 if (typeof returnResult.ProcessId != "undefined" && returnResult.ProcessId != null) {
                     //errMesg += "ProcessId = " + returnResult.ProcessId + "<br/>";
-                    errMesg += ("ProcessId = <a href='#' onclick='openNewWindow(\"" + gRootPath + "LogMonitoring?processId=" + returnResult.ProcessId + "\")'>" + returnResult.ProcessId + "</a><br/>");
+                    errMesg += "ProcessId = " + createProcessLogLink(returnResult.ProcessId) + "<br/>";
                 }
                 for (i = 0; i < returnResult.ErrMesgs.length; i++) {
                     errMesg += returnResult.ErrMesgs[i] + "<br/>";

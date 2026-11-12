@@ -5,8 +5,8 @@
 
     <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
-            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
-                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+            <div class="modal-content csp-style-e49a50d21e67" >
+                <div class="modal-header csp-style-e49a50d21e67" >
                     <h5 class="modal-title" id="exampleModalLabel">Searching/Downloading Failed</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -27,13 +27,13 @@
             <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 @*div class="col-3 col-sm-3 col-md-3 float-left"></div>*@
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3" style="margin-top: 5px;">Data type &nbsp;</label>
+                    <label class="col-3 col-sm-3 col-md-3 csp-style-10e9368789bf" >Data type &nbsp;</label>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input _search" type="radio" name="DATA_TYPE" data-name="DATA_TYPE" id="rbDataType0" value="0" onchange="dataTypeOnChange()">
+                        <input class="form-check-input _search" type="radio" name="DATA_TYPE" data-name="DATA_TYPE" id="rbDataType0" value="0"  data-csp-change="csp-change-0101bd210ff7bef8">
                         &nbsp; <label class="form-check-label" for="rbDataType0">Order Assignment</label>
                     </div>
                     <div class="form-check form-check-inline ">
-                        <input class="form-check-input _search" type="radio" name="DATA_TYPE" data-name="DATA_TYPE" id="rbDataType1" value="1" onchange="dataTypeOnChange()">
+                        <input class="form-check-input _search" type="radio" name="DATA_TYPE" data-name="DATA_TYPE" id="rbDataType1" value="1"  data-csp-change="csp-change-0101bd210ff7bef8">
                         &nbsp; <label class="form-check-label" for="rbDataType1">Driver</label>
                     </div>
                 </div>
@@ -43,16 +43,16 @@
         <div class="row" id="TimelineUploadTempl">
             <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 " style="margin-top: 5px;">Upload</label>
+                    <label class="col-3 col-sm-3 col-md-3  csp-style-10e9368789bf" >Upload</label>
                     <div class="input-group  col-9 col-sm-9 col-md-9">
                         <input type="text" class="form-control" id="lblFileName" tabindex="8" maxlength="10" readonly />
-                        <input type="file" class="form-control-file d-none" id="fileInput" tabindex="9" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain" onchange="fileInputOnChange()">
+                        <input type="file" class="form-control-file d-none" id="fileInput" tabindex="9" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain"  data-csp-change="csp-change-ed46cf743f95556e">
                     </div>
                 </div>
 
                 <div class="form-group row">
                     <label class="col-4 col-sm-4 col-md-4 control-label "></label>
-                    <a href="#" onclick="doTemplate()" style="margin: auto;">Download Template</a>
+                    <a href="#"  data-csp-click="csp-click-ed2d1d3424b8251c"  class="csp-style-2afd3ac81e62">Download Template</a>
                 </div>
             </div>
 
@@ -61,18 +61,18 @@
                     User user = Html.Toyota().Page.User;
                     if (user != null && user.Company.Id == "1000") {
                         <div class="form-group row">
-                            <button type="button" class="btn btn-primary btn-std" onclick="doBrowse()" tabindex="10">Browse</button>
-                            <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
-                            <button type="button" class="btn btn-primary btn-std" onclick="doUpload()" tabindex="11">Upload</button>
-                            <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+                            <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-474548762be1e0fe" tabindex="10">Browse</button>
+                            <span  class="csp-style-e4bc4a4a8575"></span><!-- Add a span with margin -->
+                            <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-d50c7997afda2dda" tabindex="11">Upload</button>
+                            <span  class="csp-style-e4bc4a4a8575"></span><!-- Add a span with margin -->
                         </div>
                     }
                     else { 
                         <div class="form-group row">
                             <button type="button" class="btn btn-primary btn-std disabled" tabindex="10">Browse</button>
-                            <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+                            <span  class="csp-style-e4bc4a4a8575"></span><!-- Add a span with margin -->
                             <button type="button" class="btn btn-primary btn-std disabled" tabindex="11">Upload</button>
-                            <span style="margin: 0 5px;"></span><!-- Add a span with margin -->
+                            <span  class="csp-style-e4bc4a4a8575"></span><!-- Add a span with margin -->
                         </div>
                     }
                 }
@@ -83,9 +83,9 @@
         <div id="searchCriteria" class="row">
             <div class="col-12 col-sm-12 col-md-4 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 5px;">Supplier Code</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label csp-style-10e9368789bf" >Supplier Code</label>
                     <div class="input-group col-8 col-sm-8 col-md-6">
-                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
+                        <select class="form-control  chosen-select _search csp-style-37ab52c9d67a"  id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
                             <option />
                         </select>
                     </div>
@@ -94,7 +94,7 @@
 
             <div class="col-12 col-sm-12 col-md-4 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-3 col-sm-3 col-md-3 control-label" style="margin-top: 5px;">Route</label>
+                    <label class="col-3 col-sm-3 col-md-3 control-label csp-style-10e9368789bf" >Route</label>
                     <div class="input-group  col-8 col-sm-8 col-md-6">
                         <input type="text" class="form-control _search" id="txtRoute" data-name="ROUTE_CD" tabindex="6" maxlength="4" />
                     </div>
@@ -103,9 +103,9 @@
 
             <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 5px;">TL Type</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label csp-style-10e9368789bf" >TL Type</label>
                     <div class="input-group col-8 col-sm-8 col-md-7">
-                        <select class="form-control  chosen-select _search" style="width: 100%;" id="cmbTlType" data-name="TL_TYPE" data-dropdown-id="TL_TYPE" tabindex="4">
+                        <select class="form-control  chosen-select _search csp-style-37ab52c9d67a"  id="cmbTlType" data-name="TL_TYPE" data-dropdown-id="TL_TYPE" tabindex="4">
                             <option />
                         </select>
                     </div>
@@ -114,11 +114,11 @@
 
             <div class="col-12 col-sm-12 col-md-4 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 col-sm-4 col-md-4 control-label" style="margin-top: 4px">Arrival Date From*</label>
+                    <label class="col-4 col-sm-4 col-md-4 control-label csp-style-597bc8fb9091" >Arrival Date From*</label>
                     <div class="input-group col-8 col-sm-8 col-md-8 d-flex">
-                        <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_FROM" tabindex="3" style="flex: 1;" />
-                        <label class="control-label mx-2" style="margin-top: 5px;">To</label>
-                        <input type="text" class="form-control flatpickr-one _search" id="txtDate" data-name="DATE_TO" tabindex="3" style="flex: 1; "  />
+                        <input type="text" class="form-control flatpickr-one _search csp-style-126244f1351e" id="txtDate" data-name="DATE_FROM" tabindex="3"  />
+                        <label class="control-label mx-2 csp-style-10e9368789bf" >To</label>
+                        <input type="text" class="form-control flatpickr-one _search csp-style-e88ea578fb3e" id="txtDate" data-name="DATE_TO" tabindex="3"   />
                     </div>
                 </div>
             </div>
@@ -128,11 +128,11 @@
 
         <div class="row">
             <div class="col-4 col-sm-4 col-md-4">&nbsp;</div>
-            <div class="col-8 col-sm-6 col-md-8 text-right" style="margin-top: 5px;">
+            <div class="col-8 col-sm-6 col-md-8 text-right csp-style-10e9368789bf" >
                 <div class="form-group form-group-sm">
-                    <button id="btnSearch" type="button" class="btn btn-primary btn-std" onclick="checkInternetSearching()" tabindex="6">Search</button>
-                    <button id="btnClear" type="reset" class="btn btn-default btn-std" onclick="doClear()" tabindex="7">Clear</button>
-                    <button id="btnDownload" type="button" class="btn btn-primary btn-std" onclick="checkInternetDownloading()" tabindex="8">Download</button>
+                    <button id="btnSearch" type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-fe7ba8ac6cba4608" tabindex="6">Search</button>
+                    <button id="btnClear" type="reset" class="btn btn-default btn-std"  data-csp-click="csp-click-6f6e5d8a57e58ebe" tabindex="7">Clear</button>
+                    <button id="btnDownload" type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-3c989046ed4ee31b" tabindex="8">Download</button>
                 </div>
             </div>
         </div>
@@ -186,7 +186,7 @@
     });
 
 	$(document).ready(function () {
-		$('<div><button class="btn btn-primary btn-std" onclick="setToday()">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
+		$('<div><button class="btn btn-primary btn-std"  data-csp-click="csp-click-cd7e05bd58e527d1">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
 	});
 
 	function setToday() {

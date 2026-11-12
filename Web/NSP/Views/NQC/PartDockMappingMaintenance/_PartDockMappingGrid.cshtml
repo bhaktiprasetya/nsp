@@ -17,29 +17,29 @@
 <input type="hidden" id="activePartDockMappingRecvCompanyCode" value="@filter.RECV_COMP_CD" />
 <input type="hidden" id="activePartDockMappingRecvCompanyPlant" value="@filter.RECV_COMP_PLANT_CD" />
 <input type="hidden" id="activePartDockMappingRecvDock" value="@filter.RECV_DOCK_CD" />
-<div class="row" style="margin-top:10px">
-    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
-            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;" data-mobile-responsive="true">
-                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
-                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
+<div class="row csp-style-df928149c547" >
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea" >
+        <div id="tScrollHead"  class="csp-style-be4dc4472a70">
+            <table id="dynamic-table" class="table table-bordered w-auto csp-style-55b82d3751d2"  data-mobile-responsive="true">
+                <thead class="sticky-top col-3 col-sm-3 csp-style-a86e75879f5c" >
+                    <tr class="text-center csp-style-a86e75879f5c" >
                         @if (rows.Count > 0)
                         {
-                            <th class="text-center control-label" style="width: 30px; display: table-cell; border-bottom: 0px; border-top: 0px;">
+                            <th class="text-center control-label csp-style-6deb6a35e46c" >
                                 <input class="grid-checkbox" type="checkbox" id="checkall" aria-label="Select all rows on this page" />
                             </th>
                         }
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Part No</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Part Name</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Car Family Code</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Supplier Code</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Supplier Name</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Recv Company CD</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Recv Dock CD</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Created By</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Created Date</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Changed By</th>
-                        <th class="text-center control-label" style="display: table-cell; border-bottom: 0px; border-top: 0px;">Changed Date</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Part No</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Part Name</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Car Family Code</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Supplier Code</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Supplier Name</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Recv Company CD</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Recv Dock CD</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Created By</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Created Date</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Changed By</th>
+                        <th class="text-center control-label csp-style-8c2626d93485" >Changed Date</th>
                     </tr>
                 </thead>
                 <tbody class="col-3 col-sm-3">
@@ -52,18 +52,18 @@
                         foreach (var row in rows)
                         {
                             <tr id="row-@row.PART_NO">
-                                <td class="text-center" style="width: 30px;"><input type="checkbox" class="grid-checkbox-body" data-part="@row.PART_NO" data-plant="@row.RECV_COMP_PLANT_CD" aria-label="Select @row.PART_NO" /></td>
-                                <td class="text-left" style="word-wrap: break-word;">@row.PART_NO</td>
-                                <td class="text-left" style="word-wrap: break-word;">@row.PART_NAME</td>
-                                <td class="text-left" style="word-wrap: break-word;">@row.CAR_FAMILY_CD</td>
-                                <td class="text-left" style="word-wrap: break-word;">@row.SUPPLIER_CD-@row.SUPPLIER_PLANT_CD</td>
-                                <td class="text-left" style="word-wrap: break-word;">@row.SUPPLIER_NAME</td>
-                                <td class="text-left" style="word-wrap: break-word;">@row.RECV_COMP_CD-@row.RECV_COMP_PLANT_CD</td>
-                                <td class="text-left" style="word-wrap: break-word;">@row.RECV_DOCK_CD</td>
-                                <td class="text-left" style="word-wrap: break-word;">@row.CREATED_BY</td>
-                                <td class="text-center" style="word-wrap: break-word;">@row.CREATED_DT.ToString("dd-MM-yyyy")</td>
-                                <td class="text-left" style="word-wrap: break-word;">@row.CHANGED_BY</td>
-                                <td class="text-center" style="word-wrap: break-word;">@(row.CHANGED_DT.HasValue ? row.CHANGED_DT.Value.ToString("dd-MM-yyyy") : string.Empty)</td>
+                                <td class="text-center csp-style-1ed309378626" ><input type="checkbox" class="grid-checkbox-body" data-part="@row.PART_NO" data-plant="@row.RECV_COMP_PLANT_CD" aria-label="Select @row.PART_NO" /></td>
+                                <td class="text-left csp-style-41de91771dcc" >@row.PART_NO</td>
+                                <td class="text-left csp-style-41de91771dcc" >@row.PART_NAME</td>
+                                <td class="text-left csp-style-41de91771dcc" >@row.CAR_FAMILY_CD</td>
+                                <td class="text-left csp-style-41de91771dcc" >@row.SUPPLIER_CD-@row.SUPPLIER_PLANT_CD</td>
+                                <td class="text-left csp-style-41de91771dcc" >@row.SUPPLIER_NAME</td>
+                                <td class="text-left csp-style-41de91771dcc" >@row.RECV_COMP_CD-@row.RECV_COMP_PLANT_CD</td>
+                                <td class="text-left csp-style-41de91771dcc" >@row.RECV_DOCK_CD</td>
+                                <td class="text-left csp-style-41de91771dcc" >@row.CREATED_BY</td>
+                                <td class="text-center csp-style-41de91771dcc" >@row.CREATED_DT.ToString("dd-MM-yyyy")</td>
+                                <td class="text-left csp-style-41de91771dcc" >@row.CHANGED_BY</td>
+                                <td class="text-center csp-style-41de91771dcc" >@(row.CHANGED_DT.HasValue ? row.CHANGED_DT.Value.ToString("dd-MM-yyyy") : string.Empty)</td>
                             </tr>
                         }
                     }
@@ -71,7 +71,7 @@
             </table>
         </div>
         <div>
-            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+            <table class="table table-striped table-bordered table-condensed table-fixed csp-style-20e5983dc72f" >
                 <tfoot>
                     <tr>
                         <td colspan="8">

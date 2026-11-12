@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common;
+@using NSP.Models.Common;
 @using NSP.Controllers.Common;
 
 @Html.AntiForgeryToken()
@@ -20,11 +20,11 @@
 
         <div class="modal-body">
             <div id="modalMessagePanelSupplier"></div>
-            <div id="messageContainerSuppLookup" style="visibility:hidden">
+            <div id="messageContainerSuppLookup"  class="csp-style-23fe0971dae0">
                 <div class="message">
-                    <div class="collapse" id="messageCollapse" aria-expanded="false" style="">
-                        <div class="alert alert-danger alert-dismissible" style="margin: 0px;">
-                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true" onclick="javascript: $.messagepanel.closeMessage()">×</button>
+                    <div class="collapse" id="messageCollapse" aria-expanded="false" >
+                        <div class="alert alert-danger alert-dismissible csp-style-1ffb3f7561a4" >
+                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true"  data-csp-click="csp-click-77b859746d15d6e0">×</button>
                             <i class="far fa-times-circle">&nbsp;</i>
                             MVIS0304005E: Please tick at least one record / tick all to execute verify
                         </div>
@@ -42,16 +42,16 @@
                                 <div class="form-group">
                                     <div>
                                         <div class="input-group">
-                                            <input id="txtSupplierLookup" class="form-control" type="text" placeholder="Supplier No/Desc...." value="" onkeyup="DoFirstEnter()">
+                                            <input id="txtSupplierLookup" class="form-control" type="text" placeholder="Supplier No/Desc...." value=""  data-csp-keyup="csp-keyup-d74a8f6a754fd304">
 
                                             <span class="input-group-btn">
 
-                                                <button type="button" id="btnsearchlookupuser" tabindex="0" onclick="javascript:doSearchSupplier(1)"
+                                                <button type="button" id="btnsearchlookupuser" tabindex="0"  data-csp-click="csp-click-3f247963cb2d27ab"
                                                         data-loading-text="<i class='glyphicon-refresh-animate glyphicon glyphicon-refresh'></i>"
                                                         class="btn btn-default">
                                                     &nbsp<i class="fa fa-search"></i>
                                                 </button>
-                                                <button onclick="javascript:doClearSupplier()" id="btnclearlookup" class=" btn btn-default" title="Clear" type="button">&nbsp<i class="fa fa-eraser"></i>&nbsp</button>
+                                                <button  data-csp-click="csp-click-9efc3501ea119d8b" id="btnclearlookup" class=" btn btn-default" title="Clear" type="button">&nbsp<i class="fa fa-eraser"></i>&nbsp</button>
                                             </span>
                                         </div>
                                     </div>
@@ -67,8 +67,8 @@
             </div>
         </div>
         <div class="modal-footer content-header">
-            <button type="button" class="btn btn-primary" onclick="javascript:popupLookupSupplierSelected('OK')">Select</button>
-            @*<button type="button" class="btn btn-danger" onclick="javascript:popupLookupSelected('CS')" data-dismiss="modal">Cancel</button>*@
+            <button type="button" class="btn btn-primary"  data-csp-click="csp-click-41e09cbd504d9395">Select</button>
+            @*<button type="button" class="btn btn-danger"  data-csp-click="csp-click-e9df3e274dbdb70c" data-dismiss="modal">Cancel</button>*@
         </div>
     </div>
 </div>

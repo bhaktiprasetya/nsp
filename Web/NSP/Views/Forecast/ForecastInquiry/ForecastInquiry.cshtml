@@ -1,4 +1,4 @@
-﻿@{
+@{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 @using NSP.Controllers;
@@ -11,19 +11,14 @@
     @Html.Partial("_ForecastInquiryGrid")
 </div>
 
-<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
-<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="logdetail-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
 <input type="hidden" id="form-mode" />
 @section BodyScript{
-    <style type="text/css">
-
-        input[type=radio] {
-            transform: scale(1.3);
-        }
-    </style>
+    
     <script type="text/javascript" src="@Url.Content("~/Content/js/sweetalert2.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js?v=1.0.1")"></script>
 
     <script type="text/javascript">
 

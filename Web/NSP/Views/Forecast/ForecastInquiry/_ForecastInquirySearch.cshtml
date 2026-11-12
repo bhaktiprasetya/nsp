@@ -1,12 +1,12 @@
-﻿@using NSP.Models.Common;
+@using NSP.Models.Common;
 @using NSP.Controllers;
 
 <form role="form" class="form-horizontal _criteria" id="searchForm" action="@Html.Toyota().Page.GetActionUrl("Search")">
 
     <div class="modal fade" id="internetConnectionModalSearch" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
-            <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
-                <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+            <div class="modal-content csp-style-e49a50d21e67" >
+                <div class="modal-header csp-style-e49a50d21e67" >
                     <h5 class="modal-title" id="exampleModalLabel">Searching Failed</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -27,7 +27,7 @@
             <!-- Supplier Code -->
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Supplier Code</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Supplier Code</label>
                     <div class="col-7">
                         <select class="form-control chosen-select _search" id="cmbSupplierCd" data-name="SUPPLIER_CD" tabindex="2">
                             <option />
@@ -39,7 +39,7 @@
             <!-- Manual Flag -->
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-5 control-label" style="margin-top: 3px;">Manual Flag</label>
+                    <label class="col-5 control-label csp-style-273c6fc681ac" >Manual Flag</label>
                     <div class="col-7">
                         <select class="form-control chosen-select _search" id="cmbManualFlag" data-name="MANUAL_FLAG" tabindex="3">
                             <option />
@@ -51,7 +51,7 @@
             <!-- Part No -->
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 control-label" style="margin-top: 3px;">Part No</label>
+                    <label class="col-4 control-label csp-style-273c6fc681ac" >Part No</label>
                     <div class="col-8">
                         <input type="text" class="form-control _search" id="txtPartNo" data-name="PART_NO" tabindex="3" maxlength="20" />
                     </div>
@@ -61,7 +61,7 @@
             <!-- Dock -->
             <div class="col-12 col-sm-6 col-md-3 col-lg-3">
                 <div class="form-group row">
-                    <label class="col-4 control-label" style="margin-top: 3px;">Dock</label>
+                    <label class="col-4 control-label csp-style-273c6fc681ac" >Dock</label>
                     <div class="col-8">
                         <input type="text" class="form-control _search" id="txtDock" data-name="DOCK_CD" tabindex="3" maxlength="20" />
                     </div>
@@ -70,13 +70,13 @@
         </div>
 
         <div class="row">
-            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;"></div>
+            <div class="col-6 col-sm-6 col-md-6 csp-style-10e9368789bf" ></div>
             <div class="col-6 col-sm-6 col-md-6 text-right">
                 <div class="form-group-sm">
-                    <button type="button" class="btn btn-primary btn-std" onclick="javascript:checkInternetSearching()" tabindex="6">Search</button>
-                    <button type="reset" class="btn btn-default btn-std" onclick="javascript:doClear()" tabindex="7">Clear</button>
-                    <button type="button" id="btnDownload" class="btn btn-primary btn-std" onclick="javascript:checkInternetConnection()" tabindex="8">Download</button>
-                    <button id="btnDelete" type="button" class="btn btn-danger btn-std" onclick="javascript:doDelete()" tabindex="12" disabled>Delete</button>
+                    <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-0f1806174f485f62" tabindex="6">Search</button>
+                    <button type="reset" class="btn btn-default btn-std"  data-csp-click="csp-click-2a5e0db51b9af450" tabindex="7">Clear</button>
+                    <button type="button" id="btnDownload" class="btn btn-primary btn-std"  data-csp-click="csp-click-f5f5cf911e507284" tabindex="8">Download</button>
+                    <button id="btnDelete" type="button" class="btn btn-danger btn-std"  data-csp-click="csp-click-beca2b6435861a36" tabindex="12" disabled>Delete</button>
                 </div>
             </div>
         </div>
@@ -110,7 +110,7 @@
     });
 
     $(document).ready(function () {
-        $('<div><button class="btn btn-primary btn-std" onclick="setToday()">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
+        $('<div><button class="btn btn-primary btn-std"  data-csp-click="csp-click-cd7e05bd58e527d1">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
     });
 
     function setToday() {

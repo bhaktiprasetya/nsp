@@ -1,4 +1,4 @@
-﻿
+
 function do_SearchMaterial(page) {
     $.disable_enable_button.disable();
     $.ajax({
@@ -14,7 +14,7 @@ function do_SearchMaterial(page) {
         contentType: "application/json; charset=utf-8",
         success: function (resultMessage) {
             var maxperpage = $('.page-size-Material').val() || 10;
-            $('#datagridMaterial').html(resultMessage);
+            $('#datagridMaterial').html(cspNonceAjaxHtml(resultMessage));
             $('.page-size-Material').val(maxperpage);
             $.disable_enable_button.enable();
         },
@@ -39,7 +39,7 @@ function do_LookupMaterial(type, idText, idUOM, idMatDecs, idContainer) {
         contentType: "application/json; charset=utf-8",
         success: function (resultMessage) {
             var maxperpage = $('.page-size-Material').val() || 10;
-            $(idContainer).html(resultMessage);
+            $(idContainer).html(cspNonceAjaxHtml(resultMessage));
             $('.page-size-Material').val(maxperpage);
             $.disable_enable_button.enable();
             $(idContainer).on('shown.bs.modal', function () {

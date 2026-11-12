@@ -1,4 +1,4 @@
-﻿
+
 @{ 
     var idx = ViewData["IndexTable"] != null ? (int)ViewData["IndexTable"] : 0;
 }
@@ -25,23 +25,17 @@
         </select>
     </td>
     <td>
-        <button type="button" class="btn btn-primary d-none table_param_label table_param_label_@idx" id="btnEditGrid" onclick="$('.table_param_label_@idx').addClass('d-none'); $('.table_param_form_@idx').removeClass('d-none'); $('#btnAddParam').addClass('d-none'); $('#parameter_name_form_@idx').focus(); return false;">
+        <button type="button" class="btn btn-primary d-none table_param_label table_param_label_@idx" id="btnEditGrid" data-csp-click="csp-parameter-edit-name" data-csp-row-index="@idx">
             <i class="fas fa-pencil-alt"></i>
         </button>
-        <button type="button" class="btn btn-danger d-none table_param_label table_param_label_@idx" onclick="confirmDeleteParameter(@idx);return false;">
+        <button type="button" class="btn btn-danger d-none table_param_label table_param_label_@idx" data-csp-click="csp-dynamic-call" data-csp-function="confirmDeleteParameter" data-csp-argument-count="1" data-csp-arg-0="@idx" data-csp-arg-type-0="number" data-csp-return-false="true">
             <i class="fa fa-trash"></i>
         </button>
 
-        <button type="button" class="btn btn-primary table_param_form_@idx" id="btnSaveRow" onclick="
-                confirmSaveParameter(@idx);
-                                                
-                                                return false;">
+        <button type="button" class="btn btn-primary table_param_form_@idx" id="btnSaveRow" data-csp-click="csp-dynamic-call" data-csp-function="confirmSaveParameter" data-csp-argument-count="1" data-csp-arg-0="@idx" data-csp-arg-type-0="number" data-csp-return-false="true">
             <i class="fas fa-save"></i>
         </button>
-        <button type="button" class="btn btn-danger table_param_form_@idx" id="btnCancelRow" onclick="
-                    confirmCancelParameter('@idx',true);
-
-                    return false;" >
+        <button type="button" class="btn btn-danger table_param_form_@idx" id="btnCancelRow" data-csp-click="csp-dynamic-call" data-csp-function="confirmCancelParameter" data-csp-argument-count="2" data-csp-arg-0="@idx" data-csp-arg-type-0="string" data-csp-arg-1="true" data-csp-arg-type-1="boolean" data-csp-return-false="true">
             <i class="fas fa-window-close"></i>
         </button>
     </td>

@@ -288,7 +288,7 @@
         } else {
 
           //create a temporary iframe that is used to request the fileUrl as a GET request
-          $iframe = $("<iframe style='display: none' src='" + fileUrl + "'></iframe>").appendTo("body");
+          $iframe = $("<iframe class='csp-file-download-frame' src='" + fileUrl + "'></iframe>").appendTo("body");
         }
 
       } else {
@@ -318,7 +318,7 @@
         if (isOtherMobileBrowser) {
 
           $form = $("<form>").appendTo("body");
-          $form.hide()
+          $form.addClass('csp-file-download-form')
               .prop('method', settings.httpMethod)
               .prop('action', fileUrl)
               .html(formInnerHtml);
@@ -334,7 +334,7 @@
 
           } else {
 
-            $iframe = $("<iframe style='display: none' src='about:blank'></iframe>").appendTo("body");
+            $iframe = $("<iframe class='csp-file-download-frame' src='about:blank'></iframe>").appendTo("body");
             formDoc = getiframeDocument($iframe);
           }
 

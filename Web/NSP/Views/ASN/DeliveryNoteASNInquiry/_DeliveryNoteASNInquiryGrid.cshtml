@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @using NSP.Models.ASN.DeliveryNoteASNInquiry
 @using NSP.Controllers;
 
@@ -12,15 +12,11 @@
     string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "yyyy-MM-dd";
     string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "yyyy-MM-dd";
 }
-<style>
-    #templaterow {
-        display: none;
-    }
-</style>
+
 <div class="modal fade" id="internetConnectionModalDownload" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
-        <div class="modal-content" style="background-color: #f8d7da; border-color: #f5c6cb;">
-            <div class="modal-header" style="background-color: #f8d7da; border-color: #f5c6cb;">
+        <div class="modal-content csp-style-e49a50d21e67" >
+            <div class="modal-header csp-style-e49a50d21e67" >
                 <h5 class="modal-title" id="exampleModalLabel">Download Failed</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -41,56 +37,56 @@
     </div>
 
 </div>
-<div class="row" style="margin-top:10px">
-    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
-            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+<div class="row csp-style-df928149c547" >
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea" >
+        <div id="tScrollHead"  class="csp-style-be4dc4472a70">
+            <table id="dynamic-table" class="table table-bordered w-auto csp-style-55b82d3751d2" 
                    data-mobile-responsive="true">
-                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
-                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
-                        <th style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col">
-                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
+                <thead class="sticky-top col-3 col-sm-3 csp-style-a86e75879f5c" >
+                    <tr class="text-center csp-style-a86e75879f5c" >
+                        <th  width="20px" class="grid-checkbox-col csp-style-8c2626d93485">
+                            <input class="grid-checkbox csp-style-d89896767a55" type="checkbox"  id="checkall"  data-csp-click="csp-click-c989c854df483c9c" />
                         </th>
 
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ASN No</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Case No</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">PO No</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Manifest No</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Sub Manifest No</th>
-                        <th id="subManifestNoHeader" style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Type</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Supplier </th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label ">Sub Supplier</th>
-                        <th style="width: 200px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Supplier Name</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">ASN No</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Sub Manifest No</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Route-Rit</th>
+                        <th  class="text-center control-label _detail csp-style-c31e6f97b8e5">ASN No</th>
+                        <th  class="text-center control-label _detail csp-style-c31e6f97b8e5">Case No</th>
+                        <th  class="text-center control-label _detail csp-style-c31e6f97b8e5">PO No</th>
+                        <th  class="text-center control-label _detail csp-style-c31e6f97b8e5">Manifest No</th>
+                        <th  class="text-center control-label _detail csp-style-c31e6f97b8e5">Sub Manifest No</th>
+                        <th id="subManifestNoHeader"  class="text-center control-label _detail csp-style-7913107aa613">Order Type</th>
+                        <th  class="text-center control-label csp-style-7913107aa613">Supplier </th>
+                        <th  class="text-center control-label  csp-style-7913107aa613">Sub Supplier</th>
+                        <th  class="text-center control-label _header csp-style-bf8375c99487">Supplier Name</th>
+                        <th  class="text-center control-label csp-style-7913107aa613">Dock</th>
+                        <th  class="text-center control-label _header csp-style-c31e6f97b8e5">ASN No</th>
+                        <th  class="text-center control-label _header csp-style-c31e6f97b8e5">Sub Manifest No</th>
+                        <th  class="text-center control-label csp-style-7913107aa613">Route-Rit</th>
 
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Manifest Item No</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Part No</th>
+                        <th  class="text-center control-label _detail csp-style-7913107aa613">Manifest Item No</th>
+                        <th  class="text-center control-label _detail csp-style-c31e6f97b8e5">Part No</th>
 
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Case Delivered</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Item Delivered</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Qty Delivered</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Case Received</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Item Received</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Qty Received</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Case Delivered</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Item Delivered</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Qty Delivered</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Case Received</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Item Received</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Qty Received</th>
 
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Reff 1</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Reff 2</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Delivery Date (ADJ)</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Complete Date</th>
-                        <th style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Status</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Send ASN Date</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Send ASN Flag</th>
-                        <th style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Delivery Qty</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Reff 1</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Reff 2</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Delivery Date (ADJ)</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Complete Date</th>
+                        <th  class="text-center control-label _header csp-style-1e95934e627d">Status</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Send ASN Date</th>
+                        <th  class="text-center control-label _header csp-style-461ba93163e1">Send ASN Flag</th>
+                        <th  class="text-center control-label _detail csp-style-c31e6f97b8e5">Delivery Qty</th>
 
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Order Date</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ETD (ORI)</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">ETD (ADJ)</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _detail">Receive Date</th>
-                        <th style="width: 80px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Created Date</th>
-                        <th style="width: 65px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label _header">Action</th>
+                        <th  class="text-center control-label _detail csp-style-461ba93163e1">Order Date</th>
+                        <th  class="text-center control-label _detail csp-style-461ba93163e1">ETD (ORI)</th>
+                        <th  class="text-center control-label _detail csp-style-461ba93163e1">ETD (ADJ)</th>
+                        <th  class="text-center control-label _detail csp-style-461ba93163e1">Receive Date</th>
+                        <th  class="text-center control-label csp-style-461ba93163e1">Created Date</th>
+                        <th  class="text-center control-label _header csp-style-7913107aa613">Action</th>
                     </tr>
                 </thead>
                 <tbody class="col-3 col-sm-3">
@@ -104,7 +100,7 @@
                         {
                             <tr class="removed isrow" id="row-@item.SEQ_NO">
 
-                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                <td  class="text-center grid-checkbox-col csp-style-bb82944d7f5c">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
                                            data-MANIFEST_NO="@item.MANIFEST_NO" 
                                            data-SUB_MANIFEST_NO="@item.SUB_MANIFEST_NO" 
@@ -114,86 +110,86 @@
                                            data-MANIFEST_ITEM="@item.MANIFEST_ITEM"
                                            data-ASN_NO="@item.ASN_NO"
 
-                                           onclick="doCheck(this)" />
+                                            data-csp-click="csp-click-3ac8970ceb7ae402" />
                                 </td>
 
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _detail csp-style-d6ce38b590ff" >
                                     @item.ASN_NO
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _detail csp-style-d6ce38b590ff" >
                                     @item.CASE_NO
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _detail csp-style-d6ce38b590ff" >
                                     @item.PO_NO
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _detail csp-style-d6ce38b590ff" >
                                     @item.MANIFEST_NO
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word;  width: 100px">
+                                <td class="text-center _detail csp-style-8b099b4c6245" >
                                     @item.SUB_MANIFEST_NO
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _detail csp-style-b49182c7c5d0" >
                                     @item.ORDER_TYPE
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.SUPPLIER_CD
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.SUB_SUPP_CD
                                 </td>
 
-                                <td class="text-left _header" style="word-wrap: break-word; width: 200px">
+                                <td class="text-left _header csp-style-9512ed884263" >
                                     @item.SUPPLIER_NAME
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.DOCK_CD
                                 </td>
-@*                                <td id="subManifestNoHeader" class="text-center _header" style="word-wrap: break-word; display: none; width: 65px">
+@*                                <td id="subManifestNoHeader" class="text-center _header csp-style-1a1813fd3dae" >
                                     @item.SUB_MANIFEST_NO
                                 </td>*@
-                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _header csp-style-d6ce38b590ff" >
                                     @item.ASN_NO
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _header csp-style-d6ce38b590ff" >
                                     @item.SUB_MANIFEST_NO
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.ROUTE_RATE
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _detail csp-style-b49182c7c5d0" >
                                     @item.MANIFEST_ITEM
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _detail csp-style-d6ce38b590ff" >
                                     @item.PART_NO
                                 </td>
 
-                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-right _header csp-style-d6ce38b590ff" >
                                     @item.CASE_DELIVERED
                                 </td>
-                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-right _header csp-style-d6ce38b590ff" >
                                     @item.ITEM_DELIVERED
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _header csp-style-d6ce38b590ff" >
                                     @item.QTY_DELIVERED
                                 </td>
-                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-right _header csp-style-d6ce38b590ff" >
                                     @item.CASE_RECEIVED
                                 </td>
-                                <td class="text-right _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-right _header csp-style-d6ce38b590ff" >
                                     @item.ITEM_RECEIVED
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _header csp-style-d6ce38b590ff" >
                                     @item.QTY_RECEIVED
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _header csp-style-d6ce38b590ff" >
                                     @item.SUPP_REFF_1
                                 </td>
-                                <td class="text-centar _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-centar _header csp-style-d6ce38b590ff" >
                                     @item.SUPP_REFF_2
                                 </td>
 
 
-                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                <td class="text-center _header csp-style-6465ade2be02" >
                                     @if (item.DELIVERY_DT_ADJUST != null)
                                     {
                                         @Convert.ToDateTime(item.DELIVERY_DT_ADJUST).ToString(CommonDate);
@@ -202,45 +198,45 @@
 
                                 @if (item.COMPLETE_DT != null)
                                 {
-                                    <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                    <td class="text-center _header csp-style-6465ade2be02" >
                                         @Convert.ToDateTime(item.COMPLETE_DT).ToString(CommonDate)
                                     </td>
                                 }
                                 else
                                 {
-                                    <td class="text-center _header" style="word-wrap: break-word; width: 80px"></td>
+                                    <td class="text-center _header csp-style-6465ade2be02" ></td>
                                 }
 
-                                <td class="text-left _header" style="word-wrap: break-word; width: 80px">
+                                <td class="text-left _header csp-style-6465ade2be02" >
                                     @item.STATUS
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                <td class="text-center _header csp-style-6465ade2be02" >
                                     @if (item.SEND_ASN_DT != null)
                                     {
                                         @Convert.ToDateTime(item.SEND_ASN_DT).ToString()
                                     }
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 80px">
+                                <td class="text-center _header csp-style-6465ade2be02" >
                                     @item.SEND_ASN_FLAG
                                 </td>
 
-                                <td class="text-right _detail" style="word-wrap: break-word; width: 100px">
+                                <td class="text-right _detail csp-style-d6ce38b590ff" >
                                     @item.DELIVERY_QTY
                                 </td>
 
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                <td class="text-center _detail csp-style-6465ade2be02" >
                                     @if (item.PO_DT != null)
                                     {
                                         @Convert.ToDateTime(item.PO_DT).ToString(CommonDate);
                                     }
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                <td class="text-center _detail csp-style-6465ade2be02" >
                                     @if (item.DELIVERY_DT_ORI != null)
                                     {
                                         @Convert.ToDateTime(item.DELIVERY_DT_ORI).ToString(CommonDate);
                                     }
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                <td class="text-center _detail csp-style-6465ade2be02" >
                                     @if (item.DELIVERY_DT_ADJUST != null)
                                     {
                                         @Convert.ToDateTime(item.DELIVERY_DT_ADJUST).ToString(CommonDate);
@@ -249,25 +245,25 @@
 
                                 @if (item.DELIVERY_DT_ACTUAL != null)
                                 {
-                                    <td class="text-center _detail" style="word-wrap: break-word; width: 80px">
+                                    <td class="text-center _detail csp-style-6465ade2be02" >
                                         @Convert.ToDateTime(item.DELIVERY_DT_ACTUAL).ToString(CommonDate)
                                     </td>
                                 }
                                 else
                                 {
-                                    <td class="text-center _detail" style="word-wrap: break-word; width: 80px"></td>
+                                    <td class="text-center _detail csp-style-6465ade2be02" ></td>
                                 }
 
-                                <td class="text-center" style="word-wrap: break-word; width: 80px">
+                                <td class="text-center csp-style-6465ade2be02" >
                                     @if (item._CREATED_DT != null)
                                     {
                                         @Convert.ToDateTime(item._CREATED_DT).ToString()
                                     }
                                 </td>
-                                <td style="width: 65px" class="actBtnGrid _header">
+                                <td  class="actBtnGrid _header csp-style-9f47c49a5f78">
                                     <div class="actBtnDownload text-center">
 
-                                        <button type="button" class="btn btn-primary btn-std" id="btnDownloadGrid" cb="cb-@i" onclick="location.href='@Url.Action("Generate", "DeliveryNoteASNInquiry", new { ASN_NO = item.ASN_NO, MANIFEST_NO = item.MANIFEST_NO, SUB_MANIFEST_NO = item.SUB_MANIFEST_NO, CASE_NO = item.CASE_NO })';return false;">
+                                        <button type="button" class="btn btn-primary btn-std" id="btnDownloadGrid" cb="cb-@i" data-csp-click="csp-dynamic-navigation" data-csp-url="@Url.Action("Generate", "DeliveryNoteASNInquiry", new { ASN_NO = item.ASN_NO, MANIFEST_NO = item.MANIFEST_NO, SUB_MANIFEST_NO = item.SUB_MANIFEST_NO, CASE_NO = item.CASE_NO })">
                                             <i class="fas fa-download"></i>
                                         </button>
                                     </div>
@@ -291,7 +287,7 @@
 
 
         <div>
-            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+            <table class="table table-striped table-bordered table-condensed table-fixed csp-style-20e5983dc72f" >
                 <tfoot>
                     <tr>
                         <td colspan="8">

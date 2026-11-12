@@ -1,4 +1,4 @@
-﻿@{ 
+@{ 
     Layout = "~/Views/Shared/_Layout.cshtml"; 
 } 
 @using NSP.Controllers; 
@@ -12,29 +12,12 @@
     var comboStyle = mode == "add" ? "" : "readonly=readonly"; 
 } 
  
-<style> 
-    .legend-inline { 
-        background-color: yellow; 
-        padding: 6px 8px; 
-        font-size: 11px; 
-        border: 1px solid #ccc; 
-        border-radius: 4px; 
-        display: inline-flex; 
-        align-items: center; 
-        gap: 8px; 
-    } 
  
-    code { 
-        background: #f4f4f4; 
-        padding: 2px 4px; 
-        border-radius: 3px; 
-    } 
-</style> 
  
 <form role="form" class="form-horizontal _criteria" action="@Html.Toyota().Page.GetActionUrl("Search")"> 
      
     <div class="card-body"> 
-        <div id="modalMessagePanelParam" class="alert" style="color:red;font-weight:bold;"></div> 
+        <div id="modalMessagePanelParam" class="alert csp-style-f866cf9ad590" ></div> 
         <div class="row"> 
             <div class="col-12 col-sm-12 col-md-4 col-lg-4"> 
                 <div class="form-group row"> 
@@ -43,7 +26,7 @@
                     <div class="input-group col-9 col-sm-9 col-md-9"> 
                         @if (mode == "add") 
                         { 
-                            <select class="form-control chosen-select mandatory" style="width: 100%;" id="cmbSysId" value="@obj.REPORT_PAINTER_SYSTEM_ID" data-name="REPORT_PAINTER_SYSTEM_ID" data-dropdown-id="REPORT_PAINTER_SYSTEM_ID" data-dropdown-child="#cmbSysId" tabindex="1"> 
+                            <select class="form-control chosen-select mandatory csp-style-37ab52c9d67a"  id="cmbSysId" value="@obj.REPORT_PAINTER_SYSTEM_ID" data-name="REPORT_PAINTER_SYSTEM_ID" data-dropdown-id="REPORT_PAINTER_SYSTEM_ID" data-dropdown-child="#cmbSysId" tabindex="1"> 
                                 <option /> 
                             </select> 
                         } 
@@ -61,7 +44,7 @@
                     <div class="input-group col-9 col-sm-9 col-md-9"> 
                         @if (mode == "add") 
                         { 
-                            <select class="form-control chosen-select mandatory" style="width: 100%;" id="cmbCat" value="@obj.REPORT_PAINTER_CAT" data-name="REPORT_PAINTER_CAT" data-dropdown-id="REPORT_PAINTER_CAT" data-dropdown-child="#cmbSubCat" tabindex="2"> 
+                            <select class="form-control chosen-select mandatory csp-style-37ab52c9d67a"  id="cmbCat" value="@obj.REPORT_PAINTER_CAT" data-name="REPORT_PAINTER_CAT" data-dropdown-id="REPORT_PAINTER_CAT" data-dropdown-child="#cmbSubCat" tabindex="2"> 
                                 <option /> 
                             </select> 
                         } 
@@ -80,7 +63,7 @@
  
                         @if (mode == "add") 
                         { 
-                            <select class="form-control chosen-select mandatory" value="@obj.REPORT_PAINTER_SUB_CAT" style="width: 100%;" id="cmbSubCat" data-name="REPORT_PAINTER_SUB_CAT" data-dropdown-id="REPORT_PAINTER_SUB_CAT" data-dropdown-parent="#cmbCat" tabindex="3"> 
+                            <select class="form-control chosen-select mandatory csp-style-37ab52c9d67a" value="@obj.REPORT_PAINTER_SUB_CAT"  id="cmbSubCat" data-name="REPORT_PAINTER_SUB_CAT" data-dropdown-id="REPORT_PAINTER_SUB_CAT" data-dropdown-parent="#cmbCat" tabindex="3"> 
                                 <option /> 
                             </select> 
                         } 
@@ -125,10 +108,10 @@
                     <label class="col-3 col-sm-3 col-md-3 control-label ">Username</label> 
  
                     <div class="input-group col-6 col-sm-6 col-md-6"> 
-                        <textarea style="width:100%" class="form-control mandatory" name="USER_DATA" id="USER_DATA" readonly="readonly">@obj.UserDataView</textarea> 
+                        <textarea  class="form-control mandatory csp-style-b7aa1ec0049d" name="USER_DATA" id="USER_DATA" readonly="readonly">@obj.UserDataView</textarea> 
                     </div> 
                     <div class="input-group col-3 col-sm-3 col-md-3"> 
-                        <button class="button btn-primary" id="btnViewUser" style="max-height:25px" onclick="doViewUser(); return false;">View User</button> 
+                        <button class="button btn-primary csp-style-688806f646b2" id="btnViewUser"   data-csp-click="csp-click-806034b5becf7ce8">View User</button> 
                     </div> 
                 </div> 
             </div> 
@@ -216,27 +199,27 @@
                                         <button type="button" 
                                                 class="btn btn-primary table_param_label table_param_label_@idx" 
                                                 id="btnEditGrid" 
-                                                onclick="$('.table_param_label_@idx').addClass('d-none'); $('.table_param_form_@idx').removeClass('d-none'); $('#btnAddParam').addClass('d-none'); $('#parameter_no_form_@idx').focus(); return false;"> 
+                                                data-csp-click="csp-parameter-edit-number" data-csp-row-index="@idx"> 
                                             <i class="fas fa-pencil-alt"></i> 
                                         </button> 
  
                                         <button type="button" 
                                                 class="btn btn-danger table_param_label table_param_label_@idx" 
-                                                onclick="confirmDeleteParameter(@idx);return false;"> 
+                                                data-csp-click="csp-dynamic-call" data-csp-function="confirmDeleteParameter" data-csp-argument-count="1" data-csp-arg-0="@idx" data-csp-arg-type-0="number" data-csp-return-false="true"> 
                                             <i class="fa fa-trash"></i> 
                                         </button> 
  
                                         <button type="button" 
                                                 class="btn btn-primary d-none table_param_form_@idx" 
                                                 id="btnSaveRow" 
-                                                onclick="confirmSaveParameter(@idx); return false;"> 
+                                                data-csp-click="csp-dynamic-call" data-csp-function="confirmSaveParameter" data-csp-argument-count="1" data-csp-arg-0="@idx" data-csp-arg-type-0="number" data-csp-return-false="true"> 
                                             <i class="fas fa-save"></i> 
                                         </button> 
  
                                         <button type="button" 
                                                 class="btn btn-danger d-none table_param_form_@idx" 
                                                 id="btnCancelRow" 
-                                                onclick="confirmCancelParameter('@idx',false); return false;"> 
+                                                data-csp-click="csp-dynamic-call" data-csp-function="confirmCancelParameter" data-csp-argument-count="2" data-csp-arg-0="@idx" data-csp-arg-type-0="string" data-csp-arg-1="false" data-csp-arg-type-1="boolean" data-csp-return-false="true"> 
                                             <i class="fas fa-window-close"></i> 
                                         </button> 
                                     </td> 
@@ -252,7 +235,7 @@
  
                 @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterMaintenance", "Add")) 
                 {*@ 
-                    <button class="button btn-primary" id="btnAddParam" onclick="doAddParam(); return false;">Add Param</button> 
+                    <button class="button btn-primary" id="btnAddParam"  data-csp-click="csp-click-309734592286b53a">Add Param</button> 
                 @*}*@ 
             </div> 
  
@@ -261,12 +244,12 @@
  
         <div class="row"> 
             <div class="col-12 col-sm-12 col-md-12 col-lg-12"> 
-                <textarea name="TEXT_QUERY" id="TEXT_QUERY" style="width:70%" rows=15>@obj.TEXT_QUERY</textarea> 
+                <textarea name="TEXT_QUERY" id="TEXT_QUERY"  class="csp-style-2f0a1848853b" rows=15>@obj.TEXT_QUERY</textarea> 
             </div> 
         </div> 
  
         <div class="row"> 
-            <div class="col-6 col-sm-6 col-md-6" style="margin-top: 5px;"> 
+            <div class="col-6 col-sm-6 col-md-6 csp-style-10e9368789bf" > 
  
             </div> 
  
@@ -274,22 +257,22 @@
                 <div class="form-group-sm"> 
                     @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterMaintenance", "Simulate")) 
                     {*@ 
-                        @*<button type="button" class="btn btn-primary btn-std" onclick="javascript:confirmSimulate()" tabindex="9">Simulate</button>*@ 
+                        @*<button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-e4fb22a632b78322" tabindex="9">Simulate</button>*@ 
                     @*} 
  
                     @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterMaintenance", "Save")) 
                     {*@ 
-                        <button type="button" class="btn btn-primary btn-std" onclick="javascript:confirmSave()" tabindex="9">Save</button> 
+                        <button type="button" class="btn btn-primary btn-std"  data-csp-click="csp-click-34bc9b2aada12e54" tabindex="9">Save</button> 
                     @*}*@ 
  
-                    <button type="reset" class="btn btn-default btn-std" onclick="javascript:confirmBack()" tabindex="10">Back</button> 
+                    <button type="reset" class="btn btn-default btn-std"  data-csp-click="csp-click-abe04396dc166036" tabindex="10">Back</button> 
                 </div> 
             </div> 
         </div> 
     </div> 
 </form> 
  
-<div id="viewUserPopup" class="modal fade" style="padding-left: 0px !important; width:100%"> 
+<div id="viewUserPopup" class="modal fade csp-style-9c418e599d4f" > 
     <div class="modal-dialog modal-lg"> 
         <div class="modal-content"> 
             <div class="modal-header bg-info"> 
@@ -306,28 +289,28 @@
  
             <div class="modal-footer content-header"> 
                 <button type="submit" 
-                        class="btn btn-primary btn-std" 
+                        class="btn btn-primary btn-std csp-style-459df3d35a2c" 
                         id="btnFormSave" 
-                        style="margin-right: 5px; width: 90px" 
-                        onclick="javascript:confirmSaveUserData()">Save</button> 
+                         
+                         data-csp-click="csp-click-d06fa1aa44106799">Save</button> 
  
                 <button type="button" 
-                        class="btn btn-danger btn-std" 
+                        class="btn btn-danger btn-std csp-style-459df3d35a2c" 
                         id="btnFormCancel" 
-                        style="margin-right: 5px; width: 90px" 
+                         
                         data-dismiss="modal">Close</button> 
             </div> 
         </div> 
     </div> 
 </div> 
  
-<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" data-backdrop="static" data-keyboard="false"></div> 
-<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" data-backdrop="static" data-keyboard="false"></div> 
+<div id="logdetail-container" class="modal fade csp-style-9c418e599d4f"  data-backdrop="static" data-keyboard="false"></div> 
+<div id="material-container" class="modal fade csp-style-9c418e599d4f"  data-backdrop="static" data-keyboard="false"></div> 
 <input type="hidden" id="form-mode" /> 
  
 @section BodyScript{ 
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script> 
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script> 
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js?v=1.0.1")"></script> 
  
     <script type="text/javascript"> 
  
@@ -661,7 +644,7 @@
                 contentType: "application/json; charset=utf-8", 
  
                 success: function (resultMessage) { 
-                    $('#viewUserPopupForm').html(resultMessage); 
+                    $('#viewUserPopupForm').html(cspNonceAjaxHtml(resultMessage)); 
                     $('#viewUserPopup').modal('show'); 
                 }, 
  

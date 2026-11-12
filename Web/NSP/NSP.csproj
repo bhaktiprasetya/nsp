@@ -917,6 +917,8 @@
     <Content Include="Content\Bootstrap4\build\scss\_users-list.scss" />
     <Content Include="Content\Bootstrap4\build\scss\_variables.scss" />
     <Content Include="Content\Bootstrap4\common\RSC.js" />
+    <Content Include="Content\Bootstrap4\common\csp-paging.js" />
+    <Content Include="Content\Bootstrap4\common\csp-inline-handlers.js" />
     <Content Include="Content\Bootstrap4\common\RSC.messagelist.js" />
     <Content Include="Content\Bootstrap4\common\tdk.crud.css" />
     <Content Include="Content\Bootstrap4\common\tdk.crud.js" />
@@ -939,6 +941,7 @@
     <Content Include="Content\Bootstrap4\dist\common\SupplierLookup.js" />
     <Content Include="Content\Bootstrap4\dist\common\TaxNoLookup.js" />
     <Content Include="Content\Bootstrap4\dist\css\adminlte.20200513_MarginBigger.css" />
+    <Content Include="Content\Bootstrap4\dist\css\csp-inline-migration.css" />
     <Content Include="Content\Bootstrap4\dist\css\adminlte.css" />
     <Content Include="Content\Bootstrap4\dist\css\adminlte.css.map" />
     <Content Include="Content\Bootstrap4\dist\css\adminlte.min.css" />

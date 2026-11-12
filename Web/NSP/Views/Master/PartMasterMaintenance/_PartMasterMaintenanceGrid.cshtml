@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @using NSP.Models.Master.PartMasterMaintenance
 @using NSP.Controllers;
 
@@ -12,49 +12,45 @@
     string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "yyyy-MM-dd";
     string CommonDate = ViewData["CommonDate"] != null ? ViewData["CommonDate"].ToString() : "yyyy-MM-dd";
 }
-<style>
-    #templaterow {
-        display: none;
-    }
-</style>
 
-<div class="row" style="margin-top:10px">
-    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
-            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+
+<div class="row csp-style-df928149c547" >
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea" >
+        <div id="tScrollHead"  class="csp-style-be4dc4472a70">
+            <table id="dynamic-table" class="table table-bordered w-auto csp-style-55b82d3751d2" 
                    data-mobile-responsive="true">
-                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
-                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
-                        <th rowspan="2" style="display: table-cell; border-bottom: 0px; border-top: 0px;" width="20px" class="grid-checkbox-col">
-                            <input class="grid-checkbox" type="checkbox" style="height: 12px; width: 20px" id="checkall" onclick="doCheckAll(this)" />
+                <thead class="sticky-top col-3 col-sm-3 csp-style-a86e75879f5c" >
+                    <tr class="text-center csp-style-a86e75879f5c" >
+                        <th rowspan="2"  width="20px" class="grid-checkbox-col csp-style-8c2626d93485">
+                            <input class="grid-checkbox csp-style-d89896767a55" type="checkbox"  id="checkall"  data-csp-click="csp-click-c989c854df483c9c" />
                         </th>
-                        <th rowspan="2" style="width: 120px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Part No</th>
-                        <th rowspan="2"style="width: 180px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Part Name</th>
-                        <th rowspan="2"style="width: 40px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">COO</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">GT Supp Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Main Supp Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sub-Supp Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Re Export Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Car Family Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Valid From</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Valid To</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pack Type</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Pcs/ Kanban</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Kanban No</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Loc Group Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Palletize Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Dock Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">PCC Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Location Code</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DG Flag</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sync Date</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Maintain Sts</th>
-                        <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">IFAST</th>
-                        <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">IPPCS</th>
-                        <th colspan="2" style="width: 150px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">SPEX</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change By</th>
-                        <th rowspan="2"style="width: 70px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Change Date</th>
-                        @*<th rowspan="2"style="width: 100px; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Action</th>*@
+                        <th rowspan="2"  class="text-center control-label csp-style-1e95934e627d">Part No</th>
+                        <th rowspan="2" class="text-center control-label csp-style-392649a6354d">Part Name</th>
+                        <th rowspan="2" class="text-center control-label csp-style-f37b59fb04d8">COO</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">GT Supp Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Main Supp Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Sub-Supp Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Re Export Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Car Family Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Valid From</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Valid To</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Pack Type</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Pcs/ Kanban</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Kanban No</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Loc Group Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Palletize Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Dock Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">PCC Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Location Code</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">DG Flag</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Sync Date</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Maintain Sts</th>
+                        <th colspan="2"  class="text-center control-label csp-style-732375753420">IFAST</th>
+                        <th colspan="2"  class="text-center control-label csp-style-732375753420">IPPCS</th>
+                        <th colspan="2"  class="text-center control-label csp-style-732375753420">SPEX</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Change By</th>
+                        <th rowspan="2" class="text-center control-label csp-style-178ab36556e9">Change Date</th>
+                        @*<th rowspan="2" class="text-center control-label csp-style-c31e6f97b8e5">Action</th>*@
 
                     </tr>
                     <tr>
@@ -73,166 +69,166 @@
                     <tr id="hiddenrow" class="d-none"></tr>
 
                     <tr id="templaterow" class="form-group form-group-xs">
-                        <td style="width: 20px" class="text-center grid-checkbox-col">
-                            <input type="checkbox" class="grid-checkbox grid-checkbox-body" onclick="doCheck(this)" />
+                        <td  class="text-center grid-checkbox-col csp-style-bb82944d7f5c">
+                            <input type="checkbox" class="grid-checkbox grid-checkbox-body"  data-csp-click="csp-click-3ac8970ceb7ae402" />
                         </td>
-                        <td style="width: 100px" id="row_col_1">
+                        <td  class="csp-style-3d694704dd1b" id="row_col_1">
                             <div class="input-group">
                                 <div class="input-group">
                                     <input type="text" class="form-control  _add _edit" id="txtPartNo" data-name="PART_NO" maxlength="1" data-enabled="ADD" data-mandatory="ADD" />
                                 </div>
                             </div>
                         </td>
-                        <td style="width: 100px" id="row_col_2">
+                        <td  class="csp-style-3d694704dd1b" id="row_col_2">
                             <div class="input-group">
                                 <input type="text" class="form-control  _add _edit" id="txtPartName" data-name="PART_NAME" maxlength="50" data-enabled="ADD" data-mandatory="ADD" />
                             </div>
                         </td>
-                        <td style="width: 150px " id="row_col_3">
+                        <td  class="csp-style-8e22eabd7e0d" id="row_col_3">
                             <div class="input-group">
                                 <input type="text" class="form-control  _add _edit" id="txtCOO" data-name="COO" maxlength="5000" data-enabled="ADD" @*data-mandatory="ADD EDIT"*@ />
                             </div>
                         </td>
-                        <td style="width: 150px " id="row_col_4">
+                        <td  class="csp-style-8e22eabd7e0d" id="row_col_4">
                             <div class="input-group">
                                 <input type="text" class="form-control  _add _edit" id="txtGTSupplierCd" data-name="SUPPLIER_CD" maxlength="5000" data-enabled="ADD"/>
                             </div>
                         </td>
-                        <td style="width: 120px" class="text-left" id="row_col_5">
+                        <td  class="text-left csp-style-317ca1bd138a" id="row_col_5">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtSupplierCd" data-name="GT_SUPPLIER_CD" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_6">
+                        <td  class="csp-style-be30dd809033" id="row_col_6">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtSubSupplierCd" data-name="SUB_SUPPLIER_CD" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 120px" class="text-left" id="row_col_7">
+                        <td  class="text-left csp-style-317ca1bd138a" id="row_col_7">
                             <div class="input-group">
-                                <input type="text" class="form-control _add _edit" id="txtReExportCd" data-name="RE_EXPORT_CD" data-enabled="ADD EDIT" 
-                                 style="text-transform: uppercase;"/>
+                                <input type="text" class="form-control _add _edit csp-style-af2e8f43a8a5" id="txtReExportCd" data-name="RE_EXPORT_CD" data-enabled="ADD EDIT" 
+                                 />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtCarFamilyCd" data-name="CAR_FAMILY_CD" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtValidFrom" data-name="VALID_FROM" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtValidTo" data-name="VALID_TO" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
-                                <input type="text" class="form-control _add _edit" id="txtPckType" data-name="PCK_TYPE" data-enabled="ADD EDIT" 
-                                 style="text-transform: uppercase;"/>
+                                <input type="text" class="form-control _add _edit csp-style-af2e8f43a8a5" id="txtPckType" data-name="PCK_TYPE" data-enabled="ADD EDIT" 
+                                 />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtKanbanQty" data-name="KANBAN_QTY" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
-                                <input type="text" class="form-control _add _edit" id="txtKanbanNo" data-name="KANBAN_NO" data-enabled="ADD EDIT" 
-                                  style="text-transform: uppercase;"/>
+                                <input type="text" class="form-control _add _edit csp-style-af2e8f43a8a5" id="txtKanbanNo" data-name="KANBAN_NO" data-enabled="ADD EDIT" 
+                                  />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtLocationGroupCd" data-name="LOCATION_GROUP_CD" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtPalletizeCd" data-name="PALLETIZE_CD" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtDockCd" data-name="DOCK_CD" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtPccCd" data-name="PCC_CD" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtLocationCd" data-name="LOCATION_NO_FULL" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtDgFlag" data-name="DG_FLAG" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtSyncDt" data-name="SYNC_DATE" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtMaintainSts" data-name="MAINTAIN_STS" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtIfastFlag" data-name="SEND_TO_IFAST_FLAG" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtIfastDt" data-name="SEND_TO_IFAST_DT" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtIppcsFlag" data-name="SEND_TO_IPPCS_FLAG" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtIppcsDt" data-name="SEND_TO_IPPCS_DT" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtSpexFlag" data-name="SEND_TO_SPEX_FLAG" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtSpexDt" data-name="SEND_TO_SPEX_DT" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtChangedBy" data-name="CHANGED_BY" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        <td style="width: 150px" class="" id="row_col_8">
+                        <td  class="csp-style-be30dd809033" id="row_col_8">
                             <div class="input-group">
                                 <input type="text" class="form-control _add _edit" id="txtChangedDt" data-name="CHANGED_DT" data-enabled="ADD" readonly />
                             </div>
                         </td>
-                        @*<td style="width: 100px" class="text-center" id="row_col_1">
+                        @*<td  class="text-center csp-style-3d694704dd1b" id="row_col_1">
 
-                            <button type="button" class="btn btn-primary btn-std " id="btnSave" onclick="javascript: doSave()" data-enabled="ADD EDIT">
+                            <button type="button" class="btn btn-primary btn-std " id="btnSave"  data-csp-click="csp-click-de653b12626d1690" data-enabled="ADD EDIT">
                                 <i class="fas fa-save"></i>
                             </button>
 
-                            <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="ADD EDIT">
+                            <button type="button" class="btn btn-danger btn-std" id="btnCancel"  data-csp-click="csp-click-a7bc147052e0553b" data-enabled="ADD EDIT">
                                 <i class="fas fa-window-close"></i>
                             </button>
 
@@ -246,7 +242,7 @@
                         foreach (var item in DataHeader)
                         {
                             <tr class="removed isrow" id="row-@item.SUB_SUPPLIER_CD">
-                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                <td  class="text-center grid-checkbox-col csp-style-bb82944d7f5c">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@i" id="cb-@i"
                                            data-SUPPLIER_PLANT_CD="@item.SUPPLIER_PLANT_CD"
                                            data-PART_NO="@item.PART_NO"
@@ -255,33 +251,33 @@
                                            data-GT_SUPPLIER_CD="@item.GT_SUPPLIER_CD"
                                            data-VALID_FROM="@item.VALID_FROM"
                                            data-VALID_TO="@item.VALID_TO"
-                                           onclick="doCheck(this)" />
+                                            data-csp-click="csp-click-3ac8970ceb7ae402" />
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.PART_NO
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.PART_NAME
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.COO
                                 </td>
-                                <td class="text-center _header" style="word-wrap: break-word; width: 100px">
+                                <td class="text-center _header csp-style-d6ce38b590ff" >
                                     @item.GT_SUPPLIER_CD
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.SUPPLIER_CD
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _detail csp-style-b49182c7c5d0" >
                                     @item.SUB_SUPPLIER_CD
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.RE_EXPORT_CD
                                 </td>
-                                <td class="text-center _detail" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center _detail csp-style-b49182c7c5d0" >
                                     @item.CAR_FAMILY_CD
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @if (item.VALID_FROM != null)
                                     {
                                         @Convert.ToDateTime(item.VALID_FROM).ToString("yyyy-MM-dd")
@@ -291,7 +287,7 @@
                                         @item.VALID_FROM
                                     }
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @if (item.VALID_TO != null)
                                     {
                                         @Convert.ToDateTime(item.VALID_TO).ToString("yyyy-MM-dd")
@@ -301,34 +297,34 @@
                                         @item.VALID_TO
                                     }
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.PCK_TYPE
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.KANBAN_QTY
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.KANBAN_NO
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.LOCATION_GROUP_CD
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.PALLETIZE_CD
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.DOCK_CD
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.PCC_CD
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.LOCATION_NO_FULL
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.DG_FLAG
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @*@if (item.SYNC_DATE != null)
                                     {
                                         @Convert.ToDateTime(item.SYNC_DATE).ToString(CommonDate);
@@ -339,13 +335,13 @@
                                     }*@
                                     @item.SYNC_DATE
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.MAINTAIN_STS
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.SEND_TO_IFAST_FLAG
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @*@if (item.SEND_TO_IFAST_DT != null)
                                     {
                                         @Convert.ToDateTime(item.SEND_TO_IFAST_DT).ToString("yyyy-MM-dd");
@@ -356,10 +352,10 @@
                                     }*@
                                     @item.SEND_TO_IFAST_DT
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.SEND_TO_IPPCS_FLAG
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @*@if (item.SEND_TO_IPPCS_DT != null)
                                     {
                                         @Convert.ToDateTime(item.SEND_TO_IPPCS_DT).ToString("yyyy-MM-dd");
@@ -370,10 +366,10 @@
                                     }*@
                                     @item.SEND_TO_IPPCS_DT
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.SEND_TO_SPEX_FLAG
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @*@if (item.SEND_TO_SPEX_DT != null)
                                     {
                                         @Convert.ToDateTime(item.SEND_TO_SPEX_DT).ToString("yyyy-MM-dd");
@@ -384,10 +380,10 @@
                                     }*@
                                     @item.SEND_TO_SPEX_DT
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @item.CHANGED_BY
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @*@if (item.CHANGED_DT != null)
                                     {
                                         @Convert.ToDateTime(item.CHANGED_DT).ToString("yyyy-MM-dd");
@@ -398,25 +394,25 @@
                                     }*@
                                     @item.CHANGED_DT
                                 </td>
-                                @*<td style="width: 100px" class="actBtnGrid">
+                                @*<td  class="actBtnGrid csp-style-3d694704dd1b">
                                     <div class="actBtnEditDelete text-center">
 
-                                        <button type="button" class="btn btn-primary btn-std" id="btnEditGrid" cb="cb-@i" onclick="javascript: doEditGrid(this)">
+                                        <button type="button" class="btn btn-primary btn-std" id="btnEditGrid" cb="cb-@i"  data-csp-click="csp-click-8a996ec44a821f57">
                                             <i class="fas fa-pencil-alt"></i>
                                         </button>
 
-                                        <button type="button" class="btn btn-danger btn-std" id="btnDeleteGrid" cb="cb-@i" onclick="javascript: doDeleteGrid(this)">
+                                        <button type="button" class="btn btn-danger btn-std" id="btnDeleteGrid" cb="cb-@i"  data-csp-click="csp-click-2b76329276fedf1c">
                                             <i class="fa fa-trash"></i>
                                         </button>
 
                                     </div>
-                                    <div class="actBtnSaveCancel text-center" style="display: none; width: 150px">
+                                    <div class="actBtnSaveCancel text-center csp-style-2bd1c47c153d" >
 
-                                        <button type="button" class="btn btn-primary btn-std" id="btnSave" onclick="javascript: doSave()" data-enabled="ADD EDIT">
+                                        <button type="button" class="btn btn-primary btn-std" id="btnSave"  data-csp-click="csp-click-de653b12626d1690" data-enabled="ADD EDIT">
                                             <i class="fas fa-save"></i>
                                         </button>
 
-                                        <button type="button" class="btn btn-danger btn-std" id="btnCancel" onclick="javascript: doCancel()" data-enabled="ADD EDIT">
+                                        <button type="button" class="btn btn-danger btn-std" id="btnCancel"  data-csp-click="csp-click-a7bc147052e0553b" data-enabled="ADD EDIT">
                                             <i class="fas fa-window-close"></i>
                                         </button>
 
@@ -440,7 +436,7 @@
 
 
         <div>
-            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+            <table class="table table-striped table-bordered table-condensed table-fixed csp-style-20e5983dc72f" >
                 <tfoot>
                     <tr>
                         <td colspan="8">

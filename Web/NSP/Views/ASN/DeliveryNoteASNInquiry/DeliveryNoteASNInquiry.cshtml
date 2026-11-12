@@ -1,4 +1,4 @@
-﻿
+
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
@@ -8,26 +8,21 @@
 
 @Html.Partial("_DeliveryNoteASNInquirySearch")
 
-@*<div class="text-center" style="margin-bottom: 3px">
-        <hr id="hrsrc" style="margin:0.3rem;padding:0;" />
+@*<div class="text-center csp-style-39660d031271" >
+        <hr id="hrsrc"  class="csp-style-b5dcd12a66b4" />
     </div>*@
 
 <div id="datagrid">
     @Html.Partial("_DeliveryNoteASNInquiryGrid")
 </div>
 
-<div id="logdetail-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
-<div id="material-container" class="modal fade" style="padding-left: 0px !important; width:100%" ; data-backdrop="static" data-keyboard="false"></div>
+<div id="logdetail-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
+<div id="material-container" class="modal fade csp-style-9c418e599d4f"  ; data-backdrop="static" data-keyboard="false"></div>
 <input type="hidden" id="form-mode" />
 @section BodyScript{
-    <style type="text/css">
-
-        input[type=radio] {
-            transform: scale(1.3);
-        }
-    </style>
+    
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/dist/js/MaterialLookup.js")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/plugins/jquery.fileDownload.js?v=1.0.1")"></script>
 
     <script type="text/javascript">
 
@@ -38,8 +33,8 @@
 
             $('input[type=radio][name=SearchType]').click(function () {
                     if (this.value == 'H') {
-                        $("._header").show();
-                        $("._detail").hide();
+                        $("._header").removeClass("d-none");
+                        $("._detail").addClass("d-none");
                         $("#cmbSupplierCd").val('');
                         $("#txtASNNo").val('');
                         $("#cmbDockCd").val('');
@@ -64,8 +59,8 @@
                         $("#btnDownload").attr("disabled", true);
                     }
                     else if (this.value == 'D') {
-                        $("._header").hide();
-                        $("._detail").show();
+                        $("._header").addClass("d-none");
+                        $("._detail").removeClass("d-none");
                         $("#cmbSupplierCd").val('');
                         $("#txtASNNo").val('');
                         $("#cmbDockCd").val('');
@@ -153,12 +148,12 @@ function doSearch(page) {
         function completeCallback() {
             console.log("callback");
             if ($("input[type=radio][name=SearchType]:checked").val() == 'H') {
-                        $("._header").show();
-                        $("._detail").hide();
+                        $("._header").removeClass("d-none");
+                        $("._detail").addClass("d-none");
                     }
                     else if ($("input[type=radio][name=SearchType]:checked").val() == 'D') {
-                        $("._header").hide();
-                        $("._detail").show();
+                        $("._header").addClass("d-none");
+                        $("._detail").removeClass("d-none");
                     }
         }
         function doClear() {

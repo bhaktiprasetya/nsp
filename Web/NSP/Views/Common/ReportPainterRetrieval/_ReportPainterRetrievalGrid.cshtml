@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @using NSP.Models.ReportPainterRetrieval
 @using NSP.Controllers;
 
@@ -12,33 +12,15 @@
     ReportPainterRetrieval param = (ReportPainterRetrieval)ViewData["FilterObject"] != null ? (ReportPainterRetrieval)ViewData["FilterObject"] : new ReportPainterRetrieval();
     string CommonDateTime = ViewData["CommonDateTime"] != null ? ViewData["CommonDateTime"].ToString() : "dd-MM-yyyy";
 }
-<style>
-    #templaterow {
-        display: none;
-    }
 
-    .bootstrap-table .fixed-table-container .fixed-table-body {
-        overflow-y: inherit !important;
-        overflow-x: inherit !important;
-        height: 100%;
-    }
-
-    .bootstrap-table .fixed-table-toolbar .columns .dropdown-menu {
-        z-index: 10;
-    }
-
-    /*.chosen-container {
-        z-index: 1050;
-    }*/
-</style>
 
 <div class="row mb-2">
     <div class="col-12  text-right">
-        <div class="form-group " style="margin-bottom: 3px; margin-top: 3px;">
+        <div class="form-group  csp-style-9ff1a891d5a0" >
             @*
             @if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Add"))
             {*@
-                <button id="btnAdd" class="btn btn-primary btn-std" onclick="javascript:doAdd()">
+                <button id="btnAdd" class="btn btn-primary btn-std"  data-csp-click="csp-click-1987ac9bc50dd88d">
                     Add
                 </button>
             @*}*@
@@ -46,51 +28,51 @@
     </div>
 </div>
 <div class="row">
-    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea" >
 
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
-            <table id="dynamic-table" class="table table-bordered w-auto" style="min-width: 100%; border: none !important; padding: 0px !important;"
+        <div id="tScrollHead"  class="csp-style-be4dc4472a70">
+            <table id="dynamic-table" class="table table-bordered w-auto csp-style-9f2c461b1e79" 
                    data-mobile-responsive="true"
                    @*data-show-columns="true"
                    data-search="true"*@>
                 <!--<thead class="sticky-top">-->
-                <thead class="sticky-top" style="border: none !important; padding: 0px !important;">
-                    <tr style="border: none !important; padding: 0px !important;">
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center" width="20px"></th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center" width="50px">
+                <thead class="sticky-top csp-style-a86e75879f5c" >
+                    <tr  class="csp-style-a86e75879f5c">
+                        <th  class="text-center csp-style-99663413d4e9" width="20px"></th>
+                        <th  class="text-center csp-style-99663413d4e9" width="50px">
                             Action
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="REPORT_PAINTER_SYSTEM_ID" width="80px">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="REPORT_PAINTER_SYSTEM_ID" width="80px">
                             System Id
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="REPORT_PAINTER_ID" width="80px">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="REPORT_PAINTER_ID" width="80px">
                             Report Id
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="REPORT_PAINTER_NM">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="REPORT_PAINTER_NM">
                             Report Name
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="REPORT_PAINTER_CAT">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="REPORT_PAINTER_CAT">
                             Category
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="REPORT_PAINTER_SUB_CAT">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="REPORT_PAINTER_SUB_CAT">
                             Sub Category
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="LAST_DOWNLOAD_BY">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="LAST_DOWNLOAD_BY">
                             Last Downloaded By
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="LAST_DOWNLOAD_DT" width="120">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="LAST_DOWNLOAD_DT" width="120">
                             Last Downloaded Date
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="CREATED_BY">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="CREATED_BY">
                             Created By
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="CREATED_DT" width="120">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="CREATED_DT" width="120">
                             Created Date
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="CHANGED_BY">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="CHANGED_BY">
                             Changed By
                         </th>
-                        <th style="display: table-cell !important; border-bottom: 0px !important; border-top: 0px !important; " class="text-center control-label" data-field="CHANGED_DT" width="120">
+                        <th  class="text-center control-label csp-style-99663413d4e9" data-field="CHANGED_DT" width="120">
                             Changed Date
                         </th>
                     </tr>
@@ -98,8 +80,8 @@
                     {
                         <tr class="removed isrow" id="DetailFilterGrid">
 
-                            <th style="width: 20px; display: table-cell; border-top: 0px; " class="text-center grid-checkbox-col"></th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center" width="100px">
+                            <th  class="text-center grid-checkbox-col csp-style-0c2c7dab08be"></th>
+                            <th  class="text-center csp-style-a6e1e73fe5c7" width="100px">
                                 <div class="row">
                                     <div class="col-10">
 
@@ -107,82 +89,82 @@
                                     <div class="col-2">
                                     </div>
                                 </div>
-                                <button type="button" class="btn btn-outline-secondary" style="display:none">&nbsp<i class="fa fa-search"></i>&nbsp</button>
+                                <button type="button" class="btn btn-outline-secondary csp-style-6aa34d7432e7" >&nbsp<i class="fa fa-search"></i>&nbsp</button>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="REPORT_PAINTER_SYSTEM_ID" class="form-control  filtergrid _searchfilter" data-field="REPORT_PAINTER_SYSTEM_ID" id="TXT_REPORT_SYSTEM_ID" maxlength="40" onkeyup="DoFilter('onkeyup','TXT_REPORT_PAINTER_SYSTEM_ID')" value="@param.REPORT_PAINTER_SYSTEM_ID" />
+                                        <input type="text" data-name="REPORT_PAINTER_SYSTEM_ID" class="form-control  filtergrid _searchfilter" data-field="REPORT_PAINTER_SYSTEM_ID" id="TXT_REPORT_SYSTEM_ID" maxlength="40"  data-csp-keyup="csp-keyup-62d522bb397f8ca6" value="@param.REPORT_PAINTER_SYSTEM_ID" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="REPORT_PAINTER_ID" class="form-control  filtergrid _searchfilter" data-field="REPORT_PAINTER_ID" id="TXT_REPORT_PAINTER_ID" maxlength="40" onkeyup="DoFilter('onkeyup','TXT_REPORT_PAINTER_ID')" value="@param.REPORT_PAINTER_ID" />
+                                        <input type="text" data-name="REPORT_PAINTER_ID" class="form-control  filtergrid _searchfilter" data-field="REPORT_PAINTER_ID" id="TXT_REPORT_PAINTER_ID" maxlength="40"  data-csp-keyup="csp-keyup-40efdc8d49ea5fd3" value="@param.REPORT_PAINTER_ID" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="REPORT_PAINTER_NM" class="form-control  filtergrid _searchfilter" id="TXT_REPORT_PAINTER_NM" maxlength="40" onkeyup="DoFilter('onkeyup','TXT_REPORT_PAINTER_NM')" value="@param.REPORT_PAINTER_NM" />
+                                        <input type="text" data-name="REPORT_PAINTER_NM" class="form-control  filtergrid _searchfilter" id="TXT_REPORT_PAINTER_NM" maxlength="40"  data-csp-keyup="csp-keyup-477712df1f44f12d" value="@param.REPORT_PAINTER_NM" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="REPORT_PAINTER_CAT" class="form-control  filtergrid _searchfilter" id="TXT_REPORT_PAINTER_CAT" maxlength="40" onkeyup="DoFilter('onkeyup','TXT_REPORT_PAINTER_CAT')" value="@param.REPORT_PAINTER_CAT" />
+                                        <input type="text" data-name="REPORT_PAINTER_CAT" class="form-control  filtergrid _searchfilter" id="TXT_REPORT_PAINTER_CAT" maxlength="40"  data-csp-keyup="csp-keyup-684d090c22b469b3" value="@param.REPORT_PAINTER_CAT" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="REPORT_PAINTER_SUB_CAT" class="form-control  filtergrid _searchfilter" id="TXT_REPORT_PAINTER_SUB_CAT" maxlength="40" onkeyup="DoFilter('onkeyup','TXT_REPORT_PAINTER_SUB_CAT')" value="@param.REPORT_PAINTER_SUB_CAT" />
+                                        <input type="text" data-name="REPORT_PAINTER_SUB_CAT" class="form-control  filtergrid _searchfilter" id="TXT_REPORT_PAINTER_SUB_CAT" maxlength="40"  data-csp-keyup="csp-keyup-817a24f7931172e3" value="@param.REPORT_PAINTER_SUB_CAT" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="LAST_DOWNLOAD_BY" class="form-control  filtergrid _searchfilter" id="TXT_LAST_DOWNLOAD_BY" maxlength="40" onkeyup="DoFilter('onkeyup','TXT_LAST_DOWNLOAD_BY')" value="@param.LAST_DOWNLOAD_BY" />
+                                        <input type="text" data-name="LAST_DOWNLOAD_BY" class="form-control  filtergrid _searchfilter" id="TXT_LAST_DOWNLOAD_BY" maxlength="40"  data-csp-keyup="csp-keyup-81916195876280db" value="@param.LAST_DOWNLOAD_BY" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="LAST_DOWNLOAD_DT" class="form-control  filtergrid _searchfilter" id="TXT_LAST_DOWNLOAD_DT" maxlength="40" onkeyup="DoFilter('onkeyup','TXT_LAST_DOWNLOAD_DT')" />
+                                        <input type="text" data-name="LAST_DOWNLOAD_DT" class="form-control  filtergrid _searchfilter" id="TXT_LAST_DOWNLOAD_DT" maxlength="40"  data-csp-keyup="csp-keyup-21594cf3a410f5de" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="CREATED_BY" class="form-control  filtergrid _searchfilter" id="TXT_CREATED_BY" maxlength="40" onkeyup="DoFilter('onkeyup','TXT_CREATED_BY')" value="@param.CREATED_BY" />
+                                        <input type="text" data-name="CREATED_BY" class="form-control  filtergrid _searchfilter" id="TXT_CREATED_BY" maxlength="40"  data-csp-keyup="csp-keyup-03363184e8cbe7e8" value="@param.CREATED_BY" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="CREATED_DT" class="form-control  filtergrid" id="filtergrid8" maxlength="40" onkeyup="DoFilter()" />
+                                        <input type="text" data-name="CREATED_DT" class="form-control  filtergrid" id="filtergrid8" maxlength="40"  data-csp-keyup="csp-keyup-7f7cbaf159f34ef3" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="CHANGED_BY" class="form-control  filtergrid _searchfilter" id="TXT_CHANGED_BY" maxlength="40" onkeyup="DoFilter('onkeyup','TXT_CHANGED_BY')" value="@param.CHANGED_BY" />
+                                        <input type="text" data-name="CHANGED_BY" class="form-control  filtergrid _searchfilter" id="TXT_CHANGED_BY" maxlength="40"  data-csp-keyup="csp-keyup-b796378d274a4b66" value="@param.CHANGED_BY" />
                                     </div>
                                 </div>
                             </th>
-                            <th style="display: table-cell; border-top: 0px;" class="text-center">
+                            <th  class="text-center csp-style-a6e1e73fe5c7">
                                 <div class="row">
                                     <div class="col-12">
-                                        <input type="text" data-name="CHANGED_DT" class="form-control  filtergrid" id="filtergrid10" maxlength="40" onkeyup="DoFilter()" />
+                                        <input type="text" data-name="CHANGED_DT" class="form-control  filtergrid" id="filtergrid10" maxlength="40"  data-csp-keyup="csp-keyup-7f7cbaf159f34ef3" />
                                     </div>
                                 </div>
                             </th>
@@ -200,22 +182,22 @@
                         {
                             <tr class="removed isrow" id="row-@item.SEQ_NO">
 
-                                <td style="width: 20px" class="text-center grid-checkbox-col">
+                                <td  class="text-center grid-checkbox-col csp-style-bb82944d7f5c">
                                     <input type="checkbox" class="grid-checkbox grid-checkbox-body" value="@item.REPORT_PAINTER_ID" id="cb-@i" />
                                 </td>
-                                <td style="width: 100px">
+                                <td  class="csp-style-3d694704dd1b">
                                     <div class="text-center">
                                         @if (item.CANEDIT)
                                         {
                                         @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Edit"))
                                          {*@
-                                        <button type="button" class="btn btn-primary" id="btnEditGrid" cb="cb-@i" onclick="javascript: doEditGrid('@item.REPORT_PAINTER_ID')">
+                                        <button type="button" class="btn btn-primary" id="btnEditGrid" cb="cb-@i" data-csp-click="csp-dynamic-call" data-csp-function="doEditGrid" data-csp-argument-count="1" data-csp-arg-0="@item.REPORT_PAINTER_ID" data-csp-arg-type-0="string">
                                             <i class="fas fa-pencil-alt"></i>
                                         </button>
                                         @*}*@
                                         @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Delete"))
                                         {*@
-                                        <button type="button" class="btn btn-danger" id="btnDeleteGrid" cb="cb-@i" onclick="javascript: confirmDelete('@item.REPORT_PAINTER_ID', '@item.LAST_UPDATE')">
+                                        <button type="button" class="btn btn-danger" id="btnDeleteGrid" cb="cb-@i" data-csp-click="csp-dynamic-call" data-csp-function="confirmDelete" data-csp-argument-count="2" data-csp-arg-0="@item.REPORT_PAINTER_ID" data-csp-arg-type-0="string" data-csp-arg-1="@item.LAST_UPDATE" data-csp-arg-type-1="string">
                                             <i class="fa fa-trash"></i>
                                         </button>
                                         @*}*@
@@ -277,7 +259,7 @@
 
 
         <div>
-            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+            <table class="table table-striped table-bordered table-condensed table-fixed csp-style-20e5983dc72f" >
                 <tfoot>
                     <tr>
                         <td colspan="8">
@@ -295,10 +277,10 @@
 {
     <div class="row">
         <div class="col-12  text-right">
-            <div class="form-group " style="margin-bottom: 3px; margin-top: 3px;">
+            <div class="form-group  csp-style-9ff1a891d5a0" >
                 @*@if (Html.Toyota().Authorization.IsAuthorizedToAccessFeature("ReportPainterRetrieval", "Download"))
                 {*@
-                    <button id="btnAdd" class="btn btn-primary btn-std" onclick="javascript:doDownload()">
+                    <button id="btnAdd" class="btn btn-primary btn-std"  data-csp-click="csp-click-aa512494837d4dbc">
                         Download
                     </button>
                @*}*@

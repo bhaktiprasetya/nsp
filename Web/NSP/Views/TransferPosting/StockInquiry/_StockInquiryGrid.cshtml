@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @using NSP.Models.TransferPosting.StockInquiry
 @using NSP.Controllers;
 
@@ -18,28 +18,28 @@
     </div>
 </div>
 
-<div class="row" style="margin-top:10px">
-    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 325px;">
-            <table id="dynamic-table" class="table table-bordered w-auto" style="border: none !important; padding: 0px !important; width: 100% !important;"
+<div class="row csp-style-df928149c547" >
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea" >
+        <div id="tScrollHead"  class="csp-style-be4dc4472a70">
+            <table id="dynamic-table" class="table table-bordered w-auto csp-style-55b82d3751d2" 
                    data-mobile-responsive="true">
-                <thead class="sticky-top col-3 col-sm-3" style="border: none !important; padding: 0px !important;">
-                    <tr class="text-center" style="border: none !important; padding: 0px !important;">
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Transaction Date</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Posting Date</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Mat No</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Prod Purpose CD</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Source Type</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Plant CD</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Sloc CD</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DTN Mat No</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DTN Prod Purpose CD</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DTN Source Type</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DTN Plant CD</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">DTN Sloc CD</th>
-                        <th style="width: 15%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Posting Qty</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">Status</th>
-                        <th style="width: 20%; display: table-cell; border-bottom: 0px; border-top: 0px;" class="text-center control-label">IFAST Status</th>
+                <thead class="sticky-top col-3 col-sm-3 csp-style-a86e75879f5c" >
+                    <tr class="text-center csp-style-a86e75879f5c" >
+                        <th  class="text-center control-label csp-style-5d630b3bab75">Transaction Date</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">Posting Date</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">Mat No</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">Prod Purpose CD</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">Source Type</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">Plant CD</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">Sloc CD</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">DTN Mat No</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">DTN Prod Purpose CD</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">DTN Source Type</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">DTN Plant CD</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">DTN Sloc CD</th>
+                        <th  class="text-center control-label csp-style-fc6f428b23da">Posting Qty</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">Status</th>
+                        <th  class="text-center control-label csp-style-5d630b3bab75">IFAST Status</th>
                     </tr>
                 </thead>
                 <tbody class="col-3 col-sm-3">
@@ -50,7 +50,7 @@
                         foreach (var item in DataHeader)
                         {
                             <tr id="row-@item.MAT_NO">
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @if (item.TRANSACTION_DT != null)
                                     {
                                         @Convert.ToDateTime(item.TRANSACTION_DT).ToString(CommonDateTime);
@@ -60,7 +60,7 @@
                                         @item.TRANSACTION_DT;
                                     }
                                 </td>
-                                <td class="text-center" style="word-wrap: break-word; width: 65px">
+                                <td class="text-center csp-style-b49182c7c5d0" >
                                     @if (item.ADJ_TRANSACTION_DATE != null)
                                     {
                                         @Convert.ToDateTime(item.ADJ_TRANSACTION_DATE).ToString(CommonDateTime);
@@ -70,43 +70,43 @@
                                         @item.ADJ_TRANSACTION_DATE;
                                     }
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.MAT_NO
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.PROD_PURPOSE_CD
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.SOURCE_TYPE
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.PLANT_CD
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.SLOC_CD
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.DTN_MAT_NO
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.DTN_PROD_PURPOSE_CD
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.DTN_SOURCE_TYPE
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.DTN_PLANT_CD
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.DTN_SLOC_CD
                                 </td>
-                                <td class="text-right" style="word-wrap: break-word; width: 65px">
+                                <td class="text-right csp-style-b49182c7c5d0" >
                                     @item.POSTING_QUANTITY
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.STATUS_SEND_TP
                                 </td>
-                                <td class="text-left" style="word-wrap: break-word; width: 65px">
+                                <td class="text-left csp-style-b49182c7c5d0" >
                                     @item.IFAST_STS
                                 </td>
                             </tr>
@@ -124,7 +124,7 @@
         </div>
 
         <div>
-            <table class="table table-striped table-bordered table-condensed table-fixed" style="width: 100%">
+            <table class="table table-striped table-bordered table-condensed table-fixed csp-style-20e5983dc72f" >
                 <tfoot>
                     <tr>
                         <td colspan="8">

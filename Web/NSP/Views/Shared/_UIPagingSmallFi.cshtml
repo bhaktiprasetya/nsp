@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @model NSP.Models.Common.PagingModel
 @{
     string functionName = ViewData["FUNC"] != null ? ViewData["FUNC"].ToString() : "doSearch";
@@ -8,91 +8,11 @@
     Model.DataName = Model.DataName == null ? functionName : Model.DataName;
 }
 
-@if (@Model.PositionPage == @Model.First || @Model.CountData == 0)
-{
-    <style>
-        #pgFirstSmall@(Model.DataName) {
-            pointer-events: none;
-            cursor: default;
-            color: lightgray;
-        }
-
-        #pgPrevSmall@(Model.DataName) {
-            pointer-events: none;
-            cursor: default;
-            color: lightgray;
-        }
-    </style>
-}
-@if (@Model.PositionPage == @Model.Last)
-{
-    <style>
-        #pgNextSmall@(Model.DataName) {
-            pointer-events: none;
-            cursor: default;
-            color: lightgray;
-        }
-
-        #pgLastSmall@(Model.DataName) {
-            pointer-events: none;
-            cursor: default;
-            color: lightgray;
-        }
-    </style>
-}
-
-@if (@Model.CountData == 0)
-{
-    <style>
-        #pgFirstSmall@(Model.DataName) {
-            pointer-events: none;
-            cursor: default;
-            color: lightgray;
-        }
-
-        #pgPrevSmall@(Model.DataName) {
-            pointer-events: none;
-            cursor: default;
-            color: lightgray;
-        }
-
-        #pgNextSmall@(Model.DataName) {
-            pointer-events: none;
-            cursor: default;
-            color: lightgray;
-        }
-
-        #pgLastSmall@(Model.DataName) {
-            pointer-events: none;
-            cursor: default;
-            color: lightgray;
-        }
-
-       
-
-        
-    </style>
-}
-<style>
-    @@media (max-width: 768px) {
-        #pageInfoSmall, #pageGotoSmall, #btnGoToSmall, #idRecordPerPageSmall {
-            visibility: hidden;
-            display: none;
-        }
-    }
-
-    @@media (min-width: 768px) {
-        #pageInfoSimpleSmall {
-            visibility: hidden;
-            display: none;
-        }
-    }
-</style>
 <div class="row">
 
-    <div class="col-9 col-sm-9" @*style="height: 30px;"*@>
+    <div class="col-9 col-sm-9 csp-style-818adb539db5" >
         <div class="d-flex align-items-center" aria-label="...">
-            <ul style="margin-bottom: auto;" class="pagination align-items-center">
+            <ul  class="pagination align-items-center csp-style-7ae343ef11c9">
 
                 <li id="pageInfo" class="page-item disabled">
                     <span class="page-link _pagination-label">Showing Page @Model.PositionPage of @Model.CountPage (@Model.CountData row(s))</span>
@@ -100,8 +20,8 @@
                 <li id="pageInfoSimpleSmall" class="page-item text-center disabled">
                     <span class="page-link _pagination-label"> @Model.CountData row(s)</span>
                 </li>
-                <li class="page-item"><a class="page-link" href="javascript: @(Model.DataName == null?functionName:Model.DataName)(@Model.First)" id="pgFirstSmall@(Model.DataName)">First</a></li>
-                <li class="page-item"><a class="page-link" href="javascript: @(Model.DataName == null?functionName:Model.DataName)(@Model.Prev)" id="pgPrevSmall@(Model.DataName)">Prev</a></li>
+                <li class="page-item"><a class="page-link @((Model.PositionPage == Model.First || Model.CountData == 0) ? "csp-pagination-disabled" : "")" href="#" data-csp-page-number="@Model.First" data-csp-page-function="@(Model.DataName == null?functionName:Model.DataName)" id="pgFirstSmall@(Model.DataName)">First</a></li>
+                <li class="page-item"><a class="page-link @((Model.PositionPage == Model.First || Model.CountData == 0) ? "csp-pagination-disabled" : "")" href="#" data-csp-page-number="@Model.Prev" data-csp-page-function="@(Model.DataName == null?functionName:Model.DataName)" id="pgPrevSmall@(Model.DataName)">Prev</a></li>
                 @for (int k = 1; k <= @Model.CountPage; k++)
                 {
                     if ((k >= minpage) && (k <= maxpage))
@@ -109,37 +29,37 @@
                         if (@k == @Model.PositionPage)
                         {
                             <li class="page-item active">
-                                <a class="page-link" href="javascript:  @(Model.DataName == null?functionName:Model.DataName)(@k)">@k</a>
+                                <a class="page-link" href="#" data-csp-page-number="@k" data-csp-page-function="@(Model.DataName == null?functionName:Model.DataName)">@k</a>
                             </li>
                         }
                         else
                         {
                             <li class="page-item">
-                                <a class="page-link" href="javascript:  @(Model.DataName == null?functionName:Model.DataName)(@k)">@k</a>
+                                <a class="page-link" href="#" data-csp-page-number="@k" data-csp-page-function="@(Model.DataName == null?functionName:Model.DataName)">@k</a>
                             </li>
                         }
                     }
                 }
 
-                <li class="page-item"><a class="page-link" href="javascript: @(Model.DataName == null?functionName:Model.DataName)(@Model.Next)" id="pgNextSmall@(Model.DataName)">Next</a></li>
-                <li class="page-item"><a class="page-link" href="javascript: @(Model.DataName == null?functionName:Model.DataName)(@Model.Last)" id="pgLastSmall@(Model.DataName)">Last</a></li>
+                <li class="page-item"><a class="page-link @((Model.PositionPage == Model.Last || Model.CountData == 0) ? "csp-pagination-disabled" : "")" href="#" data-csp-page-number="@Model.Next" data-csp-page-function="@(Model.DataName == null?functionName:Model.DataName)" id="pgNextSmall@(Model.DataName)">Next</a></li>
+                <li class="page-item"><a class="page-link @((Model.PositionPage == Model.Last || Model.CountData == 0) ? "csp-pagination-disabled" : "")" href="#" data-csp-page-number="@Model.Last" data-csp-page-function="@(Model.DataName == null?functionName:Model.DataName)" id="pgLastSmall@(Model.DataName)">Last</a></li>
                 <li id="pageGotoSmall" class="page-item">
                     <span class="page-link _pagination-goto">
-                        <input oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength); this.value = this.value.replace(/\D+/g, '')" inputmode="numeric"  id="@(Model.DataName)gotovalueSmall" maxlength="4" style="width: 40px;" />
+                        <input data-csp-page-input="digits" inputmode="numeric"  id="@(Model.DataName)gotovalueSmall" maxlength="4" class="csp-style-cbd828dc4b47" />
                     </span>
                 </li>
                 <li id="btnGoToSmall" class="page-item">
                     <span class="page-link _pagination-goto">
-                        <button type="button" class="_btn-go btn-std" onclick="@(Model.DataName == null?functionName:Model.DataName)($('#@(Model.DataName)gotovalueSmall').val());">Go</button>
+                        <button type="button" class="_btn-go btn-std" data-csp-page-go="true" data-csp-page-function="@(Model.DataName == null?functionName:Model.DataName)" data-csp-page-input-id="@(Model.DataName)gotovalueSmall">Go</button>
                     </span>
                 </li>
             </ul>
         </div>
     </div>
-    <div id="idRecordPerPageSmall" class="col-3 col-sm-3 text-right" style="margin-top: auto; margin-bottom: auto;">
+    <div id="idRecordPerPageSmall" class="col-3 col-sm-3 text-right csp-style-a7e9d3009074" >
 
         <span>Size</span>&nbsp;
-        <select class="input-xs page-size-small" id="cbodisplaySmall@(Model.DataName)" onchange="@(Model.DataName == null?functionName:Model.DataName)(1)">
+        <select class="input-xs page-size-small" id="cbodisplaySmall@(Model.DataName)" data-csp-page-size="true" data-csp-page-function="@(Model.DataName == null?functionName:Model.DataName)">
             @for (int i = 0; i < PagingModel.RECORD_PER_PAGES.Length; i++)
             {
                 <option>@PagingModel.RECORD_PER_PAGES[i]</option>

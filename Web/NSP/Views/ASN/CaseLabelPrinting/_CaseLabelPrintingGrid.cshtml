@@ -1,4 +1,4 @@
-﻿@using NSP.Models.Common
+@using NSP.Models.Common
 @using NSP.Models.ASN.CaseLabelPrinting
 @using NSP.Controllers;
 
@@ -15,11 +15,7 @@
     //string base64 = ViewData["FileBase64"] != null ? ViewData["FileBase64"].ToString() : null;
     List<string> filenames = (List<string>)ViewData["ImageFiles"] != null ? (List<string>)ViewData["ImageFiles"] : new List<string>();
 }
-<style>
-    #templaterow {
-        display: none;
-    }
-</style>
+
 <div class="row">
     <div class="col-12 col-sm-6 col-md-6">
 
@@ -32,18 +28,15 @@
             @if (fileName != null)
 
             {
-                <button id="btnDownload" title="Download files" type="button" class="btn btn-default btn-std" onclick="location.href='@Url.Action("Download", "CaseLabelPrinting", new { fileName = fileName})';return false;" tabindex="7">Download</button>
-                @*<button data-rel="tooltip" title="Download files" id="btnDownload" class="btn btn-std btn-warning" onclick="location.href='@Url.Action("Download", "CaseLabelPrinting", new { fileName = fileName})';return false;">
-                    <i class="fas fa-download "></i>
-                </button>*@
+                <button id="btnDownload" title="Download files" type="button" class="btn btn-default btn-std" data-csp-click="csp-dynamic-navigation" data-csp-url="@Url.Action("Download", "CaseLabelPrinting", new { fileName = fileName})" tabindex="7">Download</button>
             }
 
         </div>
     </div>
 </div>
-<div class="row" style="margin-top:10px">
-    <div class="table-responsive col-12 col-sm-12" style="overflow: hidden;">
-        <div id="tScrollHead" style="border: 2px solid #dee2e6; overflow: scroll; height: 425px;">
+<div class="row csp-style-df928149c547" >
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea" >
+        <div id="tScrollHead"  class="csp-style-2b2fe27f5212">
             <div id="reportView" class="table-responsive">
                 @* @if (fileName != null)
         {
@@ -56,7 +49,7 @@
                     int i = 0;
                     foreach (var item in filenames)
                     {
-                        <img src="@Url.Action("Image", "CaseLabelPrinting", new { fileName = item })" alt="Image" style="height: 60%; width: 60%; object-fit: cover"/>
+                        <img src="@Url.Action("Image", "CaseLabelPrinting", new { fileName = item })" alt="Image"  class="csp-style-3f981816363b"/>
                         
                     }
                 }
