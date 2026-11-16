@@ -317,6 +317,7 @@ namespace NSP.Controllers.NQC
 
 		public ActionResult Clear()
 		{
+			ViewBag.Title = "NQC Calculation Retrieval";
 			return View("~/Views/NQC/NQCCalculation/NQCCalculation.cshtml");
 		}
 

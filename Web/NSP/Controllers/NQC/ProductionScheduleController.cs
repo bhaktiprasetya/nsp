@@ -1,4 +1,5 @@
 ﻿using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel;
 using NSP.Common;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
@@ -169,6 +170,7 @@ namespace NSP.Controllers.NQC
 
 		public ActionResult Clear()
 		{
+			ViewBag.Title = "Production Schedule Maintenance";
 			return View("~/Views/NQC/ProductionSchedule/ProductionSchedule.cshtml");
 		}
 

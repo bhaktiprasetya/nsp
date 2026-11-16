@@ -103,8 +103,16 @@ namespace NSPBatch.ProductionScheduleUpload
 								{
 									if (currentRow != null)
 									{
-										var checkRow = !string.IsNullOrEmpty(currentRow.GetCell(1)?.ToString()) ? currentRow.GetCell(1).ToString() : string.Empty;
-										if (!string.IsNullOrEmpty(checkRow))
+										var hasData = false;
+										for (var cellIndex = 0; cellIndex <= 39; cellIndex++)
+										{
+											if (!string.IsNullOrWhiteSpace(currentRow.GetCell(cellIndex)?.ToString()))
+											{
+												hasData = true;
+												break;
+											}
+										}
+										if (hasData)
 										{
 											try
 											{
