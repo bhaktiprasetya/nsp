@@ -2550,7 +2550,6 @@
     <Content Include="Content\Bootstrap4\plugins\jquery.mobile-1.4.5\jquery.mobile.structure-1.4.5.min.css" />
     <Content Include="Content\Bootstrap4\plugins\jquery.mobile-1.4.5\jquery.mobile.theme-1.4.5.css" />
     <Content Include="Content\Bootstrap4\plugins\jquery.mobile-1.4.5\jquery.mobile.theme-1.4.5.min.css" />
-    <Content Include="Content\Bootstrap4\plugins\jquery.mobile.custom.js" />
     <Content Include="Content\Bootstrap4\plugins\jqvmap\jquery.vmap.js" />
     <Content Include="Content\Bootstrap4\plugins\jqvmap\jquery.vmap.min.js" />
     <Content Include="Content\Bootstrap4\plugins\jqvmap\jqvmap.css" />
