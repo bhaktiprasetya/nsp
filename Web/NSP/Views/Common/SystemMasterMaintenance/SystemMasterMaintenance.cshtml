@@ -132,8 +132,10 @@
                 $(row).find(".grid-checkbox-body").prop("checked", false);
             });
             $("#" + $(obj).attr("cb")).prop("checked", true);
-            $("#actBtnSaveCan").removeClass("d-none");
+            var editRow = $("#" + $(obj).attr("cb")).closest("tr");
             doEdit();
+            editRow.find(".actBtnSaveCancel, .actBtnSaveCanCel").removeClass("d-none");
+            editRow.find('button.btn-std[data-enabled*="EDIT"]').removeClass("d-none");
 
             $("#txtRemark").each(function () {
                 var textarea = $("<textarea id='textarea'></textarea>");

@@ -107,13 +107,27 @@
                 $(row).find(".grid-checkbox-body").prop("checked", false);
             });
             $("#" + $(obj).attr("cb")).prop("checked", true);
-            $("#actBtnSaveCan").removeClass("d-none");
+            var editRow = $("#" + $(obj).attr("cb")).closest("tr");
             doEdit();
+            editRow.find(".actBtnSaveCancel, .actBtnSaveCanCel").removeClass("d-none");
+            editRow.find('button.btn-std[data-enabled*="EDIT"]').removeClass("d-none");
 
         }
 
         function doEdit() {
             $.crud.doEdit();
+            setDateInputValue("#txtDateFrom", 3);
+            setDateInputValue("#txtDateTo", 4);
+        }
+
+        function setDateInputValue(selector, cellIndex) {
+            var dateText = $("#hiddenrow td").eq(cellIndex).text().trim();
+            var dateParts = dateText.match(/^([0-9]{2})-([0-9]{2})-([0-9]{4})$/);
+            if (dateParts) {
+                $(selector).val(dateParts[3] + "-" + dateParts[2] + "-" + dateParts[1]);
+            } else if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dateText)) {
+                $(selector).val(dateText);
+            }
         }
 
 

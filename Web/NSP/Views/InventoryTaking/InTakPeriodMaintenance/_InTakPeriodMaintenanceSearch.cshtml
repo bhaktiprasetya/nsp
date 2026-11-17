@@ -38,7 +38,7 @@
                 <div class="form-group row">
                     <label class="col-4 col-sm-4 col-md-4 control-label csp-style-c98a9f1869e2" >Date From</label>
                     <div class="input-group col-8 col-sm-8 col-md-8 d-flex">
-                        <input type="text" class="form-control flatpickr-one _search csp-style-126244f1351e" id="txtValidFrom" data-name="DATE_PARAM" tabindex="2"  />
+                        <input type="date" class="form-control _search csp-style-126244f1351e" id="txtValidFrom" data-name="DATE_PARAM" tabindex="2" />
                     </div>
                 </div>
             </div>
@@ -87,14 +87,6 @@
             $('#internetConnectionModalSearch').modal('show');
         }
     });
-
-    $(document).ready(function () {
-        $('<div><button class="btn btn-primary btn-std"  data-csp-click="csp-click-cd7e05bd58e527d1">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
-    });
-
-    function setToday() {
-        $('.open .today').click();
-    }
 
 </script>
 

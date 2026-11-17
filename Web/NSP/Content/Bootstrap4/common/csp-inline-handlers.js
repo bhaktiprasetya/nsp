@@ -411,6 +411,11 @@
         "csp-close-message": function () {
             $.messagepanel.closeMessage();
         },
+        "csp-close-server-message": function () {
+            $(".message").remove();
+            $("#collapseButton").remove();
+            return false;
+        },
         "csp-open-log-process": function () {
             openNewWindow(gRootPath + "LogMonitoring?processId=" + this.getAttribute("data-csp-process-id"));
             return false;

@@ -14,7 +14,7 @@
                     if (item.StartsWith("The") && item.EndsWith("field is required."))
                     {
                         @:<div class="alert alert-danger alert-dismissible csp-style-1ffb3f7561a4" >
-                            @:<button type="button" class="close" id="msgCloseButton" @*data-dismiss="alert" aria-hidden="true"  data-csp-click="csp-click-77b859746d15d6e0"*@>×</button>
+                            @:<button type="button" class="close" id="msgCloseButton" data-csp-click="csp-close-server-message">×</button>
                             @:<i class="far fa-times-circle">&nbsp;</i>MCSTSTD004E:
                             @Html.Raw(item.Replace("The ", "").Replace("field is required.", "should not be empty"))
                         @:</div>
@@ -24,16 +24,18 @@
                         if (item.Contains("I:"))
                         {
                             @:<div class="alert alert-success alert-dismissible csp-style-1ffb3f7561a4" >
+                                @:<button type="button" class="close" id="msgCloseButton" data-csp-click="csp-close-server-message">&times;</button>
                         }
                         else if (item.Contains("W:") || item.Contains("W :"))
                         {
                             @:<div class="alert alert-warning alert-dismissible csp-style-1ffb3f7561a4" >
+                                @:<button type="button" class="close" id="msgCloseButton" data-csp-click="csp-close-server-message">&times;</button>
                         }
                         else
                         {
                             @:<div class="alert alert-danger alert-dismissible csp-style-1ffb3f7561a4" >
+                                @:<button type="button" class="close" id="msgCloseButton" data-csp-click="csp-close-server-message">&times;</button>
                         }
-                                @:<button type="button" class="close" id="msgCloseButton" @*data-dismiss="alert" aria-hidden="true"  data-csp-click="csp-click-77b859746d15d6e0"*@>×</button>
                                 @:<i class="far fa-times-circle">&nbsp;</i>
                                 @Html.Raw(item)
                         @:</div>
@@ -46,11 +48,5 @@
         @:</div>
     @:</div>
 @:</div>
-        <script>
-            $("#msgCloseButton").on("click", function () {
-                $(".message").remove();
-                $("#collapseButton").remove();
-            });
-        </script>
     }
 }

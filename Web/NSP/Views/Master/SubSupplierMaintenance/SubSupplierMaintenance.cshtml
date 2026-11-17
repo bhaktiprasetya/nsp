@@ -105,18 +105,19 @@
                 $(row).find(".grid-checkbox-body").prop("checked", false);
             });
             $("#" + $(obj).attr("cb")).prop("checked", true);
-            $("#actBtnSaveCan").removeClass("d-none");
+            var editRow = $("#" + $(obj).attr("cb")).closest("tr");
             doEdit();
+            editRow.find(".actBtnSaveCancel, .actBtnSaveCanCel").removeClass("d-none");
+            editRow.find('button.btn-std[data-enabled*="EDIT"]').removeClass("d-none");
 
             $("#txtSupplierCd").each(function () {
                 var textField = $("<input type='text'>");
                 textField.attr("id", this.id);
                 textField.attr("data-name", "SUPPLIER_CD");
-                textField.attr("class", "form-control _edit mandatory");
+                textField.attr("class", "form-control _edit mandatory text-transform-uppercase");
                 textField.attr("data-mandatory", "EDIT");
                 textField.attr("maxlength", "4");
                 textField.attr("size", "4");
-                textField.attr("style", "text-transform:uppercase;");
                 textField.attr("autocomplete", "off");
                 textField.val(this.value);
                 //textField.on("input", function (e) {

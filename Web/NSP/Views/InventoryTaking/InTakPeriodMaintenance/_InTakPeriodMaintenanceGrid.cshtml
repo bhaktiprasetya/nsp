@@ -54,7 +54,7 @@
                     <tr id="hiddenrow" class="d-none"></tr>
                     <tr id="hiddenrow" class="d-none"></tr>
 
-                    <tr id="templaterow" class="form-group form-group-xs">
+                    <tr id="templaterow" class="form-group form-group-xs d-none">
                         <td  class="text-center grid-checkbox-col csp-style-bb82944d7f5c">
                             <input type="checkbox" class="grid-checkbox grid-checkbox-body"  data-csp-click="csp-click-3ac8970ceb7ae402" />
                         </td>
@@ -77,13 +77,13 @@
 
                         <td  class="csp-style-be30dd809033" id="row_col_3">
                             <div class="input-group">
-                                <input type="text" class="form-control  _add _edit date-picker" id="txtDateFrom" data-name="DATE_FROM_CRUD" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" />
+                                <input type="date" class="form-control _add _edit" id="txtDateFrom" data-name="DATE_FROM_CRUD" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" />
                             </div>
                         </td>
                         
                         <td  class="csp-style-8e22eabd7e0d" id="row_col_4">
                             <div class="input-group">
-                                <input type="text" class="form-control  _add _edit date-picker" id="txtDateTo" data-name="DATE_TO_CRUD" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" />
+                                <input type="date" class="form-control _add _edit" id="txtDateTo" data-name="DATE_TO_CRUD" data-enabled="ADD EDIT" data-mandatory="ADD EDIT" />
                             </div>
                         </td>
                         
@@ -298,45 +298,4 @@
 
     }
 
-    $(document).on('click', '.date-picker', function () {
-
-        const currentInput = $(this);
-
-        setTimeout(function () {
-
-            const picker = currentInput.data('daterangepicker');
-
-            if (!picker)
-                return;
-
-            if ($(picker.container).find('.btn-today').length === 0) {
-
-                $(picker.container).append(`
-                <div  class="csp-style-450e6adbaec4">
-                    <button type="button"
-                            class="btn btn-sm btn-primary btn-today">
-                        Today
-                    </button>
-                </div>
-            `);
-
-                $(picker.container)
-                    .find('.btn-today')
-                    .on('click', function () {
-
-                        const today = moment();
-
-                        picker.setStartDate(today);
-                        picker.setEndDate(today);
-
-                        currentInput.val(
-                            today.format('YYYY-MM-DD')
-                        );
-
-                        picker.hide();
-                    });
-            }
-
-        }, 100);
-    });
 </script>

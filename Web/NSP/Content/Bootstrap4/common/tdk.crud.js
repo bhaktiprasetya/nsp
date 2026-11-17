@@ -464,7 +464,7 @@
                     //$(trs): nth - child(2)
                     var found = false;
                     var tds = $('#hiddenrow' + dataName).find('td').eq(i);
-                    $(obj).find('input:text, input:radio, select,input:checkbox, input:file').each(function (j, obj2) {
+                    $(obj).find('input:text, input[type="date"], input:radio, select,input:checkbox, input:file').each(function (j, obj2) {
                         found = true;
                         if ($(obj2).hasClass('chosen-select')) {
                             $.crud.doInitSelectSingle($(obj2));
@@ -485,7 +485,7 @@
 
                     if (!found) {
                         /*Rahman Show Btn Grid 20200608*/
-                        if ($(tds)[0].className != "actBtnGrid") {
+                        if (!$(tds).hasClass("actBtnGrid")) {
                             $(obj).text($(tds).text().trim());
                         } else {
                             $(".actBtnEditDelete" + dataName).addClass("d-none");

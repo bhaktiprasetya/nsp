@@ -1,4 +1,12 @@
 /* Extracted from Razor style attributes. */
+.text-transform-uppercase {
+    text-transform: uppercase;
+}
+
+#dynamic-table .production-month-column {
+    width: 120px;
+}
+
 .chosen-container {
     width: 100%;
 }
@@ -151,7 +159,6 @@
     margin: auto;
 }
 .csp-style-2bd1c47c153d.csp-style-2bd1c47c153d.csp-style-2bd1c47c153d.csp-style-2bd1c47c153d.csp-style-2bd1c47c153d.csp-style-2bd1c47c153d.csp-style-2bd1c47c153d.csp-style-2bd1c47c153d {
-    display: none;
     width: 150px;
 }
 .csp-style-317ca1bd138a.csp-style-317ca1bd138a.csp-style-317ca1bd138a.csp-style-317ca1bd138a.csp-style-317ca1bd138a.csp-style-317ca1bd138a.csp-style-317ca1bd138a.csp-style-317ca1bd138a {
@@ -547,7 +554,7 @@
 }
 /* Extracted style blocks from Razor views. */
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -560,7 +567,7 @@
     
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -591,7 +598,7 @@
     
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -608,9 +615,7 @@
     }
 
 
-    .grid-checkbox {
-        display: none;
-    }
+
     .btn-disable {
         cursor: not-allowed;
         pointer-events: none;
@@ -620,7 +625,7 @@
 
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -644,7 +649,7 @@
 
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -687,7 +692,7 @@
 
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -707,7 +712,7 @@
 
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -719,7 +724,7 @@
     
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
     .btn-disable {
@@ -760,7 +765,7 @@
     
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -807,7 +812,7 @@
 
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -896,7 +901,7 @@
     
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -914,7 +919,7 @@
 
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -934,7 +939,7 @@
     
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -986,7 +991,7 @@
     
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -1006,7 +1011,7 @@
     
 
 
-    #templaterow {
+    #templaterow.d-none {
         display: none;
     }
 
@@ -1524,6 +1529,10 @@ a.page-link.csp-pagination-disabled {
 .csp-file-download-frame,
 .csp-file-download-form {
     display: none !important;
+}
+
+#internetConnectionModalSearch.csp-modal-visible {
+    display: block;
 }
 
 

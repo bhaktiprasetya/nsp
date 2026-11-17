@@ -145,7 +145,7 @@
         //if ('ontouchstart' in document.documentElement) document.write("<scr" + "ipt src='/Content/Bootstrap4/plugins/jquery.mobile.custom.js'>" + "<" + "/script>");
     </script>
 
-    <link rel="stylesheet" href="@Url.Content("~/Content/Bootstrap4/dist/css/csp-inline-migration.css?v=1.0.2")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/Bootstrap4/dist/css/csp-inline-migration.css?v=1.0.4")">
 </head>
 <body class="hold-transition sidebar-mini layout-fixed layout-navbar-fixed layout-footer-fixed">
     <div class="wrapper">
@@ -306,7 +306,7 @@
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.messageboxv2.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.messagepanel.js?v=1.0.1")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.disable_enable_button.js")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.crud.js?v=1.0.1")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.crud.js?v=1.0.2")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.dropdown.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/Bootstrap4/common/tdk.download.js")"></script>
     <!-- OPTIONAL SCRIPTS -->
@@ -447,7 +447,7 @@
                 if (vpr != null && typeof $("#" + vpr) != "undefined") {
                     expandMenu(vpr);
                     //show submenu
-                    $("#" + menuId + " > ul").removeClass("menu-open").addClass("menu-open").css("display", "block");
+                    $("#" + menuId + " > ul").removeClass("menu-open").addClass("menu-open d-block");
                 }
             }
 
@@ -485,6 +485,6 @@
         <img alt="image" class="progress-loading-image" width="30" height="30" src="@Url.Content("~/Content/Bootstrap4/img/loading.gif")" />
     </div>
     <script src="@Url.Content("~/Content/Bootstrap4/common/csp-paging.js")"></script>
-    <script src="@Url.Content("~/Content/Bootstrap4/common/csp-inline-handlers.js?v=1.0.5")"></script>
+    <script src="@Url.Content("~/Content/Bootstrap4/common/csp-inline-handlers.js?v=1.0.6")"></script>
 </body>
 </html>

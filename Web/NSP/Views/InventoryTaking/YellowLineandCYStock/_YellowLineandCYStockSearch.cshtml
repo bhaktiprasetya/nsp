@@ -8,7 +8,7 @@
             <div class="modal-content csp-style-e49a50d21e67" >
                 <div class="modal-header csp-style-e49a50d21e67" >
                     <h5 class="modal-title" id="exampleModalLabel">Searching Failed</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close" id="closeInternetConnectionModalSearch" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
@@ -16,7 +16,7 @@
                     No internet connection. Please check your connection and try again.
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                    <button type="button" class="btn btn-primary" id="okInternetConnectionModalSearch">OK</button>
                 </div>
             </div>
         </div>
@@ -38,7 +38,7 @@
                 <div class="form-group row">
                     <label class="col-4 col-sm-4 col-md-4 control-label csp-style-c98a9f1869e2" >Date From</label>
                     <div class="input-group col-8 col-sm-8 col-md-8 d-flex">
-                        <input type="text" class="form-control flatpickr-one _search csp-style-126244f1351e" id="txtValidFrom" data-name="DATE_PARAM" tabindex="2"  />
+                        <input type="date" class="form-control _search csp-style-126244f1351e" id="txtValidFrom" data-name="DATE_PARAM" tabindex="2" />
                     </div>
                 </div>
             </div>
@@ -64,38 +64,46 @@
 <script type="text/javascript">
 
 
+    function setInternetConnectionModalSearchVisible(isVisible) {
+        var modal = document.getElementById('internetConnectionModalSearch');
+        if (!modal) return;
+
+        modal.classList.toggle('show', isVisible);
+        modal.classList.toggle('csp-modal-visible', isVisible);
+        modal.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
+    }
+
     function checkInternetSearching() {
         if (navigator.onLine) {
             // Internet connection is available
             doSearch(1);
         } else {
             // No internet connection
-            $('#internetConnectionModalSearch').modal('show');
+            setInternetConnectionModalSearchVisible(true);
         }
     }
 
     window.addEventListener('online', function () {
-        $('#internetConnectionModalSearch').modal('hide');
+        setInternetConnectionModalSearchVisible(false);
     });
 
     window.addEventListener('offline', function () {
-        $('#internetConnectionModalSearch').modal('show');
+        setInternetConnectionModalSearchVisible(true);
     });
 
     document.addEventListener('DOMContentLoaded', function () {
         if (!navigator.onLine) {
-            $('#internetConnectionModalSearch').modal('show');
+            setInternetConnectionModalSearchVisible(true);
         }
     });
 
-
-    $(document).ready(function () {
-        $('<div><button class="btn btn-primary btn-std"  data-csp-click="csp-click-cd7e05bd58e527d1">Today</button></div>').insertAfter($('.flatpickr-innerContainer'));
+    document.getElementById('closeInternetConnectionModalSearch').addEventListener('click', function () {
+        setInternetConnectionModalSearchVisible(false);
+    });
+    document.getElementById('okInternetConnectionModalSearch').addEventListener('click', function () {
+        setInternetConnectionModalSearchVisible(false);
     });
 
-    function setToday() {
-        $('.open .today').click();
-    }
 
 </script>
 

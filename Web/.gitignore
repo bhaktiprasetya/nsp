@@ -2,3 +2,5 @@ packages/
 NSP/obj/
 NSP/ErrorLog/
 .vs/
+/ManualPublishTool/bin/
+/ManualPublishTool/obj/
