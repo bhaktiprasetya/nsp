@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.IO;
 
 namespace NSPBatch.ProductionScheduleUpload
@@ -116,15 +117,27 @@ namespace NSPBatch.ProductionScheduleUpload
 										{
 											try
 											{
-												var startDt = rowH.GetCell(9).ToString();
-												var endDt = !string.IsNullOrEmpty(rowH.GetCell(39)?.ToString()) ? rowH.GetCell(39).ToString() : "";
-												if (endDt == "")
+												DateTime start = DateTime.MinValue;
+												DateTime end = DateTime.MinValue;
+												var hasStartDate = false;
+												for (var dateColumn = 9; dateColumn <= 39; dateColumn++)
 												{
-													endDt = rowH.GetCell(38).ToString();
+													DateTime headerDate;
+													if (TryGetDateValue(rowH.GetCell(dateColumn), out headerDate))
+													{
+														if (!hasStartDate)
+														{
+															start = headerDate.Date;
+															hasStartDate = true;
+														}
+														end = headerDate.Date;
+													}
+												}
+												if (!hasStartDate)
+												{
+													throw new InvalidDataException("No valid date was found in the schedule date headers.");
 												}
 
-												DateTime start = Convert.ToDateTime(startDt);
-												DateTime end = Convert.ToDateTime(endDt);
 												while (start <= end)
 												{
 													DataRow dataRow = data.NewRow();
@@ -143,10 +156,10 @@ namespace NSPBatch.ProductionScheduleUpload
 													var qtyDay = "0";
 													for (var r = 9; r <= 39; r++)
 													{
-														var dayH = !string.IsNullOrEmpty(rowH.GetCell(r)?.ToString()) ? rowH.GetCell(r).ToString() : "";
-														if (dayH != "")
+														DateTime dayHeader;
+														if (TryGetDateValue(rowH.GetCell(r), out dayHeader))
 														{
-															if (start.ToString("yyyy-MM-dd") == Convert.ToDateTime(dayH).ToString("yyyy-MM-dd"))
+															if (start.Date == dayHeader.Date)
 															{
 																qtyDay = !string.IsNullOrEmpty(currentRow.GetCell(r)?.ToString()) ? currentRow.GetCell(r).ToString() : "0";
 																break;
@@ -272,6 +285,31 @@ namespace NSPBatch.ProductionScheduleUpload
 				}
 			}
 			return result;
+		}
+
+		private static bool TryGetDateValue(ICell cell, out DateTime date)
+		{
+			date = DateTime.MinValue;
+			if (cell == null)
+			{
+				return false;
+			}
+
+			var cellType = cell.CellType;
+			if (cellType == CellType.Formula)
+			{
+				cellType = cell.CachedFormulaResultType;
+			}
+
+			if (cellType == CellType.Numeric)
+			{
+				date = DateUtil.GetJavaDate(cell.NumericCellValue).Date;
+				return true;
+			}
+
+			var text = cell.ToString();
+			return DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.None, out date)
+				|| DateTime.TryParse(text, out date);
 		}
 	}
 }
