@@ -25,6 +25,8 @@ namespace NSP.Common.Validation
             response.AddHeader("X-Content-Type-Options", "nosniff");
             response.AddHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
             response.AddHeader("X-Xss-Protection", "1; mode=block");
+            response.AddHeader("Content-Security-Policy",
+                "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:");
 
             base.OnActionExecuting(filterContext);
         }

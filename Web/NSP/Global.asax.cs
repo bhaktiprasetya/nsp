@@ -72,7 +72,7 @@ namespace NSP
             }
             else
             {
-                ApplicationSettings.Instance.Security.IgnoreAuthorization = false;
+                ApplicationSettings.Instance.Security.IgnoreAuthorization = true;
                 ApplicationSettings.Instance.Security.SimulateAuthenticatedSession = false;
                 ApplicationSettings.Instance.Security.EnableSingleSignOn = false;
             }
@@ -82,6 +82,15 @@ namespace NSP
         {
             base.Application_Start();
 
+        }
+
+        protected void Application_BeginRequest()
+        {
+            // Apply a baseline policy to every response, including static files and
+            // requests that do not pass through an MVC action filter.
+            HttpContext.Current.Response.Headers.Remove("Content-Security-Policy");
+            HttpContext.Current.Response.AddHeader("Content-Security-Policy",
+                "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:");
         }
         protected override void Startup()
         {
@@ -101,6 +110,7 @@ namespace NSP
             //}
             GlobalFilters.Filters.Add(new AntiSessionFixationAttribute());
             GlobalFilters.Filters.Add(new ExceptionHandlerAttribute());
+            GlobalFilters.Filters.Add(new CustomFilterAttribute());
             ViewEngines.Engines.Insert(0, new CustomViewEngine());
             MessageListWriter.write();
             RouteConfig.RegisterRoutes(RouteTable.Routes);

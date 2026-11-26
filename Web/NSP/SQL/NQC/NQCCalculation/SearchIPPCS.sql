@@ -5,6 +5,7 @@
     FROM (
         SELECT *,
             CONCAT(SUPPLIER_CD, '-', S_PLANT_CD) SUPPLIER,
+            CONVERT(VARCHAR(19), [SYSTEM_DATE], 120) [SYSTEM_DATE_STR],
             FORMAT([CREATED_DT], 'yyyy-MM-dd HH:mm:ss') [CREATED_DT_STR], 
             FORMAT([CHANGED_DT], 'yyyy-MM-dd HH:mm:ss') [CHANGED_DT_STR]
         FROM TB_R_NCS A WITH (NOLOCK)

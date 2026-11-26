@@ -124,6 +124,7 @@ namespace NSP.Models.NQC.NQCCalculation
 		public string N_1_D30 { get; set; }
 		public string N_1_D31 { get; set; }
 		public string SYSTEM_DATE { get; set; }
+		public string SYSTEM_DATE_STR { get; set; }
 		public string SERIES { get; set; }
 		public string LIFE_CYCLE { get; set; }
 		public string B_A_SIGN { get; set; }
@@ -135,6 +136,10 @@ namespace NSP.Models.NQC.NQCCalculation
 		public string DUMMY { get; set; }
 		public string TERM { get; set; }
 		public string SEND_FLAG_TO_IPPCS { get; set; }
+		public string CREATED_DT_STR { get; set; }
+		public string CREATED_BY { get; set; }
+		public string CHANGED_DT_STR { get; set; }
+		public string CHANGED_BY { get; set; }
 
 		public string SUPPLIER { get; set; }
 		public string DOCK_CD_OLD { get; set; }
@@ -253,6 +258,10 @@ namespace NSP.Models.NQC.NQCCalculation
 		public string DOCK_CD_ASSGNMT_FLAG { get; set; }
 		public string VERSION { get; set; }
 		public string SEND_FLAG_TO_NQC { get; set; }
+		public string CREATED_BY { get; set; }
+		public string CREATED_DT_STR { get; set; }
+		public string CHANGED_BY { get; set; }
+		public string CHANGED_DT_STR { get; set; }
 
 		public string DOCK_CD_OLD { get; set; }
 		public string CAR_CD_OLD { get; set; }

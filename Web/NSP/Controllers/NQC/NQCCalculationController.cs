@@ -9,9 +9,12 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
+using System.Reflection;
 using System.Web;
 using System.Web.Mvc;
+using NPOI.XSSF.UserModel;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
 
@@ -132,7 +135,7 @@ namespace NSP.Controllers.NQC
 			dcIPPCS.Detail.Add(new DetailConfig { ColumnNo = 86, ColumnDbField = "N_1_D29", ColumnHeader = "N_1_D29" });
 			dcIPPCS.Detail.Add(new DetailConfig { ColumnNo = 87, ColumnDbField = "N_1_D30", ColumnHeader = "N_1_D30" });
 			dcIPPCS.Detail.Add(new DetailConfig { ColumnNo = 88, ColumnDbField = "N_1_D31", ColumnHeader = "N_1_D31" });
-			dcIPPCS.Detail.Add(new DetailConfig { ColumnNo = 89, ColumnDbField = "SYSTEM_DATE", ColumnHeader = "SYSTEM_DATE" });
+			dcIPPCS.Detail.Add(new DetailConfig { ColumnNo = 89, ColumnDbField = "SYSTEM_DATE_STR", ColumnHeader = "SYSTEM_DATE" });
 			dcIPPCS.Detail.Add(new DetailConfig { ColumnNo = 90, ColumnDbField = "SERIES", ColumnHeader = "SERIES" });
 			dcIPPCS.Detail.Add(new DetailConfig { ColumnNo = 91, ColumnDbField = "LIFE_CYCLE", ColumnHeader = "LIFE_CYCLE" });
 			dcIPPCS.Detail.Add(new DetailConfig { ColumnNo = 92, ColumnDbField = "B_A_SIGN", ColumnHeader = "B_A_SIGN" });
@@ -326,51 +329,27 @@ namespace NSP.Controllers.NQC
 
 			try
 			{
-				User currentUser = Lookup.Get<User>();
-				string UserName = currentUser.Username;
-				string Company = currentUser.Company.Id;
-
 				IWorkbook wb = null;
+				string output;
 
 				if (param.SYSTEM == "IPPCS")
 				{
-					StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcIPPCS);
-					dynamic args = new
-					{
-						param.PACK_MONTH,
-						param.SYSTEM,
-						param.SUPPLIER,
-						param.COMP_CD,
-						param.DOCK_CD,
-						param.PART_NO
-					};
-					wb = download.Download("Download/NQC/NQCCalculation/NQCCalculation_IPPCS.xlsx", "NQC/NQCCalculation/SearchIPPCS", true, args);
+					var rows = NQCCalculationRepository.Instance.SearchIPPCS(param, 1, long.MaxValue);
+					wb = BuildWorkbookFromTemplate(rows, dcIPPCS, "~/Templates/Download/NQC/NQCCalculation/NQCCalculation_IPPCS.xlsx");
+					output = string.Format("NQCCalculation_IPPCS_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now);
 				}
 				else if (param.SYSTEM == "NQC")
 				{
-					StreamingXlsxDownloadProcessor download = new StreamingXlsxDownloadProcessor(dcNQC);
-					dynamic args = new
-					{
-						param.DAILY_QTY_START_DT,
-						param.SYSTEM,
-						param.PNO,
-						param.CAR_FAMILY_CD,
-						param.MATCHING_KEY_DOCK
-					};
-					wb = download.Download("Download/NQC/NQCCalculation/NQCCalculation_NQC.xlsx", "NQC/NQCCalculation/SearchNQC", true, args);
+					var rows = NQCCalculationRepository.Instance.SearchNQC(param, 1, long.MaxValue);
+					wb = BuildWorkbookFromTemplate(rows, dcNQC, "~/Templates/Download/NQC/NQCCalculation/NQCCalculation_NQC.xlsx");
+					output = string.Format("NQCCalculation_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now);
+				}
+				else
+				{
+					return ShowErrorMessages("Invalid system selected.");
 				}
 
-				int configuredColumnCount = param.SYSTEM == "NQC" ? 114 : 104;
-				if (param.SYSTEM == "IPPCS")
-				{
-					FormatSystemDateColumn(wb);
-				}
-				AddBordersToColumnsWithoutBorders(wb, configuredColumnCount);
-				if (param.SYSTEM == "IPPCS") {
-                    return CreateResponse(wb, string.Format("NQCCalculation_IPPCS_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
-                } else {
-                    return CreateResponse(wb, string.Format("NQCCalculation_{0:yyyyMMddHHmmss}.xlsx", DateTime.Now));
-                }
+				return CreateResponse(wb, output);
 				
 			}
 			catch (Exception ex)
@@ -380,105 +359,139 @@ namespace NSP.Controllers.NQC
 			}
 		}
 
-		private static void FormatSystemDateColumn(IWorkbook workbook)
+		private IWorkbook BuildWorkbookFromTemplate<T>(IList<T> data, DownloadConfig config, string templateVirtualPath)
 		{
-			if (workbook == null || workbook.NumberOfSheets == 0)
+			string templatePath = HttpContext.Server.MapPath(templateVirtualPath);
+			using (var templateStream = System.IO.File.OpenRead(templatePath))
 			{
-				return;
-			}
-
-			ISheet sheet = workbook.GetSheetAt(0);
-			const int systemDateColumnIndex = 88; // SYSTEM_DATE is column 89 in the IPPCS download.
-			for (int rowIndex = sheet.FirstRowNum; rowIndex <= sheet.LastRowNum; rowIndex++)
-			{
-				ICell cell = sheet.GetRow(rowIndex)?.GetCell(systemDateColumnIndex);
-				if (cell == null || cell.CellType == CellType.Blank) continue;
-				if (string.Equals(cell.ToString().Trim(), "SYSTEM_DATE", StringComparison.OrdinalIgnoreCase)) continue;
-
-				double serial;
-				if (cell.CellType == CellType.Numeric)
-				{
-					serial = cell.NumericCellValue;
-				}
-				else if (!double.TryParse(cell.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out serial)
-					&& !double.TryParse(cell.ToString(), NumberStyles.Float, CultureInfo.CurrentCulture, out serial))
-				{
-					continue;
-				}
-
+				var workbook = new XSSFWorkbook(templateStream);
 				try
 				{
-					cell.SetCellValue(DateTime.FromOADate(serial).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
-				}
-				catch (ArgumentException)
+				if (workbook.NumberOfSheets == 0)
 				{
-					// Leave invalid serial values intact rather than failing the entire download.
-				}
-			}
-		}
-
-		private static void AddBordersToColumnsWithoutBorders(IWorkbook workbook, int configuredColumnCount)
-		{
-			if (workbook == null || workbook.NumberOfSheets == 0)
-			{
-				return;
-			}
-
-			ISheet sheet = workbook.GetSheetAt(0);
-			if (Math.Max(configuredColumnCount, 0) < 2)
-			{
-				return;
-			}
-
-			for (int rowIndex = sheet.FirstRowNum; rowIndex <= sheet.LastRowNum; rowIndex++)
-			{
-				IRow row = sheet.GetRow(rowIndex);
-				if (row == null)
-				{
-					continue;
+					throw new InvalidOperationException("The download template does not contain a worksheet.");
 				}
 
-				ICell referenceCell = null;
-				// The configured width covers the exported columns. Include any extra
-				// cells on this row without scanning every row up front.
-				int lastColumn = Math.Max(configuredColumnCount, row.LastCellNum);
-				for (int column = 0; column < lastColumn; column++)
+				ISheet sheet = workbook.GetSheetAt(0);
+				int firstDataRowIndex = Math.Max(config.Header.StartRow - 1, 0);
+				IRow templateDataRow = sheet.GetRow(firstDataRowIndex);
+				if (templateDataRow == null)
 				{
-					ICell cell = row.GetCell(column) ?? row.CreateCell(column);
-					if (HasBorder(cell.CellStyle))
+					throw new InvalidOperationException("The download template is missing its formatted data row.");
+				}
+
+				var columns = config.Detail
+					.OrderBy(detail => detail.ColumnNo)
+					.Select(detail => new
 					{
-						referenceCell = cell;
-						continue;
-					}
+						ColumnIndex = detail.ColumnNo - 1,
+						Property = typeof(T).GetProperty(detail.ColumnDbField)
+					})
+					.ToList();
 
-					if (referenceCell == null)
+				var missingProperty = config.Detail.FirstOrDefault(detail => typeof(T).GetProperty(detail.ColumnDbField) == null);
+				if (missingProperty != null)
+				{
+					throw new InvalidOperationException("Download model is missing field " + missingProperty.ColumnDbField + ".");
+				}
+
+				for (int dataIndex = 0; dataIndex < data.Count; dataIndex++)
+				{
+					int rowIndex = firstDataRowIndex + dataIndex;
+					IRow row = sheet.GetRow(rowIndex) ?? sheet.CreateRow(rowIndex);
+					foreach (var column in columns)
 					{
-						continue;
-					}
+						ICell cell = row.GetCell(column.ColumnIndex) ?? row.CreateCell(column.ColumnIndex);
+						if (rowIndex != firstDataRowIndex)
+						{
+							ICell templateCell = templateDataRow.GetCell(column.ColumnIndex);
+							if (templateCell != null)
+							{
+								cell.CellStyle = templateCell.CellStyle;
+							}
+						}
 
-					cell.CellStyle = referenceCell.CellStyle;
+						object value = column.Property.GetValue(data[dataIndex], null);
+						cell.SetCellValue(value == null ? string.Empty : Convert.ToString(value, CultureInfo.InvariantCulture));
+					}
+				}
+
+				return workbook;
+				}
+				catch
+				{
+					workbook.Close();
+					throw;
 				}
 			}
-		}
-
-		private static bool HasBorder(ICellStyle style)
-		{
-			return style.BorderTop != BorderStyle.None
-				|| style.BorderBottom != BorderStyle.None
-				|| style.BorderLeft != BorderStyle.None
-				|| style.BorderRight != BorderStyle.None;
 		}
 
 		private ActionResult CreateResponse(IWorkbook wb, string output)
 		{
-			using (var exportData = new MemoryStream())
+			byte[] generatedWorkbook;
+			try
 			{
-				wb.Write(exportData);
-				byte[] bytes = exportData.ToArray();
-				wb.Close();
-				Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
-				return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", output);
+				using (var exportData = new MemoryStream())
+				{
+					wb.Write(exportData);
+					generatedWorkbook = exportData.ToArray();
+				}
 			}
+			finally
+			{
+				wb?.Close();
+			}
+
+			byte[] bytes;
+			using (var workbookStream = new MemoryStream())
+			{
+				workbookStream.Write(generatedWorkbook, 0, generatedWorkbook.Length);
+				workbookStream.Position = 0;
+				RestoreTemplateTheme(workbookStream, output.StartsWith("NQCCalculation_IPPCS_", StringComparison.Ordinal)
+					? "~/Templates/Download/NQC/NQCCalculation/NQCCalculation_IPPCS.xlsx"
+					: "~/Templates/Download/NQC/NQCCalculation/NQCCalculation_NQC.xlsx");
+				bytes = workbookStream.ToArray();
+			}
+
+			Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+			return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", output);
+		}
+
+		private void RestoreTemplateTheme(MemoryStream workbookStream, string templateVirtualPath)
+		{
+			string templatePath = HttpContext.Server.MapPath(templateVirtualPath);
+			using (var templateFile = System.IO.File.OpenRead(templatePath))
+			using (var templateArchive = new ZipArchive(templateFile, ZipArchiveMode.Read))
+			{
+				ZipArchiveEntry templateTheme = templateArchive.GetEntry("xl/theme/theme1.xml");
+				if (templateTheme == null)
+				{
+					return;
+				}
+
+				using (var themeContent = new MemoryStream())
+				{
+					using (Stream themeStream = templateTheme.Open())
+					{
+						themeStream.CopyTo(themeContent);
+					}
+
+					workbookStream.Position = 0;
+					using (var workbookArchive = new ZipArchive(workbookStream, ZipArchiveMode.Update, true))
+					{
+						ZipArchiveEntry generatedTheme = workbookArchive.GetEntry("xl/theme/theme1.xml");
+						generatedTheme?.Delete();
+						ZipArchiveEntry restoredTheme = workbookArchive.CreateEntry("xl/theme/theme1.xml", CompressionLevel.Optimal);
+						themeContent.Position = 0;
+						using (Stream restoredThemeStream = restoredTheme.Open())
+						{
+							themeContent.CopyTo(restoredThemeStream);
+						}
+					}
+				}
+			}
+
+			workbookStream.Position = 0;
 		}
 
 		public ActionResult Calculate()
