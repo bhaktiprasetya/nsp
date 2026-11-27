@@ -362,6 +362,8 @@ ORDER BY N.D_ID, N.PACK_MONTH, L.SOURCE_DATA;";
                         "No matching IPPCS row has CONSOLIDATION_STATUS = 0. Existing IPPCS rows were retained and the group will be inserted without deleting data.");
                 }
                 SetNcsAuditFields(ncsData, userId, databaseNow);
+                SetChangedAuditFieldsToNull(ncsData);
+                SetChangedAuditFieldsToNull(lpopData);
                 var insertedNcsCount = InsertRows(ippcsConnection, ippcsTransaction, NcsTable, ncsData, NcsMappedColumns);
                 var insertedLpopCount = InsertRows(ippcsConnection, ippcsTransaction, LpopTable, lpopData, LpopMappedColumns);
                 WriteLog(processId, userId, InsertLocation, "NQCSYNC017I",
@@ -552,6 +554,15 @@ WHERE PRODUCTION_MONTH = @PRODUCTION_MONTH AND SOURCE_DATA = @SOURCE_DATA;", con
             {
                 row["CREATED_DT"] = createdAt;
                 row["CREATED_BY"] = userId;
+            }
+        }
+
+        private static void SetChangedAuditFieldsToNull(DataTable data)
+        {
+            foreach (DataRow row in data.Rows)
+            {
+                row["CHANGED_BY"] = DBNull.Value;
+                row["CHANGED_DT"] = DBNull.Value;
             }
         }
 
