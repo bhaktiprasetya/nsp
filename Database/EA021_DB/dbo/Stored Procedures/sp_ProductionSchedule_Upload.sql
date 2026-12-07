@@ -95,7 +95,7 @@ BEGIN TRY
 	--Checking Mandatory
 	IF OBJECT_ID('tempdb..#temp_check_mandatory', 'U') IS NOT NULL 
 		DROP TABLE #temp_check_mandatory;
-	SELECT DISTINCT SEQ_NO, PART_NO, PART_NAME, PROD_MONTH, PLANT_CD, SOURCE_TYPE, PROD_PURPOSE_CD
+	SELECT DISTINCT SEQ_NO, PART_NO, PART_NAME, PROD_MONTH, PLANT_CD, SOURCE_TYPE, PROD_PURPOSE_CD, SLOC_CD
 	INTO #temp_check_mandatory
 	FROM TB_T_PROD_SCHEDULE
 	WHERE PROCESS_ID = @PROCESS_ID
@@ -105,12 +105,13 @@ BEGIN TRY
 			OR ISNULL(PLANT_CD, '') = ''
 			OR ISNULL(SOURCE_TYPE, '') = ''
 			OR ISNULL(PROD_PURPOSE_CD, '') = ''
+			OR ISNULL(LTRIM(RTRIM(SLOC_CD)), '') = ''
 		)
 
 	IF EXISTS (SELECT TOP 1 1 FROM #temp_check_mandatory)
 	BEGIN
 		INSERT INTO TB_R_LOG_D
-		SELECT @PROCESS_ID, ROW_NUMBER() OVER(ORDER BY SEQ_NO) + (SELECT ISNULL(MAX(SEQ_NO),0) + 1 FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), GETDATE(), 'Error Mandatory', @USERID, 'MNSPSTD013E', 'E', 'MNSPSTD013E : Line ' + CAST(SEQ_NO AS VARCHAR(20)) + ' - Error Mandatory Validation from Part No ' + ISNULL(PART_NO, '') + ', Part Name ' + ISNULL(PART_NAME, '') + ', Plant Code ' + ISNULL(PLANT_CD, '') + ', Source_Type ' + ISNULL(SOURCE_TYPE, '') + ', Prod Purpose Code ' + ISNULL(PROD_PURPOSE_CD, '') + ', Prod Month ' + ISNULL(PROD_MONTH, '') + '.'
+		SELECT @PROCESS_ID, ROW_NUMBER() OVER(ORDER BY SEQ_NO) + (SELECT ISNULL(MAX(SEQ_NO),0) + 1 FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), GETDATE(), 'Error Mandatory', @USERID, 'MNSPSTD013E', 'E', 'MNSPSTD013E : Line ' + CAST(SEQ_NO AS VARCHAR(20)) + ' - Error Mandatory Validation from Part No ' + ISNULL(PART_NO, '') + ', Part Name ' + ISNULL(PART_NAME, '') + ', Plant Code ' + ISNULL(PLANT_CD, '') + ', Source_Type ' + ISNULL(SOURCE_TYPE, '') + ', Prod Purpose Code ' + ISNULL(PROD_PURPOSE_CD, '') + ', Prod Month ' + ISNULL(PROD_MONTH, '') + ', Sloc Code ' + ISNULL(SLOC_CD, '') + CASE WHEN ISNULL(LTRIM(RTRIM(SLOC_CD)), '') = '' THEN ' (required; cannot be NULL or empty)' ELSE '' END + '.'
 		FROM #temp_check_mandatory
 
 		SET @PROCESS_STS = 1
