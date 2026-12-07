@@ -180,6 +180,37 @@ BEGIN TRY
 		GOTO FINISH_LINE
 	END
 
+	-- Validate the uploaded total against the sum of daily quantities per Excel row.
+	IF OBJECT_ID('tempdb..#temp_check_total_quantity', 'U') IS NOT NULL
+		DROP TABLE #temp_check_total_quantity;
+
+	SELECT SEQ_NO,
+		MAX(PART_NO) AS PART_NO,
+		MAX(TOTAL_QUANTITY) AS TOTAL_QUANTITY,
+		SUM(TRY_CONVERT(BIGINT, QUANTITY_DAY)) AS SUM_QUANTITY_DAY
+	INTO #temp_check_total_quantity
+	FROM TB_T_PROD_SCHEDULE
+	WHERE PROCESS_ID = @PROCESS_ID
+	GROUP BY SEQ_NO
+	HAVING MAX(TRY_CONVERT(BIGINT, TOTAL_QUANTITY)) <> SUM(TRY_CONVERT(BIGINT, QUANTITY_DAY));
+
+	IF EXISTS (SELECT 1 FROM #temp_check_total_quantity)
+	BEGIN
+		INSERT INTO TB_R_LOG_D ([PROCESS_ID], [SEQ_NO], [ERR_DT], [LOC], [USER_ID], [MSG_ID], [MSG_TYPE], [MSG_TEXT])
+		SELECT @PROCESS_ID,
+			ROW_NUMBER() OVER (ORDER BY SEQ_NO) + (SELECT ISNULL(MAX(SEQ_NO), 0) FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID),
+			GETDATE(),
+			'Error Total Quantity Mismatch',
+			@USERID,
+			'MNSPSTD013E',
+			'E',
+			'MNSPSTD013E : Line ' + CAST(SEQ_NO AS VARCHAR(20)) + ' - TOTAL_QUANTITY is ' + ISNULL(TOTAL_QUANTITY, '') + ', but the sum of daily quantities is ' + CAST(SUM_QUANTITY_DAY AS VARCHAR(30)) + '. Replace TOTAL_QUANTITY with ' + CAST(SUM_QUANTITY_DAY AS VARCHAR(30)) + '.'
+		FROM #temp_check_total_quantity;
+
+		SET @PROCESS_STS = 1;
+		GOTO FINISH_LINE;
+	END
+
 	IF OBJECT_ID('tempdb..#temp_check_duplication', 'U') IS NOT NULL 
 		DROP TABLE #temp_check_duplication;
 	SELECT PART_NO, PROD_MONTH, PLANT_CD, SOURCE_TYPE, PROD_PURPOSE_CD, SLOC_CD, [DAY], COUNT(1) CN
@@ -221,17 +252,46 @@ BEGIN TRY
 		CASE WHEN (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'NQC_UPLOAD' AND SYSTEM_CD = 'PLANT_CD') LIKE '%' + PLANT_CD + '%' THEN 'Y' ELSE 'N' END IsValid_PLANT_CD,
 		CASE WHEN (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'NQC_UPLOAD' AND SYSTEM_CD = 'PROD_PURPOSE_CD') LIKE '%' + PROD_PURPOSE_CD + '%' THEN 'Y' ELSE 'N' END IsValid_PROD_PURPOSE_CD,
 		CASE WHEN (SELECT SYSTEM_VALUE FROM TB_M_SYSTEM WHERE SYSTEM_TYPE = 'NQC_UPLOAD' AND SYSTEM_CD = 'SOURCE_TYPE') LIKE '%' + SOURCE_TYPE + '%' THEN 'Y' ELSE 'N' END IsValid_SOURCE_TYPE,
-		CASE WHEN CAST(CONCAT(PROD_MONTH, '01') AS DATE) > CAST(CONCAT(FORMAT(GETDATE(), 'yyyyMM'), '01') AS DATE) THEN 'Y' ELSE 'N' END isValid_PROD_MONTH
+		CASE WHEN CAST(CONCAT(PROD_MONTH, '01') AS DATE) >= CAST(CONCAT(FORMAT(GETDATE(), 'yyyyMM'), '01') AS DATE) THEN 'Y' ELSE 'N' END isValid_PROD_MONTH
 	INTO #temp_check_valid_data
 	FROM TB_T_PROD_SCHEDULE
 	WHERE PROCESS_ID = @PROCESS_ID
 
+	IF OBJECT_ID('tempdb..#temp_check_prod_month_day', 'U') IS NOT NULL
+		DROP TABLE #temp_check_prod_month_day;
+
+	SELECT S.SEQ_NO,
+		MAX(S.PART_NO) AS PART_NO,
+		MAX(S.PROD_MONTH) AS PROD_MONTH,
+		MIN(TRY_CONVERT(DATE, S.[DAY])) AS FIRST_SCHEDULE_DATE
+	INTO #temp_check_prod_month_day
+	FROM TB_T_PROD_SCHEDULE S
+	WHERE S.PROCESS_ID = @PROCESS_ID
+	GROUP BY S.SEQ_NO
+	HAVING CONVERT(CHAR(6), MIN(TRY_CONVERT(DATE, S.[DAY])), 112) <> MAX(S.PROD_MONTH);
+
+	IF EXISTS (SELECT 1 FROM #temp_check_prod_month_day)
+	BEGIN
+		INSERT INTO TB_R_LOG_D ([PROCESS_ID], [SEQ_NO], [ERR_DT], [LOC], [USER_ID], [MSG_ID], [MSG_TYPE], [MSG_TEXT])
+		SELECT @PROCESS_ID,
+			ROW_NUMBER() OVER (ORDER BY SEQ_NO) + (SELECT ISNULL(MAX(SEQ_NO), 0) FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID),
+			GETDATE(),
+			'Error Prod Month and Schedule Date Mismatch',
+			@USERID,
+			'MNSPSTD013E',
+			'E',
+			'MNSPSTD013E : Line ' + CAST(SEQ_NO AS VARCHAR(20)) + ' - PROD_MONTH is ' + ISNULL(PROD_MONTH, '') + ', but the first schedule date is ' + CONVERT(VARCHAR(10), FIRST_SCHEDULE_DATE, 120) + '. The first schedule date must be within PROD_MONTH.'
+		FROM #temp_check_prod_month_day;
+
+		SET @PROCESS_STS = 1;
+		GOTO FINISH_LINE;
+	END
 	IF EXISTS (SELECT TOP 1 1 FROM #temp_check_valid_data WHERE IsValid_PLANT_CD = 'N' OR IsValid_PROD_PURPOSE_CD = 'N' OR IsValid_SOURCE_TYPE = 'N' OR isValid_PROD_MONTH = 'N')
 	BEGIN
 		INSERT INTO TB_R_LOG_D
 		SELECT @PROCESS_ID, ROW_NUMBER() OVER(ORDER BY PART_NO) + (SELECT ISNULL(MAX(SEQ_NO),0) + 1 FROM TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), GETDATE(), 'Error Business Validation', @USERID, 'MNSPSTD013E', 'E', 
 			'MNSPSTD013E : Error Business Validation from Part No ' + PART_NO + ', Plant Code ' + PLANT_CD + ' Source_Type ' + SOURCE_TYPE + ', Prod Purpose Code ' + PROD_PURPOSE_CD + ', Prod Month ' + PROD_MONTH + '. ' +
-			CASE WHEN isValid_PROD_MONTH = 'N' THEN 'Column Prod Month must more than N Month + 1, ' ELSE '' END +
+			CASE WHEN isValid_PROD_MONTH = 'N' THEN 'Column Prod Month must be current month (N) or later, ' ELSE '' END +
 			CASE WHEN IsValid_PLANT_CD = 'N' THEN 'Column Plant Code must (' + ISNULL(@SYS_PLANT_CD, '') + '), ' ELSE '' END +
 			CASE WHEN IsValid_PROD_PURPOSE_CD = 'N' THEN 'Column Prod Purpose Code must (' + ISNULL(@SYS_PROD_PURPOSE_CD, '') + '), ' ELSE '' END +
 			CASE WHEN IsValid_SOURCE_TYPE = 'N' THEN 'Column Source Type must (' + ISNULL(@SYS_SOURCE_TYPE, '') + '), ' ELSE '' END
