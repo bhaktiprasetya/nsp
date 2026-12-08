@@ -795,6 +795,7 @@
     <Content Include="Views\NQC\NQCCalculation\_NQCCalculationSearch.cshtml" />
     <Content Include="Templates\Download\NQC\NQCCalculation\NQCCalculation_IPPCS.xlsx" />
     <Content Include="Templates\Download\NQC\NQCCalculation\NQCCalculation_NQC.xlsx" />
+    <Content Include="Views\NQC\NQCCalculation\_NQCCalculationUpload.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -3566,7 +3567,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>22081</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:22123/</IISUrl>
+          <IISUrl>http://localhost:22122/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
