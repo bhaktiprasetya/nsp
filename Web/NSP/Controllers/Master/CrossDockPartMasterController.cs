@@ -97,6 +97,19 @@ namespace NSP.Controllers.Master
             return Json(options);
         }
 
+        [HttpPost, Route("SearchPartFilterOptions"), ValidateJsonAntiForgeryToken]
+        public ActionResult SearchPartFilterOptions(string term, int page = 1)
+        {
+            var options = CrossDockPartMasterRepository.Instance.SearchPartFilterOptions(term, page).ToList();
+            var more = options.Count > 20;
+            if (more) options = options.Take(20).ToList();
+            return Json(new
+            {
+                results = options.Select(option => new { id = option.VALUE, text = option.VALUE + " - " + option.DESCRIPTION }),
+                pagination = new { more = more }
+            });
+        }
+
         [HttpPost, Route("SavePart"), ValidateJsonAntiForgeryToken, ValidateExtraPayload]
         public ActionResult SavePart(CrossDockPart part, bool edit = false)
         {

@@ -32,9 +32,6 @@
 
     <menu-item Id="PartMasterMaintenance" Enabled="True" Visible="True" Url="Master/PartMasterMaintenance" Text="Part Master Maintenance" Description="Part Master Maintenance" Glyph="file">
     </menu-item>
-    <menu-item Id="CrossDockPartMaster" Enabled="True" Visible="True" Url="Master/CrossDockPartMaster" Text="Cross Dock Part Master" Description="Cross Dock Part Master" Glyph="file">
-    </menu-item>
-
   </menu-item>
   <menu-item Id="TimelineParent" Enabled="True" Visible="True" Url="#" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="cubes">
     <menu-item Id="Timeline" Enabled="True" Visible="True" Url="TimelineParent/Timeline" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="file">
@@ -62,6 +59,12 @@
     <menu-item Id="ProductionSchedule" Enabled="True" Visible="True" Url="NQC/ProductionSchedule" Text="Production Schedule Maintenance" Description="Production Schedule Maintenance" Glyph="file">
     </menu-item>
     <menu-item Id="PartDockMappingMaintenance" Enabled="True" Visible="True" Url="NQC/PartDockMappingMaintenance" Text="Part Dock Mapping Maintenance" Description="Part Dock Mapping Maintenance" Glyph="file">
+    </menu-item>
+  </menu-item>
+  <menu-item Id="CrossDock" Enabled="True" Visible="True" Url="#" Text="Cross Dock" Description="Cross Dock" Glyph="cubes">
+    <menu-item Id="CrossDockMaster" Enabled="True" Visible="True" Url="#" Text="Master" Description="Cross Dock Master" Glyph="cubes">
+      <menu-item Id="CrossDockPartMaster" Enabled="True" Visible="True" Url="Master/CrossDockPartMaster" Text="Part Master Cross Dock" Description="Part Master Cross Dock" Glyph="file">
+      </menu-item>
     </menu-item>
   </menu-item>
 </menu>

@@ -260,9 +260,43 @@ input[type=number]::-webkit-outer-spin-button {
 
 
 /* Keep the Export Customer Cross Dock grid within the visible screen area. */
+.crossdock-search-form {
+    padding-left: 1rem;
+}
+.crossdock-search-form > .row {
+    margin-left: 0;
+    margin-right: 0;
+}
 .crossdock-destination-grid-scroll {
     max-height: calc(100vh - 340px);
     overflow: auto;
+}
+.crossdock-parts-grid-scroll {
+    overflow-x: auto;
+}
+.crossdock-grid-table .download-checkbox-column {
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    white-space: nowrap;
+    text-align: center;
+    vertical-align: middle;
+}
+.crossdock-grid-table {
+    width: 100% !important;
+    min-width: max-content;
+    table-layout: auto;
+}
+.crossdock-grid-table th,
+.crossdock-grid-table td {
+    white-space: nowrap;
+}
+.crossdock-child-row > td {
+    background-color: #e9ecef;
+}
+.crossdock-child-row .crossdock-grid-table tbody tr,
+.crossdock-child-row .crossdock-grid-table tbody td {
+    background-color: #e9ecef;
 }
 .crossdock-part-search {
     position: relative;
@@ -275,4 +309,35 @@ input[type=number]::-webkit-outer-spin-button {
     right: 0;
     max-height: 220px;
     overflow-y: auto;
+}
+.part-no-filter + .select2-container--bootstrap4 .select2-selection--multiple {
+    height: 25px;
+    min-height: 25px !important;
+    max-height: 25px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+.part-no-filter + .select2-container--bootstrap4 .select2-search--inline .select2-search__field {
+    margin-top: 0;
+}
+.part-no-filter + .select2-container--bootstrap4 .select2-selection__rendered {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+}
+.main-header .app-title,
+.brand-link .app-title {
+    font-family: 'League Spartan Bold', arial;
+    font-size: 21px;
+    line-height: 1;
+    vertical-align: bottom;
+    color: white;
+}
+.main-header .clock-info,
+.main-header .logout a {
+    font-weight: 700;
 }

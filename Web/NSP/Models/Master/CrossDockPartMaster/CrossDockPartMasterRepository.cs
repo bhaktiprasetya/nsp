@@ -21,7 +21,6 @@ namespace NSP.Models.Master.CrossDockPartMaster
                     PartStatuses = db.Fetch<NSP.Models.Common.ComboboxModel>("Master/CrossDockPartMaster/PartStatuses"),
                     SyncStatuses = db.Fetch<NSP.Models.Common.ComboboxModel>("Master/CrossDockPartMaster/SyncStatuses"),
                     OrderTypes = db.Fetch<NSP.Models.Common.ComboboxModel>("Master/CrossDockPartMaster/OrderTypes"),
-                    PartOptions = db.Fetch<NSP.Models.Common.ComboboxModel>("Master/CrossDockPartMaster/PartOptions"),
                     DestinationOptions = db.Fetch<NSP.Models.Common.ComboboxModel>("Master/CrossDockPartMaster/DestinationOptions")
                 };
                 return model;
@@ -81,7 +80,8 @@ namespace NSP.Models.Master.CrossDockPartMaster
             try
             {
                 return db.Fetch<CrossDockDestination>("Master/CrossDockPartMaster/DownloadDestinations", new {
-                    param.PERIOD, param.PART_NO, param.SYNC_STATUS
+                    param.PERIOD, param.PART_NO, param.SYNC_STATUS,
+                    SELECTED_KEYS = param.SELECTED_KEYS
                 });
             }
             finally { db.Close(); }
@@ -93,7 +93,8 @@ namespace NSP.Models.Master.CrossDockPartMaster
             try
             {
                 return db.Fetch<CrossDockPart>("Master/CrossDockPartMaster/DownloadParts", new {
-                    param.PART_NO, param.PART_NAME, param.PERIOD, param.PART_STATUS
+                    param.PART_NO, param.PART_NAME, param.PERIOD, param.PART_STATUS,
+                    SELECTED_KEYS = param.SELECTED_KEYS
                 });
             }
             finally { db.Close(); }
@@ -133,13 +134,27 @@ namespace NSP.Models.Master.CrossDockPartMaster
             finally { db.Close(); }
         }
 
+        public IList<NSP.Models.Common.ComboboxModel> SearchPartFilterOptions(string search, int page)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            try
+            {
+                return db.Fetch<NSP.Models.Common.ComboboxModel>("Master/CrossDockPartMaster/PartOptions", new
+                {
+                    SEARCH = search ?? string.Empty,
+                    PAGE = page < 1 ? 1 : page
+                });
+            }
+            finally { db.Close(); }
+        }
+
         public void SavePart(CrossDockPart part, string username, bool edit)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
             try
             {
                 db.Execute(edit ? "Master/CrossDockPartMaster/UpdatePart" : "Master/CrossDockPartMaster/InsertPart",
-                    new { part.PART_NO, part.PART_NAME, part.PERIOD,
+                    new { part.PART_NO, NSP_PART_NO = FormatNspPartNo(part.PART_NO), part.PART_NAME, part.PERIOD,
                         part.MIN_MAD, part.PCS_CASE, part.MAX_CASE_DAY, part.PART_STATUS, USER_ID = username });
             }
             finally { db.Close(); }
