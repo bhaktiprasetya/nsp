@@ -259,3 +259,20 @@ input[type=number]::-webkit-outer-spin-button {
 /** end login **/
 
 
+/* Keep the Export Customer Cross Dock grid within the visible screen area. */
+.crossdock-destination-grid-scroll {
+    max-height: calc(100vh - 340px);
+    overflow: auto;
+}
+.crossdock-part-search {
+    position: relative;
+}
+.crossdock-part-option-suggestions {
+    position: absolute;
+    z-index: 1051;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow-y: auto;
+}

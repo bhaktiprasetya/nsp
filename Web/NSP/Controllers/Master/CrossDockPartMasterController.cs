@@ -1,0 +1,291 @@
+using NSP.Common.ExceptionHandler;
+using NSP.Common.Validation;
+using NSP.Controllers.Common;
+using NSP.Models.Common;
+using NSP.Models.Master.CrossDockPartMaster;
+using NLog;
+using System;
+using System.Linq;
+using System.Data.SqlClient;
+using System.Web.Mvc;
+using System.IO;
+using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel;
+
+namespace NSP.Controllers.Master
+{
+    [RoutePrefix("Master/CrossDockPartMaster")]
+    public class CrossDockPartMasterController : BaseController
+    {
+        public const string _Base = "/Master/CrossDockPartMaster/";
+        private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
+
+        protected override void Startup()
+        {
+            Settings.Title = "Cross Dock Part Master";
+            if (!FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]))
+                throw new RefererException();
+        }
+
+        [Route("")]
+        public ActionResult Main()
+        {
+            ViewBag.Title = "Cross Dock Part Master";
+            ViewData["NoDataMessage"] = MessageRepository.Instance.getTextMessage("MNSPXD01009I");
+            var model = CrossDockPartMasterRepository.Instance.GetInitialData();
+            return View("CrossDockPartMaster", model);
+        }
+
+        [HttpPost, Route("SearchParts"), ValidateJsonAntiForgeryToken, ValidateExtraPayload]
+        public ActionResult SearchParts(CrossDockPartSearch param)
+        {
+            param = param ?? new CrossDockPartSearch();
+            if (param.page < 1) param.page = 1;
+            if (param.pageSize < 1 || param.pageSize > 100) param.pageSize = 10;
+            var data = CrossDockPartMasterRepository.Instance.SearchParts(param);
+            ViewData["Paging"] = new PagingModel(CrossDockPartMasterRepository.Instance.CountParts(param), param.page, param.pageSize, "Parts");
+            ViewData["FUNC"] = "doSearch";
+            ViewData["NoDataMessage"] = MessageRepository.Instance.getTextMessage("MNSPXD01009I");
+            return PartialView("_CrossDockPartGrid", data);
+        }
+
+        [HttpPost, Route("PartHistory"), ValidateJsonAntiForgeryToken, ValidateExtraPayload]
+        public ActionResult PartHistory(CrossDockPartHistorySearch param)
+        {
+            if (param == null || string.IsNullOrWhiteSpace(param.PART_NO))
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01013E", "PART_NO"));
+            if (string.IsNullOrWhiteSpace(param.PERIOD))
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01013E", "PERIOD"));
+            try
+            {
+                var history = CrossDockPartMasterRepository.Instance.GetPartHistory(param.PART_NO, param.PERIOD);
+                ViewData["PartNo"] = param.PART_NO;
+                ViewData["Period"] = param.PERIOD;
+                ViewData["NoDataMessage"] = MessageRepository.Instance.getTextMessage("MNSPXD01009I");
+                return PartialView("_CrossDockPartHistory", history);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "Cross Dock part history could not be loaded.");
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01004E"));
+            }
+        }
+
+        [HttpPost, Route("SearchDestinations"), ValidateJsonAntiForgeryToken, ValidateExtraPayload]
+        public ActionResult SearchDestinations(CrossDockDestinationSearch param)
+        {
+            param = param ?? new CrossDockDestinationSearch();
+            if (param.page < 1) param.page = 1;
+            if (param.pageSize < 1 || param.pageSize > 100) param.pageSize = 10;
+            var data = CrossDockPartMasterRepository.Instance.SearchDestinations(param);
+            ViewData["Paging"] = new PagingModel(CrossDockPartMasterRepository.Instance.CountDestinations(param), param.page, param.pageSize, "Destinations");
+            ViewData["FUNC"] = "doSearch";
+            ViewData["DestinationOptions"] = CrossDockPartMasterRepository.Instance.GetDestinationOptions();
+            ViewData["OrderTypes"] = CrossDockPartMasterRepository.Instance.GetOrderTypes();
+            ViewData["NoDataMessage"] = MessageRepository.Instance.getTextMessage("MNSPXD01009I");
+            return PartialView("_CrossDockDestinationGrid", data);
+        }
+
+        [HttpPost, Route("SearchAddPartOptions"), ValidateJsonAntiForgeryToken]
+        public ActionResult SearchAddPartOptions(string search)
+        {
+            var options = CrossDockPartMasterRepository.Instance.SearchAddPartOptions(search ?? string.Empty);
+            return Json(options);
+        }
+
+        [HttpPost, Route("SavePart"), ValidateJsonAntiForgeryToken, ValidateExtraPayload]
+        public ActionResult SavePart(CrossDockPart part, bool edit = false)
+        {
+            if (part == null)
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01003E"));
+            if (string.IsNullOrWhiteSpace(part.PART_STATUS))
+                return ShowErrorMessages("Part Status is required.");
+            if (string.IsNullOrWhiteSpace(part.PART_NO))
+                return ShowErrorMessages("Part No is required.");
+            if (string.IsNullOrWhiteSpace(part.PART_NAME))
+                return ShowErrorMessages("Part Name is required.");
+            if (string.IsNullOrWhiteSpace(part.PERIOD))
+                return ShowErrorMessages("Period is required.");
+            if (!part.MIN_MAD.HasValue)
+                return ShowErrorMessages("Min MAD is required.");
+            if (!part.PCS_CASE.HasValue)
+                return ShowErrorMessages("PCS/Case is required.");
+            if (!part.MAX_CASE_DAY.HasValue)
+                return ShowErrorMessages("Max Case/Day is required.");
+            if (!IsPeriod(part.PERIOD) || part.MIN_MAD.Value < 0 || part.PCS_CASE.Value < 0 || part.MAX_CASE_DAY.Value < 0)
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01003E"));
+
+            try
+            {
+                CrossDockPartMasterRepository.Instance.SavePart(part, GetCurrentUsername(), edit);
+                return ShowInfoMessages(edit
+                    ? MessageRepository.Instance.getTextMessage("MNSPXD01019I", part.PART_NO)
+                    : MessageRepository.Instance.getTextMessage("MNSPXD01018I", part.PART_NO));
+            }
+            catch (Exception ex)
+            {
+                var sqlException = ex as SqlException;
+                if (sqlException != null && (sqlException.Number == 2627 || sqlException.Number == 2601))
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01010E"));
+                if (sqlException != null && sqlException.Number == 51002)
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01007E"));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01004E"));
+            }
+        }
+
+        [HttpPost, Route("SaveDestination"), ValidateJsonAntiForgeryToken, ValidateExtraPayload]
+        public ActionResult SaveDestination(CrossDockDestination row)
+        {
+            if (row == null)
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01003E"));
+            if (string.IsNullOrWhiteSpace(row.PART_NO))
+                return ShowErrorMessages("Part No is required.");
+            if (string.IsNullOrWhiteSpace(row.DEST_CODE))
+                return ShowErrorMessages("Destination Code is required.");
+            if (string.IsNullOrWhiteSpace(row.PERIOD))
+                return ShowErrorMessages("Period is required.");
+            if (string.IsNullOrWhiteSpace(row.ORDER_TYPE))
+                return ShowErrorMessages("Order Type is required.");
+            if (!row.CASE_DAY.HasValue)
+                return ShowErrorMessages("Case / Day is required.");
+            if (!IsPeriod(row.PERIOD) || row.CASE_DAY.Value < 0)
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01003E"));
+            try
+            {
+                CrossDockPartMasterRepository.Instance.SaveDestination(row, GetCurrentUsername());
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage(
+                    row.IS_EDIT ? "MNSPXD01016I" : "MNSPXD01015I", row.PART_NO, row.DEST_CODE, row.PERIOD));
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "Cross Dock destination save failed.");
+                var sqlException = ex.GetBaseException() as SqlException;
+                if (sqlException != null && (sqlException.Number == 2627 || sqlException.Number == 2601 || sqlException.Number == 51001))
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01006E"));
+                if (sqlException != null && sqlException.Number == 51002)
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01014E"));
+                if (sqlException != null && sqlException.Number == 51003)
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01008E"));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01004E"));
+            }
+        }
+
+        [HttpPost, Route("DeleteDestination"), ValidateJsonAntiForgeryToken]
+        public ActionResult DeleteDestination(CrossDockDestination row)
+        {
+            try
+            {
+                CrossDockPartMasterRepository.Instance.DeleteDestination(row, GetCurrentUsername());
+                return ShowInfoMessages(MessageRepository.Instance.getTextMessage("MNSPXD01017I", row.PART_NO, row.DEST_CODE, row.PERIOD));
+            }
+            catch (Exception ex)
+            {
+                var sqlException = ex as SqlException;
+                if (sqlException != null && sqlException.Number == 51003)
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01008E"));
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01004E"));
+            }
+        }
+
+        [HttpPost, Route("DownloadDestinations"), ValidateAntiForgeryToken]
+        public ActionResult DownloadDestinations(CrossDockDestinationSearch param)
+        {
+            param = param ?? new CrossDockDestinationSearch();
+            if (CrossDockPartMasterRepository.Instance.CountDestinations(param) == 0)
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01011E"));
+
+            try
+            {
+                var rows = CrossDockPartMasterRepository.Instance.DownloadDestinations(param);
+                if (rows == null || rows.Count == 0)
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01011E"));
+
+                var headers = new[] { "DEST CODE", "DESTINATION NAME", "ORDER TYPE", "PERIOD", "CASE/DAY", "PCS/DAY", "PERCENTAGE", "CREATED BY", "CREATED DATE", "CHANGED BY", "CHANGED DATE" };
+                IWorkbook workbook = new XSSFWorkbook();
+                ISheet sheet = workbook.CreateSheet("Cross Dock Destination");
+                IRow header = sheet.CreateRow(0);
+                for (int i = 0; i < headers.Length; i++) header.CreateCell(i).SetCellValue(headers[i]);
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    var item = rows[i];
+                    IRow excelRow = sheet.CreateRow(i + 1);
+                    object[] values = { item.DEST_CODE, item.DESTINATION_NAME_ENG, item.ORDER_TYPE, item.PERIOD,
+                        item.CASE_DAY, item.PCS_DAY, item.PERCENTAGE, item.CREATED_BY, item.CREATED_DT, item.CHANGED_BY, item.CHANGED_DT };
+                    for (int column = 0; column < values.Length; column++)
+                    {
+                        var value = values[column];
+                        if (value == null) continue;
+                        if (value is decimal) excelRow.CreateCell(column).SetCellValue((double)(decimal)value);
+                        else if (value is DateTime) excelRow.CreateCell(column).SetCellValue(((DateTime)value).ToString("yyyy-MM-dd HH:mm:ss"));
+                        else excelRow.CreateCell(column).SetCellValue(Convert.ToString(value));
+                    }
+                }
+                using (var stream = new MemoryStream())
+                {
+                    workbook.Write(stream);
+                    Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                    return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "ExportCustomerCrossDockMaster_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+                }
+            }
+            catch (Exception)
+            {
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01004E"));
+            }
+        }
+
+        [HttpPost, Route("DownloadParts"), ValidateAntiForgeryToken]
+        public ActionResult DownloadParts(CrossDockPartSearch param)
+        {
+            param = param ?? new CrossDockPartSearch();
+            if (CrossDockPartMasterRepository.Instance.CountParts(param) == 0)
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01011E"));
+
+            try
+            {
+                var rows = CrossDockPartMasterRepository.Instance.DownloadParts(param);
+                if (rows == null || rows.Count == 0)
+                    return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01011E"));
+
+                var headers = new[] { "PART NO", "PART NAME", "PERIOD", "MIN MAD (PCS)", "PCS/Case", "Max Case/Day", "Total PCS/Day", "Part Status", "Created By", "Created Date", "Changed By", "Changed Date" };
+                IWorkbook workbook = new XSSFWorkbook();
+                ISheet sheet = workbook.CreateSheet("Cross Dock Kanban Part");
+                IRow header = sheet.CreateRow(0);
+                for (int i = 0; i < headers.Length; i++) header.CreateCell(i).SetCellValue(headers[i]);
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    var item = rows[i];
+                    IRow excelRow = sheet.CreateRow(i + 1);
+                    object[] values = { item.PART_NO, item.PART_NAME, item.PERIOD, item.MIN_MAD, item.PCS_CASE, item.MAX_CASE_DAY,
+                        item.TOTAL_PCS_DAY, item.PART_STATUS, item.CREATED_BY, item.CREATED_DT, item.CHANGED_BY, item.CHANGED_DT };
+                    for (int column = 0; column < values.Length; column++)
+                    {
+                        var value = values[column];
+                        if (value == null) continue;
+                        if (value is decimal) excelRow.CreateCell(column).SetCellValue((double)(decimal)value);
+                        else if (value is DateTime) excelRow.CreateCell(column).SetCellValue(((DateTime)value).ToString("yyyy-MM-dd HH:mm:ss"));
+                        else excelRow.CreateCell(column).SetCellValue(Convert.ToString(value));
+                    }
+                }
+                using (var stream = new MemoryStream())
+                {
+                    workbook.Write(stream);
+                    Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                    return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "CrossDockKanbanPartMaster_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "Cross Dock Kanban Part download failed.");
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01004E"));
+            }
+        }
+
+        private static bool IsPeriod(string period)
+        {
+            int year, month;
+            return !string.IsNullOrWhiteSpace(period) && period.Length == 6 &&
+                int.TryParse(period.Substring(0, 4), out year) && year > 0 &&
+                int.TryParse(period.Substring(4, 2), out month) && month >= 1 && month <= 12;
+        }
+    }
+}

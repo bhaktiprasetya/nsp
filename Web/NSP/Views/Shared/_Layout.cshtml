@@ -25,18 +25,19 @@
 @{
     FunctionID param = new FunctionID();
     string pageTitle = Html.Toyota().Page.Title.ToString();
-    string title = pageTitle;
+    string title = Convert.ToString(ViewBag.Title);
     try
     {
-        title = FunctionIDRepository.Instance.GetFunctionID(param, title);
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            title = FunctionIDRepository.Instance.GetFunctionID(param, pageTitle);
+        }
     } catch (Exception e)
     {
-        title = null;
-    }
-
-    if (string.IsNullOrWhiteSpace(title))
-    {
-        title = Convert.ToString(ViewBag.Title);
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            title = null;
+        }
     }
 
     if (string.IsNullOrWhiteSpace(title))
@@ -394,7 +395,8 @@
                         dateFormat: "Ym",
                         altFormat: "F Y"
                     })
-                ]
+                ],
+                allowInput: true
             });
         });
 

@@ -1,0 +1,20 @@
+-- TODO: the source workbook labels the code DESTINATION_CD while the screen spec uses DEST_CODE.
+-- This local table follows the supplied XDOCK DDL field naming.
+CREATE TABLE [dbo].[TB_M_H0125_DESTINATION] (
+    [DESTINATION_CD]          VARCHAR (7)  NOT NULL,
+    [CUSTOMER_CD]             VARCHAR (7)  NOT NULL,
+    [ORDER_TRANSPORTATION_CD] VARCHAR (1)  NOT NULL,
+    [BO_INSTRUCTION_CD]       VARCHAR (1)  NOT NULL,
+    [DESTINATION_NAME_ENG]    VARCHAR (50) NOT NULL,
+    [REGION_CD]               VARCHAR (2)  NOT NULL,
+    [COUNTRY_NAME_ENG]        VARCHAR (36) NOT NULL,
+    [POSTAL_CD_ENG]           VARCHAR (10) NOT NULL,
+    [STATE_CD_ENG]            VARCHAR (6)  NOT NULL,
+    [DESTINATION_ADDR1_ENG]   VARCHAR (50) NOT NULL,
+    [DESTINATION_ADDR2_ENG]   VARCHAR (50) NOT NULL,
+    [CREATED_BY]              VARCHAR (20) NOT NULL,
+    [CREATED_DT]              DATETIME     NOT NULL,
+    [CHANGED_BY]              VARCHAR (20) NULL,
+    [CHANGED_DT]              DATETIME     NULL,
+    CONSTRAINT [TB_M_H0125_DESTINATION_PK] PRIMARY KEY CLUSTERED ([DESTINATION_CD])
+);

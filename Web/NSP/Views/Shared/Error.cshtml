@@ -1,6 +1,10 @@
 @model System.Web.Mvc.HandleErrorInfo
+@{
+    string errorCode = ViewData["ErrorCode"] as string ?? "400";
+    string errorTitle = errorCode == "400" ? "Bad Request" : "Application Error";
+}
 
-<h2  class="csp-style-905008530ca9">
-    400 - Bad Request
+<h2 class="csp-style-905008530ca9">
+    @errorCode - @errorTitle
 </h2>
 

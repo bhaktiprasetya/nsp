@@ -92,6 +92,13 @@
     <Build Include="dbo\Tables\TB_R_DAILY_ORDER_PART.sql" />
     <Build Include="dbo\Tables\TB_R_DAILY_ORDER_MANIFEST.sql" />
     <Build Include="dbo\Tables\TB_M_PART_MASTER.sql" />
+    <Build Include="dbo\Tables\TB_M_PART_CANDIDATE.sql" />
+    <Build Include="dbo\Tables\TB_M_PART_CANDIDATE_DEST.sql" />
+    <Build Include="dbo\Tables\TB_H_PART_CANDIDATE.sql" />
+    <Build Include="dbo\Tables\TB_H_STG_APPOLE_KANBAN.sql" />
+    <Build Include="dbo\Tables\TB_H_STG_APPOLE_EXPORT.sql" />
+    <Build Include="dbo\Tables\TB_H_STG_GTOPAS.sql" />
+    <Build Include="dbo\Tables\TB_M_H0125_DESTINATION.sql" />
     <Build Include="dbo\Tables\TB_M_DOCK.sql" />
     <Build Include="dbo\Tables\TB_R_CASE_LABEL_LAST_SEQ.sql" />
     <Build Include="dbo\Tables\TB_M_FILE_ARCHIVE_PURGE_CONFIG.sql" />
@@ -148,5 +155,6 @@
     <Build Include="dbo\Tables\TB_T_DRIVER_DATA_1.sql" />
     <Build Include="dbo\Stored Procedures\TM01_Upload_1.sql" />
     <Build Include="dbo\Stored Procedures\SP_TESTING.sql" />
+    <PostDeploy Include="Seed_CrossDockPartMasterMessages.sql" />
   </ItemGroup>
 </Project>

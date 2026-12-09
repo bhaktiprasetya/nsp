@@ -1,0 +1,38 @@
+@model IEnumerable<NSP.Models.Master.CrossDockPartMaster.CrossDockPartHistory>
+@using System.Linq
+@{
+    var partNo = ViewData["PartNo"] as string ?? "";
+    var period = ViewData["Period"] as string ?? "";
+    var noDataMessage = ViewData["NoDataMessage"] as string ?? "";
+}
+<div class="form-group row mb-2">
+    <label class="col-2 col-form-label">Part No</label>
+    <div class="col-3"><input type="text" class="form-control form-control-sm" value="@partNo" readonly /></div>
+    <label class="col-2 col-form-label">Period</label>
+    <div class="col-3"><input type="text" class="form-control form-control-sm" value="@period" readonly /></div>
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered table-sm mb-0">
+        <thead class="thead-light">
+            <tr><th rowspan="2">Field Name</th><th rowspan="2">Event Type</th><th rowspan="2">Source</th><th colspan="2" class="text-center">Value</th><th rowspan="2">Created By</th><th rowspan="2">Created Date</th></tr>
+            <tr><th>Before</th><th>After</th></tr>
+        </thead>
+        <tbody>
+        @if (Model == null || !Model.Any())
+        {
+            <tr><td colspan="7" class="text-center">@noDataMessage</td></tr>
+        }
+        else
+        {
+            foreach (var row in Model)
+            {
+                <tr>
+                    <td>@row.FIELD_NAME</td><td>@row.EVENT_TYPE</td><td>@row.SOURCE</td>
+                    <td>@row.OLD_VALUE</td><td>@row.NEW_VALUE</td><td>@row.CREATED_BY</td>
+                    <td>@(row.CREATED_DT.HasValue ? row.CREATED_DT.Value.ToString("yyyy-MM-dd") : "")</td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>

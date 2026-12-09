@@ -41,6 +41,8 @@ namespace NSP.Common.ExceptionHandler
             if (_RefererexceptionType.IsInstanceOfType(exception))
             {
                 result = new PartialViewResult { ViewName = "~/Views/Shared/Error.cshtml" };
+                result.ViewData = new ViewDataDictionary<HandleErrorInfo>(model);
+                result.ViewData["ErrorCode"] = "400";
                 filterContext.HttpContext.Response.StatusCode = 400;
                 filterContext.Result = result;
 
@@ -59,6 +61,7 @@ namespace NSP.Common.ExceptionHandler
                 viewData["Messages"] = ErrorMessages;
                 var data = new ViewDataDictionary<HandleErrorInfo>(model);
                 data["Messages"] = ErrorMessages;
+                data["ErrorCode"] = "500";
                 result.ViewData = data;
                 result.TempData = filterContext.Controller.TempData;
                 filterContext.HttpContext.Response.StatusCode = 400;
@@ -69,8 +72,9 @@ namespace NSP.Common.ExceptionHandler
             }
             else
             {
-                //result = new ViewResult { ViewName = "~/Views/Shared/Error.cshtml" };
-                result = new ViewResult { ViewName = controllerName };
+                // Do not resolve the controller name as a view here. Strongly typed page
+                // views can have a different model from HandleErrorInfo and mask the original error.
+                result = new ViewResult { ViewName = "~/Views/Shared/Error.cshtml" };
                 List<string> ErrorMessages = new List<string>();
 
                 ErrorMessages.Add(exception.Message);
@@ -78,6 +82,7 @@ namespace NSP.Common.ExceptionHandler
                 viewData["Messages"] = ErrorMessages;
                 var data = new ViewDataDictionary<HandleErrorInfo>(model);
                 data["Messages"] = ErrorMessages;
+                data["ErrorCode"] = "500";
                 result.ViewData = data;
 
                 result.TempData = filterContext.Controller.TempData;

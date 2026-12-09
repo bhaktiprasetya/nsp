@@ -32,6 +32,8 @@
 
     <menu-item Id="PartMasterMaintenance" Enabled="True" Visible="True" Url="Master/PartMasterMaintenance" Text="Part Master Maintenance" Description="Part Master Maintenance" Glyph="file">
     </menu-item>
+    <menu-item Id="CrossDockPartMaster" Enabled="True" Visible="True" Url="Master/CrossDockPartMaster" Text="Cross Dock Part Master" Description="Cross Dock Part Master" Glyph="file">
+    </menu-item>
 
   </menu-item>
   <menu-item Id="TimelineParent" Enabled="True" Visible="True" Url="#" Text="Timeline" Description="Timeline Driver and Order Assignment" Glyph="cubes">

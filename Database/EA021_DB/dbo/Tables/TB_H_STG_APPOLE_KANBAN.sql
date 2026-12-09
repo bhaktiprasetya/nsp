@@ -1,0 +1,23 @@
+CREATE TABLE [dbo].[TB_H_STG_APPOLE_KANBAN] (
+    [PERIOD]               VARCHAR (6)   NOT NULL,
+    [ACTION]               VARCHAR (10)  NOT NULL,
+    [PART_STATUS]          VARCHAR (1)   NULL,
+    [OPERATOR_ID]          VARCHAR (20)  NOT NULL,
+    [PART_NO]              VARCHAR (15)  NOT NULL,
+    [PART_NAME]            VARCHAR (50)  NOT NULL,
+    [SHIPPING_BOX_QTY]     NUMERIC (8,0) NOT NULL,
+    [MAX_SHIPPING_BOX_QTY] NUMERIC (8,0) NOT NULL,
+    [MAX_ALLOWANCE_QTY]    NUMERIC (8,0) NOT NULL,
+    [OPERATION_TYPE]       VARCHAR (1)   NOT NULL,
+    [SOURCE]               VARCHAR (20)  NULL,
+    [SYNC_STATUS]          VARCHAR (1)   NULL,
+    [SYNC_DT]              DATETIME      NULL,
+    [CREATED_BY]           VARCHAR (20)  NOT NULL,
+    [CREATED_DT]           DATETIME      NOT NULL,
+    [CHANGED_BY]           VARCHAR (20)  NULL,
+    [CHANGED_DT]           DATETIME      NULL,
+    CONSTRAINT [TB_H_STG_APPOLE_KANBAN_PK] PRIMARY KEY CLUSTERED
+    (
+        [PERIOD], [ACTION], [PART_NO]
+    )
+);

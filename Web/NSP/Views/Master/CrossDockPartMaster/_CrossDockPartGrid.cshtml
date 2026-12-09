@@ -1,0 +1,27 @@
+@model IEnumerable<NSP.Models.Master.CrossDockPartMaster.CrossDockPart>
+@using NSP.Models.Common
+@using System.Globalization
+@{ var paging = ViewData["Paging"] as PagingModel ?? new PagingModel(0, 1, 10, "Parts"); }
+@{ var noDataMessage = ViewData["NoDataMessage"] as string ?? ""; }
+<div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea">
+    <div class="csp-style-be4dc4472a70">
+    <table class="table table-bordered w-auto grid-table csp-style-55b82d3751d2">
+        <thead class="sticky-top col-3 col-sm-3 csp-style-a86e75879f5c"><tr>
+            <th class="text-center">Action</th><th>Part No</th><th>Part Name</th><th>Period</th><th>Min MAD (PCS)</th><th>PCS/Case</th><th>Max Case/Day</th><th>Total PCS/Day</th><th>Part Status</th><th>Created By</th><th>Created Date</th><th>Changed By</th><th>Changed Date</th>
+        </tr></thead>
+        <tbody>
+        @if (Model == null || !Model.Any()) { <tr><td colspan="13" class="text-center">@noDataMessage</td></tr> }
+        else { foreach (var row in Model) {
+            <tr>
+                <td class="text-nowrap text-center">
+                    <button type="button" class="btn btn-sm btn-primary btn-std mr-1" title="Edit" aria-label="Edit" data-csp-click="csp-dynamic-call" data-csp-function="editPartFromCsp" data-csp-argument-count="8" data-csp-arg-0="@row.PART_NO" data-csp-arg-type-0="string" data-csp-arg-1="@row.PART_NAME" data-csp-arg-type-1="string" data-csp-arg-2="@row.PERIOD" data-csp-arg-type-2="string" data-csp-arg-3="@(row.EFFECTIVE_START_DATE.HasValue ? row.EFFECTIVE_START_DATE.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : "")" data-csp-arg-type-3="string" data-csp-arg-4="@row.PART_STATUS" data-csp-arg-type-4="string" data-csp-arg-5="@(row.MIN_MAD.HasValue ? row.MIN_MAD.Value.ToString("0.################", CultureInfo.InvariantCulture) : "")" data-csp-arg-type-5="string" data-csp-arg-6="@row.PCS_CASE" data-csp-arg-type-6="string" data-csp-arg-7="@row.MAX_CASE_DAY" data-csp-arg-type-7="string"><i class="fas fa-pencil-alt" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" title="History" aria-label="History" data-csp-click="csp-dynamic-call" data-csp-function="openPartHistory" data-csp-argument-count="2" data-csp-arg-0="@row.PART_NO" data-csp-arg-type-0="string" data-csp-arg-1="@row.PERIOD" data-csp-arg-type-1="string"><i class="fas fa-clock" aria-hidden="true"></i></button>
+                </td>
+                <td>@row.PART_NO</td><td>@row.PART_NAME</td><td>@row.PERIOD</td><td class="text-right">@(row.MIN_MAD.HasValue ? row.MIN_MAD.Value.ToString("0.################", CultureInfo.InvariantCulture) : "")</td><td class="text-right">@row.PCS_CASE</td><td class="text-right">@row.MAX_CASE_DAY</td><td class="text-right">@row.TOTAL_PCS_DAY</td><td>@(row.PART_STATUS_DESC ?? row.PART_STATUS)</td><td>@row.CREATED_BY</td><td>@(row.CREATED_DT.HasValue ? row.CREATED_DT.Value.ToString("yyyy-MM-dd HH:mm") : "")</td><td>@row.CHANGED_BY</td><td>@(row.CHANGED_DT.HasValue ? row.CHANGED_DT.Value.ToString("yyyy-MM-dd HH:mm") : "")</td>
+            </tr>
+        } }
+        </tbody>
+    </table>
+    </div>
+    @Html.Partial("~/Views/Shared/_UIPaging.cshtml", paging)
+</div>
