@@ -40,6 +40,8 @@ namespace NSP.Controllers.Master
         public ActionResult SearchParts(CrossDockPartSearch param)
         {
             param = param ?? new CrossDockPartSearch();
+            if (string.IsNullOrWhiteSpace(param.PERIOD))
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01013E", "Period"));
             if (param.page < 1) param.page = 1;
             if (param.pageSize < 1 || param.pageSize > 100) param.pageSize = 10;
             var data = CrossDockPartMasterRepository.Instance.SearchParts(param);
@@ -75,6 +77,8 @@ namespace NSP.Controllers.Master
         public ActionResult SearchDestinations(CrossDockDestinationSearch param)
         {
             param = param ?? new CrossDockDestinationSearch();
+            if (string.IsNullOrWhiteSpace(param.PERIOD))
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01013E", "Period"));
             if (param.page < 1) param.page = 1;
             if (param.pageSize < 1 || param.pageSize > 100) param.pageSize = 10;
             var data = CrossDockPartMasterRepository.Instance.SearchDestinations(param);
@@ -191,6 +195,8 @@ namespace NSP.Controllers.Master
         public ActionResult DownloadDestinations(CrossDockDestinationSearch param)
         {
             param = param ?? new CrossDockDestinationSearch();
+            if (string.IsNullOrWhiteSpace(param.PERIOD))
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01013E", "Period"));
             if (CrossDockPartMasterRepository.Instance.CountDestinations(param) == 0)
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01011E"));
 
@@ -237,6 +243,8 @@ namespace NSP.Controllers.Master
         public ActionResult DownloadParts(CrossDockPartSearch param)
         {
             param = param ?? new CrossDockPartSearch();
+            if (string.IsNullOrWhiteSpace(param.PERIOD))
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01013E", "Period"));
             if (CrossDockPartMasterRepository.Instance.CountParts(param) == 0)
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01011E"));
 
