@@ -277,6 +277,8 @@
     <Compile Include="Master\TM02Main.cs" />
     <Compile Include="NQCCalculation\NQCCalculationDTO.cs" />
     <Compile Include="NQCCalculation\NQCCalculationMain.cs" />
+    <Compile Include="NQCChildPartUpload\NQCChildPartUploadDTO.cs" />
+    <Compile Include="NQCChildPartUpload\NQCChildPartUploadMain.cs" />
     <Compile Include="NQCInterfacingNQCBridge\NQCInterfacingNQCBridgeDTO.cs" />
     <Compile Include="NQCInterfacingNQCBridge\NQCInterfacingNQCBridgeMain.cs" />
     <Compile Include="ProductionScheduleUpload\ProductionScheduleUploadDTO.cs" />
