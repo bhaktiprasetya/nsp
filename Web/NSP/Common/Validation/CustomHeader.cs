@@ -26,7 +26,7 @@ namespace NSP.Common.Validation
             response.AddHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
             response.AddHeader("X-Xss-Protection", "1; mode=block");
             response.AddHeader("Content-Security-Policy",
-                "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:");
+                "default-src 'self'; base-uri 'self'; frame-src 'self' https://access.toyota.co.id; form-action 'self'; frame-ancestors 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:");
 
             base.OnActionExecuting(filterContext);
         }
@@ -100,7 +100,7 @@ namespace NSP.Common.Validation
 
             private static string BuildCsp(string nonce)
             {
-                return $"default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; style-src 'self' 'nonce-{nonce}'; script-src 'self' 'nonce-{nonce}' http://www.w3.org/2000/svg; img-src 'self' data:";
+                return $"default-src 'self'; base-uri 'self'; frame-src 'self' https://access.toyota.co.id; form-action 'self'; frame-ancestors 'self'; object-src 'none'; style-src 'self' 'nonce-{nonce}'; script-src 'self' 'nonce-{nonce}' http://www.w3.org/2000/svg; img-src 'self' data:";
             }
 
             public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();

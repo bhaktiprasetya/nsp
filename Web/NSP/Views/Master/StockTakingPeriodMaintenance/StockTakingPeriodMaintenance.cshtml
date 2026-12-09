@@ -1,0 +1,89 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using NSP.Controllers.Master;
+@using NSP.Models.Common;
+
+@Html.Partial("_StockTakingPeriodMaintenanceSearch")
+
+<div id="datagrid">
+    @Html.Partial("_StockTakingPeriodMaintenanceGrid")
+</div>
+
+<input type="hidden" id="form-mode" />
+
+@section BodyScript{
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $.crud.doInitElement();
+            $.crud.doInit();
+        });
+
+        function doCheck(data) {
+            $("#checkall").prop('checked', ($(".grid-checkbox-body:not(:checked)").length == 0));
+            checkedChange();
+        }
+
+        function doCheckAll(data) {
+            $('.grid-checkbox-body').prop('checked', $(data).is(':checked'));
+            checkedChange();
+        }
+
+        function checkedChange() {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                if ($(row).find(".grid-checkbox-body").prop("checked")) {
+                    $('#btnDelete').removeAttr('disabled');
+                }
+            });
+        }
+
+        function doSearch(page) {
+            $.crud.doSearch("@Url.Content(StockTakingPeriodMaintenanceController._Search)", page);
+        }
+
+        function doClear() {
+            location.reload();
+        }
+
+        function doCancel() {
+            $.crud.doCancel("@Url.Content(StockTakingPeriodMaintenanceController._Search)");
+        }
+
+        function doDeleteGrid(obj) {
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+            $.crud.doDelete("@Url.Content(StockTakingPeriodMaintenanceController._Delete)");
+        }
+
+        function doDelete(obj) {
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+            $.crud.doDelete("@Url.Content(StockTakingPeriodMaintenanceController._Delete)");
+        }
+
+        function doSave() {
+            if ($('#form-mode').val() == 'ADD') {
+                $.crud.doSaveEdit("@Url.Content(StockTakingPeriodMaintenanceController._SaveAdd)");
+            } else if ($('#form-mode').val() == 'EDIT') {
+                $.crud.doSaveEdit("@Url.Content(StockTakingPeriodMaintenanceController._SaveEdit)");
+            }
+        }
+
+        function doAdd() {
+            $.crud.doAdd();
+            $("#txtIntakPeriod").focus();
+        }
+
+        function doEditGrid(obj) {
+            $("#tblDetail tbody .isrow").each(function (i, row) {
+                $(row).find(".grid-checkbox-body").prop("checked", false);
+            });
+            $("#" + $(obj).attr("cb")).prop("checked", true);
+            doEdit();
+        }
+
+        function doEdit() {
+            $.crud.doEdit();
+        }
+
+    </script>
+}

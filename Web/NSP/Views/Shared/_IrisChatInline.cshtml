@@ -1,0 +1,60 @@
+@*
+    Pattern A — IRIS Chat panel inline.
+    VERSI BARU: token-exchange via API key (sama seperti _IrisChatFloating).
+
+    Pemakaian:
+        @Html.Partial("_IrisChatInline")                                  -- height default 600px
+        @Html.Partial("_IrisChatInline", new { Height = "calc(100vh - 120px)" })
+
+    Cara kerja:
+    - API key IRIS disimpan di Web.config (server-side), TIDAK ke browser.
+    - Saat panel dirender, JS memanggil endpoint lokal /Iris/Token (same-origin) yang
+      menukar API key → JWT pendek atas nama user yang login, lalu menyetel iframe.
+    - Konfigurasi: Web.config <appSettings> → Iris:BaseUrl, Iris:AppId, Iris:ApiKey, Iris:DatabaseKey.
+*@
+@{
+    string height = ViewData["Height"] as string ?? "600px";
+    var irisBaseUrl = System.Configuration.ConfigurationManager.AppSettings["Iris:BaseUrl"] ?? "";
+    var tokenUrl = Url.Action("Token", "Iris");
+    // id unik agar aman bila partial dipasang lebih dari sekali di satu halaman
+    var uid = "iris_inline_" + Guid.NewGuid().ToString("N").Substring(0, 8);
+}
+
+<div id="@uid" class="iris-embed-inline" style="width:100%;height:@height;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;background:#fff;">
+    <div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748b;font-size:13px;">Memuat IRIS…</div>
+</div>
+
+<script>
+    (function () {
+        var container = document.getElementById(@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(uid)));
+        var tokenUrl = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(tokenUrl));
+        var origin = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(irisBaseUrl));
+
+        function showMsg(text) {
+            container.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;color:#64748b;font-size:13px;">' + text + '</div>';
+        }
+
+        fetch(tokenUrl, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (!d || !d.src) { showMsg('Gagal memuat IRIS Chat. Silakan coba lagi.'); return; }
+                if (d.origin) origin = d.origin;
+                var iframe = document.createElement('iframe');
+                iframe.src = d.src;
+                iframe.title = 'IRIS Chat';
+                iframe.setAttribute('allow', 'clipboard-read; clipboard-write');
+                iframe.setAttribute('loading', 'lazy');
+                iframe.style.cssText = 'width:100%;height:100%;border:0;display:block;';
+                container.innerHTML = '';
+                container.appendChild(iframe);
+            })
+            .catch(function () { showMsg('Gagal memuat IRIS Chat. Silakan coba lagi.'); });
+
+        window.addEventListener('message', function (e) {
+            if (!origin || e.origin !== origin) return;
+            if (e.data && e.data.type === 'iris:auth-required') {
+                window.location.href = '/Login/Logout';
+            }
+        });
+    })();
+</script>

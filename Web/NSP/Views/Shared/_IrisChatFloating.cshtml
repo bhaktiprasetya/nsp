@@ -1,0 +1,153 @@
+@*
+    Pattern B — IRIS Chat floating widget (tombol pojok kanan bawah).
+    VERSI BARU: token-exchange via API key.
+
+    Pemakaian (sudah terpasang di _Layout.cshtml & _LayoutTop.cshtml):
+        @Html.Partial("_IrisChatFloating")
+
+    Cara kerja:
+    - API key IRIS disimpan di Web.config (server-side), TIDAK pernah ke browser.
+    - Saat user membuka panel, JS memanggil endpoint lokal /Iris/Token (same-origin).
+      Server NSP menukar API key → JWT pendek atas nama user yang login, lalu
+      mengembalikan URL iframe siap pakai. Token di-mint lazy (tidak membebani page load).
+
+    Konfigurasi: Web.config <appSettings> → Iris:BaseUrl, Iris:AppId, Iris:ApiKey, Iris:DatabaseKey.
+*@
+@{
+    var irisBaseUrl = System.Configuration.ConfigurationManager.AppSettings["Iris:BaseUrl"] ?? "";
+    var tokenUrl = Url.Action("Token", "Iris");
+}
+
+<style>
+    .iris-fab {
+        position: fixed; bottom: 24px; right: 24px; z-index: 9998;
+        width: 56px; height: 56px; border-radius: 28px;
+        background: linear-gradient(135deg, #0e73e0 0%, #1e1ca8 100%);
+        color: #fff; border: 0; cursor: pointer;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, .25);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 24px; transition: transform .15s ease;
+    }
+    .iris-fab:hover { transform: scale(1.06); }
+
+    .iris-panel-backdrop {
+        position: fixed; inset: 0; z-index: 9999;
+        background: rgba(15, 23, 42, .35);
+        display: none;
+    }
+    .iris-panel-backdrop.open { display: block; }
+
+    .iris-panel {
+        position: fixed; right: 24px; bottom: 24px; z-index: 10000;
+        width: 420px; height: 640px;
+        background: #fff; border-radius: 12px; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, .35);
+        display: none; flex-direction: column;
+    }
+    .iris-panel.open { display: flex; }
+
+    .iris-panel-header {
+        flex: 0 0 auto;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 10px 12px; background: #fff;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .iris-panel-title { font-size: 13px; font-weight: 600; color: #0f172a; }
+    .iris-panel-close {
+        background: transparent; border: 0; cursor: pointer;
+        color: #64748b; font-size: 18px; line-height: 1;
+        width: 28px; height: 28px; border-radius: 6px;
+    }
+    .iris-panel-close:hover { background: #f1f5f9; color: #0f172a; }
+
+    .iris-panel-body { flex: 1; min-height: 0; }
+    .iris-panel-body iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .iris-panel-msg { display: flex; align-items: center; justify-content: center;
+        height: 100%; padding: 16px; text-align: center; color: #64748b; font-size: 13px; }
+
+    @@media (max-width: 640px) {
+        .iris-panel { right: 0; bottom: 0; width: 100vw; height: 100vh; border-radius: 0; }
+        .iris-fab { bottom: 16px; right: 16px; }
+    }
+</style>
+
+<button type="button" class="iris-fab" id="irisFab" title="Buka IRIS Chat" aria-label="Buka IRIS Chat">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+
+<div class="iris-panel-backdrop" id="irisBackdrop"></div>
+<div class="iris-panel" id="irisPanel" role="dialog" aria-label="IRIS Chat">
+    <div class="iris-panel-header">
+        <span class="iris-panel-title">IRIS Assistant</span>
+        <button type="button" class="iris-panel-close" id="irisClose" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="iris-panel-body" id="irisBody">
+        @* iframe disuntik saat panel pertama kali dibuka (setelah token didapat). *@
+    </div>
+</div>
+
+<script>
+    (function () {
+        var fab = document.getElementById('irisFab');
+        var panel = document.getElementById('irisPanel');
+        var backdrop = document.getElementById('irisBackdrop');
+        var closeBtn = document.getElementById('irisClose');
+        var body = document.getElementById('irisBody');
+        var loaded = false;
+        var tokenUrl = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(tokenUrl));
+        var origin = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(irisBaseUrl));
+
+        function showMsg(text) {
+            body.innerHTML = '<div class="iris-panel-msg">' + text + '</div>';
+        }
+
+        function loadIris() {
+            showMsg('Memuat IRIS…');
+            fetch(tokenUrl, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (!d || !d.src) {
+                        loaded = false;
+                        showMsg('Gagal memuat IRIS Chat. Silakan coba lagi.');
+                        return;
+                    }
+                    if (d.origin) origin = d.origin;
+                    var iframe = document.createElement('iframe');
+                    iframe.src = d.src;
+                    iframe.title = 'IRIS Chat';
+                    iframe.setAttribute('allow', 'clipboard-read; clipboard-write');
+                    body.innerHTML = '';
+                    body.appendChild(iframe);
+                })
+                .catch(function () {
+                    loaded = false;
+                    showMsg('Gagal memuat IRIS Chat. Silakan coba lagi.');
+                });
+        }
+
+        function open() {
+            panel.classList.add('open');
+            backdrop.classList.add('open');
+            if (!loaded) { loaded = true; loadIris(); }
+        }
+        function close() {
+            panel.classList.remove('open');
+            backdrop.classList.remove('open');
+        }
+
+        fab.addEventListener('click', open);
+        closeBtn.addEventListener('click', close);
+        backdrop.addEventListener('click', close);
+
+        // Re-auth handler: kalau IRIS bilang sesi habis, parent yang redirect/refresh.
+        window.addEventListener('message', function (e) {
+            if (!origin || e.origin !== origin) return;
+            if (e.data && e.data.type === 'iris:auth-required') {
+                close();
+                // token kedaluwarsa → reset agar dibuat ulang saat panel dibuka lagi
+                loaded = false;
+                body.innerHTML = '';
+            }
+        });
+    })();
+</script>
