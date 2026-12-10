@@ -42,8 +42,8 @@
             </section>
             <section class="tab-pane fade" id="destinationTab" role="tabpanel">
                 <div class="row" id="destinationUploadTemplate">
-                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-3 control-label">Upload</label><div class="input-group col-9"><input type="text" class="form-control" id="destinationFileName" readonly /><input type="file" class="d-none" id="destinationFileInput" accept=".xlsx,.xls,.csv,.txt" /></div></div><div class="form-group row"><label class="col-3"></label><div class="col-9"><a href="#" aria-disabled="true" class="csp-style-2afd3ac81e62">Download Template</a></div></div></div>
-                    <div class="col-12 col-md-4"><div class="form-group row"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="browseDestinationFile">Browse</button><span class="csp-style-e4bc4a4a8575"></span><button type="button" class="btn btn-primary btn-std" disabled>Upload</button></div></div>
+                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-3 control-label">Upload</label><div class="input-group col-9"><input type="text" class="form-control" id="destinationFileName" readonly /><input type="file" class="d-none" id="destinationFileInput" accept=".xlsx" /></div></div><div class="form-group row"><label class="col-3"></label><div class="col-9"><a href="@Url.Content(CrossDockPartMasterController._Base + "DownloadDestinationUploadTemplate")" class="csp-style-2afd3ac81e62">Download Template</a></div></div></div>
+                    <div class="col-12 col-md-4"><div class="form-group row"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="browseDestinationFile">Browse</button><span class="csp-style-e4bc4a4a8575"></span><button type="button" id="btnUploadDestination" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="uploadDestinationFile" disabled>Upload</button></div></div>
                 </div>
                 <form id="destinationSearch" class="form-horizontal mb-2 crossdock-search-form" novalidate><div class="row">
                     <div class="col-12 col-md-4"><div class="form-group row"><label class="col-4 control-label" for="destinationSearchPeriod">Calculation Period <span class="text-danger">*</span></label><div class="col-8"><div class="crossdock-period-input-wrap"><input type="text" id="destinationSearchPeriod" name="PERIOD" data-name="PERIOD" class="form-control _search flatpickr-ym" maxlength="6" pattern="[0-9]{6}" title="Enter Period as YYYYMM" placeholder="YYYYMM" required aria-describedby="destinationSearchPeriodError" /></div><small id="destinationSearchPeriodError" class="text-danger d-none">Period is required.</small></div></div></div>
@@ -128,6 +128,7 @@
     </div></div>
 </div>
 
+<div id="logdetail-container" class="modal fade csp-style-9c418e599d4f" data-backdrop="static" data-keyboard="false"></div>
 <div id="material-container" class="modal fade csp-style-9c418e599d4f" data-backdrop="static" data-keyboard="false"></div>
 
 @section BodyScript {
@@ -145,7 +146,8 @@
         deleteDestination: '@Url.Content(CrossDockPartMasterController._Base + "DeleteDestination")',
         downloadDestinations: '@Url.Content(CrossDockPartMasterController._Base + "DownloadDestinations")',
         downloadParts: '@Url.Content(CrossDockPartMasterController._Base + "DownloadParts")',
-        uploadPartFile: '@Url.Content(CrossDockPartMasterController._Base + "UploadPartFile")'
+        uploadPartFile: '@Url.Content(CrossDockPartMasterController._Base + "UploadPartFile")',
+        uploadDestinationFile: '@Url.Content(CrossDockPartMasterController._Base + "UploadDestinationFile")'
     };
     var pendingDestinationDelete = null;
     var pendingNewDestinationCancelId = null;
@@ -592,8 +594,28 @@
             complete: function () { $('#btnUploadPart').data('uploading', false); updatePartUploadButton(); }
         });
     }
+    function updateDestinationUploadButton() { $('#btnUploadDestination').prop('disabled', !$('#destinationFileInput')[0].files.length || $('#btnUploadDestination').data('uploading') === true); }
+    function uploadDestinationFile() {
+        var input = $('#destinationFileInput')[0];
+        if (!input.files.length) return;
+        var formData = new FormData();
+        formData.append('__RequestVerificationToken', $('input[name="__RequestVerificationToken"]').first().val());
+        formData.append('uploadFile', input.files[0]);
+        $('#btnUploadDestination').data('uploading', true).prop('disabled', true);
+        $.ajax({
+            type: 'POST', url: crossDockUrls.uploadDestinationFile, data: formData,
+            processData: false, contentType: false,
+            success: function (result) {
+                $.messagepanel.showContent(result);
+                input.value = '';
+                $('#destinationFileName').val('');
+            },
+            error: function (xhr) { $.messagepanel.showContent(xhr.responseText); },
+            complete: function () { $('#btnUploadDestination').data('uploading', false); updateDestinationUploadButton(); }
+        });
+    }
     $('#partFileInput').on('change', function () { $('#partFileName').val(this.files.length ? this.files[0].name : ''); updatePartUploadButton(); });
-    $('#destinationFileInput').on('change', function () { $('#destinationFileName').val(this.files.length ? this.files[0].name : ''); });
+    $('#destinationFileInput').on('change', function () { $('#destinationFileName').val(this.files.length ? this.files[0].name : ''); updateDestinationUploadButton(); });
     function addPart() { openPart(false); }
     function addDestination() { openDestination(false); }
     function editPartFromCsp(partNo, partName, period, effectiveDate, partStatus, minMad, pcsCase, maxCaseDay) {
