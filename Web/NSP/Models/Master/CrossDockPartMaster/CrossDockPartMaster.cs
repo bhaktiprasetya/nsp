@@ -41,6 +41,7 @@ namespace NSP.Models.Master.CrossDockPartMaster
         public decimal? PCS_DAY { get; set; }
         public decimal? PERCENTAGE { get; set; }
         public string SYNC_STATUS { get; set; }
+        public string SYNC_STATUS_DESC { get; set; }
         public string CREATED_BY { get; set; }
         public DateTime? CREATED_DT { get; set; }
         public string CHANGED_BY { get; set; }
@@ -75,7 +76,6 @@ namespace NSP.Models.Master.CrossDockPartMaster
             PartStatuses = new List<ComboboxModel>();
             SyncStatuses = new List<ComboboxModel>();
             OrderTypes = new List<ComboboxModel>();
-            PartOptions = new List<ComboboxModel>();
             DestinationOptions = new List<ComboboxModel>();
         }
 
@@ -84,7 +84,6 @@ namespace NSP.Models.Master.CrossDockPartMaster
         public IList<ComboboxModel> PartStatuses { get; set; }
         public IList<ComboboxModel> SyncStatuses { get; set; }
         public IList<ComboboxModel> OrderTypes { get; set; }
-        public IList<ComboboxModel> PartOptions { get; set; }
         public IList<ComboboxModel> DestinationOptions { get; set; }
         public int PartCount { get; set; }
         public int DestinationCount { get; set; }
@@ -96,6 +95,7 @@ namespace NSP.Models.Master.CrossDockPartMaster
         public string PART_NAME { get; set; }
         public string PERIOD { get; set; }
         public string PART_STATUS { get; set; }
+        public string SELECTED_KEYS { get; set; }
         public int page { get; set; }
         public int pageSize { get; set; }
     }
@@ -105,6 +105,7 @@ namespace NSP.Models.Master.CrossDockPartMaster
         public string PERIOD { get; set; }
         public string PART_NO { get; set; }
         public string SYNC_STATUS { get; set; }
+        public string SELECTED_KEYS { get; set; }
         public int page { get; set; }
         public int pageSize { get; set; }
     }

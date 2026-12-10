@@ -1540,3 +1540,91 @@ a.page-link.csp-pagination-disabled {
     width: 40px;
 }
 
+/* Crossdock grids need intrinsic columns; keep this scoped to those grids. */
+.crossdock-grid-table {
+    width: 100% !important;
+    min-width: max-content;
+    table-layout: auto !important;
+}
+
+.crossdock-grid-table th,
+.crossdock-grid-table td {
+    white-space: nowrap;
+}
+
+/* Crossdock dropdown indicators: CSS-only to comply with CSP and scoped to this screen. */
+.crossdock-chosen-dropdown + .chosen-container,
+.crossdock-select2-dropdown + .select2-container,
+.crossdock-native-dropdown-wrap {
+    position: relative;
+}
+
+.crossdock-chosen-dropdown + .chosen-container::after,
+.crossdock-select2-dropdown + .select2-container::after,
+.crossdock-native-dropdown-wrap::after {
+    content: "▾";
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 17px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.crossdock-chosen-dropdown + .chosen-container.chosen-container-active::after,
+.crossdock-select2-dropdown + .select2-container.select2-container--open::after,
+.crossdock-native-dropdown-wrap:has(.crossdock-native-dropdown:open)::after {
+    content: "▴";
+}
+
+.crossdock-chosen-dropdown + .chosen-container .chosen-single,
+.crossdock-select2-dropdown + .select2-container .select2-selection,
+.crossdock-native-dropdown {
+    padding-right: 24px;
+}
+
+/* Keep more Part No filter options visible before the dropdown needs to scroll. */
+.crossdock-partno-dropdown .select2-results__options {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.crossdock-period-input-wrap {
+    position: relative;
+    display: block;
+}
+
+.crossdock-period-input-wrap::after {
+    content: "\f073";
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-family: "Font Awesome 5 Free";
+    font-size: 14px;
+    font-weight: 900;
+    pointer-events: none;
+}
+
+.crossdock-period-input-wrap input {
+    padding-right: 32px;
+}
+
+.crossdock-chosen-dropdown + .chosen-container-single .chosen-single div b {
+    background: none;
+}
+
+.crossdock-chosen-dropdown + .chosen-container-multi .chosen-choices {
+    padding-right: 20px;
+}
+
+.crossdock-native-dropdown {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+

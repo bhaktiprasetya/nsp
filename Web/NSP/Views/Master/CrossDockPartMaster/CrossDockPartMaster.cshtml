@@ -21,12 +21,12 @@
                     </div>
                     <div class="col-12 col-md-4"><div class="form-group row"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="browsePartFile">Browse</button><span class="csp-style-e4bc4a4a8575"></span><button type="button" class="btn btn-primary btn-std" disabled>Upload</button></div></div>
                 </div>
-                <form id="partSearch" class="form-horizontal mb-2" novalidate>
+                <form id="partSearch" class="form-horizontal mb-2 crossdock-search-form" novalidate>
                     <div class="row">
-                    <div class="col-12 col-md-6"><div class="form-group row"><label class="col-4 control-label">Part No</label><div class="input-group col-8"><select name="PART_NO" id="searchPartNo" data-name="PART_NO" class="form-control chosen-select _search" multiple data-placeholder="Search Part No">@foreach (ComboboxModel option in Model.PartOptions){<option value="@option.VALUE">@option.VALUE - @option.DESCRIPTION</option>}</select></div></div></div>
-                    <div class="col-12 col-md-6"><div class="form-group row"><label class="col-4 control-label" for="partSearchPeriod">Period <span class="text-danger">*</span></label><div class="col-8"><div class="input-group"><input type="text" id="partSearchPeriod" name="PERIOD" data-name="PERIOD" class="form-control _search flatpickr-ym" maxlength="6" pattern="[0-9]{6}" title="Enter Period as YYYYMM" placeholder="YYYYMM" required aria-describedby="partSearchPeriodError" /></div><small id="partSearchPeriodError" class="text-danger d-none">Period is required.</small></div></div></div>
+                    <div class="col-12 col-md-6"><div class="form-group row"><label class="col-4 control-label">Part No</label><div class="input-group col-8"><select name="PART_NO" id="searchPartNo" data-name="PART_NO" class="form-control part-no-filter crossdock-select2-dropdown _search" multiple data-placeholder="Search Part No"></select></div></div></div>
+                    <div class="col-12 col-md-6"><div class="form-group row"><label class="col-4 control-label" for="partSearchPeriod">Period <span class="text-danger">*</span></label><div class="col-8"><div class="crossdock-period-input-wrap"><input type="text" id="partSearchPeriod" name="PERIOD" data-name="PERIOD" class="form-control _search flatpickr-ym" maxlength="6" pattern="[0-9]{6}" title="Enter Period as YYYYMM" placeholder="YYYYMM" required aria-describedby="partSearchPeriodError" /></div><small id="partSearchPeriodError" class="text-danger d-none">Period is required.</small></div></div></div>
                     <div class="col-12 col-md-6"><div class="form-group row"><label class="col-4 control-label">Part Name</label><div class="input-group col-8"><input type="text" name="PART_NAME" data-name="PART_NAME" class="form-control _search" maxlength="50" /></div></div></div>
-                    <div class="col-12 col-md-6"><div class="form-group row"><label class="col-4 control-label">Part Status</label><div class="input-group col-8"><select name="PART_STATUS" data-name="PART_STATUS" class="form-control chosen-select _search"><option value="">All</option>@foreach (ComboboxModel option in Model.PartStatuses){<option value="@option.VALUE">@option.DESCRIPTION</option>}</select></div></div></div>
+                    <div class="col-12 col-md-6"><div class="form-group row"><label class="col-4 control-label">Part Status</label><div class="input-group col-8"><select name="PART_STATUS" data-name="PART_STATUS" class="form-control chosen-select crossdock-chosen-dropdown _search"><option value="">All</option>@foreach (ComboboxModel option in Model.PartStatuses){<option value="@option.VALUE">@option.DESCRIPTION</option>}</select></div></div></div>
                     <div class="col-12 text-right"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="searchParts">Search</button> <button type="reset" class="btn btn-default btn-std" data-csp-click="csp-dynamic-call" data-csp-function="clearPartGrid">Clear</button></div>
                     </div>
                 </form>
@@ -45,10 +45,10 @@
                     <div class="col-12 col-md-4"><div class="form-group row"><label class="col-3 control-label">Upload</label><div class="input-group col-9"><input type="text" class="form-control" id="destinationFileName" readonly /><input type="file" class="d-none" id="destinationFileInput" accept=".xlsx,.xls,.csv,.txt" /></div></div><div class="form-group row"><label class="col-3"></label><div class="col-9"><a href="#" aria-disabled="true" class="csp-style-2afd3ac81e62">Download Template</a></div></div></div>
                     <div class="col-12 col-md-4"><div class="form-group row"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="browseDestinationFile">Browse</button><span class="csp-style-e4bc4a4a8575"></span><button type="button" class="btn btn-primary btn-std" disabled>Upload</button></div></div>
                 </div>
-                <form id="destinationSearch" class="form-horizontal mb-2" novalidate><div class="row">
-                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-4 control-label" for="destinationSearchPeriod">Calculation Period <span class="text-danger">*</span></label><div class="col-8"><div class="input-group"><input type="text" id="destinationSearchPeriod" name="PERIOD" data-name="PERIOD" class="form-control _search flatpickr-ym" maxlength="6" pattern="[0-9]{6}" title="Enter Period as YYYYMM" placeholder="YYYYMM" required aria-describedby="destinationSearchPeriodError" /></div><small id="destinationSearchPeriodError" class="text-danger d-none">Period is required.</small></div></div></div>
-                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-4 control-label">Part No</label><div class="input-group col-8"><select name="PART_NO" id="searchDestinationPartNo" data-name="PART_NO" class="form-control chosen-select _search" multiple data-placeholder="Search Part No">@foreach (ComboboxModel option in Model.PartOptions){<option value="@option.VALUE">@option.VALUE - @option.DESCRIPTION</option>}</select></div></div></div>
-                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-4 control-label">Sync Status</label><div class="input-group col-8"><select name="SYNC_STATUS" id="searchSyncStatuses" data-name="SYNC_STATUS" class="form-control chosen-select _search" multiple data-placeholder="Search Sync Status">@foreach (ComboboxModel option in Model.SyncStatuses){<option value="@option.VALUE">@option.DESCRIPTION</option>}</select></div></div></div>
+                <form id="destinationSearch" class="form-horizontal mb-2 crossdock-search-form" novalidate><div class="row">
+                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-4 control-label" for="destinationSearchPeriod">Calculation Period <span class="text-danger">*</span></label><div class="col-8"><div class="crossdock-period-input-wrap"><input type="text" id="destinationSearchPeriod" name="PERIOD" data-name="PERIOD" class="form-control _search flatpickr-ym" maxlength="6" pattern="[0-9]{6}" title="Enter Period as YYYYMM" placeholder="YYYYMM" required aria-describedby="destinationSearchPeriodError" /></div><small id="destinationSearchPeriodError" class="text-danger d-none">Period is required.</small></div></div></div>
+                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-4 control-label">Part No</label><div class="input-group col-8"><select name="PART_NO" id="searchDestinationPartNo" data-name="PART_NO" class="form-control part-no-filter crossdock-select2-dropdown _search" multiple data-placeholder="Search Part No"></select></div></div></div>
+                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-4 control-label">Sync Status</label><div class="input-group col-8"><select name="SYNC_STATUS" id="searchSyncStatuses" data-name="SYNC_STATUS" class="form-control chosen-select crossdock-chosen-dropdown _search" multiple data-placeholder="Search Sync Status">@foreach (ComboboxModel option in Model.SyncStatuses){<option value="@option.VALUE">@option.DESCRIPTION</option>}</select></div></div></div>
                     <div class="col-12 text-right"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="searchDestinations">Search</button> <button type="reset" class="btn btn-default btn-std" data-csp-click="csp-dynamic-call" data-csp-function="clearDestinationGrid">Clear</button></div>
                 </div></form>
                 <hr />
@@ -75,10 +75,10 @@
                 <input type="hidden" name="EFFECTIVE_START_DATE" id="effectiveDate" />
                 <div class="form-row">
                     <div class="col-md-6">
-                        <div class="form-group row mb-2"><label class="col-4 col-form-label">Part Status <span class="text-danger">*</span></label><div class="col-8"><select name="PART_STATUS" id="partStatus" class="form-control chosen-select" data-placeholder="Search Part Status" required><option value=""></option>@foreach (ComboboxModel option in Model.PartStatuses){<option value="@option.VALUE">@option.DESCRIPTION</option>}</select></div></div>
+                        <div class="form-group row mb-2"><label class="col-4 col-form-label">Part Status <span class="text-danger">*</span></label><div class="col-8"><select name="PART_STATUS" id="partStatus" class="form-control chosen-select crossdock-chosen-dropdown" data-placeholder="Search Part Status" required><option value=""></option>@foreach (ComboboxModel option in Model.PartStatuses){<option value="@option.VALUE">@option.DESCRIPTION</option>}</select></div></div>
                         <div class="form-group row mb-2"><label class="col-4 col-form-label">Part No <span class="text-danger">*</span></label><div class="col-8 crossdock-part-search"><input type="text" name="PART_NO" id="partNoSearch" class="form-control" autocomplete="off" maxlength="15" placeholder="Type at least 2 characters to search" required /><div id="partNoSuggestions" class="list-group d-none crossdock-part-option-suggestions"></div></div></div>
                         <div class="form-group row mb-2"><label class="col-4 col-form-label">Part Name <span class="text-danger">*</span></label><div class="col-8"><input name="PART_NAME" id="partName" class="form-control bg-light" maxlength="50" readonly required /></div></div>
-                        <div class="form-group row mb-2"><label class="col-4 col-form-label">Period <span class="text-danger">*</span></label><div class="col-8"><input name="PERIOD" id="partPeriod" class="form-control flatpickr-ym" maxlength="6" pattern="[0-9]{6}" title="Enter Period as YYYYMM" placeholder="YYYYMM" required /></div></div>
+                        <div class="form-group row mb-2"><label class="col-4 col-form-label">Period <span class="text-danger">*</span></label><div class="col-8"><div class="crossdock-period-input-wrap"><input name="PERIOD" id="partPeriod" class="form-control flatpickr-ym" maxlength="6" pattern="[0-9]{6}" title="Enter Period as YYYYMM" placeholder="YYYYMM" required /></div></div></div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group row mb-2"><label class="col-4 col-form-label">Min MAD <span class="text-danger">*</span></label><div class="col-8"><input type="number" step="any" min="0" name="MIN_MAD" id="minMad" class="form-control" required /></div></div>
@@ -115,9 +115,9 @@
                 <input type="hidden" name="ORDER_TYPE" id="editOrderType" disabled />
                 <div class="form-row">
                     <div class="form-group col-md-6"><label>Part No <span class="text-danger">*</span></label><div class="input-group"><input type="text" name="PART_NO" id="mappingPartNo" class="form-control" maxlength="16" required /><div class="input-group-append"><button id="btnLookupMappingPart" type="button" class="btn btn-primary btn-std" title="Lookup Part" data-csp-click="csp-dynamic-call" data-csp-function="openMappingPartLookup">...</button></div></div></div>
-                    <div class="form-group col-md-3"><label>Period (YYYYMM) <span class="text-danger">*</span></label><input name="PERIOD" id="mappingPeriod" class="form-control flatpickr-ym" maxlength="6" pattern="[0-9]{6}" title="Enter Period as YYYYMM" placeholder="YYYYMM" required /></div>
-                    <div class="form-group col-md-3"><label>Destination Code <span class="text-danger">*</span></label><select name="DEST_CODE" id="destinationCode" class="form-control" required><option value="">Select Destination</option>@foreach (ComboboxModel option in Model.DestinationOptions){<option value="@option.VALUE">@option.VALUE - @option.DESCRIPTION</option>}</select></div>
-                    <div class="form-group col-md-4"><label>Order Type <span class="text-danger">*</span></label><select name="ORDER_TYPE" id="orderType" class="form-control" required><option value="">Select Order Type</option>@foreach (ComboboxModel option in Model.OrderTypes){<option value="@option.VALUE">@option.DESCRIPTION</option>}</select></div>
+                    <div class="form-group col-md-3"><label>Period (YYYYMM) <span class="text-danger">*</span></label><div class="crossdock-period-input-wrap"><input name="PERIOD" id="mappingPeriod" class="form-control flatpickr-ym" maxlength="6" pattern="[0-9]{6}" title="Enter Period as YYYYMM" placeholder="YYYYMM" required /></div></div>
+                    <div class="form-group col-md-3"><label>Destination Code <span class="text-danger">*</span></label><div class="crossdock-native-dropdown-wrap"><select name="DEST_CODE" id="destinationCode" class="form-control crossdock-native-dropdown" required><option value="">Select Destination</option>@foreach (ComboboxModel option in Model.DestinationOptions){<option value="@option.VALUE">@option.VALUE - @option.DESCRIPTION</option>}</select></div></div>
+                    <div class="form-group col-md-4"><label>Order Type <span class="text-danger">*</span></label><div class="crossdock-native-dropdown-wrap"><select name="ORDER_TYPE" id="orderType" class="form-control crossdock-native-dropdown" required><option value="">Select Order Type</option>@foreach (ComboboxModel option in Model.OrderTypes){<option value="@option.VALUE">@option.DESCRIPTION</option>}</select></div></div>
                     <div class="form-group col-md-4"><label>Case / Day <span class="text-danger">*</span></label><input type="number" min="0" name="CASE_DAY" id="caseDay" class="form-control" required /></div>
                     <div class="form-group col-md-4"><label>Pcs / Day</label><input id="mappingPcsDay" class="form-control" readonly /></div>
                 </div>
@@ -136,6 +136,7 @@
 <script>
     var crossDockUrls = {
         searchParts: '@Url.Content(CrossDockPartMasterController._Base + "SearchParts")',
+        searchPartFilterOptions: '@Url.Content(CrossDockPartMasterController._Base + "SearchPartFilterOptions")',
         searchAddPartOptions: '@Url.Content(CrossDockPartMasterController._Base + "SearchAddPartOptions")',
         partHistory: '@Url.Content(CrossDockPartMasterController._Base + "PartHistory")',
         searchDestinations: '@Url.Content(CrossDockPartMasterController._Base + "SearchDestinations")',
@@ -147,6 +148,8 @@
     };
     var pendingDestinationDelete = null;
     var pendingNewDestinationCancelId = null;
+    var selectedPartDownloadKeys = {};
+    var selectedDestinationDownloadKeys = {};
     var partOptionSearchTimer = null;
     var partOptionSearchRequest = 0;
     function antiForgeryHeader() { return { '__RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() }; }
@@ -156,6 +159,61 @@
         return data;
     }
     function selectedPartNumbers(selector) { return ($(selector).val() || []).join(','); }
+    function selectedDownloadKeys(selectionStore) {
+        var keys = [];
+        $.each(selectionStore, function (_, token) { keys.push(token); });
+        return keys.join('');
+    }
+    function restoreDownloadSelections(gridSelector, selectionStore) {
+        $(gridSelector).find('.download-row-checkbox').each(function () {
+            var partNo = this.getAttribute('data-part-no');
+            var period = this.getAttribute('data-period');
+            this.checked = !!selectionStore[partNo + '|' + period];
+        });
+        syncDownloadSelectAll(gridSelector);
+    }
+    function syncDownloadSelectAll(gridSelector) {
+        var $rows = $(gridSelector).find('.download-row-checkbox');
+        var checkedCount = $rows.filter(':checked').length;
+        $(gridSelector).find('.download-select-all').prop('checked', $rows.length > 0 && checkedCount === $rows.length)
+            .prop('indeterminate', checkedCount > 0 && checkedCount < $rows.length);
+    }
+    function bindDownloadSelection(gridSelector, selectionStore) {
+        $(gridSelector).on('change', '.download-row-checkbox', function () {
+            var partNo = this.getAttribute('data-part-no');
+            var period = this.getAttribute('data-period');
+            var key = partNo + '|' + period;
+            if (this.checked) selectionStore[key] = '|' + partNo + '|' + period + '|';
+            else delete selectionStore[key];
+            syncDownloadSelectAll(gridSelector);
+        });
+        $(gridSelector).on('change', '.download-select-all', function () {
+            var checked = this.checked;
+            $(gridSelector).find('.download-row-checkbox').prop('checked', checked).trigger('change');
+        });
+    }
+    function clearDownloadSelections(selectionStore) {
+        $.each(selectionStore, function (key) { delete selectionStore[key]; });
+    }
+    function initializePartNoFilters() {
+        $('.part-no-filter').select2({
+            width: '100%',
+            theme: 'bootstrap4',
+            placeholder: 'Search Part No',
+            closeOnSelect: false,
+            dropdownCssClass: 'crossdock-partno-dropdown',
+            ajax: {
+                url: crossDockUrls.searchPartFilterOptions,
+                type: 'POST',
+                dataType: 'json',
+                contentType: 'application/json; charset=utf-8',
+                headers: antiForgeryHeader(),
+                delay: 250,
+                data: function (params) { return JSON.stringify({ term: params.term || '', page: params.page || 1 }); },
+                processResults: function (response) { return response; }
+            }
+        });
+    }
     function postForm(url, form, success) {
         $.ajax({ type: 'POST', url: url, data: JSON.stringify(formObject(form)), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(),
             success: function (result) { if (success) success(); $.messagepanel.showContent(result); },
@@ -174,13 +232,14 @@
         $(inputSelector).removeClass('is-invalid').attr('aria-invalid', 'false');
         $(errorSelector).addClass('d-none');
     }
-    function searchParts(page) { if (!validateSearchPeriod('#partSearchPeriod', '#partSearchPeriodError')) return; var data = formObject('#partSearch'); data.PART_NO = selectedPartNumbers('#searchPartNo'); data.page = page || 1; data.pageSize = $('#cbodisplayParts').val() || 10; $.ajax({ type: 'POST', url: crossDockUrls.searchParts, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(), success: function (html) { if (html.indexOf('MNSPXD01013E') >= 0) { $.messagepanel.showContent(html); return; } $('#partGrid').html(html); }, error: function (xhr) { $.messagepanel.showContent(xhr.responseText); } }); }
-    function searchDestinations(page, onSuccess) { if (!validateSearchPeriod('#destinationSearchPeriod', '#destinationSearchPeriodError')) return; var data = formObject('#destinationSearch'); data.PART_NO = selectedPartNumbers('#searchDestinationPartNo'); data.SYNC_STATUS = selectedPartNumbers('#searchSyncStatuses'); data.page = page || 1; data.pageSize = $('#cbodisplayDestinations').val() || 10; $.ajax({ type: 'POST', url: crossDockUrls.searchDestinations, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(), success: function (html) { if (html.indexOf('MNSPXD01013E') >= 0) { $.messagepanel.showContent(html); return; } $('#destinationGrid').html(html); if (onSuccess) onSuccess(); }, error: function (xhr) { $.messagepanel.showContent(xhr.responseText); } }); }
+    function searchParts(page) { if (!validateSearchPeriod('#partSearchPeriod', '#partSearchPeriodError')) return; var data = formObject('#partSearch'); data.PART_NO = selectedPartNumbers('#searchPartNo'); data.page = page || 1; data.pageSize = $('#cbodisplayParts').val() || 10; $.ajax({ type: 'POST', url: crossDockUrls.searchParts, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(), success: function (html) { if (html.indexOf('MNSPXD01013E') >= 0) { $.messagepanel.showContent(html); return; } $('#partGrid').html(html); restoreDownloadSelections('#partGrid', selectedPartDownloadKeys); }, error: function (xhr) { $.messagepanel.showContent(xhr.responseText); } }); }
+    function searchDestinations(page, onSuccess) { if (!validateSearchPeriod('#destinationSearchPeriod', '#destinationSearchPeriodError')) return; var data = formObject('#destinationSearch'); data.PART_NO = selectedPartNumbers('#searchDestinationPartNo'); data.SYNC_STATUS = selectedPartNumbers('#searchSyncStatuses'); data.page = page || 1; data.pageSize = $('#cbodisplayDestinations').val() || 10; $.ajax({ type: 'POST', url: crossDockUrls.searchDestinations, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(), success: function (html) { if (html.indexOf('MNSPXD01013E') >= 0) { $.messagepanel.showContent(html); return; } $('#destinationGrid').html(html); restoreDownloadSelections('#destinationGrid', selectedDestinationDownloadKeys); if (onSuccess) onSuccess(); }, error: function (xhr) { $.messagepanel.showContent(xhr.responseText); } }); }
     function downloadDestinations() {
         if (!validateSearchPeriod('#destinationSearchPeriod', '#destinationSearchPeriodError')) return;
         var data = formObject('#destinationSearch');
         data.PART_NO = selectedPartNumbers('#searchDestinationPartNo');
         data.SYNC_STATUS = selectedPartNumbers('#searchSyncStatuses');
+        data.SELECTED_KEYS = selectedDownloadKeys(selectedDestinationDownloadKeys);
         data.__RequestVerificationToken = $('input[name="__RequestVerificationToken"]').val();
         $.disable_enable_button.disable();
         $.fileDownload(crossDockUrls.downloadDestinations, {
@@ -197,6 +256,7 @@
         if (!validateSearchPeriod('#partSearchPeriod', '#partSearchPeriodError')) return;
         var data = formObject('#partSearch');
         data.PART_NO = selectedPartNumbers('#searchPartNo');
+        data.SELECTED_KEYS = selectedDownloadKeys(selectedPartDownloadKeys);
         data.__RequestVerificationToken = $('input[name="__RequestVerificationToken"]').val();
         $.disable_enable_button.disable();
         $.fileDownload(crossDockUrls.downloadParts, {
@@ -272,16 +332,18 @@
         clearPopupMessages();
         $('#partForm')[0].reset(); $('#partEdit').val(edit ? 'true' : 'false');
         $('#partNoSuggestions').empty().addClass('d-none');
-        $('#partStatus').trigger('chosen:updated');
         $('#partModalTitle').text(edit ? 'Edit Part Candidate Crossdock' : 'Add Part Candidate Crossdock');
+        $('#partStatus').val(edit && row ? (row.PART_STATUS || row.partStatus || '') : '0');
         if (row) {
             var partNo = row.PART_NO || row.partNo, period = row.PERIOD || row.period;
             $('#partNoSearch').val(partNo); $('#partName').val(row.PART_NAME || row.partName); $('#partPeriod').val(period);
             $('#effectiveDate').val(row.EFFECTIVE_START_DATE || row.effectiveStartDate || '');
-            $('#partStatus').val(row.PART_STATUS || row.partStatus).trigger('chosen:updated'); $('#minMad').val(row.MIN_MAD != null ? row.MIN_MAD : row.minMad);
+            if (edit) $('#partStatus').val(row.PART_STATUS || row.partStatus || '');
+            $('#minMad').val(row.MIN_MAD != null ? row.MIN_MAD : row.minMad);
             $('#pcsCase').val(row.PCS_CASE != null ? row.PCS_CASE : row.pcsCase); $('#maxCaseDay').val(row.MAX_CASE_DAY != null ? row.MAX_CASE_DAY : row.maxCaseDay);
             $('#editPartNo').val(partNo);
         }
+        $('#partStatus').prop('disabled', !edit).trigger('chosen:updated');
         $('#partNoSearch').prop('disabled', edit); $('#partName').prop('readonly', true); $('#partPeriod').prop('readonly', edit);
         $('#editPartNo').prop('disabled', !edit); updatePartTotal(); $('#partModal').modal('show');
     }
@@ -314,7 +376,9 @@
     }
     function savePart() {
         if (!validatePartRequiredFields()) return;
-        $.ajax({ type: 'POST', url: crossDockUrls.savePart, data: JSON.stringify(formObject('#partForm')), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(),
+        var data = formObject('#partForm');
+        data.PART_STATUS = $('#partStatus').val();
+        $.ajax({ type: 'POST', url: crossDockUrls.savePart, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(),
             success: function (result) {
                 if (result.indexOf('MNSPXD01018I') >= 0 || result.indexOf('MNSPXD01019I') >= 0) {
                     $('#partModal').modal('hide');
@@ -492,6 +556,7 @@
             success: function (result) {
                 $.messagepanel.showContent(result);
                 if (result.indexOf('MNSPXD01017I') >= 0) {
+                    delete selectedDestinationDownloadKeys[partNo + '|' + period];
                     $('#destinationSearchPeriod').val(period).trigger('input');
                     searchDestinations(1, function () { expandDestinationGroup(partNo, period); });
                 }
@@ -500,8 +565,8 @@
         });
     }
     function updatePartTotal() { $('#totalPcsDay').val((parseInt($('#pcsCase').val(), 10) || 0) * (parseInt($('#maxCaseDay').val(), 10) || 0)); }
-    function clearPartGrid() { $('#partSearch')[0].reset(); clearSearchPeriodError('#partSearchPeriod', '#partSearchPeriodError'); $('#searchPartNo').val([]).trigger('chosen:updated'); $('#partGrid').empty(); }
-    function clearDestinationGrid() { $('#destinationSearch')[0].reset(); clearSearchPeriodError('#destinationSearchPeriod', '#destinationSearchPeriodError'); $('#searchDestinationPartNo,#searchSyncStatuses').val([]).trigger('chosen:updated'); $('#destinationGrid').empty(); }
+    function clearPartGrid() { $('#partSearch')[0].reset(); clearSearchPeriodError('#partSearchPeriod', '#partSearchPeriodError'); $('#searchPartNo').val(null).trigger('change'); clearDownloadSelections(selectedPartDownloadKeys); $('#partGrid').empty(); }
+    function clearDestinationGrid() { $('#destinationSearch')[0].reset(); clearSearchPeriodError('#destinationSearchPeriod', '#destinationSearchPeriodError'); $('#searchDestinationPartNo').val(null).trigger('change'); $('#searchSyncStatuses').val([]).trigger('chosen:updated'); clearDownloadSelections(selectedDestinationDownloadKeys); $('#destinationGrid').empty(); }
     function browsePartFile() { $('#partFileInput').click(); }
     function browseDestinationFile() { $('#destinationFileInput').click(); }
     function openMappingPartLookup() { clearPopupMessages(); doLookupMaterial(0, '#mappingPartNo', '', '#material-container'); }
@@ -542,6 +607,9 @@
     $(function () {
         $.crud.doInitElement();
         $.crud.doInit();
+        initializePartNoFilters();
+        bindDownloadSelection('#partGrid', selectedPartDownloadKeys);
+        bindDownloadSelection('#destinationGrid', selectedDestinationDownloadKeys);
     });
     $('#pcsCase,#maxCaseDay').on('input', updatePartTotal);
     $('#partSearchPeriod').on('input', function () { if ($.trim(this.value || '')) clearSearchPeriodError('#partSearchPeriod', '#partSearchPeriodError'); });
