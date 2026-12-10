@@ -1,0 +1,15 @@
+-- REVIEW LATER: Confirm the deployed database does not already use TB_T_PART_CANDIDATE with a different staging schema.
+CREATE TABLE [dbo].[TB_T_PART_CANDIDATE] (
+    [PROCESS_ID]  BIGINT       NOT NULL,
+    [PART_NO]     VARCHAR (MAX) NULL,
+    [PERIOD]      VARCHAR (MAX) NULL,
+    [MIN_MAD]     VARCHAR (MAX) NULL,
+    [PCS_CASE]    VARCHAR (MAX) NULL,
+    [MAX_CASE_DAY] VARCHAR (MAX) NULL,
+    [PART_STATUS] VARCHAR (MAX) NULL,
+    [ERR_FLAG]    VARCHAR (1)  NOT NULL,
+    [SEQ_NO]      INT          NOT NULL,
+    [CREATED_BY]  VARCHAR (20) NOT NULL,
+    [CREATED_DT]  DATETIME     NOT NULL,
+    CONSTRAINT [TB_T_PART_CANDIDATE_PK] PRIMARY KEY CLUSTERED ([PROCESS_ID], [SEQ_NO])
+);

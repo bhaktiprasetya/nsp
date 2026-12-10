@@ -16,10 +16,10 @@
             <section class="tab-pane fade show active" id="partListTab" role="tabpanel">
                 <div class="row" id="partUploadTemplate">
                     <div class="col-12 col-md-4">
-                        <div class="form-group row"><label class="col-3 control-label">Upload</label><div class="input-group col-9"><input type="text" class="form-control" id="partFileName" readonly /><input type="file" class="d-none" id="partFileInput" accept=".xlsx,.xls,.csv,.txt" /></div></div>
-                        <div class="form-group row"><label class="col-3"></label><div class="col-9"><a href="#" class="csp-style-2afd3ac81e62" aria-disabled="true">Download Template</a></div></div>
+                        <div class="form-group row"><label class="col-3 control-label">Upload</label><div class="input-group col-9"><input type="text" class="form-control" id="partFileName" readonly /><input type="file" class="d-none" id="partFileInput" accept=".xlsx" /></div></div>
+                        <div class="form-group row"><label class="col-3"></label><div class="col-9"><a href="@Url.Content(CrossDockPartMasterController._Base + "DownloadPartUploadTemplate")" class="csp-style-2afd3ac81e62">Download Template</a></div></div>
                     </div>
-                    <div class="col-12 col-md-4"><div class="form-group row"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="browsePartFile">Browse</button><span class="csp-style-e4bc4a4a8575"></span><button type="button" class="btn btn-primary btn-std" disabled>Upload</button></div></div>
+                    <div class="col-12 col-md-4"><div class="form-group row"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="browsePartFile">Browse</button><span class="csp-style-e4bc4a4a8575"></span><button type="button" id="btnUploadPart" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="uploadPartFile" disabled>Upload</button></div></div>
                 </div>
                 <form id="partSearch" class="form-horizontal mb-2 crossdock-search-form" novalidate>
                     <div class="row">
@@ -144,7 +144,8 @@
         saveDestination: '@Url.Content(CrossDockPartMasterController._Base + "SaveDestination")',
         deleteDestination: '@Url.Content(CrossDockPartMasterController._Base + "DeleteDestination")',
         downloadDestinations: '@Url.Content(CrossDockPartMasterController._Base + "DownloadDestinations")',
-        downloadParts: '@Url.Content(CrossDockPartMasterController._Base + "DownloadParts")'
+        downloadParts: '@Url.Content(CrossDockPartMasterController._Base + "DownloadParts")',
+        uploadPartFile: '@Url.Content(CrossDockPartMasterController._Base + "UploadPartFile")'
     };
     var pendingDestinationDelete = null;
     var pendingNewDestinationCancelId = null;
@@ -570,7 +571,28 @@
     function browsePartFile() { $('#partFileInput').click(); }
     function browseDestinationFile() { $('#destinationFileInput').click(); }
     function openMappingPartLookup() { clearPopupMessages(); doLookupMaterial(0, '#mappingPartNo', '', '#material-container'); }
-    $('#partFileInput').on('change', function () { $('#partFileName').val(this.files.length ? this.files[0].name : ''); });
+    function updatePartUploadButton() { $('#btnUploadPart').prop('disabled', !$('#partFileInput')[0].files.length || $('#btnUploadPart').data('uploading') === true); }
+    function uploadPartFile() {
+        var input = $('#partFileInput')[0];
+        if (!input.files.length) return;
+        var formData = new FormData();
+        formData.append('__RequestVerificationToken', $('input[name="__RequestVerificationToken"]').first().val());
+        formData.append('uploadFile', input.files[0]);
+        $('#btnUploadPart').data('uploading', true).prop('disabled', true);
+        $.ajax({
+            type: 'POST', url: crossDockUrls.uploadPartFile, data: formData,
+            processData: false, contentType: false,
+            success: function (result) {
+                $.messagepanel.showContent(result);
+                input.value = '';
+                $('#partFileName').val('');
+                // REVIEW LATER: The queued batch finishes asynchronously, so the part grid cannot be refreshed here.
+            },
+            error: function (xhr) { $.messagepanel.showContent(xhr.responseText); },
+            complete: function () { $('#btnUploadPart').data('uploading', false); updatePartUploadButton(); }
+        });
+    }
+    $('#partFileInput').on('change', function () { $('#partFileName').val(this.files.length ? this.files[0].name : ''); updatePartUploadButton(); });
     $('#destinationFileInput').on('change', function () { $('#destinationFileName').val(this.files.length ? this.files[0].name : ''); });
     function addPart() { openPart(false); }
     function addDestination() { openDestination(false); }

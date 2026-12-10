@@ -301,6 +301,85 @@ namespace NSP.Controllers.Master
             }
         }
 
+        [HttpPost, Route("UploadPartFile"), ValidateAntiForgeryToken]
+        public ActionResult UploadPartFile()
+        {
+            if (Request.Files.Count == 0 || Request.Files[0] == null || Request.Files[0].ContentLength == 0)
+                return ShowErrorMessages("Please select an upload file.");
+
+            SystemMaster uploadDir = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
+            if (uploadDir == null)
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
+            if (!Directory.Exists(uploadDir.SYSTEM_VALUE))
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { uploadDir.SYSTEM_VALUE + " file does not exist" }));
+
+            var file = Request.Files[0];
+            var originalName = Path.GetFileName(file.FileName);
+            var extension = Path.GetExtension(originalName);
+            var safeName = Path.GetFileNameWithoutExtension(originalName);
+            var path = Path.Combine(uploadDir.SYSTEM_VALUE, safeName + "_" + Guid.NewGuid().ToString("N") + extension);
+
+            try
+            {
+                file.SaveAs(path);
+                // REVIEW LATER: Confirm XD02 is registered in TB_M_FUNCTION and mapped to this batch in each deployment.
+                var functionName = LookupRepository.Instance.GetFunctionName("XD02") ?? "Cross Dock Part Master Upload";
+                return RegisterCrossDockPartUpload("XD02", functionName, path);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "Cross Dock Part Master upload could not be queued.");
+                try
+                {
+                    if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+                }
+                catch (Exception cleanupException)
+                {
+                    Logger.Error(cleanupException, "Cross Dock Part Master upload file cleanup failed.");
+                }
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { ex.Message }));
+            }
+        }
+
+        private ActionResult RegisterCrossDockPartUpload(string functionId, string functionName, string filePath)
+        {
+            object originalControllerName = ControllerContext.RouteData.Values["controller"];
+            try
+            {
+                // The shared ODB queue query stores the controller value as BATCH_ID.
+                ControllerContext.RouteData.Values["controller"] = "CrossDockPartMasterUpload";
+                return RegisterODB(functionId, functionName, "CrossDockPartMasterUpload", filePath);
+            }
+            finally
+            {
+                ControllerContext.RouteData.Values["controller"] = originalControllerName;
+            }
+        }
+
+        [HttpGet, Route("DownloadPartUploadTemplate")]
+        public ActionResult DownloadPartUploadTemplate()
+        {
+            var headers = new[] { "Part No", "PERIOD (YYYYMM)", "MIN MAD", "PCS/Case", "MAX Case/Day", "Part Status" };
+            IWorkbook workbook = new XSSFWorkbook();
+            ISheet sheet = workbook.CreateSheet("Template Upload");
+            IRow header = sheet.CreateRow(0);
+            for (int i = 0; i < headers.Length; i++) header.CreateCell(i).SetCellValue(headers[i]);
+
+            var textStyle = workbook.CreateCellStyle();
+            textStyle.DataFormat = workbook.CreateDataFormat().GetFormat("@");
+            sheet.SetDefaultColumnStyle(0, textStyle);
+            sheet.SetDefaultColumnStyle(1, textStyle);
+            for (int i = 0; i < headers.Length; i++) sheet.SetColumnWidth(i, 18 * 256);
+
+            using (var stream = new MemoryStream())
+            {
+                workbook.Write(stream);
+                workbook.Close();
+                Response.AppendHeader("Set-Cookie", "fileDownload=true; path=/");
+                return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Cross Dock Part Master.xlsx");
+            }
+        }
+
         private static bool IsPeriod(string period)
         {
             int year, month;

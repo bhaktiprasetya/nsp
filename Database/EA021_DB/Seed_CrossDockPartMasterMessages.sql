@@ -1,5 +1,13 @@
 -- Maintainable Cross Dock UI messages. Text is resolved by MessageRepository from TB_M_MESSAGE.
 -- TODO: Cross-check XDOCK_PART_STATUS and XDOCK_SYNC_STATUS values against the final system-code mapping.
+-- REVIEW LATER: Confirm XD02 and module XD naming against the deployed function catalog and access configuration.
+IF NOT EXISTS (SELECT 1 FROM dbo.TB_M_MODULE WHERE MODULE_ID = 'XD')
+    INSERT dbo.TB_M_MODULE (MODULE_ID, MODULE_NM, CREATED_BY, CREATED_DT)
+    VALUES ('XD', 'Cross Dock', 'SYSTEM', GETDATE());
+IF NOT EXISTS (SELECT 1 FROM dbo.TB_M_FUNCTION WHERE FUNCTION_ID = 'XD02')
+    INSERT dbo.TB_M_FUNCTION (FUNCTION_ID, MODULE_ID, FUNCTION_NM, CREATED_BY, CREATED_DT)
+    VALUES ('XD02', 'XD', 'Cross Dock Part Master Upload', 'SYSTEM', GETDATE());
+
 IF NOT EXISTS (SELECT 1 FROM dbo.TB_M_SYSTEM WHERE SYSTEM_TYPE = 'XDOCK_PART_STATUS' AND SYSTEM_CD = '0')
     INSERT dbo.TB_M_SYSTEM (SYSTEM_TYPE, SYSTEM_CD, SYSTEM_VALUE, CREATED_BY, CREATED_DT)
     VALUES ('XDOCK_PART_STATUS', '0', 'Candidate', 'SYSTEM', GETDATE());
