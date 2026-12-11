@@ -8,7 +8,9 @@
 
     <statements>
         <delete id="CrossDockPartMasterUpload.DeleteTemp" parameterClass="System.Int64">
-            DELETE FROM dbo.TB_T_PART_CANDIDATE WHERE PROCESS_ID = #value#
+            <!-- REVIEW LATER: Global replacement assumes uploads do not run concurrently. -->
+            <!-- A new Cross Dock Part Master upload replaces the previous staging contents. -->
+            DELETE FROM dbo.TB_T_PART_CANDIDATE
         </delete>
 
         <select id="CrossDockPartMasterUpload.CountTemp" parameterClass="System.Int64" resultClass="System.Int32">

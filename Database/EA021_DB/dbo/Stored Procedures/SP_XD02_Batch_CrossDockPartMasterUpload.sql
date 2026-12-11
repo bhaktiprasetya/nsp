@@ -9,6 +9,15 @@ BEGIN
     -- REVIEW LATER: N is currently interpreted as the SQL Server calendar month. Confirm the authoritative business period.
     DECLARE @EXPECTED_PERIOD CHAR(6) = CONVERT(CHAR(6), DATEADD(MONTH, 1, GETDATE()), 112);
     DECLARE @LOG_SEQ INT;
+    DECLARE @VALID_PART_STATUSES VARCHAR(MAX);
+
+    SELECT @VALID_PART_STATUSES = STUFF((
+        SELECT ', ' + S.SYSTEM_CD + ' - ' + COALESCE(S.SYSTEM_VALUE, '')
+        FROM dbo.TB_M_SYSTEM S
+        WHERE S.SYSTEM_TYPE = 'XDOCK_PART_STATUS'
+        ORDER BY S.SYSTEM_CD
+        FOR XML PATH(''), TYPE
+    ).value('.', 'VARCHAR(MAX)'), 1, 2, '');
 
     CREATE TABLE #UploadRaw (
         SEQ_NO INT NOT NULL PRIMARY KEY,
@@ -40,8 +49,8 @@ BEGIN
     FROM #UploadRaw WHERE PART_NO IS NULL;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT SEQ_NO, 'Error checking basic validation for Part No ' + COALESCE(PART_NO, '') + ', Part No must have a maximum length of 15 characters.'
-    FROM #UploadRaw WHERE PART_NO IS NOT NULL AND LEN(PART_NO) > 15;
+    SELECT SEQ_NO, 'Part No ' + COALESCE(PART_NO, '') + ', Period ' + COALESCE(PERIOD, '') + ': Part No must have a maximum length of 12 characters.'
+    FROM #UploadRaw WHERE PART_NO IS NOT NULL AND LEN(PART_NO) > 12;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
     SELECT SEQ_NO, 'Error checking basic validation for Part No ' + COALESCE(PART_NO, '') + ', Period must be a valid YYYYMM value with 6 characters.'
@@ -78,6 +87,16 @@ BEGIN
     GROUP BY PART_NO, PERIOD
     HAVING COUNT(*) > 1;
 
+    INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
+    SELECT R.SEQ_NO, 'Part No ' + R.PART_NO + ', Period ' + COALESCE(R.PERIOD, '') +
+           ': Part Status must match a Cross Dock Part Status in TB_M_SYSTEM. Valid values: ' +
+           COALESCE(@VALID_PART_STATUSES, '(none configured)') + '. Uploaded value: ' + COALESCE(R.PART_STATUS, '') + '.'
+    FROM #UploadRaw R
+    WHERE NOT EXISTS (
+        SELECT 1 FROM dbo.TB_M_SYSTEM S
+        WHERE S.SYSTEM_TYPE = 'XDOCK_PART_STATUS' AND S.SYSTEM_CD = R.PART_STATUS
+    );
+
     IF EXISTS (SELECT 1 FROM #Errors)
     BEGIN
         SELECT @LOG_SEQ = ISNULL(MAX(SEQ_NO), 0) FROM dbo.TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID;
@@ -86,24 +105,6 @@ BEGIN
                'CrossDockPartMasterUpload', @USER_ID, 'MNSPSTD013E', 'E', MESSAGE_TEXT
         FROM #Errors;
         THROW 51001, 'Cross Dock Part Master upload basic validation failed.', 1;
-    END;
-
-    IF EXISTS (
-        SELECT 1
-        FROM #UploadRaw R
-        WHERE NOT EXISTS (
-            SELECT 1 FROM dbo.TB_M_SYSTEM S
-            WHERE S.SYSTEM_TYPE = 'XDOCK_PART_STATUS' AND S.SYSTEM_CD = R.PART_STATUS
-        )
-    )
-    BEGIN
-        INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-        SELECT R.SEQ_NO, 'Error checking basic validation for Part No ' + R.PART_NO + ', Part Status must be a valid Cross Dock Part Status.'
-        FROM #UploadRaw R
-        WHERE NOT EXISTS (
-            SELECT 1 FROM dbo.TB_M_SYSTEM S
-            WHERE S.SYSTEM_TYPE = 'XDOCK_PART_STATUS' AND S.SYSTEM_CD = R.PART_STATUS
-        );
     END;
 
     IF EXISTS (
@@ -129,7 +130,7 @@ BEGIN
 
     CREATE TABLE #UploadRows (
         SEQ_NO INT NOT NULL PRIMARY KEY,
-        PART_NO VARCHAR(15) NOT NULL,
+        PART_NO VARCHAR(12) NOT NULL,
         PERIOD VARCHAR(6) NOT NULL,
         MIN_MAD NUMERIC(30,15) NOT NULL,
         PCS_CASE NUMERIC(8,0) NOT NULL,
@@ -238,6 +239,7 @@ BEGIN
             TOTAL_PCS_DAY = U.TOTAL_PCS_DAY,
             PART_STATUS = U.PART_STATUS,
             SYNC_STATUS = '0',
+            SYNC_DT = NULL,
             LAST_SOURCE = 'UPLOAD',
             LAST_UPLOAD_ID = @PROCESS_ID,
             CHANGED_BY = @USER_ID,
@@ -245,6 +247,17 @@ BEGIN
         FROM dbo.TB_M_PART_CANDIDATE C
         INNER JOIN #Changes U ON U.PART_NO = C.PART_NO AND U.PERIOD = C.PERIOD
         WHERE U.IS_UPDATE = 1;
+
+        -- Inactive candidates must not retain destination allocation quantities after upload.
+        UPDATE D
+        SET CASE_DAY = 0,
+            PCS_DAY = 0,
+            PERCENTAGE = 0,
+            CHANGED_BY = @USER_ID,
+            CHANGED_DT = GETDATE()
+        FROM dbo.TB_M_PART_CANDIDATE_DEST D
+        INNER JOIN #Changes U ON U.PART_NO = D.PART_NO AND U.PERIOD = D.PERIOD
+        WHERE U.IS_UPDATE = 1 AND U.PART_STATUS = '2';
 
         INSERT INTO dbo.TB_M_PART_CANDIDATE
             (PART_NO, PERIOD, EFFECTIVE_START_DATE, PART_NAME, MIN_MAD, PCS_CASE,

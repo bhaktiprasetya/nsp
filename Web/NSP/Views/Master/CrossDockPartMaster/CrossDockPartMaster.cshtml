@@ -14,10 +14,10 @@
         </ul>
         <div class="tab-content bg-light pt-3">
             <section class="tab-pane fade show active" id="partListTab" role="tabpanel">
-                <div class="row" id="partUploadTemplate">
-                    <div class="col-12 col-md-4">
-                        <div class="form-group row"><label class="col-3 control-label">Upload</label><div class="input-group col-9"><input type="text" class="form-control" id="partFileName" readonly /><input type="file" class="d-none" id="partFileInput" accept=".xlsx" /></div></div>
-                        <div class="form-group row"><label class="col-3"></label><div class="col-9"><a href="@Url.Content(CrossDockPartMasterController._Base + "DownloadPartUploadTemplate")" class="csp-style-2afd3ac81e62">Download Template</a></div></div>
+                <div class="row crossdock-upload-row" id="partUploadTemplate">
+                    <div class="col-12 col-md-6">
+                        <div class="form-group row"><label class="col-4 control-label">Upload</label><div class="input-group col-8"><input type="text" class="form-control" id="partFileName" readonly /><input type="file" class="d-none" id="partFileInput" accept=".xlsx" /></div></div>
+                        <div class="form-group row"><label class="col-4"></label><div class="col-8"><a href="@Url.Content(CrossDockPartMasterController._Base + "DownloadPartUploadTemplate")" class="csp-style-2afd3ac81e62">Download Template</a></div></div>
                     </div>
                     <div class="col-12 col-md-4"><div class="form-group row"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="browsePartFile">Browse</button><span class="csp-style-e4bc4a4a8575"></span><button type="button" id="btnUploadPart" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="uploadPartFile" disabled>Upload</button></div></div>
                 </div>
@@ -41,8 +41,8 @@
                 <div id="partGrid">@Html.Partial("_CrossDockPartGrid", Model.Parts, partGridData)</div>
             </section>
             <section class="tab-pane fade" id="destinationTab" role="tabpanel">
-                <div class="row" id="destinationUploadTemplate">
-                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-3 control-label">Upload</label><div class="input-group col-9"><input type="text" class="form-control" id="destinationFileName" readonly /><input type="file" class="d-none" id="destinationFileInput" accept=".xlsx" /></div></div><div class="form-group row"><label class="col-3"></label><div class="col-9"><a href="@Url.Content(CrossDockPartMasterController._Base + "DownloadDestinationUploadTemplate")" class="csp-style-2afd3ac81e62">Download Template</a></div></div></div>
+                <div class="row crossdock-upload-row" id="destinationUploadTemplate">
+                    <div class="col-12 col-md-4"><div class="form-group row"><label class="col-4 control-label">Upload</label><div class="input-group col-8"><input type="text" class="form-control" id="destinationFileName" readonly /><input type="file" class="d-none" id="destinationFileInput" accept=".xlsx" /></div></div><div class="form-group row"><label class="col-4"></label><div class="col-8"><a href="@Url.Content(CrossDockPartMasterController._Base + "DownloadDestinationUploadTemplate")" class="csp-style-2afd3ac81e62">Download Template</a></div></div></div>
                     <div class="col-12 col-md-4"><div class="form-group row"><button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="browseDestinationFile">Browse</button><span class="csp-style-e4bc4a4a8575"></span><button type="button" id="btnUploadDestination" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="uploadDestinationFile" disabled>Upload</button></div></div>
                 </div>
                 <form id="destinationSearch" class="form-horizontal mb-2 crossdock-search-form" novalidate><div class="row">
@@ -199,7 +199,9 @@
         $.each(selectionStore, function (key) { delete selectionStore[key]; });
     }
     function initializePartNoFilters() {
-        $('.part-no-filter').select2({
+        $('.part-no-filter').each(function () {
+            var $filter = $(this);
+            $filter.select2({
             width: '100%',
             theme: 'bootstrap4',
             placeholder: 'Search Part No',
@@ -215,6 +217,26 @@
                 data: function (params) { return JSON.stringify({ term: params.term || '', page: params.page || 1 }); },
                 processResults: function (response) { return response; }
             }
+            });
+            function updateSelectionSummary() {
+                var values = $filter.val() || [];
+                var $rendered = $filter.next('.select2-container').find('.select2-selection__rendered');
+                $rendered.children('.select2-selection__choice').attr('aria-hidden', 'true');
+                var $summary = $rendered.children('.crossdock-partno-summary');
+                if (!values.length) {
+                    $summary.remove();
+                    return;
+                }
+                if (!$summary.length) $summary = $('<li class="crossdock-partno-summary" aria-live="polite"></li>').prependTo($rendered);
+                var visibleValues = values.slice(0, 3);
+                var summaryText = visibleValues.join(', ');
+                if (values.length > 3) summaryText += ' (+' + (values.length - 3) + ')';
+                $summary.text(summaryText).attr('title', values.join(', '));
+            }
+            $filter.on('change select2:select select2:unselect select2:clear', function () {
+                window.setTimeout(updateSelectionSummary, 0);
+            });
+            updateSelectionSummary();
         });
     }
     function postForm(url, form, success) {
@@ -381,7 +403,7 @@
             $('#editPartNo').val(partNo);
         }
         $('#partStatus').prop('disabled', !edit).trigger('chosen:updated');
-        $('#partNoSearch').prop('disabled', edit); $('#partName').prop('readonly', true); $('#partPeriod').prop('readonly', edit);
+        $('#partNoSearch').prop('disabled', edit); $('#partName').prop('readonly', true); $('#partPeriod').prop('readonly', edit).prop('disabled', !edit);
         $('#editPartNo').prop('disabled', !edit); updatePartTotal(); $('#partModal').modal('show');
     }
     function showPartModalMessage(responseHtml) {
@@ -414,6 +436,7 @@
     function savePart() {
         if (!validatePartRequiredFields()) return;
         var data = formObject('#partForm');
+        data.PERIOD = $('#partPeriod').val();
         data.PART_STATUS = $('#partStatus').val();
         $.ajax({ type: 'POST', url: crossDockUrls.savePart, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(),
             success: function (result) {
