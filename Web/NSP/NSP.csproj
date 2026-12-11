@@ -682,6 +682,7 @@
     <Content Include="SQL\Master\CrossDockPartMaster\CountParts.sql" />
     <Content Include="SQL\Master\CrossDockPartMaster\CountDestinations.sql" />
     <Content Include="SQL\Master\CrossDockPartMaster\InsertPart.sql" />
+    <Content Include="SQL\Master\CrossDockPartMaster\PartCandidateExists.sql" />
     <Content Include="SQL\Master\CrossDockPartMaster\UpdatePart.sql" />
     <Content Include="SQL\Master\CrossDockPartMaster\InsertDestination.sql" />
     <Content Include="SQL\Master\CrossDockPartMaster\UpdateDestination.sql" />

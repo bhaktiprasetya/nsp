@@ -94,6 +94,7 @@
     <Build Include="dbo\Tables\TB_M_PART_MASTER.sql" />
     <Build Include="dbo\Tables\TB_M_PART_CANDIDATE.sql" />
     <Build Include="dbo\Tables\TB_M_PART_CANDIDATE_DEST.sql" />
+    <Build Include="dbo\Tables\TB_T_PART_CANDIDATE_DEST.sql" />
     <Build Include="dbo\Tables\TB_H_PART_CANDIDATE.sql" />
     <Build Include="dbo\Tables\TB_H_STG_APPOLE_KANBAN.sql" />
     <Build Include="dbo\Tables\TB_H_STG_APPOLE_EXPORT.sql" />
@@ -146,10 +147,13 @@
     <Build Include="dbo\Tables\TB_R_TRANSFER_POSTING.sql" />
     <Build Include="dbo\Tables\TB_R_STOCK.sql" />
     <Build Include="dbo\Tables\TB_T_PART_UPLOAD.sql" />
+    <Build Include="dbo\Tables\TB_T_PART_CANDIDATE.sql" />
     <Build Include="dbo\Tables\TB_R_DRIVER_DATA_1.sql" />
     <Build Include="dbo\Tables\TB_R_ORDER_ASSIGNMENT_1.sql" />
     <Build Include="dbo\Stored Procedures\SP_OD0S1_INTERFACE_DATA_FINAL_ORDER.sql" />
     <Build Include="dbo\Stored Procedures\SP_MD03_PartMasterMaintenance_Upload.sql" />
+    <Build Include="dbo\Stored Procedures\SP_XD02_Batch_CrossDockPartMasterUpload.sql" />
+    <Build Include="dbo\Stored Procedures\SP_XD03_Batch_PartDestinationMappingUpload.sql" />
     <Build Include="dbo\Stored Procedures\Sp_ASN08_GenerateSupplierManifest.sql" />
     <Build Include="dbo\Tables\TB_T_PART_MASTER.sql" />
     <Build Include="dbo\Tables\TB_T_DRIVER_DATA_1.sql" />

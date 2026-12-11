@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="CrossDockPartDestinationMappingUpload"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <alias>
+        <typeAlias alias="CrossDockPartDestinationMappingUploadDTO" type="NSPBatch.CrossDockPartDestinationMappingUpload.CrossDockPartDestinationMappingUploadDTO"/>
+    </alias>
+
+    <statements>
+        <delete id="CrossDockPartDestinationMappingUpload.DeleteTemp" parameterClass="System.Int64">
+            DELETE FROM dbo.TB_T_PART_CANDIDATE_DEST WHERE PROCESS_ID = #value#
+        </delete>
+
+        <select id="CrossDockPartDestinationMappingUpload.CountTemp" parameterClass="System.Int64" resultClass="System.Int32">
+            SELECT COUNT(*) FROM dbo.TB_T_PART_CANDIDATE_DEST WHERE PROCESS_ID = #value#
+        </select>
+
+        <select id="CrossDockPartDestinationMappingUpload.Upload" parameterClass="CrossDockPartDestinationMappingUploadDTO" resultClass="System.String">
+            EXEC dbo.SP_XD03_Batch_PartDestinationMappingUpload #ProcessId#, #UserId#
+        </select>
+    </statements>
+</sqlMap>

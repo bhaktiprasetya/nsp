@@ -67,4 +67,7 @@
     <Build Include="dbo\Tables\TB_L_BATCH_STATUS_LOG.sql" />
     <Build Include="dbo\Tables\TB_M_BATCH.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="dbo\Data\Seed_CrossDockPartMasterUploadBatch.sql" />
+  </ItemGroup>
 </Project>

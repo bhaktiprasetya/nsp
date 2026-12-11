@@ -47,6 +47,23 @@ OUTPUT DELETED.PART_NO, DELETED.PERIOD,
 INTO #PartCandidateChanges
 WHERE PART_NO = @PART_NO AND PERIOD = @PERIOD;
 
+-- WSH requires an edited candidate to be queued for synchronization.
+UPDATE dbo.TB_M_PART_CANDIDATE
+SET SYNC_STATUS = '0', SYNC_DT = NULL
+WHERE PART_NO = @PART_NO AND PERIOD = @PERIOD;
+
+-- Inactive candidates must not retain destination allocation quantities in WSH.
+IF @PART_STATUS = '2'
+BEGIN
+    UPDATE dbo.TB_M_PART_CANDIDATE_DEST
+    SET CASE_DAY = 0,
+        PCS_DAY = 0,
+        PERCENTAGE = 0,
+        CHANGED_BY = @USER_ID,
+        CHANGED_DT = GETDATE()
+    WHERE PART_NO = @PART_NO AND PERIOD = @PERIOD;
+END
+
 DECLARE @@PREVIOUS_PERIOD CHAR(6) = CONVERT(CHAR(6), DATEADD(MONTH, -1, CONVERT(DATE, @PERIOD + '01', 112)), 112);
 
 CREATE TABLE #KanbanEditRows (
