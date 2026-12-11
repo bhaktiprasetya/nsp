@@ -26,3 +26,5 @@ Web/NSP/Content/Bootstrap4/plugins/daterangepicker/node_modules/*
 /Web/.dotnet-cli/.dotnet
 /.vs/CopilotSnapshots/A9B29E384E7299458865669BE9EF41E9
 /Web/NSP/bin/app.publish
+/Web/NSP/docs/specs
+/.dotnet-cli/.dotnet
