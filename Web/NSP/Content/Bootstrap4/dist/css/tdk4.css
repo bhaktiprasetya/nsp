@@ -267,6 +267,11 @@ input[type=number]::-webkit-outer-spin-button {
     margin-left: 0;
     margin-right: 0;
 }
+.crossdock-upload-row {
+    padding-left: 1rem;
+    margin-left: 0;
+    margin-right: 0;
+}
 .crossdock-destination-grid-scroll {
     max-height: calc(100vh - 340px);
     overflow: auto;
@@ -314,20 +319,36 @@ input[type=number]::-webkit-outer-spin-button {
     height: 25px;
     min-height: 25px !important;
     max-height: 25px;
-    overflow-x: auto;
-    overflow-y: hidden;
-}
-.part-no-filter + .select2-container--bootstrap4 .select2-search--inline .select2-search__field {
-    margin-top: 0;
+    overflow: hidden;
 }
 .part-no-filter + .select2-container--bootstrap4 .select2-selection__rendered {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
     height: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: hidden;
     white-space: nowrap;
+}
+.part-no-filter + .select2-container--bootstrap4 .select2-selection__choice {
+    display: none;
+}
+.part-no-filter + .select2-container--bootstrap4 .crossdock-partno-summary {
+    flex: 0 1 auto;
+    max-width: 65%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    list-style: none;
+    margin: 0 4px 0 0;
+    padding: 0;
+}
+.part-no-filter + .select2-container--bootstrap4 .select2-search--inline {
+    flex: 1 1 auto;
+    min-width: 30px;
+}
+.part-no-filter + .select2-container--bootstrap4 .select2-search--inline .select2-search__field {
+    width: 100% !important;
+    margin-top: 0;
 }
 .main-header .app-title,
 .brand-link .app-title {

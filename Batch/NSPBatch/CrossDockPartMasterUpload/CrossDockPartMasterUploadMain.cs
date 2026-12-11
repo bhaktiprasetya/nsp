@@ -23,6 +23,7 @@ namespace NSPBatch.CrossDockPartMasterUpload
             const string reportBatchName = "Cross Dock Part Master Upload";
             string processStatus = CSTDDBLogUtil.FinishSystemError;
             string filePath = reportParameters != null && reportParameters.Length > 3 ? reportParameters[3] : null;
+            int totalRows = 0;
             var dto = new CrossDockPartMasterUploadDTO { ProcessId = long.Parse(processId), UserId = userId };
 
             try
@@ -41,7 +42,8 @@ namespace NSPBatch.CrossDockPartMasterUpload
                     return result;
                 }
 
-                int expectedRows = ValidateWorkbook(filePath);
+                totalRows = ValidateWorkbook(filePath);
+                int expectedRows = totalRows;
                 if (expectedRows == 0)
                 {
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E",
@@ -57,7 +59,10 @@ namespace NSPBatch.CrossDockPartMasterUpload
                 using (var stream = File.OpenRead(filePath))
                 {
                     var processor = new XlsxUploadProcessor(CreateUploadConfig(), processId, userId);
-                    processor.Upload(stream);
+                    using (var uploadStream = CreateDataOnlyWorkbookStream(stream))
+                    {
+                        processor.Upload(uploadStream);
+                    }
                 }
 
                 int loadedRows = CSTDMapper.Instance().QueryForObject<int>("CrossDockPartMasterUpload.CountTemp", dto.ProcessId);
@@ -72,6 +77,8 @@ namespace NSPBatch.CrossDockPartMasterUpload
                 CSTDMapper.Instance().QueryForList<string>("CrossDockPartMasterUpload.Upload", dto);
                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I",
                     new[] { "Insert or update permanent part master data" }, "Successfully inserted or updated permanent data", userId);
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I",
+                    new[] { $"Total: {loadedRows}, Success: {loadedRows}, Error: 0" }, "Upload summary", userId);
                 processStatus = CSTDDBLogUtil.FinishSuccessfully;
             }
             catch (Exception ex)
@@ -86,6 +93,11 @@ namespace NSPBatch.CrossDockPartMasterUpload
                 // The stored procedure writes row-level details before throwing 51001.
                 if (sqlException == null || sqlException.Number != 51001)
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new[] { ex.Message }, "Upload error", userId);
+
+                int errorRows = Math.Min(totalRows, CountErrorLogDetails(con, processId));
+                int successRows = totalRows - errorRows;
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I",
+                    new[] { $"Total: {totalRows}, Success: {successRows}, Error: {errorRows}" }, "Upload summary", userId);
             }
             finally
             {
@@ -93,15 +105,6 @@ namespace NSPBatch.CrossDockPartMasterUpload
                 {
                     if (con != null)
                     {
-                        try
-                        {
-                            CSTDMapper.Instance().Delete("CrossDockPartMasterUpload.DeleteTemp", dto.ProcessId);
-                        }
-                        catch (Exception ex)
-                        {
-                            log.Error("Cross Dock Part Master temporary rows could not be removed.", ex);
-                        }
-
                         try
                         {
                             string endMessageId = processStatus == CSTDDBLogUtil.FinishSuccessfully ? "MCEDSTD008I" : "MCEDSTD009I";
@@ -126,6 +129,16 @@ namespace NSPBatch.CrossDockPartMasterUpload
             }
 
             return result;
+        }
+
+        private static int CountErrorLogDetails(SqlConnection connection, string processId)
+        {
+            using (var command = new SqlCommand(
+                "SELECT COUNT(1) FROM dbo.TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID AND MSG_TYPE = 'E'", connection))
+            {
+                command.Parameters.AddWithValue("@PROCESS_ID", long.Parse(processId));
+                return Convert.ToInt32(command.ExecuteScalar());
+            }
         }
 
         private static int ValidateWorkbook(string filePath)
@@ -153,18 +166,16 @@ namespace NSPBatch.CrossDockPartMasterUpload
                             if (!string.Equals(actual, TemplateHeaders[column], StringComparison.OrdinalIgnoreCase))
                                 throw new InvalidDataException("The upload template columns do not match the Cross Dock Part Master template.");
                         }
-                        if (header.LastCellNum > TemplateHeaders.Length)
-                            throw new InvalidDataException("The upload template must contain exactly six columns.");
-
                         int rowCount = 0;
                         for (int rowIndex = 1; rowIndex <= sheet.LastRowNum; rowIndex++)
                         {
                             IRow row = sheet.GetRow(rowIndex);
                             if (row == null) continue;
                             bool hasValue = false;
-                            foreach (ICell cell in row.Cells)
+                            for (int column = 0; column < TemplateHeaders.Length; column++)
                             {
-                                if (!string.IsNullOrWhiteSpace(formatter.FormatCellValue(cell)))
+                                ICell cell = row.GetCell(column);
+                                if (cell != null && !string.IsNullOrWhiteSpace(formatter.FormatCellValue(cell)))
                                 {
                                     hasValue = true;
                                     break;
@@ -190,6 +201,44 @@ namespace NSPBatch.CrossDockPartMasterUpload
             }
         }
 
+        // This template places its legend to the right of the upload columns. Strip those cells
+        // from the in-memory batch copy so the shared XLSX processor never treats legend rows as data.
+        private static MemoryStream CreateDataOnlyWorkbookStream(Stream source)
+        {
+            var workbook = new XSSFWorkbook(source);
+            var output = new MemoryStream();
+            try
+            {
+                for (int sheetIndex = 0; sheetIndex < workbook.NumberOfSheets; sheetIndex++)
+                {
+                    ISheet sheet = workbook.GetSheetAt(sheetIndex);
+                    for (int rowIndex = sheet.FirstRowNum; rowIndex <= sheet.LastRowNum; rowIndex++)
+                    {
+                        IRow row = sheet.GetRow(rowIndex);
+                        if (row == null) continue;
+                        foreach (ICell cell in new List<ICell>(row.Cells))
+                        {
+                            if (cell.ColumnIndex >= TemplateHeaders.Length)
+                                row.RemoveCell(cell);
+                        }
+                    }
+                }
+
+                workbook.Write(output);
+                output.Position = 0;
+                return output;
+            }
+            catch
+            {
+                output.Dispose();
+                throw;
+            }
+            finally
+            {
+                workbook.Close();
+            }
+        }
+
         private static UploadConfigH CreateUploadConfig()
         {
             // ACTION is intentionally omitted because it is not a template column; ADD/EDIT is derived from the candidate upsert.
@@ -202,7 +251,8 @@ namespace NSPBatch.CrossDockPartMasterUpload
                 ConfigDetail = new List<UploadConfigD>()
             };
 
-            config.ConfigDetail.Add(new UploadConfigD { ColumnNm = "PART_NO", ColumnDesc = "Part No", ColumnNo = 1, DataType = "string", DataMandatory = "Y", DataLength = 15 });
+            // Let the stored procedure report Part No length errors with the row's Part No and Period.
+            config.ConfigDetail.Add(new UploadConfigD { ColumnNm = "PART_NO", ColumnDesc = "Part No", ColumnNo = 1, DataType = "string", DataMandatory = "Y" });
             config.ConfigDetail.Add(new UploadConfigD { ColumnNm = "PERIOD", ColumnDesc = "PERIOD (YYYYMM)", ColumnNo = 2, DataType = "string", DataMandatory = "Y", DataLength = 6 });
             config.ConfigDetail.Add(new UploadConfigD { ColumnNm = "MIN_MAD", ColumnDesc = "MIN MAD", ColumnNo = 3, DataType = "string", DataMandatory = "Y" });
             config.ConfigDetail.Add(new UploadConfigD { ColumnNm = "PCS_CASE", ColumnDesc = "PCS/Case", ColumnNo = 4, DataType = "string", DataMandatory = "Y" });
