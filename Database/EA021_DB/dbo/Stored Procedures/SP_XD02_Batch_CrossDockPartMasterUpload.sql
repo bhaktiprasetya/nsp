@@ -167,15 +167,16 @@ BEGIN
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
     SELECT R.SEQ_NO,
            'Part No ' + R.PART_NO + ', Period ' + R.PERIOD +
-           ' Max Case/Day must be less than total CASE/DAY mapping destination (Value SUM(CASE_DAY) FROM TB_M_PART_CANDIDATE_DEST)'
+           ' Max Case/Day must be less than or equal to total CASE/DAY mapping destination (Value SUM(CASE_DAY) FROM TB_M_PART_CANDIDATE_DEST)'
     FROM #UploadRows R
     OUTER APPLY (
         SELECT SUM(D.CASE_DAY) AS TOTAL_CASE_DAY
         FROM dbo.TB_M_PART_CANDIDATE_DEST D
         WHERE D.PART_NO = R.PART_NO AND D.PERIOD = R.PERIOD
     ) D
-    -- REVIEW LATER: This direction follows the approved DR flow and conflicts with the manual Add/Edit validation.
-    WHERE D.TOTAL_CASE_DAY IS NOT NULL AND R.MAX_CASE_DAY >= D.TOTAL_CASE_DAY;
+    -- Upload rule confirmed by the requester: MAX_CASE_DAY may equal but must not exceed SUM(CASE_DAY).
+    -- REVIEW LATER: Manual Add/Edit currently enforces the opposite relationship; align it only after separate approval.
+    WHERE D.TOTAL_CASE_DAY IS NOT NULL AND R.MAX_CASE_DAY > D.TOTAL_CASE_DAY;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
     SELECT SEQ_NO, 'Part No ' + PART_NO + ', Period ' + PERIOD + ' must be ' + @EXPECTED_PERIOD
