@@ -235,8 +235,21 @@
         $(inputSelector).removeClass('is-invalid').attr('aria-invalid', 'false');
         $(errorSelector).addClass('d-none');
     }
-    function searchParts(page) { if (!validateSearchPeriod('#partSearchPeriod', '#partSearchPeriodError')) return; var data = formObject('#partSearch'); data.PART_NO = selectedPartNumbers('#searchPartNo'); data.page = page || 1; data.pageSize = $('#cbodisplayParts').val() || 10; $.ajax({ type: 'POST', url: crossDockUrls.searchParts, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(), success: function (html) { if (html.indexOf('MNSPXD01013E') >= 0) { $.messagepanel.showContent(html); return; } $('#partGrid').html(html); restoreDownloadSelections('#partGrid', selectedPartDownloadKeys); }, error: function (xhr) { $.messagepanel.showContent(xhr.responseText); } }); }
-    function searchDestinations(page, onSuccess) { if (!validateSearchPeriod('#destinationSearchPeriod', '#destinationSearchPeriodError')) return; var data = formObject('#destinationSearch'); data.PART_NO = selectedPartNumbers('#searchDestinationPartNo'); data.SYNC_STATUS = selectedPartNumbers('#searchSyncStatuses'); data.page = page || 1; data.pageSize = $('#cbodisplayDestinations').val() || 10; $.ajax({ type: 'POST', url: crossDockUrls.searchDestinations, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(), success: function (html) { if (html.indexOf('MNSPXD01013E') >= 0) { $.messagepanel.showContent(html); return; } $('#destinationGrid').html(html); restoreDownloadSelections('#destinationGrid', selectedDestinationDownloadKeys); if (onSuccess) onSuccess(); }, error: function (xhr) { $.messagepanel.showContent(xhr.responseText); } }); }
+    function setPartEditAvailability() {
+        var currentPeriod = $('#partGrid .crossdock-parts-grid-scroll').attr('data-current-period');
+        $('#partGrid .crossdock-part-edit').each(function () {
+            var editable = $(this).attr('data-part-period') === currentPeriod;
+            $(this).prop('disabled', !editable).attr('title', editable ? 'Edit' : 'Only current-period data can be edited');
+        });
+    }
+    function searchParts(page) { if (!validateSearchPeriod('#partSearchPeriod', '#partSearchPeriodError')) return; var data = formObject('#partSearch'); data.PART_NO = selectedPartNumbers('#searchPartNo'); data.page = page || 1; data.pageSize = $('#cbodisplayParts').val() || 10; $.ajax({ type: 'POST', url: crossDockUrls.searchParts, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(), success: function (html) { if (html.indexOf('MNSPXD01013E') >= 0) { $.messagepanel.showContent(html); return; } $('#partGrid').html(html); setPartEditAvailability(); restoreDownloadSelections('#partGrid', selectedPartDownloadKeys); }, error: function (xhr) { $.messagepanel.showContent(xhr.responseText); } }); }
+    function setDestinationMutationAvailability() {
+        var currentPeriod = $('#destinationGrid .crossdock-destination-grid-scroll').attr('data-current-period');
+        $('#destinationGrid .destination-add-button, #destinationGrid .destination-edit-button, #destinationGrid .destination-delete-button').each(function () {
+            $(this).prop('disabled', $(this).attr('data-period') !== currentPeriod);
+        });
+    }
+    function searchDestinations(page, onSuccess) { if (!validateSearchPeriod('#destinationSearchPeriod', '#destinationSearchPeriodError')) return; var data = formObject('#destinationSearch'); data.PART_NO = selectedPartNumbers('#searchDestinationPartNo'); data.SYNC_STATUS = selectedPartNumbers('#searchSyncStatuses'); data.page = page || 1; data.pageSize = $('#cbodisplayDestinations').val() || 10; $.ajax({ type: 'POST', url: crossDockUrls.searchDestinations, data: JSON.stringify(data), contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(), success: function (html) { if (html.indexOf('MNSPXD01013E') >= 0) { $.messagepanel.showContent(html); return; } $('#destinationGrid').html(html); setDestinationMutationAvailability(); restoreDownloadSelections('#destinationGrid', selectedDestinationDownloadKeys); if (onSuccess) onSuccess(); }, error: function (xhr) { $.messagepanel.showContent(xhr.responseText); } }); }
     function downloadDestinations() {
         if (!validateSearchPeriod('#destinationSearchPeriod', '#destinationSearchPeriodError')) return;
         var data = formObject('#destinationSearch');
@@ -332,14 +345,35 @@
         $('#partHistoryError').text(message).removeClass('d-none');
     }
     function openPart(edit, row) {
+        var rowPeriod = row && (row.PERIOD || row.period);
+        var currentPeriod = $('#partGrid .crossdock-parts-grid-scroll').attr('data-current-period');
+        if (edit && rowPeriod !== currentPeriod) return;
         clearPopupMessages();
         $('#partForm')[0].reset(); $('#partEdit').val(edit ? 'true' : 'false');
         $('#partNoSuggestions').empty().addClass('d-none');
         $('#partModalTitle').text(edit ? 'Edit Part Candidate Crossdock' : 'Add Part Candidate Crossdock');
+        var partPeriod = document.getElementById('partPeriod');
+        var partPeriodPicker = partPeriod && partPeriod._flatpickr;
+        if (partPeriodPicker) {
+            if (edit) {
+                partPeriodPicker.set('minDate', null);
+                partPeriodPicker.set('maxDate', null);
+                partPeriodPicker.set('allowInput', true);
+                if (row) partPeriodPicker.setDate(row.PERIOD || row.period || '', false, 'Ym');
+            } else {
+                var now = new Date();
+                var nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+                partPeriodPicker.set('minDate', nextMonth);
+                partPeriodPicker.set('maxDate', nextMonth);
+                partPeriodPicker.set('allowInput', false);
+                partPeriodPicker.setDate(nextMonth, false);
+            }
+        }
         $('#partStatus').val(edit && row ? (row.PART_STATUS || row.partStatus || '') : '0');
         if (row) {
             var partNo = row.PART_NO || row.partNo, period = row.PERIOD || row.period;
-            $('#partNoSearch').val(partNo); $('#partName').val(row.PART_NAME || row.partName); $('#partPeriod').val(period);
+            $('#partNoSearch').val(partNo); $('#partName').val(row.PART_NAME || row.partName);
+            if (!partPeriodPicker) $('#partPeriod').val(period);
             $('#effectiveDate').val(row.EFFECTIVE_START_DATE || row.effectiveStartDate || '');
             if (edit) $('#partStatus').val(row.PART_STATUS || row.partStatus || '');
             $('#minMad').val(row.MIN_MAD != null ? row.MIN_MAD : row.minMad);
@@ -432,6 +466,8 @@
         });
     }
     function addDestinationLine(groupIndex, partNo, period, pcsCase, totalPcsDay) {
+        var currentPeriod = $('#destinationGrid .crossdock-destination-grid-scroll').attr('data-current-period');
+        if (period !== currentPeriod) return;
         var detail = $('#destination-group-' + groupIndex);
         if (detail.hasClass('d-none')) toggleDestinationGroup(groupIndex);
         var template = $('#destination-new-template-' + groupIndex);
@@ -441,22 +477,20 @@
         var formId = rowId + '-form';
         var html = template[0].outerHTML.replace(/destination-new-template-\d+/g, rowId)
             .replace(/__FORM_ID__-\d+/g, formId).replace(/__ROW_ID__/g, rowId);
-        var newRow = $(html).removeClass('d-none').removeAttr('data-next-index');
+        var newRow = $(html).removeClass('d-none').addClass('destination-new-line-row').removeAttr('data-next-index');
         // The hidden template may already contain Chosen's generated markup; strip it before initializing the clone.
         newRow.find('.chosen-container').remove();
         newRow.find('select.chosen-select').removeAttr('style').removeData('chosen');
         var form = newRow.find('form');
         form.find('[name="PART_NO"]').val(partNo);
         newRow.find('input[name="PERIOD"]').val(period);
+        newRow.find('input[name="PERIOD_DISPLAY"]').val(period);
         form.find('[name="PCS_CASE"]').val(pcsCase);
         form.find('[name="TOTAL_PCS_DAY"]').val(totalPcsDay);
         newRow.insertBefore(template);
+        detail.find('.destination-no-data-row').addClass('d-none');
         $.crud.doInitSelectSingle(newRow.find('select[name="DEST_CODE"]'));
         $.crud.doInitSelectSingle(newRow.find('select[name="ORDER_TYPE"]'));
-        flatpickr(newRow.find('input[name="PERIOD"]')[0], {
-            plugins: [new monthSelectPlugin({ shorthand: true, dateFormat: 'Ym', altFormat: 'F Y' })],
-            allowInput: true
-        });
     }
     function destinationFormField(form, fieldName) {
         var field = form.find('[name="' + fieldName + '"]');
@@ -465,6 +499,8 @@
     }
     function toggleInlineDestination(rowId) {
         var row = $('#' + rowId);
+        var currentPeriod = $('#destinationGrid .crossdock-destination-grid-scroll').attr('data-current-period');
+        if (row.find('[name="PERIOD"]').val() !== currentPeriod) return;
         var editing = row.hasClass('destination-edit-mode');
         row.toggleClass('destination-edit-mode', !editing);
         row.find('.destination-display').toggleClass('d-none', !editing);
@@ -535,7 +571,10 @@
     }
     function confirmCancelNewDestinationLineNow() {
         if (!pendingNewDestinationCancelId) return;
-        $('#' + pendingNewDestinationCancelId).remove();
+        var row = $('#' + pendingNewDestinationCancelId);
+        var detail = row.closest('.crossdock-child-row');
+        row.remove();
+        if (detail.length && !detail.find('.destination-new-line-row').length) detail.find('.destination-no-data-row').removeClass('d-none');
         pendingNewDestinationCancelId = null;
     }
     function clearPendingNewDestinationCancel() { pendingNewDestinationCancelId = null; }
@@ -550,10 +589,13 @@
     }
     function refreshDestinationName(formId) {
         var form = $('#' + formId);
-        destinationFormField(form, 'DESTINATION_NAME').val(destinationFormField(form, 'DEST_CODE').find('option:selected').text());
+        var selectedDestination = destinationFormField(form, 'DEST_CODE').find('option:selected');
+        destinationFormField(form, 'DESTINATION_NAME').val(selectedDestination.attr('data-description') || selectedDestination.text());
     }
     function deleteDestination(row) {
         var partNo = row.PART_NO || row.partNo, period = row.PERIOD || row.period;
+        var currentPeriod = $('#destinationGrid .crossdock-destination-grid-scroll').attr('data-current-period');
+        if (period !== currentPeriod) return;
         var data = { PART_NO: partNo, PERIOD: period, DEST_CODE: row.DEST_CODE || row.destCode, ORDER_TYPE: row.ORDER_TYPE || row.orderType };
         $.ajax({ type: 'POST', url: crossDockUrls.deleteDestination, data: data, headers: antiForgeryHeader(),
             success: function (result) {
@@ -568,8 +610,47 @@
         });
     }
     function updatePartTotal() { $('#totalPcsDay').val((parseInt($('#pcsCase').val(), 10) || 0) * (parseInt($('#maxCaseDay').val(), 10) || 0)); }
-    function clearPartGrid() { $('#partSearch')[0].reset(); clearSearchPeriodError('#partSearchPeriod', '#partSearchPeriodError'); $('#searchPartNo').val(null).trigger('change'); clearDownloadSelections(selectedPartDownloadKeys); $('#partGrid').empty(); }
-    function clearDestinationGrid() { $('#destinationSearch')[0].reset(); clearSearchPeriodError('#destinationSearchPeriod', '#destinationSearchPeriodError'); $('#searchDestinationPartNo').val(null).trigger('change'); $('#searchSyncStatuses').val([]).trigger('chosen:updated'); clearDownloadSelections(selectedDestinationDownloadKeys); $('#destinationGrid').empty(); }
+    function clearPartGrid() {
+        $('#partSearch')[0].reset();
+        clearSearchPeriodError('#partSearchPeriod', '#partSearchPeriodError');
+        $('#searchPartNo').val(null).trigger('change');
+        clearDownloadSelections(selectedPartDownloadKeys);
+
+        var grid = $('#partGrid');
+        var table = grid.find('.crossdock-grid-table');
+        if (!table.length) return;
+
+        var noDataMessage = grid.find('.crossdock-parts-grid-scroll').attr('data-no-data-message') || '';
+        table.find('tbody').html('<tr><td colspan="14" class="text-center"></td></tr>');
+        table.find('tbody td').text(noDataMessage);
+        grid.find('.download-select-all').prop('checked', false);
+        grid.find('#pageInfo ._pagination-label').text('Showing Page 1 of 0 (0 row(s))');
+        grid.find('#pageInfoSimple ._pagination-label').text('0 row(s)');
+        grid.find('.pagination a[data-csp-page-number]').addClass('csp-pagination-disabled');
+        grid.find('.pagination li.active').remove();
+        grid.find('.pagination li').has('a[data-csp-page-number]').not('#pgFirstParts, #pgPrevParts, #pgNextParts, #pgLastParts').remove();
+    }
+    function clearDestinationGrid() {
+        $('#destinationSearch')[0].reset();
+        clearSearchPeriodError('#destinationSearchPeriod', '#destinationSearchPeriodError');
+        $('#searchDestinationPartNo').val(null).trigger('change');
+        $('#searchSyncStatuses').val([]).trigger('chosen:updated');
+        clearDownloadSelections(selectedDestinationDownloadKeys);
+
+        var grid = $('#destinationGrid');
+        var table = grid.find('.crossdock-destination-grid-scroll > table');
+        if (!table.length) return;
+
+        var noDataMessage = grid.find('.crossdock-destination-grid-scroll').attr('data-no-data-message') || '';
+        table.children('tbody').html('<tr><td colspan="15" class="text-center"></td></tr>');
+        table.children('tbody').find('td').text(noDataMessage);
+        grid.find('.download-select-all').prop('checked', false);
+        grid.find('#pageInfo ._pagination-label').text('Showing Page 1 of 0 (0 row(s))');
+        grid.find('#pageInfoSimple ._pagination-label').text('0 row(s)');
+        grid.find('.pagination a[data-csp-page-number]').addClass('csp-pagination-disabled');
+        grid.find('.pagination li.active').remove();
+        grid.find('.pagination li').has('a[data-csp-page-number]').not('#pgFirstDestinations, #pgPrevDestinations, #pgNextDestinations, #pgLastDestinations').remove();
+    }
     function browsePartFile() { $('#partFileInput').click(); }
     function browseDestinationFile() { $('#destinationFileInput').click(); }
     function openMappingPartLookup() { clearPopupMessages(); doLookupMaterial(0, '#mappingPartNo', '', '#material-container'); }
@@ -652,6 +733,8 @@
         $.crud.doInitElement();
         $.crud.doInit();
         initializePartNoFilters();
+        setPartEditAvailability();
+        setDestinationMutationAvailability();
         bindDownloadSelection('#partGrid', selectedPartDownloadKeys);
         bindDownloadSelection('#destinationGrid', selectedDestinationDownloadKeys);
     });

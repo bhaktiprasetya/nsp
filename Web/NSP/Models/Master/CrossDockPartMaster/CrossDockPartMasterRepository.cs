@@ -134,6 +134,16 @@ namespace NSP.Models.Master.CrossDockPartMaster
             finally { db.Close(); }
         }
 
+        public bool PartCandidateExists(string partNo, string period)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            try
+            {
+                return db.SingleOrDefault<int>("Master/CrossDockPartMaster/PartCandidateExists", new { PART_NO = partNo, PERIOD = period }) != 0;
+            }
+            finally { db.Close(); }
+        }
+
         public IList<NSP.Models.Common.ComboboxModel> SearchPartFilterOptions(string search, int page)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();

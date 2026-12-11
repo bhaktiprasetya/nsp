@@ -32,6 +32,7 @@ namespace NSP.Controllers.Master
         {
             ViewBag.Title = "Cross Dock Part Master";
             ViewData["NoDataMessage"] = MessageRepository.Instance.getTextMessage("MNSPXD01009I");
+            ViewData["CurrentPeriod"] = DateTime.Now.ToString("yyyyMM");
             var model = CrossDockPartMasterRepository.Instance.GetInitialData();
             return View("CrossDockPartMaster", model);
         }
@@ -48,6 +49,7 @@ namespace NSP.Controllers.Master
             ViewData["Paging"] = new PagingModel(CrossDockPartMasterRepository.Instance.CountParts(param), param.page, param.pageSize, "Parts");
             ViewData["FUNC"] = "doSearch";
             ViewData["NoDataMessage"] = MessageRepository.Instance.getTextMessage("MNSPXD01009I");
+            ViewData["CurrentPeriod"] = DateTime.Now.ToString("yyyyMM");
             return PartialView("_CrossDockPartGrid", data);
         }
 
@@ -87,6 +89,7 @@ namespace NSP.Controllers.Master
             ViewData["DestinationOptions"] = CrossDockPartMasterRepository.Instance.GetDestinationOptions();
             ViewData["OrderTypes"] = CrossDockPartMasterRepository.Instance.GetOrderTypes();
             ViewData["NoDataMessage"] = MessageRepository.Instance.getTextMessage("MNSPXD01009I");
+            ViewData["CurrentPeriod"] = DateTime.Now.ToString("yyyyMM");
             return PartialView("_CrossDockDestinationGrid", data);
         }
 
@@ -123,6 +126,8 @@ namespace NSP.Controllers.Master
                 return ShowErrorMessages("Part Name is required.");
             if (string.IsNullOrWhiteSpace(part.PERIOD))
                 return ShowErrorMessages("Period is required.");
+            if (edit && !string.Equals(part.PERIOD, DateTime.Now.ToString("yyyyMM"), StringComparison.Ordinal))
+                return ShowErrorMessages("Only current-period data can be edited.");
             if (!part.MIN_MAD.HasValue)
                 return ShowErrorMessages("Min MAD is required.");
             if (!part.PCS_CASE.HasValue)
@@ -131,6 +136,8 @@ namespace NSP.Controllers.Master
                 return ShowErrorMessages("Max Case/Day is required.");
             if (!IsPeriod(part.PERIOD) || part.MIN_MAD.Value < 0 || part.PCS_CASE.Value < 0 || part.MAX_CASE_DAY.Value < 0)
                 return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01003E"));
+            if (!edit && CrossDockPartMasterRepository.Instance.PartCandidateExists(part.PART_NO, part.PERIOD))
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01010E"));
 
             try
             {
@@ -161,6 +168,8 @@ namespace NSP.Controllers.Master
                 return ShowErrorMessages("Destination Code is required.");
             if (string.IsNullOrWhiteSpace(row.PERIOD))
                 return ShowErrorMessages("Period is required.");
+            if (!string.Equals(row.PERIOD, DateTime.Now.ToString("yyyyMM"), StringComparison.Ordinal))
+                return ShowErrorMessages("Destination data can only be changed for the current period.");
             if (string.IsNullOrWhiteSpace(row.ORDER_TYPE))
                 return ShowErrorMessages("Order Type is required.");
             if (!row.CASE_DAY.HasValue)
@@ -190,6 +199,8 @@ namespace NSP.Controllers.Master
         [HttpPost, Route("DeleteDestination"), ValidateJsonAntiForgeryToken]
         public ActionResult DeleteDestination(CrossDockDestination row)
         {
+            if (row == null || !string.Equals(row.PERIOD, DateTime.Now.ToString("yyyyMM"), StringComparison.Ordinal))
+                return ShowErrorMessages("Destination data can only be changed for the current period.");
             try
             {
                 CrossDockPartMasterRepository.Instance.DeleteDestination(row, GetCurrentUsername());
@@ -219,7 +230,7 @@ namespace NSP.Controllers.Master
                 if (rows == null || rows.Count == 0)
                     return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01011E"));
 
-                var headers = new[] { "DEST CODE", "DESTINATION NAME", "ORDER TYPE", "PERIOD", "CASE/DAY", "PCS/DAY", "PERCENTAGE", "CREATED BY", "CREATED DATE", "CHANGED BY", "CHANGED DATE" };
+                var headers = new[] { "PART NO", "DEST CODE", "DESTINATION NAME", "ORDER TYPE", "PERIOD", "CASE/DAY", "PCS/DAY", "PERCENTAGE", "CREATED BY", "CREATED DATE", "CHANGED BY", "CHANGED DATE" };
                 IWorkbook workbook = new XSSFWorkbook();
                 ISheet sheet = workbook.CreateSheet("Cross Dock Destination");
                 IRow header = sheet.CreateRow(0);
@@ -228,7 +239,7 @@ namespace NSP.Controllers.Master
                 {
                     var item = rows[i];
                     IRow excelRow = sheet.CreateRow(i + 1);
-                    object[] values = { item.DEST_CODE, item.DESTINATION_NAME_ENG, item.ORDER_TYPE, item.PERIOD,
+                    object[] values = { item.PART_NO, item.DEST_CODE, item.DESTINATION_NAME_ENG, item.ORDER_TYPE, item.PERIOD,
                         item.CASE_DAY, item.PCS_DAY, item.PERCENTAGE, item.CREATED_BY, item.CREATED_DT, item.CHANGED_BY, item.CHANGED_DT };
                     for (int column = 0; column < values.Length; column++)
                     {
@@ -409,6 +420,21 @@ namespace NSP.Controllers.Master
             sheet.SetDefaultColumnStyle(0, textStyle);
             sheet.SetDefaultColumnStyle(1, textStyle);
             for (int i = 0; i < headers.Length; i++) sheet.SetColumnWidth(i, 18 * 256);
+
+            // REVIEW LATER: The design legend maps 1=Inactive and 2=Active; current XDOCK_PART_STATUS seed maps them oppositely.
+            ISheet legendSheet = workbook.CreateSheet("Legend");
+            IRow legendHeader = legendSheet.CreateRow(0);
+            legendHeader.CreateCell(0).SetCellValue("Part Status");
+            legendHeader.CreateCell(1).SetCellValue("Description");
+            var statuses = new[] { new[] { "1", "Inactive" }, new[] { "2", "Active" }, new[] { "0", "Candidate" } };
+            for (int row = 0; row < statuses.Length; row++)
+            {
+                IRow legendRow = legendSheet.CreateRow(row + 1);
+                legendRow.CreateCell(0).SetCellValue(statuses[row][0]);
+                legendRow.CreateCell(1).SetCellValue(statuses[row][1]);
+            }
+            legendSheet.SetColumnWidth(0, 18 * 256);
+            legendSheet.SetColumnWidth(1, 24 * 256);
 
             using (var stream = new MemoryStream())
             {
