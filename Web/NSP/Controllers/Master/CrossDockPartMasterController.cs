@@ -413,7 +413,16 @@ namespace NSP.Controllers.Master
             IWorkbook workbook = new XSSFWorkbook();
             ISheet sheet = workbook.CreateSheet("Template Upload");
             IRow header = sheet.CreateRow(0);
-            for (int i = 0; i < headers.Length; i++) header.CreateCell(i).SetCellValue(headers[i]);
+            var headerStyle = workbook.CreateCellStyle();
+            var headerFont = workbook.CreateFont();
+            headerFont.IsBold = true;
+            headerStyle.SetFont(headerFont);
+            for (int i = 0; i < headers.Length; i++)
+            {
+                var cell = header.CreateCell(i);
+                cell.SetCellValue(headers[i]);
+                cell.CellStyle = headerStyle;
+            }
 
             var textStyle = workbook.CreateCellStyle();
             textStyle.DataFormat = workbook.CreateDataFormat().GetFormat("@");
@@ -421,20 +430,23 @@ namespace NSP.Controllers.Master
             sheet.SetDefaultColumnStyle(1, textStyle);
             for (int i = 0; i < headers.Length; i++) sheet.SetColumnWidth(i, 18 * 256);
 
-            // REVIEW LATER: The design legend maps 1=Inactive and 2=Active; current XDOCK_PART_STATUS seed maps them oppositely.
-            ISheet legendSheet = workbook.CreateSheet("Legend");
-            IRow legendHeader = legendSheet.CreateRow(0);
-            legendHeader.CreateCell(0).SetCellValue("Part Status");
-            legendHeader.CreateCell(1).SetCellValue("Description");
-            var statuses = new[] { new[] { "1", "Inactive" }, new[] { "2", "Active" }, new[] { "0", "Candidate" } };
-            for (int row = 0; row < statuses.Length; row++)
-            {
-                IRow legendRow = legendSheet.CreateRow(row + 1);
-                legendRow.CreateCell(0).SetCellValue(statuses[row][0]);
-                legendRow.CreateCell(1).SetCellValue(statuses[row][1]);
-            }
-            legendSheet.SetColumnWidth(0, 18 * 256);
-            legendSheet.SetColumnWidth(1, 24 * 256);
+            // Keep the template legend aligned with the XDOCK_PART_STATUS system-code mapping.
+            IRow legendTitle = sheet.GetRow(0);
+            var legendTitleStyle = workbook.CreateCellStyle();
+            legendTitleStyle.FillForegroundColor = IndexedColors.Yellow.Index;
+            legendTitleStyle.FillPattern = FillPattern.SolidForeground;
+            var legendTitleFont = workbook.CreateFont();
+            legendTitleFont.Color = IndexedColors.Red.Index;
+            legendTitleStyle.SetFont(legendTitleFont);
+            var legendTitleCell = legendTitle.CreateCell(10);
+            legendTitleCell.SetCellValue("Legend:");
+            legendTitleCell.CellStyle = legendTitleStyle;
+            sheet.CreateRow(1).CreateCell(10).SetCellValue("Part Status");
+            sheet.GetRow(1).CreateCell(11).SetCellValue("0: Candidate");
+            sheet.CreateRow(2).CreateCell(11).SetCellValue("1: Active");
+            sheet.CreateRow(3).CreateCell(11).SetCellValue("2: Inactive");
+            sheet.SetColumnWidth(10, 18 * 256);
+            sheet.SetColumnWidth(11, 24 * 256);
 
             using (var stream = new MemoryStream())
             {
