@@ -24,6 +24,8 @@ namespace NSPBatch.NQCChildPartUpload
 
 			String reportBatchName = "NQC Child Part Upload";
 			String processSts = "";
+			String typeUpload = "";
+
 			try
 			{
 				con = CSTDDBUtil.GetNonPooledConnection;
@@ -44,11 +46,11 @@ namespace NSPBatch.NQCChildPartUpload
 					IRow row = sheet.GetRow(1);
 					if (row != null)
 					{
-						if (row.LastCellNum != 38)
+						if (row.LastCellNum != 41)
 						{
 							Console.WriteLine("Wrong Template");
 							processSts = "1";
-							CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Please fill in the header based on template only up to column AN." }, "Invalid Header", userId);
+							CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Wrong Template" }, "Invalid Header", userId);
 							CSTDDBLogUtil.CreateLogDetail(con, processId, "MCSTSTD039I", new String[] { reportBatchName }, "End Log", userId);
 							if (con != null)
 							{
@@ -97,8 +99,23 @@ namespace NSPBatch.NQCChildPartUpload
 							data.Columns.Add("CHANGED_DT");
 							data.Columns.Add("CHANGED_BY");
 
+							IRow crH = sheet.GetRow(0);
+							typeUpload = !string.IsNullOrEmpty(crH.GetCell(1)?.ToString()) ? crH.GetCell(1).ToString() : null;
+							if (string.IsNullOrEmpty(typeUpload))
+							{
+								processSts = "1";
+								CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new String[] { "Upload Mode is Required" }, "Upload Mode", userId);
+								CSTDDBLogUtil.CreateLogDetail(con, processId, "MCSTSTD039I", new String[] { reportBatchName }, "End Log", userId);
+								if (con != null)
+								{
+									CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processSts, "");
+									con.Close();
+								}
+								return result;
+							}
+
 							IRow rowH = sheet.GetRow(1);
-							for (int row = 2; row <= sheet.LastRowNum; row++)
+							for (int row = 3; row <= sheet.LastRowNum; row++)
 							{
 								IRow currentRow = sheet.GetRow(row);
 								try
@@ -120,18 +137,20 @@ namespace NSPBatch.NQCChildPartUpload
 											{
 												DataRow dataRow = data.NewRow();
 												dataRow["PROCESS_ID"] = processId;
-												dataRow["SEQ_NO"] = (row - 1).ToString();
+												dataRow["SEQ_NO"] = row;
 												dataRow["SYSTEM"] = !string.IsNullOrEmpty(currentRow.GetCell(0)?.ToString()) ? currentRow.GetCell(0).ToString() : null;
 												dataRow["PART_NO"] = !string.IsNullOrEmpty(currentRow.GetCell(1)?.ToString()) ? currentRow.GetCell(1).ToString() : null;
 												dataRow["PART_NAME"] = !string.IsNullOrEmpty(currentRow.GetCell(2)?.ToString()) ? currentRow.GetCell(2).ToString() : null;
 												dataRow["R_PLANT_CD"] = !string.IsNullOrEmpty(currentRow.GetCell(3)?.ToString()) ? currentRow.GetCell(3).ToString() : null;
 												dataRow["SOURCE_CD"] = !string.IsNullOrEmpty(currentRow.GetCell(4)?.ToString()) ? currentRow.GetCell(4).ToString() : null;
 												dataRow["PACK_MONTH"] = !string.IsNullOrEmpty(currentRow.GetCell(5)?.ToString()) ? currentRow.GetCell(5).ToString() : null;
-												dataRow["N_VOLUME"] = !string.IsNullOrEmpty(currentRow.GetCell(6)?.ToString()) ? currentRow.GetCell(6).ToString() : null;
+												var n_vol = !string.IsNullOrEmpty(currentRow.GetCell(6)?.ToString()) ? currentRow.GetCell(6).ToString() : null;
+												dataRow["N_VOLUME"] = int.Parse(n_vol);
 												var lastCol = 6;
 												for (var i = 1; i <= 31; i++)
 												{
-													dataRow["D" + i.ToString()] = !string.IsNullOrEmpty(currentRow.GetCell(lastCol + i)?.ToString()) ? currentRow.GetCell(lastCol + i).ToString() : null;
+													var day_qty = !string.IsNullOrEmpty(currentRow.GetCell(lastCol + i)?.ToString()) ? currentRow.GetCell(lastCol + i).ToString() : null;
+													dataRow["D" + i.ToString()] = int.Parse(day_qty);
 												}
 												dataRow["CREATED_BY"] = userId;
 												dataRow["CREATED_DT"] = DateTime.Now;
@@ -207,6 +226,7 @@ namespace NSPBatch.NQCChildPartUpload
 
 						cmdCheck.Parameters.AddWithValue("@PID", processId);
 						cmdCheck.Parameters.AddWithValue("@USERID", userId);
+						cmdCheck.Parameters.AddWithValue("@TypeUpload", typeUpload);
 
 						using (SqlDataReader reader = cmdCheck.ExecuteReader())
 						{
