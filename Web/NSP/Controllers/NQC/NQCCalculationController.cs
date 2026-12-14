@@ -1,10 +1,12 @@
 ﻿using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel;
 using NSP.Common;
 using NSP.Common.ExceptionHandler;
 using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.Common;
 using NSP.Models.NQC.NQCCalculation;
+using NSP.Models.NQC.ProductionSchedule;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -13,8 +15,8 @@ using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
 using System.Web;
+using System.Web.Hosting;
 using System.Web.Mvc;
-using NPOI.XSSF.UserModel;
 using Toyota.Common.Credential;
 using Toyota.Common.Download;
 
@@ -32,6 +34,8 @@ namespace NSP.Controllers.NQC
 		public const string _Send = _NQCCalculation + "Send";
 		public const String _SaveEditIPPCS = _NQCCalculation + "SaveEditIPPCS";
 		public const String _SaveEditNQC = _NQCCalculation + "SaveEditNQC";
+		public const string _Upload = _NQCCalculation + "Upload";
+		public const string _DownloadTemplate = _NQCCalculation + "DownloadTemplate";
 		private DownloadConfig dcIPPCS = new DownloadConfig();
 		private DownloadConfig dcNQC = new DownloadConfig();
 		protected override void Startup()
@@ -558,6 +562,53 @@ namespace NSP.Controllers.NQC
 
 				return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD019E", new object[] { ex.Message }));
 			}
+		}
+
+		public ActionResult DownloadTemplate()
+		{
+			String templateName = "NQCChildPartUpload.xlsx";
+			string fullName = Path.Combine(HostingEnvironment.MapPath("~/Templates/Upload/NQC"), templateName);
+			if (!System.IO.File.Exists(fullName))
+			{
+				return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPOD001E", new object[] { "[" + fullName + "]" }));
+
+			}
+
+			byte[] fileBytes = GetFile(fullName);
+			return File(
+				fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, templateName);
+		}
+
+		public ActionResult Upload()
+		{
+			string fileName;
+			SystemMaster SysMaster = SystemMasterRepository.Instance.Search("COMMON", "UPLOAD_DIR");
+			if (SysMaster == null)
+			{
+				return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { "System Master is not found with [COMMON,UPLOAD_DIR]" }));
+			}
+
+			if (!Directory.Exists(SysMaster.SYSTEM_VALUE))
+			{
+				return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPSTD013E", new object[] { SysMaster.SYSTEM_VALUE + " file does not exist" }));
+			}
+
+			string UploadFolder = SysMaster.SYSTEM_VALUE;
+
+			var file = Request.Files[0];
+
+			fileName = Path.GetFileName(file.FileName);
+			var newFileName = Path.GetFileNameWithoutExtension(file.FileName) + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+			if (fileName.ToString().ToUpper().Contains(".XLSX").Equals(false))
+			{
+				return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPASN005E"));
+			}
+
+			var path = Path.Combine(UploadFolder, newFileName + ".xlsx");
+
+			file.SaveAs(path);
+
+			return RegisterODB("NQC06", LookupRepository.Instance.GetFunctionName("NQC06"), "NQCChildPartUpload", path);
 		}
 	}
 }
