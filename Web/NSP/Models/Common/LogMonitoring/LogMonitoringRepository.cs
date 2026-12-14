@@ -221,6 +221,25 @@ namespace NSP.Models.Common.LogMonitoring
             return result;
         }
 
+        public int FinishLog(string ProcessId, string UserId, string ProcessName, string ProcessStatus)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            try
+            {
+                return db.SingleOrDefault<int>("Common/LogMonitoring/FinishLog", new
+                {
+                    PROCESS_ID = ProcessId,
+                    USER_ID = UserId,
+                    PROCESS_NAME = ProcessName,
+                    PROCESS_STS = ProcessStatus
+                });
+            }
+            finally
+            {
+                db.Close();
+            }
+        }
+
         public long GetProcessId()
         {
             IDBContext db = DatabaseManager.Instance.GetContext();

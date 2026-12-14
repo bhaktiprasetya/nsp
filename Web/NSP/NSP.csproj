@@ -689,6 +689,8 @@
     <Content Include="SQL\Master\CrossDockPartMaster\DeleteDestination.sql" />
     <Content Include="SQL\Master\CrossDockPartMaster\PartHistory.sql" />
     <Content Include="SQL\Master\CrossDockPartMaster\DownloadParts.sql" />
+    <Content Include="SQL\Master\CrossDockPartMaster\GetSystemMonth.sql" />
+    <Content Include="SQL\Master\CrossDockPartMaster\IsDADCalculationRunning.sql" />
     <Content Include="SQL\NQC\NQCCalculation\CountIPPCS.sql" />
     <Content Include="SQL\NQC\NQCCalculation\CountNQC.sql" />
     <Content Include="SQL\NQC\NQCCalculation\SaveEditIPPCS.sql" />
@@ -3295,6 +3297,7 @@
     <Content Include="Content\UI\uses.js" />
     <Content Include="Global.asax" />
     <Content Include="SQL\Common\LogMonitoring\GetStatusLog.sql" />
+    <Content Include="SQL\Common\LogMonitoring\FinishLog.sql" />
     <Content Include="SQL\Common\LogMonitoring\GetProcessId.sql" />
     <Content Include="SQL\Common\LogMonitoring\SearchDownload.sql" />
     <Content Include="SQL\Common\LogMonitoring\SearchFunctionID.sql" />

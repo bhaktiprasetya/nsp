@@ -113,10 +113,8 @@ namespace NSPBatch.CrossDockPartDestinationMappingUpload
 
                         try
                         {
-                            string endMessageId = processStatus == CSTDDBLogUtil.FinishSuccessfully ? "MCEDSTD008I" : "MCEDSTD009I";
-                            CSTDDBLogUtil.CreateLogDetail(con, processId, endMessageId,
-                                new[] { reportBatchName }, "End Log", userId);
-                            CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processStatus, "");
+                            CSTDDBLogUtil.CreateFinishLog(con, reportBatchName, processId,
+                                processStatus, reportBatchName, userId);
                         }
                         finally
                         {

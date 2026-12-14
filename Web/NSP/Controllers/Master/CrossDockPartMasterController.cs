@@ -3,8 +3,10 @@ using NSP.Common.Validation;
 using NSP.Controllers.Common;
 using NSP.Models.Common;
 using NSP.Models.Master.CrossDockPartMaster;
+using NSP.Models.Common.LogMonitoring;
 using NLog;
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Data.SqlClient;
 using System.Web.Mvc;
@@ -33,8 +35,67 @@ namespace NSP.Controllers.Master
             ViewBag.Title = "Cross Dock Part Master";
             ViewData["NoDataMessage"] = MessageRepository.Instance.getTextMessage("MNSPXD01009I");
             ViewData["CurrentPeriod"] = DateTime.Now.ToString("yyyyMM");
+            string systemMonth = CrossDockPartMasterRepository.Instance.GetSystemMonth();
+            ViewData["DADTargetPeriod"] = DateTime.ParseExact(systemMonth + "01", "yyyyMMdd", CultureInfo.InvariantCulture).AddMonths(1).ToString("yyyyMM");
             var model = CrossDockPartMasterRepository.Instance.GetInitialData();
             return View("CrossDockPartMaster", model);
+        }
+
+        [HttpPost, Route("CalcDAD"), ValidateJsonAntiForgeryToken]
+        public ActionResult CalcDAD()
+        {
+            string systemMonth;
+            string targetPeriod;
+            try
+            {
+                systemMonth = CrossDockPartMasterRepository.Instance.GetSystemMonth();
+                targetPeriod = DateTime.ParseExact(systemMonth + "01", "yyyyMMdd", CultureInfo.InvariantCulture)
+                    .AddMonths(1).ToString("yyyyMM");
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "DAD calculation period could not be resolved.");
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01004E"));
+            }
+
+            if (CrossDockPartMasterRepository.Instance.IsDADCalculationRunning())
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01026E", targetPeriod));
+
+            const string functionId = "XD05";
+            const string batchId = "CrossDockPartMasterDADCalculation";
+            const string queueBatchId = "CrossDockPartMasterUpload";
+            const string functionName = "Cross Dock Part Master DAD Calculation";
+            string userId = GetCurrentUsername();
+            int processId = 0;
+            try
+            {
+                processId = LogMonitoringRepository.Instance.StartLog(functionId, "XD", userId);
+
+                string queueMessage = MessageRepository.Instance.getTextMessage("MNSPSTD001I", new object[] { "Submitting to Batch Queue" });
+                LogMonitoringRepository.Instance.WriteLog(processId.ToString(), userId, "MNSPSTD001I", queueMessage, "Batch Queue Registration");
+                ODBRepository.Instance.RegisterQueue(batchId, queueBatchId, userId, processId.ToString(), systemMonth, GetCurrentCompany());
+
+                string acceptedMessage = MessageRepository.Instance.getTextMessage("MNSPXD01021I", new object[] { targetPeriod, processId });
+                return ShowInfoMessages("MNSPXD01021I: " + acceptedMessage);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "DAD calculation could not be queued.");
+                if (processId > 0)
+                {
+                    try
+                    {
+                        string errorMessage = MessageRepository.Instance.getTextMessage("MNSPXD01025E", new object[] { targetPeriod, processId });
+                        LogMonitoringRepository.Instance.WriteLog(processId.ToString(), userId, "MNSPXD01025E", errorMessage, "DAD queue registration");
+                        LogMonitoringRepository.Instance.FinishLog(processId.ToString(), userId, functionName, "1");
+                    }
+                    catch (Exception logException)
+                    {
+                        Logger.Error(logException, "DAD queue failure could not be finalized in the process log.");
+                    }
+                }
+                return ShowErrorMessages(MessageRepository.Instance.getTextMessage("MNSPXD01004E"));
+            }
         }
 
         [HttpPost, Route("SearchParts"), ValidateJsonAntiForgeryToken, ValidateExtraPayload]

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<sqlMap namespace="CrossDockPartMasterDADCalculation"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <alias>
+        <typeAlias alias="CrossDockPartMasterDADCalculationDTO" type="NSPBatch.CrossDockPartMasterDADCalculation.CrossDockPartMasterDADCalculationDTO"/>
+    </alias>
+
+    <statements>
+        <select id="CrossDockPartMasterDADCalculation.Execute" parameterClass="CrossDockPartMasterDADCalculationDTO" resultClass="System.String">
+            EXEC dbo.SP_XD05_Batch_DADVolumeCalculation #ProcessId#, #UserId#, #SourcePeriod#
+        </select>
+    </statements>
+</sqlMap>

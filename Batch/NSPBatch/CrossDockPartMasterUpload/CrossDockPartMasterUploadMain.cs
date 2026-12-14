@@ -1,6 +1,7 @@
 using Common.STD.Base;
 using Common.STD.Util;
 using IBatisNet.Common.Logging;
+using NSPBatch.Common;
 using NSPBatch.Common.Upload;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -79,6 +80,8 @@ namespace NSPBatch.CrossDockPartMasterUpload
                     new[] { "Insert or update permanent part master data" }, "Successfully inserted or updated permanent data", userId);
                 CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD002I",
                     new[] { $"Total: {loadedRows}, Success: {loadedRows}, Error: 0" }, "Upload summary", userId);
+                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD099I",
+                    new[] { reportBatchName }, Word.BAOK, userId);
                 processStatus = CSTDDBLogUtil.FinishSuccessfully;
             }
             catch (Exception ex)
@@ -93,6 +96,9 @@ namespace NSPBatch.CrossDockPartMasterUpload
                 // The stored procedure writes row-level details before throwing 51001.
                 if (sqlException == null || sqlException.Number != 51001)
                     CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E", new[] { ex.Message }, "Upload error", userId);
+                if (processStatus == CSTDDBLogUtil.FinishSystemError)
+                    CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD100E",
+                        new[] { reportBatchName }, Word.BANG, userId);
 
                 int errorRows = Math.Min(totalRows, CountErrorLogDetails(con, processId));
                 int successRows = totalRows - errorRows;
@@ -107,10 +113,8 @@ namespace NSPBatch.CrossDockPartMasterUpload
                     {
                         try
                         {
-                            string endMessageId = processStatus == CSTDDBLogUtil.FinishSuccessfully ? "MCEDSTD008I" : "MCEDSTD009I";
-                            CSTDDBLogUtil.CreateLogDetail(con, processId, endMessageId,
-                                new[] { reportBatchName }, "End Log", userId);
-                            CSTDDBLogUtil.CreateEndLog(con, reportBatchName, processId, processStatus, "");
+                            CSTDDBLogUtil.CreateFinishLog(con, reportBatchName, processId,
+                                processStatus, reportBatchName, userId);
                         }
                         finally
                         {

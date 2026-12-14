@@ -270,6 +270,8 @@
     <Compile Include="Common\Upload\XLSXUploadProcessor.cs" />
     <Compile Include="CrossDockPartMasterUpload\CrossDockPartMasterUploadDTO.cs" />
     <Compile Include="CrossDockPartMasterUpload\CrossDockPartMasterUploadMain.cs" />
+    <Compile Include="CrossDockPartMasterDADCalculation\CrossDockPartMasterDADCalculationDTO.cs" />
+    <Compile Include="CrossDockPartMasterDADCalculation\CrossDockPartMasterDADCalculationMain.cs" />
     <Compile Include="CrossDockPartDestinationMappingUpload\CrossDockPartDestinationMappingUploadDTO.cs" />
     <Compile Include="CrossDockPartDestinationMappingUpload\CrossDockPartDestinationMappingUploadMain.cs" />
     <Compile Include="Common\Word.cs" />
@@ -333,6 +335,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\SqlMapping\CrossDockPartMasterUpload\CrossDockPartMasterUpload.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\SqlMapping\CrossDockPartMasterDADCalculation\CrossDockPartMasterDADCalculation.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\SqlMapping\CrossDockPartDestinationMappingUpload\CrossDockPartDestinationMappingUpload.xml">

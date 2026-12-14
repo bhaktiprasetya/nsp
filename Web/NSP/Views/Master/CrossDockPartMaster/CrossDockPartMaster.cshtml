@@ -32,8 +32,7 @@
                 </form>
                 <hr />
                 <div class="d-flex justify-content-end mb-2">
-                    @* Future feature only: the calculation job will be connected in a later phase. *@
-                    <button type="button" class="btn btn-outline-primary btn-std mr-2">Calc DAD</button>
+                    <button type="button" id="btnCalcDAD" class="btn btn-outline-primary btn-std mr-2" data-csp-click="csp-dynamic-call" data-csp-function="confirmCalcDAD">Calc DAD</button>
                     <button type="button" class="btn btn-primary btn-std mr-2" data-csp-click="csp-dynamic-call" data-csp-function="addPart">Add</button>
                     <button type="button" class="btn btn-warning btn-std" title="Download" aria-label="Download" data-csp-click="csp-dynamic-call" data-csp-function="downloadParts"><i class="fas fa-download fa-lg text-dark" aria-hidden="true"></i></button>
                 </div>
@@ -147,8 +146,10 @@
         downloadDestinations: '@Url.Content(CrossDockPartMasterController._Base + "DownloadDestinations")',
         downloadParts: '@Url.Content(CrossDockPartMasterController._Base + "DownloadParts")',
         uploadPartFile: '@Url.Content(CrossDockPartMasterController._Base + "UploadPartFile")',
-        uploadDestinationFile: '@Url.Content(CrossDockPartMasterController._Base + "UploadDestinationFile")'
+        uploadDestinationFile: '@Url.Content(CrossDockPartMasterController._Base + "UploadDestinationFile")',
+        calculateDAD: '@Url.Content(CrossDockPartMasterController._Base + "CalcDAD")'
     };
+    var calcDADTargetPeriod = '@(ViewData["DADTargetPeriod"] ?? string.Empty)';
     var pendingDestinationDelete = null;
     var pendingNewDestinationCancelId = null;
     var selectedPartDownloadKeys = {};
@@ -676,6 +677,30 @@
     }
     function browsePartFile() { $('#partFileInput').click(); }
     function browseDestinationFile() { $('#destinationFileInput').click(); }
+    function confirmCalcDAD() {
+        var $button = $('#btnCalcDAD');
+        if ($button.prop('disabled') || $button.data('submitting') === true) return;
+        $.messagebox.show(
+            "Calc DAD",
+            "MNSPXD01020C: Run DAD Volume Calculation for target period " + calcDADTargetPeriod + " for all eligible candidates?",
+            "INF",
+            "CONFIRM",
+            "submitCalcDAD()",
+            ""
+        );
+    }
+    function submitCalcDAD() {
+        var $button = $('#btnCalcDAD');
+        if ($button.data('submitting') === true) return;
+        $button.data('submitting', true).prop('disabled', true);
+        $.ajax({
+            type: 'POST', url: crossDockUrls.calculateDAD, data: JSON.stringify({}),
+            contentType: 'application/json; charset=utf-8', processData: false, headers: antiForgeryHeader(),
+            success: function (result) { $.messagepanel.showContent(result); },
+            error: function (xhr) { $.messagepanel.showContent(xhr.responseText); },
+            complete: function () { $button.data('submitting', false).prop('disabled', false); }
+        });
+    }
     function openMappingPartLookup() { clearPopupMessages(); doLookupMaterial(0, '#mappingPartNo', '', '#material-container'); }
     function updatePartUploadButton() { $('#btnUploadPart').prop('disabled', !$('#partFileInput')[0].files.length || $('#btnUploadPart').data('uploading') === true); }
     function uploadPartFile() {

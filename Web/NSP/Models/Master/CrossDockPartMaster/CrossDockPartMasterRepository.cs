@@ -28,6 +28,20 @@ namespace NSP.Models.Master.CrossDockPartMaster
             finally { db.Close(); }
         }
 
+        public string GetSystemMonth()
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            try { return db.SingleOrDefault<string>("Master/CrossDockPartMaster/GetSystemMonth"); }
+            finally { db.Close(); }
+        }
+
+        public bool IsDADCalculationRunning()
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            try { return db.SingleOrDefault<int>("Master/CrossDockPartMaster/IsDADCalculationRunning") != 0; }
+            finally { db.Close(); }
+        }
+
         public IList<CrossDockPart> SearchParts(CrossDockPartSearch param)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
