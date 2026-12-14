@@ -30,6 +30,7 @@ namespace NSPBatch
 
 				//if (args.Length == 0) args = new String[] { "YellowLineCYStockCalculation", "nsp.admin", "350", "MY 2026", "5309" };
 				//if (args.Length == 0) args = new String[] { "NQCChildPartUpload", "nsp.admin", "999", "C:\\APP_DATA\\NSP\\Excel Upload Child Part.xlsx", "1000" };
+				//if (args.Length == 0) args = new String[] { "NQCSynchronization", "nsp.admin", "109571", "202612", "1000" };
 
 				string batchId = GetValue(args, 0);
                 string userId = GetValue(args, 1);
