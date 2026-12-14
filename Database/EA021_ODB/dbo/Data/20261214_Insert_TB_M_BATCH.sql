@@ -1,0 +1,1 @@
+INSERT INTO TB_M_BATCH VALUES ('NQCChildPartUpload','NSP','NQC Child Part Upload','0','0','NSP','0','Administrator','C:\APP_BATCH\NSP\NSPBatch.exe','fid','2026-11-03 16:38:13.957','fid','2026-11-03 16:38:13.957','1')
