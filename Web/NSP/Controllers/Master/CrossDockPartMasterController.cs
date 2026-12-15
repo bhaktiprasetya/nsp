@@ -75,8 +75,11 @@ namespace NSP.Controllers.Master
                 LogMonitoringRepository.Instance.WriteLog(processId.ToString(), userId, "MNSPSTD001I", queueMessage, "Batch Queue Registration");
                 ODBRepository.Instance.RegisterQueue(batchId, queueBatchId, userId, processId.ToString(), systemMonth, GetCurrentCompany());
 
-                string acceptedMessage = MessageRepository.Instance.getTextMessage("MNSPXD01021I", new object[] { targetPeriod, processId });
-                return ShowInfoMessages("MNSPXD01021I: " + acceptedMessage);
+                var acceptedMessages = MessageRepository.Instance.GetMessage("MNSPXD01021I");
+                var acceptedMessage = acceptedMessages.ToArray()[0];
+                string processIdLink = "<a href=\"#\" class=\"alert-link\" data-csp-click=\"csp-run-message-action\" data-csp-action=\"$.crud.doOpenLogDetail('{1}','#logdetail-container')\">{1}</a>";
+                string acceptedMessageTemplate = acceptedMessage.MSG_ID + ": " + acceptedMessage.MSG_TEXT.Replace("{1}", processIdLink);
+                return ShowInfoMessages(String.Format(CultureInfo.InvariantCulture, acceptedMessageTemplate, targetPeriod, processId));
             }
             catch (Exception ex)
             {

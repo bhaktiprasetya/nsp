@@ -137,11 +137,10 @@ BEGIN
             MAX_CASE_DAY NUMERIC(8,0) NOT NULL,
             TOTAL_PCS_DAY NUMERIC(8,0) NOT NULL,
             SOURCE_PART_STATUS VARCHAR(1) NULL,
-            SOURCE_SYNC_STATUS VARCHAR(1) NULL,
             OLD_STATUS VARCHAR(1) NULL,
             NEW_STATUS VARCHAR(1) NOT NULL,
             IS_UPDATE BIT NOT NULL,
-            OLD_TOTAL_PCS_DAY NUMERIC(8,0) NOT NULL,
+            OLD_MAX_CASE_DAY NUMERIC(8,0) NOT NULL,
             OLD_PCS_CASE NUMERIC(8,0) NOT NULL,
             TOTAL_MAD NUMERIC(30,15) NOT NULL,
             AVG_MAD NUMERIC(30,15) NOT NULL
@@ -149,10 +148,10 @@ BEGIN
 
         INSERT INTO #PartOutput
             (PART_NO, PART_NAME, MIN_MAD, PCS_CASE, MAX_CASE_DAY, TOTAL_PCS_DAY,
-             SOURCE_PART_STATUS, SOURCE_SYNC_STATUS, OLD_STATUS, NEW_STATUS, IS_UPDATE,
-             OLD_TOTAL_PCS_DAY, OLD_PCS_CASE, TOTAL_MAD, AVG_MAD)
+             SOURCE_PART_STATUS, OLD_STATUS, NEW_STATUS, IS_UPDATE,
+             OLD_MAX_CASE_DAY, OLD_PCS_CASE, TOTAL_MAD, AVG_MAD)
         SELECT C.PART_NO, C.PART_NAME, C.MIN_MAD, C.PCS_CASE, C.MAX_CASE_DAY, C.TOTAL_PCS_DAY,
-               C.PART_STATUS, C.SYNC_STATUS,
+               C.PART_STATUS,
                COALESCE(T.PART_STATUS, C.PART_STATUS),
                CASE WHEN EXISTS
                     (
@@ -163,7 +162,7 @@ BEGIN
                         HAVING SUM(D.MAD) >= C.MIN_MAD
                     ) THEN @ACTIVE_STATUS ELSE @INACTIVE_STATUS END,
                CASE WHEN T.PART_NO IS NULL THEN 0 ELSE 1 END,
-               COALESCE(T.TOTAL_PCS_DAY, C.TOTAL_PCS_DAY),
+               COALESCE(T.MAX_CASE_DAY, C.MAX_CASE_DAY),
                COALESCE(T.PCS_CASE, C.PCS_CASE),
                A.TOTAL_MAD, A.AVG_MAD
         FROM #SourceCandidate C
@@ -241,6 +240,22 @@ BEGIN
                    Q.PERCENTAGE_VALUE AS PERCENTAGE_VALUE
         ) X
         WHERE D.DEST_MAD >= P.MIN_MAD;
+
+        CREATE TABLE #DestinationChangedParts
+        (
+            PART_NO VARCHAR(15) NOT NULL PRIMARY KEY
+        );
+
+        INSERT INTO #DestinationChangedParts (PART_NO)
+        SELECT DISTINCT O.PART_NO
+        FROM #DestinationOutput O
+        LEFT JOIN dbo.TB_M_PART_CANDIDATE_DEST D
+          ON D.PART_NO = O.PART_NO AND D.PERIOD = O.PERIOD
+         AND D.DEST_CODE = O.DEST_CODE AND D.ORDER_TYPE = O.ORDER_TYPE
+        WHERE D.PART_NO IS NULL
+           OR D.CASE_DAY <> O.CASE_DAY
+           OR D.PCS_DAY <> O.PCS_DAY
+           OR D.PERCENTAGE <> O.PERCENTAGE;
 
         UPDATE R WITH (UPDLOCK, HOLDLOCK)
         SET MONTH_FROM = @MONTH_FROM,
@@ -369,22 +384,18 @@ BEGIN
         SELECT P.PART_NO, P.PART_NAME, P.NEW_STATUS,
                CASE WHEN P.IS_UPDATE = 1 THEN 'EDIT' ELSE 'ADD' END,
                P.PCS_CASE, P.MAX_CASE_DAY, P.TOTAL_PCS_DAY,
-               CASE
-                   WHEN ISNULL(P.SOURCE_SYNC_STATUS, '0') = '0' THEN '4'
-                   WHEN P.OLD_TOTAL_PCS_DAY > P.TOTAL_PCS_DAY THEN '1'
-                   WHEN P.OLD_TOTAL_PCS_DAY < P.TOTAL_PCS_DAY THEN '2'
-                   WHEN P.OLD_TOTAL_PCS_DAY = P.TOTAL_PCS_DAY AND P.OLD_PCS_CASE <> P.PCS_CASE THEN '3'
-                   WHEN EXISTS (SELECT 1 FROM dbo.TB_H_STG_APPOLE_EXPORT E
-                                WHERE E.PERIOD = @TARGET_PERIOD AND E.PART_NO = P.PART_NO
-                                  AND E.ACTION IN ('ADD', 'EDIT'))
-                     OR EXISTS (SELECT 1 FROM dbo.TB_H_STG_GTOPAS G
-                                WHERE G.PERIOD = @TARGET_PERIOD AND G.P_NO =
-                                  CASE WHEN LEN(P.PART_NO) > 10 THEN STUFF(STUFF(P.PART_NO, 6, 0, '-'), 12, 0, '-')
-                                       WHEN LEN(P.PART_NO) > 5 THEN STUFF(P.PART_NO, 6, 0, '-') ELSE P.PART_NO END
-                                  AND G.ACTION IN ('ADD', 'EDIT')) THEN '5'
-                   ELSE '0'
-               END
-        FROM #PartOutput P;
+               M.OPERATION_TYPE
+        FROM #PartOutput P
+        LEFT JOIN #DestinationChangedParts D ON D.PART_NO = P.PART_NO
+        CROSS APPLY (
+            SELECT dbo.Fn_XD_GetOperationType(
+                P.PART_NO, @TARGET_PERIOD,
+                P.OLD_MAX_CASE_DAY, P.MAX_CASE_DAY,
+                P.OLD_PCS_CASE, P.PCS_CASE,
+                P.OLD_STATUS, P.NEW_STATUS,
+                CASE WHEN D.PART_NO IS NULL THEN 0 ELSE 1 END) AS OPERATION_TYPE
+        ) M
+        WHERE M.OPERATION_TYPE IS NOT NULL;
 
         UPDATE K WITH (UPDLOCK, HOLDLOCK)
         SET PART_STATUS = O.PART_STATUS,
@@ -452,7 +463,8 @@ BEGIN
                     WHEN LEN(O.PART_NO) > 5 THEN STUFF(O.PART_NO, 6, 0, '-') ELSE O.PART_NO END,
                P.PCS_CASE
         FROM #DestinationOutput O
-        INNER JOIN #PartOutput P ON P.PART_NO = O.PART_NO;
+        INNER JOIN #PartOutput P ON P.PART_NO = O.PART_NO
+        INNER JOIN #KanbanOutput K ON K.PART_NO = O.PART_NO;
 
         UPDATE E WITH (UPDLOCK, HOLDLOCK)
         SET NSP_PART_NO = O.NSP_PART_NO,
@@ -502,6 +514,7 @@ BEGIN
                END
         FROM #ExportOutput O
         INNER JOIN #PartOutput P ON P.PART_NO = O.PART_NO
+        INNER JOIN #KanbanOutput K ON K.PART_NO = O.PART_NO
         GROUP BY O.NSP_PART_NO, O.DEST_CODE;
 
         UPDATE G WITH (UPDLOCK, HOLDLOCK)

@@ -112,7 +112,7 @@ BEGIN
     FROM #UploadRaw;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT R.SEQ_NO, 'Part No ' + R.PART_NO + ' not exist in table Part Master Candidate'
+    SELECT R.SEQ_NO, 'Part No ' + R.PART_NO + ', Period ' + R.PERIOD + ' not exist in table Part Master Candidate'
     FROM #UploadRows R
     WHERE NOT EXISTS (
         SELECT 1 FROM dbo.TB_M_PART_CANDIDATE P
@@ -128,7 +128,8 @@ BEGIN
     );
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT R.SEQ_NO, 'ORDER TYPE MUST **, 9, 3'
+    SELECT R.SEQ_NO, 'Part No ' + R.PART_NO + ', Destination Code ' + R.DEST_CODE +
+           ', Period ' + R.PERIOD + ', ORDER TYPE MUST **, 9, 3'
     FROM #UploadRows R
     WHERE NOT EXISTS (
         SELECT 1 FROM dbo.TB_M_SYSTEM S
@@ -153,7 +154,7 @@ BEGIN
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
     SELECT R.SEQ_NO,
-           'Part No ' + R.PART_NO + ' Total CASE/DAY mapping destination (' +
+           'Part No ' + R.PART_NO + ', Period ' + R.PERIOD + ' Total CASE/DAY mapping destination (' +
            CONVERT(VARCHAR(40), ISNULL(CurrentMap.TOTAL_CASE_DAY, 0) + FileMap.TOTAL_CASE_DAY) +
            ') must not exceed Max Case/Day ' + CONVERT(VARCHAR(20), P.MAX_CASE_DAY)
     FROM #UploadRows R
@@ -198,13 +199,21 @@ BEGIN
             PERIOD VARCHAR(6) NOT NULL,
             ORDER_TYPE VARCHAR(4) NOT NULL,
             IS_UPDATE BIT NOT NULL,
+            IS_DESTINATION_CHANGED BIT NOT NULL,
             PCS_DAY NUMERIC(8,0) NOT NULL,
             PERCENTAGE NUMERIC(8,0) NOT NULL
         );
 
-        INSERT INTO #Changes (SEQ_NO, PART_NO, DEST_CODE, CASE_DAY, PERIOD, ORDER_TYPE, IS_UPDATE, PCS_DAY, PERCENTAGE)
+        INSERT INTO #Changes (SEQ_NO, PART_NO, DEST_CODE, CASE_DAY, PERIOD, ORDER_TYPE, IS_UPDATE,
+                              IS_DESTINATION_CHANGED, PCS_DAY, PERCENTAGE)
         SELECT R.SEQ_NO, R.PART_NO, R.DEST_CODE, R.CASE_DAY, R.PERIOD, R.ORDER_TYPE,
                CASE WHEN D.PART_NO IS NULL THEN 0 ELSE 1 END,
+               CASE WHEN D.PART_NO IS NULL OR D.CASE_DAY <> R.CASE_DAY
+                          OR D.PCS_DAY <> CONVERT(NUMERIC(8,0), P.PCS_CASE * R.CASE_DAY)
+                          OR D.PERCENTAGE <> CASE WHEN P.TOTAL_PCS_DAY = 0 THEN 0
+                               ELSE CONVERT(NUMERIC(8,0), CEILING((CONVERT(DECIMAL(20,0), P.PCS_CASE) * R.CASE_DAY * 100)
+                                                                  / CONVERT(DECIMAL(20,0), P.TOTAL_PCS_DAY))) END
+                    THEN 1 ELSE 0 END,
                CONVERT(NUMERIC(8,0), P.PCS_CASE * R.CASE_DAY),
                CASE WHEN P.TOTAL_PCS_DAY = 0 THEN 0
                     ELSE CONVERT(NUMERIC(8,0), CEILING((CONVERT(DECIMAL(20,0), P.PCS_CASE) * R.CASE_DAY * 100)
@@ -240,6 +249,87 @@ BEGIN
         WHERE EXISTS (
             SELECT 1 FROM #Changes C
             WHERE C.PART_NO = P.PART_NO AND C.PERIOD = P.PERIOD
+        );
+
+        CREATE TABLE #OperationRows (
+            PERIOD VARCHAR(6) NOT NULL,
+            [ACTION] VARCHAR(10) NOT NULL,
+            PART_NO VARCHAR(15) NOT NULL,
+            PART_STATUS VARCHAR(1) NOT NULL,
+            PART_NAME VARCHAR(50) NOT NULL,
+            PCS_CASE NUMERIC(8,0) NOT NULL,
+            MAX_CASE_DAY NUMERIC(8,0) NOT NULL,
+            TOTAL_PCS_DAY NUMERIC(8,0) NOT NULL,
+            OPERATION_TYPE VARCHAR(1) NOT NULL,
+            PRIMARY KEY (PERIOD, PART_NO)
+        );
+
+        INSERT INTO #OperationRows
+            (PERIOD, [ACTION], PART_NO, PART_STATUS, PART_NAME, PCS_CASE,
+             MAX_CASE_DAY, TOTAL_PCS_DAY, OPERATION_TYPE)
+        SELECT P.PERIOD,
+               COALESCE(Pending.[ACTION], CASE WHEN M.OPERATION_TYPE IN ('3', '4') THEN 'ADD' ELSE 'EDIT' END),
+               P.PART_NO, P.PART_STATUS, P.PART_NAME, P.PCS_CASE,
+               P.MAX_CASE_DAY, P.TOTAL_PCS_DAY, M.OPERATION_TYPE
+        FROM
+        (
+            SELECT DISTINCT PART_NO, PERIOD
+            FROM #Changes
+        ) C
+        INNER JOIN dbo.TB_M_PART_CANDIDATE P
+            ON P.PART_NO = C.PART_NO AND P.PERIOD = C.PERIOD
+        OUTER APPLY
+        (
+            SELECT TOP (1) H.[ACTION]
+            FROM dbo.TB_H_STG_APPOLE_KANBAN H
+            WHERE H.PERIOD = P.PERIOD AND H.PART_NO = P.PART_NO
+              AND H.SYNC_STATUS = '0'
+            ORDER BY CASE WHEN H.[ACTION] = 'ADD' THEN 0 ELSE 1 END, H.CREATED_DT DESC
+        ) Pending
+        CROSS APPLY
+        (
+            SELECT dbo.Fn_XD_GetOperationType(
+                P.PART_NO, P.PERIOD,
+                P.MAX_CASE_DAY, P.MAX_CASE_DAY,
+                P.PCS_CASE, P.PCS_CASE,
+                P.PART_STATUS, P.PART_STATUS,
+                CASE WHEN EXISTS (
+                    SELECT 1 FROM #Changes Changed
+                    WHERE Changed.PART_NO = P.PART_NO AND Changed.PERIOD = P.PERIOD
+                      AND Changed.IS_DESTINATION_CHANGED = 1
+                ) THEN 1 ELSE 0 END) AS OPERATION_TYPE
+        ) M
+        WHERE M.OPERATION_TYPE IS NOT NULL;
+
+        UPDATE K WITH (UPDLOCK, HOLDLOCK)
+        SET PART_STATUS = O.PART_STATUS,
+            OPERATOR_ID = 'P6',
+            PART_NAME = O.PART_NAME,
+            SHIPPING_BOX_QTY = O.PCS_CASE,
+            MAX_SHIPPING_BOX_QTY = O.MAX_CASE_DAY,
+            MAX_ALLOWANCE_QTY = O.TOTAL_PCS_DAY,
+            OPERATION_TYPE = O.OPERATION_TYPE,
+            SOURCE = 'UPLOAD',
+            SYNC_STATUS = '0',
+            SYNC_DT = NULL,
+            CHANGED_BY = @USER_ID,
+            CHANGED_DT = GETDATE()
+        FROM dbo.TB_H_STG_APPOLE_KANBAN K
+        INNER JOIN #OperationRows O
+            ON O.PERIOD = K.PERIOD AND O.[ACTION] = K.[ACTION] AND O.PART_NO = K.PART_NO;
+
+        INSERT INTO dbo.TB_H_STG_APPOLE_KANBAN
+            (PERIOD, [ACTION], PART_STATUS, OPERATOR_ID, PART_NO, PART_NAME,
+             SHIPPING_BOX_QTY, MAX_SHIPPING_BOX_QTY, MAX_ALLOWANCE_QTY, OPERATION_TYPE,
+             SOURCE, SYNC_STATUS, SYNC_DT, CREATED_BY, CREATED_DT)
+        SELECT O.PERIOD, O.[ACTION], O.PART_STATUS, 'P6', O.PART_NO, O.PART_NAME,
+               O.PCS_CASE, O.MAX_CASE_DAY, O.TOTAL_PCS_DAY, O.OPERATION_TYPE,
+               'UPLOAD', '0', NULL, @USER_ID, GETDATE()
+        FROM #OperationRows O
+        WHERE NOT EXISTS
+        (
+            SELECT 1 FROM dbo.TB_H_STG_APPOLE_KANBAN K WITH (UPDLOCK, HOLDLOCK)
+            WHERE K.PERIOD = O.PERIOD AND K.[ACTION] = O.[ACTION] AND K.PART_NO = O.PART_NO
         );
 
         CREATE TABLE #InterfaceRows (
@@ -278,7 +368,9 @@ BEGIN
                P.PCS_CASE
         FROM #Changes C
         INNER JOIN dbo.TB_M_PART_CANDIDATE P
-            ON P.PART_NO = C.PART_NO AND P.PERIOD = C.PERIOD;
+            ON P.PART_NO = C.PART_NO AND P.PERIOD = C.PERIOD
+        INNER JOIN #OperationRows O
+            ON O.PART_NO = C.PART_NO AND O.PERIOD = C.PERIOD;
 
         UPDATE E WITH (UPDLOCK, HOLDLOCK)
         SET NSP_PART_NO = I.NSP_PART_NO,

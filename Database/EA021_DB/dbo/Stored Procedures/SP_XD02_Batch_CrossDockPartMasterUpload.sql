@@ -45,7 +45,7 @@ BEGIN
         INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT) VALUES (0, 'The upload template has no data rows.');
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT SEQ_NO, 'Error checking basic validation for Part No ' + COALESCE(PART_NO, '') + ', Part No must be provided.'
+    SELECT SEQ_NO, 'Part No ' + COALESCE(PART_NO, '(blank)') + ', Period ' + COALESCE(PERIOD, '(blank)') + ': Part No must be provided.'
     FROM #UploadRaw WHERE PART_NO IS NULL;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
@@ -53,31 +53,31 @@ BEGIN
     FROM #UploadRaw WHERE PART_NO IS NOT NULL AND LEN(PART_NO) > 12;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT SEQ_NO, 'Error checking basic validation for Part No ' + COALESCE(PART_NO, '') + ', Period must be a valid YYYYMM value with 6 characters.'
+    SELECT SEQ_NO, 'Part No ' + COALESCE(PART_NO, '(blank)') + ', Period ' + COALESCE(PERIOD, '(blank)') + ': Period must be a valid YYYYMM value with 6 characters.'
     FROM #UploadRaw
     WHERE PERIOD IS NULL OR LEN(PERIOD) <> 6 OR PERIOD LIKE '%[^0-9]%'
        OR TRY_CONVERT(DATE, PERIOD + '01', 112) IS NULL;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT SEQ_NO, 'Error checking basic validation for Part No ' + COALESCE(PART_NO, '') + ', MIN MAD must be a non-negative integer.'
+    SELECT SEQ_NO, 'Part No ' + COALESCE(PART_NO, '(blank)') + ', Period ' + COALESCE(PERIOD, '(blank)') + ': MIN MAD must be a non-negative integer.'
     FROM #UploadRaw
     WHERE MIN_MAD IS NULL OR MIN_MAD LIKE '%[^0-9]%'
        OR TRY_CONVERT(DECIMAL(30,15), MIN_MAD) IS NULL;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT SEQ_NO, 'Error checking basic validation for Part No ' + COALESCE(PART_NO, '') + ', PCS/Case must be a non-negative integer that fits the database field.'
+    SELECT SEQ_NO, 'Part No ' + COALESCE(PART_NO, '(blank)') + ', Period ' + COALESCE(PERIOD, '(blank)') + ': PCS/Case must be a non-negative integer that fits the database field.'
     FROM #UploadRaw
     WHERE PCS_CASE IS NULL OR PCS_CASE LIKE '%[^0-9]%'
        OR TRY_CONVERT(NUMERIC(8,0), PCS_CASE) IS NULL;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT SEQ_NO, 'Error checking basic validation for Part No ' + COALESCE(PART_NO, '') + ', MAX Case/Day must be a non-negative integer that fits the database field.'
+    SELECT SEQ_NO, 'Part No ' + COALESCE(PART_NO, '(blank)') + ', Period ' + COALESCE(PERIOD, '(blank)') + ': MAX Case/Day must be a non-negative integer that fits the database field.'
     FROM #UploadRaw
     WHERE MAX_CASE_DAY IS NULL OR MAX_CASE_DAY LIKE '%[^0-9]%'
        OR TRY_CONVERT(NUMERIC(8,0), MAX_CASE_DAY) IS NULL;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT SEQ_NO, 'Error checking basic validation for Part No ' + COALESCE(PART_NO, '') + ', Part Status must have 1 character.'
+    SELECT SEQ_NO, 'Part No ' + COALESCE(PART_NO, '(blank)') + ', Period ' + COALESCE(PERIOD, '(blank)') + ': Part Status must have 1 character.'
     FROM #UploadRaw WHERE PART_STATUS IS NULL OR LEN(PART_STATUS) <> 1;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
@@ -88,7 +88,7 @@ BEGIN
     HAVING COUNT(*) > 1;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT R.SEQ_NO, 'Part No ' + R.PART_NO + ', Period ' + COALESCE(R.PERIOD, '') +
+    SELECT R.SEQ_NO, 'Part No ' + COALESCE(R.PART_NO, '(blank)') + ', Period ' + COALESCE(R.PERIOD, '(blank)') +
            ': Part Status must match a Cross Dock Part Status in TB_M_SYSTEM. Valid values: ' +
            COALESCE(@VALID_PART_STATUSES, '(none configured)') + '. Uploaded value: ' + COALESCE(R.PART_STATUS, '') + '.'
     FROM #UploadRaw R
@@ -113,7 +113,7 @@ BEGIN
     )
     BEGIN
         INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-        SELECT R.SEQ_NO, 'Error checking basic validation for Part No ' + R.PART_NO + ', Total PCS/Day must fit the database field.'
+        SELECT R.SEQ_NO, 'Part No ' + COALESCE(R.PART_NO, '(blank)') + ', Period ' + COALESCE(R.PERIOD, '(blank)') + ': Total PCS/Day must fit the database field.'
         FROM #UploadRaw R
         WHERE TRY_CONVERT(DECIMAL(38,0), R.PCS_CASE) * TRY_CONVERT(DECIMAL(38,0), R.MAX_CASE_DAY) > 99999999;
     END;
@@ -156,7 +156,7 @@ BEGIN
     WHERE M.PART_NAME IS NOT NULL;
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
-    SELECT R.SEQ_NO, 'Part No ' + R.PART_NO + ' not exist in table Part Master'
+    SELECT R.SEQ_NO, 'Part No ' + COALESCE(R.PART_NO, '(blank)') + ', Period ' + COALESCE(R.PERIOD, '(blank)') + ': Part No does not exist in table Part Master.'
     FROM #UploadRaw R
     WHERE NOT EXISTS (
         SELECT 1 FROM dbo.TB_M_PART_MASTER PM
@@ -167,7 +167,7 @@ BEGIN
 
     INSERT INTO #Errors (SEQ_NO, MESSAGE_TEXT)
     SELECT R.SEQ_NO,
-           'Part No ' + R.PART_NO + ', Period ' + R.PERIOD +
+           'Part No ' + COALESCE(R.PART_NO, '(blank)') + ', Period ' + COALESCE(R.PERIOD, '(blank)') +
            ' Max Case/Day must be less than or equal to total CASE/DAY mapping destination (Value SUM(CASE_DAY) FROM TB_M_PART_CANDIDATE_DEST)'
     FROM #UploadRows R
     OUTER APPLY (
@@ -346,20 +346,11 @@ BEGIN
         SELECT U.PERIOD, CASE WHEN U.IS_UPDATE = 1 THEN 'EDIT' ELSE 'ADD' END,
                U.PART_STATUS, U.PART_NO, U.PART_NAME, U.PCS_CASE, U.MAX_CASE_DAY,
                U.TOTAL_PCS_DAY,
-               CASE
-                   WHEN Prev.PERIOD IS NULL OR Prev.SYNC_STATUS = '0' THEN '4'
-                   WHEN Prev.TOTAL_PCS_DAY > U.TOTAL_PCS_DAY THEN '1'
-                   WHEN Prev.TOTAL_PCS_DAY < U.TOTAL_PCS_DAY THEN '2'
-                   WHEN Prev.TOTAL_PCS_DAY = U.TOTAL_PCS_DAY AND ISNULL(Prev.PCS_CASE, 0) <> U.PCS_CASE THEN '3'
-                   WHEN Prev.TOTAL_PCS_DAY = U.TOTAL_PCS_DAY AND ISNULL(Prev.PCS_CASE, 0) = U.PCS_CASE
-                        AND (EXISTS (SELECT 1 FROM dbo.TB_H_STG_APPOLE_EXPORT E WHERE E.PERIOD = U.PERIOD AND E.PART_NO = U.PART_NO AND E.[ACTION] IN ('ADD', 'EDIT'))
-                             OR EXISTS (SELECT 1 FROM dbo.TB_H_STG_GTOPAS G WHERE G.PERIOD = CONVERT(CHAR(6), GETDATE(), 112) AND G.P_NO = P.NSP_PART_NO AND G.[ACTION] IN ('ADD', 'EDIT'))) THEN '5'
-                   ELSE '0'
-               END,
+               M.OPERATION_TYPE,
                P.NSP_PART_NO
         FROM #Changes U
         OUTER APPLY (
-            SELECT P.PERIOD, P.TOTAL_PCS_DAY, P.PCS_CASE, P.SYNC_STATUS
+            SELECT P.MAX_CASE_DAY, P.PCS_CASE, P.PART_STATUS
             FROM dbo.TB_M_PART_CANDIDATE P WITH (UPDLOCK, HOLDLOCK)
             WHERE P.PART_NO = U.PART_NO
               AND P.PERIOD = CONVERT(CHAR(6), DATEADD(MONTH, -1, CONVERT(DATE, U.PERIOD + '01', 112)), 112)
@@ -369,7 +360,19 @@ BEGIN
             SELECT CASE WHEN LEN(U.PART_NO) > 10 THEN STUFF(STUFF(U.PART_NO, 6, 0, '-'), 12, 0, '-')
                         WHEN LEN(U.PART_NO) > 5 THEN STUFF(U.PART_NO, 6, 0, '-')
                         ELSE U.PART_NO END AS NSP_PART_NO
-        ) P;
+        ) P
+        CROSS APPLY (
+            SELECT dbo.Fn_XD_GetOperationType(
+                U.PART_NO, U.PERIOD,
+                CASE WHEN U.IS_UPDATE = 1 THEN U.OLD_MAX_CASE_DAY ELSE Prev.MAX_CASE_DAY END,
+                U.MAX_CASE_DAY,
+                CASE WHEN U.IS_UPDATE = 1 THEN U.OLD_PCS_CASE ELSE Prev.PCS_CASE END,
+                U.PCS_CASE,
+                CASE WHEN U.IS_UPDATE = 1 THEN U.OLD_PART_STATUS ELSE Prev.PART_STATUS END,
+                U.PART_STATUS,
+                0) AS OPERATION_TYPE
+        ) M
+        WHERE M.OPERATION_TYPE IS NOT NULL;
 
         UPDATE H
         SET PART_STATUS = I.PART_STATUS, OPERATOR_ID = 'P6', PART_NAME = I.PART_NAME,

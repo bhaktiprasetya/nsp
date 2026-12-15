@@ -101,6 +101,7 @@
     <Build Include="dbo\Tables\TB_H_STG_APPOLE_KANBAN.sql" />
     <Build Include="dbo\Tables\TB_H_STG_APPOLE_EXPORT.sql" />
     <Build Include="dbo\Tables\TB_H_STG_GTOPAS.sql" />
+    <Build Include="dbo\Functions\Fn_XD_GetOperationType.sql" />
     <Build Include="dbo\Tables\TB_M_H0125_DESTINATION.sql" />
     <Build Include="dbo\Tables\TB_M_DOCK.sql" />
     <Build Include="dbo\Tables\TB_R_CASE_LABEL_LAST_SEQ.sql" />

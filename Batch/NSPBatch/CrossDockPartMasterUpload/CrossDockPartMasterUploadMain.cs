@@ -137,11 +137,21 @@ namespace NSPBatch.CrossDockPartMasterUpload
 
         private static int CountErrorLogDetails(SqlConnection connection, string processId)
         {
-            using (var command = new SqlCommand(
-                "SELECT COUNT(1) FROM dbo.TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID AND MSG_TYPE = 'E'", connection))
+            bool wasOpen = connection.State == System.Data.ConnectionState.Open;
+            try
             {
-                command.Parameters.AddWithValue("@PROCESS_ID", long.Parse(processId));
-                return Convert.ToInt32(command.ExecuteScalar());
+                if (!wasOpen) connection.Open();
+                using (var command = new SqlCommand(
+                    "SELECT COUNT(1) FROM dbo.TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID AND MSG_TYPE = 'E'", connection))
+                {
+                    command.Parameters.AddWithValue("@PROCESS_ID", long.Parse(processId));
+                    return Convert.ToInt32(command.ExecuteScalar());
+                }
+            }
+            finally
+            {
+                if (!wasOpen && connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
             }
         }
 

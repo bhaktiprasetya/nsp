@@ -77,7 +77,7 @@ namespace NSPBatch.CrossDockPartDestinationMappingUpload
             catch (Exception ex)
             {
                 log.Error("Cross Dock Part Destination Mapping upload failed.", ex);
-                var sqlException = ex.GetBaseException() as SqlException;
+                var sqlException = FindSqlException(ex);
                 if (ex is InvalidDataException || (sqlException != null && sqlException.Number == 51001))
                     processStatus = CSTDDBLogUtil.FinishBusinessError;
                 else
@@ -92,25 +92,6 @@ namespace NSPBatch.CrossDockPartDestinationMappingUpload
                 {
                     if (con != null)
                     {
-                        try
-                        {
-                            CSTDMapper.Instance().Delete("CrossDockPartDestinationMappingUpload.DeleteTemp", dto.ProcessId);
-                        }
-                        catch (Exception ex)
-                        {
-                            processStatus = CSTDDBLogUtil.FinishSystemError;
-                            log.Error("Cross Dock Part Destination Mapping temporary rows could not be removed.", ex);
-                            try
-                            {
-                                CSTDDBLogUtil.CreateLogDetail(con, processId, "MNSPSTD013E",
-                                    new[] { "Upload staging cleanup failed: " + ex.Message }, "Upload cleanup", userId);
-                            }
-                            catch (Exception logException)
-                            {
-                                log.Error("Cross Dock Part Destination Mapping cleanup failure could not be logged.", logException);
-                            }
-                        }
-
                         try
                         {
                             CSTDDBLogUtil.CreateFinishLog(con, reportBatchName, processId,
@@ -214,6 +195,17 @@ namespace NSPBatch.CrossDockPartDestinationMappingUpload
             config.ConfigDetail.Add(new UploadConfigD { ColumnNm = "PERIOD", ColumnDesc = "PERIOD (YYYYMM)", ColumnNo = 4, DataType = "string", DataMandatory = "Y", DataLength = 6 });
             config.ConfigDetail.Add(new UploadConfigD { ColumnNm = "ORDER_TYPE", ColumnDesc = "ORDER_TYPE", ColumnNo = 5, DataType = "string", DataMandatory = "Y", DataLength = 4 });
             return config;
+        }
+
+        private static SqlException FindSqlException(Exception exception)
+        {
+            while (exception != null)
+            {
+                var sqlException = exception as SqlException;
+                if (sqlException != null) return sqlException;
+                exception = exception.InnerException;
+            }
+            return null;
         }
     }
 }
