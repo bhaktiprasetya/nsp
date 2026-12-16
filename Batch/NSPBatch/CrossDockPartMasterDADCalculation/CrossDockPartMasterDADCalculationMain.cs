@@ -34,7 +34,7 @@ namespace NSPBatch.CrossDockPartMasterDADCalculation
                 CSTDDBLogUtil.CreateLogDetail(connection, processId, "MNSPSTD013I",
                     new[] { reportBatchName }, "Start log", userId);
                 CSTDDBLogUtil.CreateLogDetail(connection, processId, "MNSPSTD002I",
-                    new[] { "Read candidates and calculate DAD volume outputs" }, "DAD calculation", userId);
+                    new[] { "Insert data into table temp" }, "Insert data into table temp", userId);
 
                 var request = new CrossDockPartMasterDADCalculationDTO
                 {

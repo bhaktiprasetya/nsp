@@ -1,93 +1,155 @@
--- Operation type mapping for Cross Dock AP POLE KANBAN staging.
--- Matrix source: Operation_Type_Matrix_5.xlsx, worksheet "Matrix", selection rules B64:I71.
--- Rule order is first-match-wins. Worksheet "Matrix" is used as the detailed rule set for
--- destination-only type 5 cases; callers must skip the target write when this function returns NULL.
---
--- 1. Candidate parts, inactive parts that remain inactive, and no-op/Min MAD-only changes: no row.
--- 2. No successful AP POLE KANBAN send yet (types 1-4): first send, type 4.
--- 3. New Max Case/Day is lower than the prior value: type 1.
--- 4. New Max Case/Day is higher than the prior value: type 2.
--- 5. Max is unchanged and PCS/Case, part status, or AP POLE period changes: type 3.
--- 6. Only destination allocation changed: type 5.
+-- Operation type mapping from Operation_Type_Matrix_5.xlsx, worksheet "Sheet1".
+-- Type 1: N-1 MAX_CASE_DAY / summed CASE_DAY is greater than N.
+-- Type 2: N-1 MAX_CASE_DAY / summed CASE_DAY is less than N.
+-- Type 3: N-1 MAX_CASE_DAY / summed CASE_DAY equals N.
+-- Type 4: PART_NO does not exist in period N-1.
+-- Type 5: Active destination code changes between periods (including screen DELETE).
+-- Sheet1 target routing: part triggers write KANBAN for types 1-4; destination
+-- triggers write Export and GTOPAS actions; type 5 never writes to KANBAN.
+-- Inactive part triggers create destination DELETE rows only when CASE_DAY is zero.
+-- Candidate parts and unmatched conditions return NULL; callers must skip target writes.
 CREATE FUNCTION [dbo].[Fn_XD_GetOperationType]
 (
     @PART_NO VARCHAR(15),
     @PERIOD VARCHAR(6),
-    @OLD_MAX_CASE_DAY NUMERIC(8,0),
-    @NEW_MAX_CASE_DAY NUMERIC(8,0),
-    @OLD_PCS_CASE NUMERIC(8,0),
-    @NEW_PCS_CASE NUMERIC(8,0),
-    @OLD_PART_STATUS VARCHAR(1),
-    @NEW_PART_STATUS VARCHAR(1),
-    @DESTINATION_CHANGED BIT
+    @TRIGGER_LEVEL VARCHAR(1), -- 'P' = part, 'D' = destination
+    @TRIGGER_SOURCE VARCHAR(10), -- PART, SCREEN, UPLOAD, or DAD
+    @ACTION VARCHAR(10),
+    @DEST_CODE VARCHAR(7),
+    @DEST_CASE_DAY NUMERIC(8,0),
+    @INPUT_CHANGED BIT
 )
 RETURNS VARCHAR(1)
 AS
 BEGIN
-    DECLARE @HAS_RECEIVED_MAX BIT = 0;
-    DECLARE @HAS_RECEIVED_PERIOD BIT = 0;
-    DECLARE @IS_NEW_APPOLE_PERIOD BIT = 0;
-
-    IF EXISTS
-    (
-        SELECT 1
-        FROM dbo.TB_H_STG_APPOLE_KANBAN H
-        WHERE H.PART_NO = @PART_NO
-          AND H.SYNC_STATUS = '2'
-          AND H.OPERATION_TYPE IN ('1', '2', '3', '4')
-    )
-        SET @HAS_RECEIVED_MAX = 1;
-
-    IF EXISTS
-    (
-        SELECT 1
-        FROM dbo.TB_H_STG_APPOLE_KANBAN H
-        WHERE H.PART_NO = @PART_NO
-          AND H.PERIOD = @PERIOD
-          AND H.SYNC_STATUS = '2'
-          AND H.OPERATION_TYPE IN ('1', '2', '3', '4')
-    )
-        SET @HAS_RECEIVED_PERIOD = 1;
-
-    IF @HAS_RECEIVED_MAX = 1 AND @HAS_RECEIVED_PERIOD = 0
-        SET @IS_NEW_APPOLE_PERIOD = 1;
-
-    IF @NEW_PART_STATUS = '0'
+    DECLARE @PREVIOUS_PERIOD CHAR(6) = CONVERT(CHAR(6), DATEADD(MONTH, -1, CONVERT(DATE, @PERIOD + '01', 112)), 112);
+    DECLARE @PART_STATUS VARCHAR(1);
+    DECLARE @PREVIOUS_MAX_CASE_DAY NUMERIC(8,0);
+    DECLARE @CURRENT_MAX_CASE_DAY NUMERIC(8,0);
+    DECLARE @PREVIOUS_CASE_DAY NUMERIC(38,0) = 0;
+    DECLARE @CURRENT_CASE_DAY NUMERIC(38,0) = 0;
+    DECLARE @PART_EXISTS_PREVIOUS BIT = 0;
+    IF ISNULL(@INPUT_CHANGED, 0) = 0
         RETURN NULL;
 
-    IF @OLD_PART_STATUS = '2' AND @NEW_PART_STATUS = '2'
+    SELECT @PART_STATUS = C.PART_STATUS,
+           @CURRENT_MAX_CASE_DAY = C.MAX_CASE_DAY
+    FROM dbo.TB_M_PART_CANDIDATE C
+    WHERE C.PART_NO = @PART_NO AND C.PERIOD = @PERIOD;
+
+    IF @PART_STATUS IS NULL
         RETURN NULL;
 
-    IF @DESTINATION_CHANGED = 0
-       AND @IS_NEW_APPOLE_PERIOD = 0
-       AND @OLD_MAX_CASE_DAY = @NEW_MAX_CASE_DAY
-       AND @OLD_PCS_CASE = @NEW_PCS_CASE
-       AND ISNULL(@OLD_PART_STATUS, '') = ISNULL(@NEW_PART_STATUS, '')
+    SELECT @PREVIOUS_MAX_CASE_DAY = C.MAX_CASE_DAY,
+           @PART_EXISTS_PREVIOUS = 1
+    FROM dbo.TB_M_PART_CANDIDATE C
+    WHERE C.PART_NO = @PART_NO AND C.PERIOD = @PREVIOUS_PERIOD;
+
+    IF @PART_STATUS = '0' -- Candidate
         RETURN NULL;
 
-    IF @HAS_RECEIVED_MAX = 0
-        RETURN '4';
+    IF @TRIGGER_LEVEL = 'P'
+    BEGIN
+        IF @PART_STATUS <> '1' -- Only Active part-level rows are staged to KANBAN.
+            RETURN NULL;
 
-    IF @OLD_MAX_CASE_DAY > @NEW_MAX_CASE_DAY
-        RETURN '1';
+        IF @PART_EXISTS_PREVIOUS = 0
+            RETURN '4';
 
-    IF @OLD_MAX_CASE_DAY < @NEW_MAX_CASE_DAY
-        RETURN '2';
+        IF @PREVIOUS_MAX_CASE_DAY > @CURRENT_MAX_CASE_DAY
+            RETURN '1';
 
-    IF @OLD_MAX_CASE_DAY = @NEW_MAX_CASE_DAY
-       AND
-       (
-           ISNULL(@OLD_PCS_CASE, -1) <> ISNULL(@NEW_PCS_CASE, -1)
-           OR ISNULL(@OLD_PART_STATUS, '') <> ISNULL(@NEW_PART_STATUS, '')
-           OR @IS_NEW_APPOLE_PERIOD = 1
-       )
-        RETURN '3';
+        IF @PREVIOUS_MAX_CASE_DAY < @CURRENT_MAX_CASE_DAY
+            RETURN '2';
 
-    IF @DESTINATION_CHANGED = 1
-       AND @OLD_MAX_CASE_DAY = @NEW_MAX_CASE_DAY
-       AND @OLD_PCS_CASE = @NEW_PCS_CASE
-       AND ISNULL(@OLD_PART_STATUS, '') = ISNULL(@NEW_PART_STATUS, '')
-        RETURN '5';
+        IF @PREVIOUS_MAX_CASE_DAY = @CURRENT_MAX_CASE_DAY
+            RETURN '3';
+
+        RETURN NULL;
+    END;
+
+    IF @TRIGGER_LEVEL <> 'D'
+        RETURN NULL;
+
+    IF @PART_STATUS = '1'
+    BEGIN
+        IF @ACTION = 'DELETE'
+        BEGIN
+            IF @TRIGGER_SOURCE = 'SCREEN'
+               AND EXISTS (
+                   SELECT 1 FROM dbo.TB_M_PART_CANDIDATE_DEST D
+                   WHERE D.PART_NO = @PART_NO AND D.PERIOD = @PREVIOUS_PERIOD
+                     AND D.DEST_CODE = @DEST_CODE
+               )
+               AND NOT EXISTS (
+                   SELECT 1 FROM dbo.TB_M_PART_CANDIDATE_DEST D
+                   WHERE D.PART_NO = @PART_NO AND D.PERIOD = @PERIOD
+                     AND D.DEST_CODE = @DEST_CODE
+               )
+                RETURN '5';
+
+            RETURN NULL;
+        END;
+
+        IF @PART_EXISTS_PREVIOUS = 0
+            RETURN '4';
+
+        IF EXISTS (
+            SELECT 1 FROM dbo.TB_M_PART_CANDIDATE_DEST D
+            WHERE D.PART_NO = @PART_NO AND D.PERIOD = @PERIOD
+              AND D.DEST_CODE = @DEST_CODE
+        )
+        AND NOT EXISTS (
+            SELECT 1 FROM dbo.TB_M_PART_CANDIDATE_DEST D
+            WHERE D.PART_NO = @PART_NO AND D.PERIOD = @PREVIOUS_PERIOD
+              AND D.DEST_CODE = @DEST_CODE
+        )
+            RETURN '5';
+
+        SELECT @PREVIOUS_CASE_DAY = COALESCE(SUM(D.CASE_DAY), 0)
+        FROM dbo.TB_M_PART_CANDIDATE_DEST D
+        WHERE D.PART_NO = @PART_NO AND D.PERIOD = @PREVIOUS_PERIOD;
+
+        SELECT @CURRENT_CASE_DAY = COALESCE(SUM(D.CASE_DAY), 0)
+        FROM dbo.TB_M_PART_CANDIDATE_DEST D
+        WHERE D.PART_NO = @PART_NO AND D.PERIOD = @PERIOD;
+
+        IF @PREVIOUS_CASE_DAY > @CURRENT_CASE_DAY
+            RETURN '1';
+
+        IF @PREVIOUS_CASE_DAY < @CURRENT_CASE_DAY
+            RETURN '2';
+
+        IF @PREVIOUS_CASE_DAY = @CURRENT_CASE_DAY
+            RETURN '3';
+
+        RETURN NULL;
+    END;
+
+    IF @PART_STATUS = '2'
+       AND @TRIGGER_SOURCE IN ('PART', 'DAD')
+       AND ISNULL(@DEST_CASE_DAY, -1) = 0
+    BEGIN
+        IF @PART_EXISTS_PREVIOUS = 0
+            RETURN '4';
+
+        SELECT @PREVIOUS_CASE_DAY = COALESCE(SUM(D.CASE_DAY), 0)
+        FROM dbo.TB_M_PART_CANDIDATE_DEST D
+        WHERE D.PART_NO = @PART_NO AND D.PERIOD = @PREVIOUS_PERIOD;
+
+        SELECT @CURRENT_CASE_DAY = COALESCE(SUM(D.CASE_DAY), 0)
+        FROM dbo.TB_M_PART_CANDIDATE_DEST D
+        WHERE D.PART_NO = @PART_NO AND D.PERIOD = @PERIOD;
+
+        IF @PREVIOUS_CASE_DAY > @CURRENT_CASE_DAY
+            RETURN '1';
+
+        IF @PREVIOUS_CASE_DAY < @CURRENT_CASE_DAY
+            RETURN '2';
+
+        IF @PREVIOUS_CASE_DAY = @CURRENT_CASE_DAY
+            RETURN '3';
+    END;
 
     RETURN NULL;
 END;

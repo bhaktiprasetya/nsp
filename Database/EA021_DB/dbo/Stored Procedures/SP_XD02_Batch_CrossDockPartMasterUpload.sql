@@ -248,6 +248,14 @@ BEGIN
         INNER JOIN #Changes U ON U.PART_NO = C.PART_NO AND U.PERIOD = C.PERIOD
         WHERE U.IS_UPDATE = 1;
 
+        CREATE TABLE #InactiveDestinationChanges (
+            PART_NO VARCHAR(15) NOT NULL,
+            PERIOD VARCHAR(6) NOT NULL,
+            DEST_CODE VARCHAR(7) NOT NULL,
+            ORDER_TYPE VARCHAR(4) NOT NULL,
+            PRIMARY KEY (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE)
+        );
+
         -- Inactive candidates must not retain destination allocation quantities after upload.
         UPDATE D
         SET CASE_DAY = 0,
@@ -255,9 +263,12 @@ BEGIN
             PERCENTAGE = 0,
             CHANGED_BY = @USER_ID,
             CHANGED_DT = GETDATE()
+        OUTPUT DELETED.PART_NO, DELETED.PERIOD, DELETED.DEST_CODE, DELETED.ORDER_TYPE
+          INTO #InactiveDestinationChanges (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE)
         FROM dbo.TB_M_PART_CANDIDATE_DEST D
         INNER JOIN #Changes U ON U.PART_NO = D.PART_NO AND U.PERIOD = D.PERIOD
-        WHERE U.IS_UPDATE = 1 AND U.PART_STATUS = '2';
+        WHERE U.IS_UPDATE = 1 AND U.PART_STATUS = '2'
+          AND (D.CASE_DAY <> 0 OR D.PCS_DAY <> 0 OR D.PERCENTAGE <> 0);
 
         INSERT INTO dbo.TB_M_PART_CANDIDATE
             (PART_NO, PERIOD, EFFECTIVE_START_DATE, PART_NAME, MIN_MAD, PCS_CASE,
@@ -349,12 +360,6 @@ BEGIN
                M.OPERATION_TYPE,
                P.NSP_PART_NO
         FROM #Changes U
-        OUTER APPLY (
-            SELECT P.MAX_CASE_DAY, P.PCS_CASE, P.PART_STATUS
-            FROM dbo.TB_M_PART_CANDIDATE P WITH (UPDLOCK, HOLDLOCK)
-            WHERE P.PART_NO = U.PART_NO
-              AND P.PERIOD = CONVERT(CHAR(6), DATEADD(MONTH, -1, CONVERT(DATE, U.PERIOD + '01', 112)), 112)
-        ) Prev
         -- REVIEW LATER: Five-character grouping can make a 15-character PART_NO longer than TB_H_STG_GTOPAS.P_NO (VARCHAR(15)).
         CROSS APPLY (
             SELECT CASE WHEN LEN(U.PART_NO) > 10 THEN STUFF(STUFF(U.PART_NO, 6, 0, '-'), 12, 0, '-')
@@ -363,14 +368,15 @@ BEGIN
         ) P
         CROSS APPLY (
             SELECT dbo.Fn_XD_GetOperationType(
-                U.PART_NO, U.PERIOD,
-                CASE WHEN U.IS_UPDATE = 1 THEN U.OLD_MAX_CASE_DAY ELSE Prev.MAX_CASE_DAY END,
-                U.MAX_CASE_DAY,
-                CASE WHEN U.IS_UPDATE = 1 THEN U.OLD_PCS_CASE ELSE Prev.PCS_CASE END,
-                U.PCS_CASE,
-                CASE WHEN U.IS_UPDATE = 1 THEN U.OLD_PART_STATUS ELSE Prev.PART_STATUS END,
-                U.PART_STATUS,
-                0) AS OPERATION_TYPE
+                U.PART_NO, U.PERIOD, 'P', 'UPLOAD', CASE WHEN U.IS_UPDATE = 1 THEN 'EDIT' ELSE 'ADD' END,
+                NULL, NULL,
+                CASE WHEN U.IS_UPDATE = 0
+                          OR ISNULL(U.OLD_PART_NAME, '') <> ISNULL(U.PART_NAME, '')
+                          OR ISNULL(U.OLD_MIN_MAD, -1) <> ISNULL(U.MIN_MAD, -1)
+                          OR ISNULL(U.OLD_PCS_CASE, -1) <> ISNULL(U.PCS_CASE, -1)
+                          OR ISNULL(U.OLD_MAX_CASE_DAY, -1) <> ISNULL(U.MAX_CASE_DAY, -1)
+                          OR ISNULL(U.OLD_PART_STATUS, '') <> ISNULL(U.PART_STATUS, '')
+                     THEN 1 ELSE 0 END) AS OPERATION_TYPE
         ) M
         WHERE M.OPERATION_TYPE IS NOT NULL;
 
@@ -396,6 +402,82 @@ BEGIN
         WHERE NOT EXISTS (
             SELECT 1 FROM dbo.TB_H_STG_APPOLE_KANBAN H WITH (UPDLOCK, HOLDLOCK)
             WHERE H.PERIOD = I.PERIOD AND H.[ACTION] = I.[ACTION] AND H.PART_NO = I.PART_NO
+        );
+
+        CREATE TABLE #InactiveDestinationRows (
+            PART_NO VARCHAR(15) NOT NULL,
+            PERIOD VARCHAR(6) NOT NULL,
+            DEST_CODE VARCHAR(7) NOT NULL,
+            ORDER_TYPE VARCHAR(4) NOT NULL,
+            NSP_PART_NO VARCHAR(25) NOT NULL,
+            MAX_SHIPPING_BOX_PCS NUMERIC(8,0) NOT NULL,
+            PRIMARY KEY (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE)
+        );
+
+        INSERT INTO #InactiveDestinationRows
+            (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE, NSP_PART_NO, MAX_SHIPPING_BOX_PCS)
+        SELECT C.PART_NO, C.PERIOD, C.DEST_CODE, C.ORDER_TYPE, N.NSP_PART_NO, P.PCS_CASE
+        FROM #InactiveDestinationChanges C
+        INNER JOIN dbo.TB_M_PART_CANDIDATE P
+            ON P.PART_NO = C.PART_NO AND P.PERIOD = C.PERIOD
+        CROSS APPLY (
+            SELECT CASE WHEN LEN(C.PART_NO) > 10 THEN STUFF(STUFF(C.PART_NO, 6, 0, '-'), 12, 0, '-')
+                        WHEN LEN(C.PART_NO) > 5 THEN STUFF(C.PART_NO, 6, 0, '-')
+                        ELSE C.PART_NO END AS NSP_PART_NO
+        ) N
+        CROSS APPLY (
+            SELECT dbo.Fn_XD_GetOperationType(
+                C.PART_NO, C.PERIOD, 'D', 'PART', 'DELETE', C.DEST_CODE, 0, 1) AS OPERATION_TYPE
+        ) M
+        WHERE M.OPERATION_TYPE IS NOT NULL;
+
+        UPDATE E WITH (UPDLOCK, HOLDLOCK)
+        SET NSP_PART_NO = D.NSP_PART_NO, TRANSPORT_CODE = '2',
+            MAX_SHIPPING_BOX_PCS = D.MAX_SHIPPING_BOX_PCS,
+            SOURCE = 'UPLOAD', SYNC_STATUS = '0', SYNC_DT = NULL,
+            CHANGED_BY = @USER_ID, CHANGED_DT = GETDATE()
+        FROM dbo.TB_H_STG_APPOLE_EXPORT E
+        INNER JOIN #InactiveDestinationRows D
+            ON E.PERIOD = D.PERIOD AND E.DEST_CODE = LEFT(D.DEST_CODE, 5)
+           AND E.ACTION = 'DELETE' AND E.PART_NO = D.PART_NO
+           AND E.BUYER_PD = RIGHT(D.DEST_CODE, 2) AND E.ORDER_TYPE = D.ORDER_TYPE;
+
+        INSERT INTO dbo.TB_H_STG_APPOLE_EXPORT
+            (PERIOD, NSP_PART_NO, DEST_CODE, ACTION, PART_NO, BUYER_PD, ORDER_TYPE,
+             TRANSPORT_CODE, MAX_SHIPPING_BOX_PCS, SOURCE, SYNC_STATUS, SYNC_DT,
+             CREATED_BY, CREATED_DT, CHANGED_BY, CHANGED_DT)
+        SELECT D.PERIOD, D.NSP_PART_NO, LEFT(D.DEST_CODE, 5), 'DELETE', D.PART_NO,
+               RIGHT(D.DEST_CODE, 2), D.ORDER_TYPE, '2', D.MAX_SHIPPING_BOX_PCS,
+               'UPLOAD', '0', NULL, @USER_ID, GETDATE(), NULL, NULL
+        FROM #InactiveDestinationRows D
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.TB_H_STG_APPOLE_EXPORT E WITH (UPDLOCK, HOLDLOCK)
+            WHERE E.PERIOD = D.PERIOD AND E.DEST_CODE = LEFT(D.DEST_CODE, 5)
+              AND E.ACTION = 'DELETE' AND E.PART_NO = D.PART_NO
+              AND E.BUYER_PD = RIGHT(D.DEST_CODE, 2) AND E.ORDER_TYPE = D.ORDER_TYPE
+        );
+
+        UPDATE G WITH (UPDLOCK, HOLDLOCK)
+        SET DEPOT_CODE = '01', MAKER_CODE = 'A', DOMESTIC_OVERSEAS = '2',
+            TOPAS_ORDER_TYPE = '3', ORDER_TRANSPORTATION_CODE = 2,
+            SOURCE = 'UPLOAD', SYNC_STATUS = '0', SYNC_DT = NULL,
+            CHANGED_BY = @USER_ID, CHANGED_DT = GETDATE()
+        FROM dbo.TB_H_STG_GTOPAS G
+        INNER JOIN #InactiveDestinationRows D
+            ON G.PERIOD = D.PERIOD AND G.ACTION = 'DELETE'
+           AND G.P_NO = D.NSP_PART_NO AND G.DESTINATION_CODE = D.DEST_CODE;
+
+        INSERT INTO dbo.TB_H_STG_GTOPAS
+            (PERIOD, ACTION, DEPOT_CODE, P_NO, DESTINATION_CODE, MAKER_CODE,
+             DOMESTIC_OVERSEAS, TOPAS_ORDER_TYPE, ORDER_TRANSPORTATION_CODE,
+             SOURCE, SYNC_STATUS, SYNC_DT, CREATED_BY, CREATED_DT, CHANGED_BY, CHANGED_DT)
+        SELECT D.PERIOD, 'DELETE', '01', D.NSP_PART_NO, D.DEST_CODE, 'A',
+               '2', '3', 2, 'UPLOAD', '0', NULL, @USER_ID, GETDATE(), NULL, NULL
+        FROM #InactiveDestinationRows D
+        WHERE NOT EXISTS (
+            SELECT 1 FROM dbo.TB_H_STG_GTOPAS G WITH (UPDLOCK, HOLDLOCK)
+            WHERE G.PERIOD = D.PERIOD AND G.ACTION = 'DELETE'
+              AND G.P_NO = D.NSP_PART_NO AND G.DESTINATION_CODE = D.DEST_CODE
         );
 
         COMMIT TRANSACTION;

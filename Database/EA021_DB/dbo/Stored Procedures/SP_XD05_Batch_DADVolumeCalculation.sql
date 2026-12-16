@@ -25,6 +25,9 @@ BEGIN
     DECLARE @LOCK_RESULT INT;
     DECLARE @LOCK_RESOURCE NVARCHAR(255) = N'XD05_DAD_' + @TARGET_PERIOD;
     DECLARE @CALC_DT DATETIME = GETDATE();
+    DECLARE @LOG_MESSAGE_TEXT VARCHAR(MAX);
+    DECLARE @LOG_MESSAGE_TYPE VARCHAR(1);
+    DECLARE @LOG_ERROR INT;
 
     SELECT @LOOKBACK_COUNT = COUNT(1),
            @LOOKBACK_MONTHS = MAX(TRY_CONVERT(INT, SYSTEM_VALUE))
@@ -91,6 +94,34 @@ BEGIN
         IF NOT EXISTS (SELECT 1 FROM #SourceCandidate)
             THROW 51022, 'DAD_SOURCE_CANDIDATE_NOT_FOUND', 1;
 
+        EXEC [dbo].[Sp_Common_GetMessage]
+            @MSG_ID = 'MNSPSTD002I',
+            @MSG_TXT = @LOG_MESSAGE_TEXT OUTPUT,
+            @MSG_TYPE = @LOG_MESSAGE_TYPE OUTPUT,
+            @NR_ERR = @LOG_ERROR OUTPUT,
+            @PARAM1 = 'Get data part master cross dock';
+        IF @LOG_ERROR <> 0 OR @LOG_MESSAGE_TEXT IS NULL
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
+        EXEC [dbo].[Sp_Common_LogWriteDetail]
+            @PROCESS_ID, @USER_ID, 'Get data part master cross dock', 'MNSPSTD002I',
+            @LOG_MESSAGE_TEXT, @LOG_ERROR OUTPUT;
+        IF @LOG_ERROR <> 0
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
+
+        EXEC [dbo].[Sp_Common_GetMessage]
+            @MSG_ID = 'MNSPSTD002I',
+            @MSG_TXT = @LOG_MESSAGE_TEXT OUTPUT,
+            @MSG_TYPE = @LOG_MESSAGE_TYPE OUTPUT,
+            @NR_ERR = @LOG_ERROR OUTPUT,
+            @PARAM1 = 'Calculation data actual demand by Part No';
+        IF @LOG_ERROR <> 0 OR @LOG_MESSAGE_TEXT IS NULL
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
+        EXEC [dbo].[Sp_Common_LogWriteDetail]
+            @PROCESS_ID, @USER_ID, 'Calculation data actual demand by Part No', 'MNSPSTD002I',
+            @LOG_MESSAGE_TEXT, @LOG_ERROR OUTPUT;
+        IF @LOG_ERROR <> 0
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
+
         CREATE TABLE #Demand
         (
             PART_NO VARCHAR(15) NOT NULL,
@@ -136,34 +167,19 @@ BEGIN
             PCS_CASE NUMERIC(8,0) NOT NULL,
             MAX_CASE_DAY NUMERIC(8,0) NOT NULL,
             TOTAL_PCS_DAY NUMERIC(8,0) NOT NULL,
-            SOURCE_PART_STATUS VARCHAR(1) NULL,
             OLD_STATUS VARCHAR(1) NULL,
             NEW_STATUS VARCHAR(1) NOT NULL,
-            IS_UPDATE BIT NOT NULL,
-            OLD_MAX_CASE_DAY NUMERIC(8,0) NOT NULL,
-            OLD_PCS_CASE NUMERIC(8,0) NOT NULL,
             TOTAL_MAD NUMERIC(30,15) NOT NULL,
             AVG_MAD NUMERIC(30,15) NOT NULL
         );
 
         INSERT INTO #PartOutput
             (PART_NO, PART_NAME, MIN_MAD, PCS_CASE, MAX_CASE_DAY, TOTAL_PCS_DAY,
-             SOURCE_PART_STATUS, OLD_STATUS, NEW_STATUS, IS_UPDATE,
-             OLD_MAX_CASE_DAY, OLD_PCS_CASE, TOTAL_MAD, AVG_MAD)
+             OLD_STATUS, NEW_STATUS, TOTAL_MAD, AVG_MAD)
         SELECT C.PART_NO, C.PART_NAME, C.MIN_MAD, C.PCS_CASE, C.MAX_CASE_DAY, C.TOTAL_PCS_DAY,
-               C.PART_STATUS,
                COALESCE(T.PART_STATUS, C.PART_STATUS),
-               CASE WHEN EXISTS
-                    (
-                        SELECT 1
-                        FROM #Demand D
-                        WHERE D.PART_NO = C.PART_NO
-                        GROUP BY D.GROUPING_BUYER_CD, D.GROUPING_PD_CD
-                        HAVING SUM(D.MAD) >= C.MIN_MAD
-                    ) THEN @ACTIVE_STATUS ELSE @INACTIVE_STATUS END,
-               CASE WHEN T.PART_NO IS NULL THEN 0 ELSE 1 END,
-               COALESCE(T.MAX_CASE_DAY, C.MAX_CASE_DAY),
-               COALESCE(T.PCS_CASE, C.PCS_CASE),
+               CASE WHEN A.AVG_MAD >= C.MIN_MAD
+                    THEN @ACTIVE_STATUS ELSE @INACTIVE_STATUS END,
                A.TOTAL_MAD, A.AVG_MAD
         FROM #SourceCandidate C
         INNER JOIN #PartTotals A ON A.PART_NO = C.PART_NO
@@ -180,82 +196,6 @@ BEGIN
                    WHERE M.DESTINATION_CD = D.GROUPING_BUYER_CD + D.GROUPING_PD_CD)
         )
             THROW 51024, 'DAD_DESTINATION_MAPPING_INVALID', 1;
-
-        CREATE TABLE #DestinationTotals
-        (
-            PART_NO VARCHAR(15) NOT NULL,
-            DEST_CODE VARCHAR(7) NOT NULL,
-            DEST_MAD NUMERIC(30,15) NOT NULL,
-            PRIMARY KEY (PART_NO, DEST_CODE)
-        );
-
-        INSERT INTO #DestinationTotals (PART_NO, DEST_CODE, DEST_MAD)
-        SELECT D.PART_NO,
-               D.GROUPING_BUYER_CD + D.GROUPING_PD_CD,
-               CONVERT(NUMERIC(30,15), SUM(D.MAD))
-        FROM #Demand D
-        GROUP BY D.PART_NO, D.GROUPING_BUYER_CD, D.GROUPING_PD_CD;
-
-        CREATE TABLE #DestinationOutput
-        (
-            PART_NO VARCHAR(15) NOT NULL,
-            PERIOD VARCHAR(6) NOT NULL,
-            DEST_CODE VARCHAR(7) NOT NULL,
-            ORDER_TYPE VARCHAR(4) NOT NULL,
-            CASE_DAY NUMERIC(8,0) NOT NULL,
-            PCS_DAY NUMERIC(8,0) NOT NULL,
-            PERCENTAGE NUMERIC(8,0) NOT NULL,
-            PRIMARY KEY (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE)
-        );
-
-        INSERT INTO #DestinationOutput
-            (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE, CASE_DAY, PCS_DAY, PERCENTAGE)
-        SELECT D.PART_NO,
-               @TARGET_PERIOD,
-               D.DEST_CODE,
-               '**',
-               CONVERT(NUMERIC(8,0), X.CASE_DAY_VALUE),
-               CONVERT(NUMERIC(8,0), CONVERT(NUMERIC(8,0), X.CASE_DAY_VALUE) * P.PCS_CASE),
-               CONVERT(NUMERIC(8,0), X.PERCENTAGE_VALUE)
-        FROM #DestinationTotals D
-        INNER JOIN #PartOutput P ON P.PART_NO = D.PART_NO
-        CROSS APPLY
-        (
-            SELECT COALESCE(SUM(D2.DEST_MAD), CONVERT(NUMERIC(30,15), 0)) AS ACTIVE_TOTAL_MAD
-            FROM #DestinationTotals D2
-            WHERE D2.PART_NO = D.PART_NO
-              AND D2.DEST_MAD >= P.MIN_MAD
-        ) A
-        CROSS APPLY
-        (
-            SELECT CASE WHEN D.DEST_MAD >= P.MIN_MAD AND A.ACTIVE_TOTAL_MAD > 0
-                        THEN CONVERT(DECIMAL(38,15), D.DEST_MAD) * 100 / A.ACTIVE_TOTAL_MAD
-                        ELSE CONVERT(DECIMAL(38,15), 0) END AS PERCENTAGE_VALUE
-        ) Q
-        CROSS APPLY
-        (
-            SELECT CASE WHEN D.DEST_MAD >= P.MIN_MAD
-                        THEN Q.PERCENTAGE_VALUE * P.MAX_CASE_DAY / 100
-                        ELSE CONVERT(DECIMAL(38,15), 0) END AS CASE_DAY_VALUE,
-                   Q.PERCENTAGE_VALUE AS PERCENTAGE_VALUE
-        ) X
-        WHERE D.DEST_MAD >= P.MIN_MAD;
-
-        CREATE TABLE #DestinationChangedParts
-        (
-            PART_NO VARCHAR(15) NOT NULL PRIMARY KEY
-        );
-
-        INSERT INTO #DestinationChangedParts (PART_NO)
-        SELECT DISTINCT O.PART_NO
-        FROM #DestinationOutput O
-        LEFT JOIN dbo.TB_M_PART_CANDIDATE_DEST D
-          ON D.PART_NO = O.PART_NO AND D.PERIOD = O.PERIOD
-         AND D.DEST_CODE = O.DEST_CODE AND D.ORDER_TYPE = O.ORDER_TYPE
-        WHERE D.PART_NO IS NULL
-           OR D.CASE_DAY <> O.CASE_DAY
-           OR D.PCS_DAY <> O.PCS_DAY
-           OR D.PERCENTAGE <> O.PERCENTAGE;
 
         UPDATE R WITH (UPDLOCK, HOLDLOCK)
         SET MONTH_FROM = @MONTH_FROM,
@@ -342,6 +282,192 @@ BEGIN
               AND H.EVENT_TYPE = 'CALC' AND H.FIELD_NAME = 'PART_STATUS'
         );
 
+        EXEC [dbo].[Sp_Common_GetMessage]
+            @MSG_ID = 'MNSPSTD002I',
+            @MSG_TXT = @LOG_MESSAGE_TEXT OUTPUT,
+            @MSG_TYPE = @LOG_MESSAGE_TYPE OUTPUT,
+            @NR_ERR = @LOG_ERROR OUTPUT,
+            @PARAM1 = 'Calculation data actual demand by Part No';
+        IF @LOG_ERROR <> 0 OR @LOG_MESSAGE_TEXT IS NULL
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
+        EXEC [dbo].[Sp_Common_LogWriteDetail]
+            @PROCESS_ID, @USER_ID, 'Calculation data actual demand by Part No', 'MNSPSTD002I',
+            @LOG_MESSAGE_TEXT, @LOG_ERROR OUTPUT;
+        IF @LOG_ERROR <> 0
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
+
+        EXEC [dbo].[Sp_Common_GetMessage]
+            @MSG_ID = 'MNSPSTD002I',
+            @MSG_TXT = @LOG_MESSAGE_TEXT OUTPUT,
+            @MSG_TYPE = @LOG_MESSAGE_TYPE OUTPUT,
+            @NR_ERR = @LOG_ERROR OUTPUT,
+            @PARAM1 = 'Calculation data by destination';
+        IF @LOG_ERROR <> 0 OR @LOG_MESSAGE_TEXT IS NULL
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
+        EXEC [dbo].[Sp_Common_LogWriteDetail]
+            @PROCESS_ID, @USER_ID, 'Calculation data by destination', 'MNSPSTD002I',
+            @LOG_MESSAGE_TEXT, @LOG_ERROR OUTPUT;
+        IF @LOG_ERROR <> 0
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
+
+        CREATE TABLE #DestinationTotals
+        (
+            PART_NO VARCHAR(15) NOT NULL,
+            DEST_CODE VARCHAR(7) NOT NULL,
+            DEST_MAD NUMERIC(30,15) NOT NULL,
+            PRIMARY KEY (PART_NO, DEST_CODE)
+        );
+
+        INSERT INTO #DestinationTotals (PART_NO, DEST_CODE, DEST_MAD)
+        SELECT D.PART_NO,
+               D.GROUPING_BUYER_CD + D.GROUPING_PD_CD,
+               CONVERT(NUMERIC(30,15), SUM(D.MAD))
+        FROM #Demand D
+        GROUP BY D.PART_NO, D.GROUPING_BUYER_CD, D.GROUPING_PD_CD;
+
+        DELETE D
+        FROM dbo.TB_M_PART_CANDIDATE_DEST D
+        INNER JOIN (SELECT DISTINCT PART_NO FROM #DestinationTotals) P ON P.PART_NO = D.PART_NO
+        WHERE D.PERIOD = @SOURCE_PERIOD;
+
+        CREATE TABLE #DestinationOutput
+        (
+            PART_NO VARCHAR(15) NOT NULL,
+            PERIOD VARCHAR(6) NOT NULL,
+            DEST_CODE VARCHAR(7) NOT NULL,
+            ORDER_TYPE VARCHAR(4) NOT NULL,
+            CASE_DAY NUMERIC(8,0) NOT NULL,
+            PCS_DAY NUMERIC(8,0) NOT NULL,
+            PERCENTAGE DECIMAL(8,2) NOT NULL,
+            PRIMARY KEY (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE)
+        );
+
+        INSERT INTO #DestinationOutput
+            (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE, CASE_DAY, PCS_DAY, PERCENTAGE)
+        SELECT D.PART_NO,
+               @TARGET_PERIOD,
+               D.DEST_CODE,
+               '**',
+               CONVERT(NUMERIC(8,0), X.CASE_DAY_VALUE),
+               CONVERT(NUMERIC(8,0), CONVERT(NUMERIC(8,0), X.CASE_DAY_VALUE) * P.PCS_CASE),
+               CONVERT(DECIMAL(8,2),
+                   CASE WHEN X.PERCENTAGE_VALUE >= 0
+                        THEN FLOOR(X.PERCENTAGE_VALUE * 100) / 100
+                        ELSE CEILING(X.PERCENTAGE_VALUE * 100) / 100 END)
+        FROM #DestinationTotals D
+        INNER JOIN #PartOutput P ON P.PART_NO = D.PART_NO
+        CROSS APPLY
+        (
+            SELECT COALESCE(SUM(D2.DEST_MAD), CONVERT(NUMERIC(30,15), 0)) AS ACTIVE_TOTAL_MAD
+            FROM #DestinationTotals D2
+            WHERE D2.PART_NO = D.PART_NO
+              AND D2.DEST_MAD >= P.MIN_MAD
+        ) A
+        CROSS APPLY
+        (
+            SELECT CASE WHEN D.DEST_MAD >= P.MIN_MAD AND A.ACTIVE_TOTAL_MAD > 0
+                        THEN CONVERT(DECIMAL(38,15), D.DEST_MAD) * 100 / A.ACTIVE_TOTAL_MAD
+                        ELSE CONVERT(DECIMAL(38,15), 0) END AS PERCENTAGE_VALUE
+        ) Q
+        CROSS APPLY
+        (
+            SELECT CASE WHEN D.DEST_MAD >= P.MIN_MAD
+                        THEN Q.PERCENTAGE_VALUE * P.MAX_CASE_DAY / 100
+                        ELSE CONVERT(DECIMAL(38,15), 0) END AS CASE_DAY_VALUE,
+                   Q.PERCENTAGE_VALUE AS PERCENTAGE_VALUE
+        ) X
+        WHERE D.DEST_MAD >= P.MIN_MAD
+          AND P.NEW_STATUS = '1';
+
+        INSERT INTO #DestinationOutput
+            (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE, CASE_DAY, PCS_DAY, PERCENTAGE)
+        SELECT DISTINCT D.PART_NO, @TARGET_PERIOD, D.DEST_CODE, D.ORDER_TYPE, 0, 0, 0
+        FROM dbo.TB_M_PART_CANDIDATE_DEST D
+        INNER JOIN #PartOutput P ON P.PART_NO = D.PART_NO
+        WHERE D.PERIOD IN
+              (@TARGET_PERIOD,
+               CONVERT(CHAR(6), DATEADD(MONTH, -1, CONVERT(DATE, @TARGET_PERIOD + '01', 112)), 112))
+          AND NOT EXISTS
+          (
+              SELECT 1 FROM #DestinationOutput O
+              WHERE O.PART_NO = D.PART_NO AND O.PERIOD = @TARGET_PERIOD
+                AND O.DEST_CODE = D.DEST_CODE AND O.ORDER_TYPE = D.ORDER_TYPE
+          );
+
+        CREATE TABLE #SyncedParts
+        (
+            PART_NO VARCHAR(15) NOT NULL PRIMARY KEY,
+            NSP_PART_NO VARCHAR(20) NOT NULL
+        );
+
+        INSERT INTO #SyncedParts (PART_NO, NSP_PART_NO)
+        SELECT P.PART_NO,
+               CASE WHEN LEN(P.PART_NO) > 10 THEN STUFF(STUFF(P.PART_NO, 6, 0, '-'), 12, 0, '-')
+                    WHEN LEN(P.PART_NO) > 5 THEN STUFF(P.PART_NO, 6, 0, '-') ELSE P.PART_NO END
+        FROM #PartOutput P
+        WHERE EXISTS
+        (
+            SELECT 1 FROM dbo.TB_H_STG_APPOLE_KANBAN K WITH (UPDLOCK, HOLDLOCK)
+            WHERE K.PERIOD = @TARGET_PERIOD AND K.PART_NO = P.PART_NO AND K.SYNC_STATUS = '1'
+        )
+           OR EXISTS
+        (
+            SELECT 1 FROM dbo.TB_H_STG_APPOLE_EXPORT E WITH (UPDLOCK, HOLDLOCK)
+            WHERE E.PERIOD = @TARGET_PERIOD AND E.PART_NO = P.PART_NO AND E.SYNC_STATUS = '1'
+        )
+           OR EXISTS
+        (
+            SELECT 1 FROM dbo.TB_H_STG_GTOPAS G WITH (UPDLOCK, HOLDLOCK)
+            CROSS APPLY
+            (
+                SELECT CASE WHEN LEN(P.PART_NO) > 10 THEN STUFF(STUFF(P.PART_NO, 6, 0, '-'), 12, 0, '-')
+                            WHEN LEN(P.PART_NO) > 5 THEN STUFF(P.PART_NO, 6, 0, '-') ELSE P.PART_NO END AS NSP_PART_NO
+            ) N
+            WHERE G.PERIOD = @TARGET_PERIOD AND G.P_NO = N.NSP_PART_NO AND G.SYNC_STATUS = '1'
+        );
+
+        DELETE D
+        FROM dbo.TB_M_PART_CANDIDATE_DEST D
+        INNER JOIN #SyncedParts S ON S.PART_NO = D.PART_NO
+        WHERE D.PERIOD = @TARGET_PERIOD;
+
+        DELETE K
+        FROM dbo.TB_H_STG_APPOLE_KANBAN K
+        INNER JOIN #SyncedParts S ON S.PART_NO = K.PART_NO
+        WHERE K.PERIOD = @TARGET_PERIOD;
+
+        DELETE E
+        FROM dbo.TB_H_STG_APPOLE_EXPORT E
+        INNER JOIN #SyncedParts S ON S.PART_NO = E.PART_NO
+        WHERE E.PERIOD = @TARGET_PERIOD;
+
+        DELETE G
+        FROM dbo.TB_H_STG_GTOPAS G
+        INNER JOIN #SyncedParts S ON S.NSP_PART_NO = G.P_NO
+        WHERE G.PERIOD = @TARGET_PERIOD;
+
+        CREATE TABLE #DestinationChangedParts
+        (
+            PART_NO VARCHAR(15) NOT NULL,
+            DEST_CODE VARCHAR(7) NOT NULL,
+            ORDER_TYPE VARCHAR(4) NOT NULL,
+            IS_UPDATE BIT NOT NULL,
+            PRIMARY KEY (PART_NO, DEST_CODE, ORDER_TYPE)
+        );
+
+        INSERT INTO #DestinationChangedParts (PART_NO, DEST_CODE, ORDER_TYPE, IS_UPDATE)
+        SELECT O.PART_NO, O.DEST_CODE, O.ORDER_TYPE,
+               CASE WHEN D.PART_NO IS NULL THEN 0 ELSE 1 END
+        FROM #DestinationOutput O
+        LEFT JOIN dbo.TB_M_PART_CANDIDATE_DEST D
+          ON D.PART_NO = O.PART_NO AND D.PERIOD = O.PERIOD
+         AND D.DEST_CODE = O.DEST_CODE AND D.ORDER_TYPE = O.ORDER_TYPE
+        WHERE (D.PART_NO IS NULL
+           OR D.CASE_DAY <> O.CASE_DAY
+           OR D.PCS_DAY <> O.PCS_DAY
+           OR D.PERCENTAGE <> O.PERCENTAGE)
+          AND NOT EXISTS (SELECT 1 FROM #SyncedParts S WHERE S.PART_NO = O.PART_NO);
+
         UPDATE D WITH (UPDLOCK, HOLDLOCK)
         SET CASE_DAY = O.CASE_DAY,
             PCS_DAY = O.PCS_DAY,
@@ -352,7 +478,8 @@ BEGIN
         FROM dbo.TB_M_PART_CANDIDATE_DEST D
         INNER JOIN #DestinationOutput O
           ON O.PART_NO = D.PART_NO AND O.PERIOD = D.PERIOD
-         AND O.DEST_CODE = D.DEST_CODE AND O.ORDER_TYPE = D.ORDER_TYPE;
+         AND O.DEST_CODE = D.DEST_CODE AND O.ORDER_TYPE = D.ORDER_TYPE
+        WHERE NOT EXISTS (SELECT 1 FROM #SyncedParts S WHERE S.PART_NO = O.PART_NO);
 
         INSERT INTO dbo.TB_M_PART_CANDIDATE_DEST
             (PART_NO, DEST_CODE, PERIOD, ORDER_TYPE, CASE_DAY, PCS_DAY, PERCENTAGE,
@@ -360,72 +487,12 @@ BEGIN
         SELECT O.PART_NO, O.DEST_CODE, O.PERIOD, O.ORDER_TYPE, O.CASE_DAY, O.PCS_DAY, O.PERCENTAGE,
                NULL, @USER_ID, @CALC_DT
         FROM #DestinationOutput O
-        WHERE NOT EXISTS
+        WHERE NOT EXISTS (SELECT 1 FROM #SyncedParts S WHERE S.PART_NO = O.PART_NO)
+          AND NOT EXISTS
         (
             SELECT 1 FROM dbo.TB_M_PART_CANDIDATE_DEST D WITH (UPDLOCK, HOLDLOCK)
             WHERE D.PART_NO = O.PART_NO AND D.PERIOD = O.PERIOD
               AND D.DEST_CODE = O.DEST_CODE AND D.ORDER_TYPE = O.ORDER_TYPE
-        );
-
-        CREATE TABLE #KanbanOutput
-        (
-            PART_NO VARCHAR(15) NOT NULL PRIMARY KEY,
-            PART_NAME VARCHAR(50) NOT NULL,
-            PART_STATUS VARCHAR(1) NOT NULL,
-            ACTION VARCHAR(10) NOT NULL,
-            PCS_CASE NUMERIC(8,0) NOT NULL,
-            MAX_CASE_DAY NUMERIC(8,0) NOT NULL,
-            TOTAL_PCS_DAY NUMERIC(8,0) NOT NULL,
-            OPERATION_TYPE VARCHAR(1) NOT NULL
-        );
-
-        INSERT INTO #KanbanOutput
-            (PART_NO, PART_NAME, PART_STATUS, ACTION, PCS_CASE, MAX_CASE_DAY, TOTAL_PCS_DAY, OPERATION_TYPE)
-        SELECT P.PART_NO, P.PART_NAME, P.NEW_STATUS,
-               CASE WHEN P.IS_UPDATE = 1 THEN 'EDIT' ELSE 'ADD' END,
-               P.PCS_CASE, P.MAX_CASE_DAY, P.TOTAL_PCS_DAY,
-               M.OPERATION_TYPE
-        FROM #PartOutput P
-        LEFT JOIN #DestinationChangedParts D ON D.PART_NO = P.PART_NO
-        CROSS APPLY (
-            SELECT dbo.Fn_XD_GetOperationType(
-                P.PART_NO, @TARGET_PERIOD,
-                P.OLD_MAX_CASE_DAY, P.MAX_CASE_DAY,
-                P.OLD_PCS_CASE, P.PCS_CASE,
-                P.OLD_STATUS, P.NEW_STATUS,
-                CASE WHEN D.PART_NO IS NULL THEN 0 ELSE 1 END) AS OPERATION_TYPE
-        ) M
-        WHERE M.OPERATION_TYPE IS NOT NULL;
-
-        UPDATE K WITH (UPDLOCK, HOLDLOCK)
-        SET PART_STATUS = O.PART_STATUS,
-            OPERATOR_ID = 'P6',
-            PART_NAME = O.PART_NAME,
-            SHIPPING_BOX_QTY = O.PCS_CASE,
-            MAX_SHIPPING_BOX_QTY = O.MAX_CASE_DAY,
-            MAX_ALLOWANCE_QTY = O.TOTAL_PCS_DAY,
-            OPERATION_TYPE = O.OPERATION_TYPE,
-            SOURCE = 'BATCH',
-            SYNC_STATUS = '0',
-            SYNC_DT = NULL,
-            CHANGED_BY = @USER_ID,
-            CHANGED_DT = @CALC_DT
-        FROM dbo.TB_H_STG_APPOLE_KANBAN K
-        INNER JOIN #KanbanOutput O
-          ON O.PART_NO = K.PART_NO AND K.PERIOD = @TARGET_PERIOD AND O.ACTION = K.ACTION;
-
-        INSERT INTO dbo.TB_H_STG_APPOLE_KANBAN
-            (PERIOD, ACTION, PART_STATUS, OPERATOR_ID, PART_NO, PART_NAME,
-             SHIPPING_BOX_QTY, MAX_SHIPPING_BOX_QTY, MAX_ALLOWANCE_QTY, OPERATION_TYPE,
-             SOURCE, SYNC_STATUS, SYNC_DT, CREATED_BY, CREATED_DT)
-        SELECT @TARGET_PERIOD, O.ACTION, O.PART_STATUS, 'P6', O.PART_NO, O.PART_NAME,
-               O.PCS_CASE, O.MAX_CASE_DAY, O.TOTAL_PCS_DAY, O.OPERATION_TYPE,
-               'BATCH', '0', NULL, @USER_ID, @CALC_DT
-        FROM #KanbanOutput O
-        WHERE NOT EXISTS
-        (
-            SELECT 1 FROM dbo.TB_H_STG_APPOLE_KANBAN K WITH (UPDLOCK, HOLDLOCK)
-            WHERE K.PERIOD = @TARGET_PERIOD AND K.ACTION = O.ACTION AND K.PART_NO = O.PART_NO
         );
 
         IF EXISTS
@@ -452,11 +519,17 @@ BEGIN
             (PART_NO, DEST_CODE, BUYER_PD, ORDER_TYPE, ACTION, NSP_PART_NO, MAX_SHIPPING_BOX_PCS)
         SELECT O.PART_NO, LEFT(O.DEST_CODE, 5), RIGHT(O.DEST_CODE, 2), O.ORDER_TYPE,
                CASE
+                   WHEN P.NEW_STATUS = '2' AND O.CASE_DAY = 0 THEN 'DELETE'
                    WHEN EXISTS (SELECT 1 FROM dbo.TB_H_STG_APPOLE_EXPORT E
                                 WHERE E.PERIOD = @TARGET_PERIOD AND E.DEST_CODE = LEFT(O.DEST_CODE, 5)
                                   AND E.ACTION = 'ADD' AND E.PART_NO = O.PART_NO
                                   AND E.BUYER_PD = RIGHT(O.DEST_CODE, 2) AND E.ORDER_TYPE = O.ORDER_TYPE) THEN 'ADD'
-                   WHEN P.IS_UPDATE = 1 THEN 'EDIT'
+                   WHEN X.IS_UPDATE = 1 OR EXISTS (
+                       SELECT 1 FROM dbo.TB_M_PART_CANDIDATE_DEST PreviousDestination
+                       WHERE PreviousDestination.PART_NO = O.PART_NO
+                         AND PreviousDestination.PERIOD = CONVERT(CHAR(6), DATEADD(MONTH, -1, CONVERT(DATE, @TARGET_PERIOD + '01', 112)), 112)
+                         AND PreviousDestination.DEST_CODE = O.DEST_CODE
+                   ) THEN 'EDIT'
                    ELSE 'ADD'
                END,
                CASE WHEN LEN(O.PART_NO) > 10 THEN STUFF(STUFF(O.PART_NO, 6, 0, '-'), 12, 0, '-')
@@ -464,7 +537,17 @@ BEGIN
                P.PCS_CASE
         FROM #DestinationOutput O
         INNER JOIN #PartOutput P ON P.PART_NO = O.PART_NO
-        INNER JOIN #KanbanOutput K ON K.PART_NO = O.PART_NO;
+        INNER JOIN #DestinationChangedParts X
+          ON X.PART_NO = O.PART_NO AND X.DEST_CODE = O.DEST_CODE AND X.ORDER_TYPE = O.ORDER_TYPE
+        CROSS APPLY
+        (
+            SELECT dbo.Fn_XD_GetOperationType(
+                O.PART_NO, @TARGET_PERIOD, 'D', 'DAD',
+                CASE WHEN P.NEW_STATUS = '2' AND O.CASE_DAY = 0 THEN 'DELETE'
+                     WHEN X.IS_UPDATE = 1 THEN 'EDIT' ELSE 'ADD' END,
+                O.DEST_CODE, O.CASE_DAY, 1) AS OPERATION_TYPE
+        ) M
+        WHERE M.OPERATION_TYPE IS NOT NULL;
 
         UPDATE E WITH (UPDLOCK, HOLDLOCK)
         SET NSP_PART_NO = O.NSP_PART_NO,
@@ -506,15 +589,14 @@ BEGIN
         INSERT INTO #GtopasOutput (P_NO, DESTINATION_CODE, ACTION)
         SELECT O.NSP_PART_NO, O.DEST_CODE,
                CASE
+                   WHEN MAX(CASE WHEN O.ACTION = 'DELETE' THEN 1 ELSE 0 END) = 1 THEN 'DELETE'
                    WHEN EXISTS (SELECT 1 FROM dbo.TB_H_STG_GTOPAS G
                                 WHERE G.PERIOD = @TARGET_PERIOD AND G.ACTION = 'ADD'
                                   AND G.P_NO = O.NSP_PART_NO AND G.DESTINATION_CODE = O.DEST_CODE) THEN 'ADD'
-                   WHEN MAX(CASE WHEN P.IS_UPDATE = 1 THEN 1 ELSE 0 END) = 1 THEN 'EDIT'
+                   WHEN MAX(CASE WHEN O.ACTION = 'EDIT' THEN 1 ELSE 0 END) = 1 THEN 'EDIT'
                    ELSE 'ADD'
                END
         FROM #ExportOutput O
-        INNER JOIN #PartOutput P ON P.PART_NO = O.PART_NO
-        INNER JOIN #KanbanOutput K ON K.PART_NO = O.PART_NO
         GROUP BY O.NSP_PART_NO, O.DEST_CODE;
 
         UPDATE G WITH (UPDLOCK, HOLDLOCK)
@@ -546,6 +628,20 @@ BEGIN
             WHERE G.PERIOD = @TARGET_PERIOD AND G.ACTION = O.ACTION
               AND G.P_NO = O.P_NO AND G.DESTINATION_CODE = O.DESTINATION_CODE
         );
+
+        EXEC [dbo].[Sp_Common_GetMessage]
+            @MSG_ID = 'MNSPSTD002I',
+            @MSG_TXT = @LOG_MESSAGE_TEXT OUTPUT,
+            @MSG_TYPE = @LOG_MESSAGE_TYPE OUTPUT,
+            @NR_ERR = @LOG_ERROR OUTPUT,
+            @PARAM1 = 'Calculation data by destination';
+        IF @LOG_ERROR <> 0 OR @LOG_MESSAGE_TEXT IS NULL
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
+        EXEC [dbo].[Sp_Common_LogWriteDetail]
+            @PROCESS_ID, @USER_ID, 'Calculation data by destination', 'MNSPSTD002I',
+            @LOG_MESSAGE_TEXT, @LOG_ERROR OUTPUT;
+        IF @LOG_ERROR <> 0
+            THROW 51029, 'DAD_PROGRESS_LOG_FAILED', 1;
 
         COMMIT TRANSACTION;
         SELECT 'SUCCESS' AS RESULT;
