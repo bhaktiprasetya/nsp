@@ -1,0 +1,75 @@
+@model IList<NSP.Models.ASN.AsnCrossDockCreation.CrossDockExpandRow>
+@{
+    var isTmmin = ViewData["IsTmmin"] is bool && (bool)ViewData["IsTmmin"];
+    var hasCases = Model != null && Model.Any(row => !string.IsNullOrWhiteSpace(row.CASE_NO));
+}
+<tr class="expand-row">
+    <td width="32" class="border-0"></td>
+    <td colspan="13" class="border-0 py-2">
+        @if (isTmmin && hasCases)
+        {
+            <div class="text-right mb-2">
+                <button type="button" class="btn btn-default btn-std xd-hold-cases" data-hold="false">Un-Hold</button>
+                <button type="button" class="btn btn-default btn-std xd-hold-cases" data-hold="true">Hold</button>
+            </div>
+        }
+        <table class="table table-bordered w-auto mb-0 csp-style-55b82d3751d2" data-mobile-responsive="true">
+            <thead class="col-3 col-sm-3 csp-style-a86e75879f5c">
+                <tr class="text-center csp-style-a86e75879f5c">
+                    <th width="32" class="text-center align-middle grid-checkbox-col control-label csp-style-a86e75879f5c" aria-label="Selection"></th>
+                    <th class="text-center control-label csp-style-5d630b3bab75">Case No</th>
+                    <th class="text-center control-label csp-style-fc6f428b23da">QTY</th>
+                    <th class="text-center control-label csp-style-fc6f428b23da">Remaining QTY</th>
+                    @if (isTmmin)
+                    {
+                        <th class="text-center control-label csp-style-5d630b3bab75">Destination</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Customer Order No</th>
+                        <th class="text-center control-label csp-style-fc6f428b23da">Order QTY</th>
+                    }
+                    <th class="text-center control-label csp-style-5d630b3bab75">PO No</th>
+                    <th class="text-center control-label csp-style-5d630b3bab75">PO Status</th>
+                    @if (isTmmin)
+                    {
+                        <th class="text-center control-label csp-style-5d630b3bab75">Hold Status</th>
+                    }
+                </tr>
+            </thead>
+            <tbody class="col-3 col-sm-3">
+                @if (Model == null || Model.Count == 0)
+                {
+                    <tr class="removed text-center"><td colspan="@(isTmmin ? 10 : 6)">@NSP.Models.Common.MessageRepository.Instance.getTextMessage("MNSPSTD006E")</td></tr>
+                }
+                else
+                {
+                    foreach (var row in Model)
+                    {
+                        <tr>
+                            <td width="32" class="text-center align-middle grid-checkbox-col">
+                                @if (!string.IsNullOrWhiteSpace(row.CASE_NO))
+                                {
+                                    <input type="checkbox" class="grid-checkbox case-checkbox d-block mx-auto" data-case="@row.CASE_NO"
+                                           data-order="@(isTmmin ? row.CUSTOMER_ORDER_NO : null)" aria-label="Select case @row.CASE_NO" />
+                                }
+                            </td>
+                            <td class="text-center csp-style-b49182c7c5d0">@row.CASE_NO</td>
+                            <td class="text-right csp-style-b49182c7c5d0">@row.QTY</td>
+                            <td class="text-right csp-style-b49182c7c5d0">@row.REMAINING_QTY</td>
+                            @if (isTmmin)
+                            {
+                                <td class="text-left csp-style-b49182c7c5d0">@(string.IsNullOrWhiteSpace(row.DESTINATION_NAME_ENG) ? row.DESTINATION_CD : row.DESTINATION_CD + " - " + row.DESTINATION_NAME_ENG)</td>
+                                <td class="text-center csp-style-b49182c7c5d0">@row.CUSTOMER_ORDER_NO</td>
+                                <td class="text-right csp-style-b49182c7c5d0">@row.ORDER_QTY</td>
+                            }
+                            <td class="text-center csp-style-b49182c7c5d0">@row.PO_NO</td>
+                            <td class="text-left csp-style-b49182c7c5d0">@(row.PO_STS == "1" ? "Ready" : "Not Ready")</td>
+                            @if (isTmmin)
+                            {
+                                <td class="text-left csp-style-b49182c7c5d0">@(row.HOLD_STS == "1" ? "1 - Yes" : "2 - No")</td>
+                            }
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </td>
+</tr>

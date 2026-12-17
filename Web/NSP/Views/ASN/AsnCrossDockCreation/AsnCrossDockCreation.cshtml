@@ -1,0 +1,173 @@
+@using NSP.Models.ASN.AsnCrossDockCreation
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var rits = ViewData["Rits"] as IList<CrossDockFilterOption> ?? new List<CrossDockFilterOption>();
+    var statuses = ViewData["SubmitStatuses"] as IList<CrossDockFilterOption> ?? new List<CrossDockFilterOption>();
+    var isTmmin = ViewData["IsTmmin"] is bool && (bool)ViewData["IsTmmin"];
+    var today = ViewData["Today"] as string ?? DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<div id="xd10"
+     data-messages="@Newtonsoft.Json.JsonConvert.SerializeObject(ViewData["CrossDockMessages"])"
+     data-today="@today"
+     data-search-url="@Url.Action("Search")"
+     data-expand-url="@Url.Action("Expand")"
+     data-hold-part-url="@Url.Action("HoldPart")"
+     data-hold-case-url="@Url.Action("HoldCase")"
+     data-remap-url="@Url.Action("ReMap")"
+     data-create-asn-url="@Url.Action("CreateAsn")"
+     data-generate-url="@Url.Action("GenerateCaseLabel")"
+     data-submit-url="@Url.Action("SubmitAsn")"
+     data-download-url="@Url.Action("DownloadCaseLabel")"
+     data-part-options-url="@Url.Action("PartOptions")"
+     data-route-rits-url="@Url.Action("RouteRits")">
+    @Html.AntiForgeryToken()
+    <input type="hidden" id="form-mode" />
+    <div id="xdLoading" class="text-center text-muted d-none" role="status">Processing...</div>
+    <div id="xdSearchScreen">
+        <form role="form" id="xdSearchForm" class="form-horizontal _criteria" novalidate>
+            <div class="card-body">
+                <div class="form-group row">
+                    <label for="partNo" class="col-sm-1 control-label csp-style-10e9368789bf">Part No*</label>
+                    <div class="input-group col-sm-2">
+                        <select id="partNo" class="form-control chosen-select _search csp-style-37ab52c9d67a" data-name="PartNo" data-placeholder="Search Part No">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <label for="submitStatus" class="col-sm-2 control-label csp-style-10e9368789bf">Submit ASN Status</label>
+                    <div class="input-group col-sm-3">
+                        <select id="submitStatus" multiple="multiple" class="form-control chosen-select _search csp-style-37ab52c9d67a" data-name="SubmitStatuses" data-placeholder="All">
+                            @foreach (var option in statuses) { <option value="@option.VALUE">@option.DESCRIPTION</option> }
+                        </select>
+                    </div>
+                </div>
+                <div class="collapse" id="xdAdvancedSearch">
+                    <div class="form-group row">
+                        <label for="deliveryDate" class="col-sm-1 control-label csp-style-10e9368789bf">Delivery Date</label>
+                        <div class="input-group col-sm-2">
+                            <input id="deliveryDate" type="text" class="form-control flatpickr-one _search" data-name="DeliveryDate" value="@today" maxlength="10" placeholder="YYYY-MM-DD" required />
+                        </div>
+                        <label for="route" class="col-sm-2 control-label csp-style-10e9368789bf">Route</label>
+                        <div class="input-group col-sm-3">
+                            <input id="route" type="text" class="form-control _search" data-name="Route" maxlength="10" />
+                        </div>
+                        <label for="rit" class="col-sm-1 control-label csp-style-10e9368789bf">Rit</label>
+                        <div class="input-group col-sm-2">
+                            <select id="rit" multiple="multiple" class="form-control chosen-select _search csp-style-37ab52c9d67a" data-name="Rits" data-placeholder="All">
+                                @foreach (var option in rits) { <option value="@option.VALUE">@option.DESCRIPTION</option> }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-group row">
+                    <div class="col-sm-4 csp-style-10e9368789bf">
+                        <button class="btn btn-link p-0" type="button" data-toggle="collapse" data-target="#xdAdvancedSearch" aria-expanded="false" aria-controls="xdAdvancedSearch">Advanced Search</button>
+                    </div>
+                    <div class="col-sm-8 text-right">
+                        <div class="form-group-sm">
+                            @if (isTmmin)
+                            {
+                                <button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="xdReMap">Re-map</button>
+                            }
+                            <button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="xdSearchFirst">Search</button>
+                            <button type="button" class="btn btn-default btn-std" data-csp-click="csp-dynamic-call" data-csp-function="xdClear">Clear</button>
+                        </div>
+                        @if (isTmmin)
+                        {
+                            <div class="form-group-sm mt-2 d-none xd-result-actions">
+                                <button type="button" class="btn btn-default btn-std" id="btnUnholdPart" data-csp-click="csp-dynamic-call" data-csp-function="xdHoldParts" data-csp-argument-count="1" data-csp-arg-0="false" data-csp-arg-type-0="boolean" disabled>Un-Hold</button>
+                                <button type="button" class="btn btn-default btn-std" id="btnHoldPart" data-csp-click="csp-dynamic-call" data-csp-function="xdHoldParts" data-csp-argument-count="1" data-csp-arg-0="true" data-csp-arg-type-0="boolean" disabled>Hold</button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="partListGrid">@Html.Partial("_PartListGrid")</div>
+        <div class="text-right mt-2 d-none xd-result-actions">
+            <button type="button" class="btn btn-primary btn-std" id="btnCreateAsn" data-csp-click="csp-dynamic-call" data-csp-function="xdCreateAsnFromSelection" disabled>Create ASN</button>
+        </div>
+    </div>
+
+    <div id="xdCreateScreen" class="d-none">
+        <div class="form-horizontal _criteria">
+            <div class="card-body">
+                <div class="form-group row">
+                    <label class="col-sm-2 control-label csp-style-10e9368789bf" for="asnNo">ASN No</label>
+                    <div class="input-group col-sm-4">
+                        <input id="asnNo" class="form-control" type="text" readonly />
+                    </div>
+                    <label class="col-sm-2 control-label csp-style-10e9368789bf" for="asnRit">Rit</label>
+                    <div class="input-group col-sm-4">
+                        <select id="asnRit" class="form-control chosen-select csp-style-37ab52c9d67a" data-placeholder="Select Rit"><option value=""></option></select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-2 control-label csp-style-10e9368789bf" for="asnSupplier">Supplier</label>
+                    <div class="input-group col-sm-4">
+                        <input id="asnSupplier" class="form-control" type="text" readonly />
+                    </div>
+                    <label class="col-sm-2 control-label csp-style-10e9368789bf" for="asnRoute">Route</label>
+                    <div class="input-group col-sm-4">
+                        <select id="asnRoute" class="form-control chosen-select csp-style-37ab52c9d67a" data-placeholder="Select Route"><option value=""></option></select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-2 control-label csp-style-10e9368789bf" for="asnSubSupplier">Sub Supplier</label>
+                    <div class="input-group col-sm-4">
+                        <input id="asnSubSupplier" class="form-control" type="text" readonly />
+                    </div>
+                    <label class="col-sm-2 control-label csp-style-10e9368789bf" for="asnDeliveryQty">Delivery QTY</label>
+                    <div class="input-group col-sm-4">
+                        <input id="asnDeliveryQty" class="form-control" type="text" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-2 control-label csp-style-10e9368789bf" for="asnDeliveryDate">Delivery Date</label>
+                    <div class="input-group col-sm-4">
+                        <input id="asnDeliveryDate" class="form-control flatpickr-one" type="text" maxlength="10" placeholder="YYYY-MM-DD" required />
+                    </div>
+                    <label class="col-sm-2 control-label csp-style-10e9368789bf" for="asnCaseQty">Case QTY</label>
+                    <div class="input-group col-sm-4">
+                        <input id="asnCaseQty" class="form-control" type="text" readonly />
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-group row">
+                    <div class="col-12 text-right">
+                        <button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="xdGenerateLabels">Generate Case Label</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row csp-style-df928149c547">
+            <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea">
+                <div id="asnCases" class="csp-style-be4dc4472a70">
+                    <table class="table table-bordered w-auto xd-asn-cases-table csp-style-55b82d3751d2" data-mobile-responsive="true">
+                        <thead class="sticky-top col-3 col-sm-3 csp-style-a86e75879f5c">
+                            <tr class="text-center csp-style-a86e75879f5c">
+                                <th class="text-center align-middle px-1 control-label csp-style-b49182c7c5d0">Action</th>
+                                <th class="text-center control-label csp-style-5d630b3bab75">Case No</th>
+                                <th class="text-center control-label csp-style-5d630b3bab75">Part No</th>
+                                <th class="text-center control-label csp-style-fc6f428b23da">PCS QTY</th>
+                            </tr>
+                        </thead>
+                        <tbody class="col-3 col-sm-3"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="text-right mt-2">
+            <button type="button" class="btn btn-default btn-std" data-csp-click="csp-dynamic-call" data-csp-function="xdBackToSearch">Back</button>
+            <button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="xdDownloadLabels">Download Case Label</button>
+            <button type="button" class="btn btn-primary btn-std" data-csp-click="csp-dynamic-call" data-csp-function="xdSubmitAsn">Submit ASN</button>
+        </div>
+    </div>
+</div>
+
+@section BodyScript {
+    <script src="@Url.Content("~/Content/Bootstrap4/dist/js/AsnCrossDockCreation.js?v=1.0.5")"></script>
+}

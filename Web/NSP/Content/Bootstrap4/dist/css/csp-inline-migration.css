@@ -1628,3 +1628,8 @@ a.page-link.csp-pagination-disabled {
     -moz-appearance: none;
 }
 
+.xd-asn-cases-table {
+    display: inline-table;
+    width: auto !important;
+}
+

@@ -1,0 +1,9 @@
+EXEC dbo.SP_XD10_SEARCH
+    @DELIVERY_DATE,
+    @ROUTE,
+    @RIT_JSON,
+    @PART_NO,
+    @STATUS_JSON,
+    @COMPANY_CD,
+    @PAGE_NO,
+    @PAGE_SIZE;

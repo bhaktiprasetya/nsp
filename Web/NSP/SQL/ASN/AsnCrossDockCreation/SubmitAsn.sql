@@ -1,0 +1,7 @@
+EXEC dbo.SP_XD10_SUBMIT_ASN
+    @CASE_JSON,
+    @DELIVERY_DATE,
+    @ROUTE,
+    @RIT,
+    @COMPANY_CD,
+    @USER_LOGIN;

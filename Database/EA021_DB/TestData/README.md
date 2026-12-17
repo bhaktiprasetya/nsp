@@ -1,0 +1,16 @@
+# XD10 / XD09 simulation data
+
+Run these scripts manually in an isolated development/test database; they are not part of SSDT deployment or PostDeploy.
+
+1. Run `XD10_InitialScreenSimulationSeed.sql` to add a current-day unit and missing destination names for both examples. Initial load and **Clear** show an empty grid. Enter `XD10SIM001`, click **Search**, then expand **Action**. TMMIN should see case `52383XZ1`, QTY 2, destination `9790110 - TOYOTA MOTOR CORPORATION` and Hold Status `2 - No`. Use the case checkbox and **Hold** to verify the detail changes to `1 - Yes` while the part stays at `2 - No`. Use **Un-Hold** to restore the case. Supplier `5238` sees the case and PO without destination, customer order or case hold columns.
+2. Run `XD09_SimulationSeed.sql` to prepare the ten XD09 source orders, three cross-dock PO lines, part master, route/rit assignments with unload timestamps, and twelve free XD10 label-pool rows. It refuses to seed if unrelated un-mapped XD09 orders are present. Click **Re-map**, then use **Advanced Search** to search delivery date `2026-11-10` or `2026-11-16` for part `52119BZV60`.
+3. Run `XD09_NewPoSimulationSeed.sql` only for the later new-PO scenario from the XD09 brief.
+4. Run `XD10_XD09_SimulationCleanup.sql` to remove the fixture rows.
+
+Use a TMMIN company-code `1000` account for the Re-Map and hold actions; supplier code `5238` can view the supplier rows and test Create ASN checks.
+
+The XD09 fixture uses `TB_R_CASE_LABEL_POOL`, the XD09/XD10 pool created for this feature, and leaves the legacy ASN02 sequence table and stored procedure unchanged. The supplied `TB_R_H0253_ORDER_CONTROL_PRE` definition is now included in the SSDT project; its seed fills the required `CREATE_DT` and `CREATE_BY` columns and checks for any further required columns before inserting.
+
+`TB_R_INSTRUCTION_D` does not store `CUSTOMER_CD` or `ORDER_TIME`. XD09 and ASN submit therefore match source rows using the fields available in D: order date, part, customer order, destination, detailed item and serial number. Those fields must uniquely identify the source order line.
+
+The cleanup removes fixture-owned ASN rows, PO rows, instructions and label-pool entries. A completed Submit ASN can advance shared ASN numbering; use a disposable database when testing the full submit flow repeatedly.

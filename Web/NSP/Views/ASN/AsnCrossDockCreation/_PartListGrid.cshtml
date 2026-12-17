@@ -1,0 +1,78 @@
+@using NSP.Models.ASN.AsnCrossDockCreation
+@using NSP.Models.Common
+@{
+    var rows = ViewData["Header"] as IList<CrossDockUnit> ?? new List<CrossDockUnit>();
+    var paging = ViewData["Paging"] as PagingModel ?? new PagingModel(0, 1, 10, "Units");
+    var isTmmin = ViewData["IsTmmin"] is bool && (bool)ViewData["IsTmmin"];
+    var noDataMessage = ViewData["NoDataMessage"] as string ?? NSP.Models.Common.MessageRepository.Instance.getTextMessage("MNSPSTD006E");
+}
+<div class="row csp-style-df928149c547" data-page-count="@paging.CountPage">
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea">
+        <div id="tScrollHead" class="csp-style-be4dc4472a70">
+            <table class="table table-bordered w-auto csp-style-55b82d3751d2" id="partListTable" data-mobile-responsive="true">
+                <thead class="sticky-top col-3 col-sm-3 csp-style-a86e75879f5c">
+                    <tr class="text-center csp-style-a86e75879f5c">
+                        <th width="32" class="text-center align-middle grid-checkbox-col control-label csp-style-a86e75879f5c" aria-label="Selection"></th>
+                        <th class="text-center align-middle control-label csp-style-fc6f428b23da">Action</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Customer<br />Order Date</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Supplier</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Sub Supplier</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Part No</th>
+                        <th class="text-center control-label csp-style-fc6f428b23da">Case QTY</th>
+                        <th class="text-center control-label csp-style-fc6f428b23da">Case QTY<br />Readiness</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Submit ASN<br />Status</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Hold Status</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Created By</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Created Date</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Changed By</th>
+                        <th class="text-center control-label csp-style-5d630b3bab75">Changed Date</th>
+                    </tr>
+                </thead>
+                <tbody class="col-3 col-sm-3">
+                    @if (rows.Count == 0)
+                    {
+                        <tr class="removed text-center"><td colspan="14">@noDataMessage</td></tr>
+                    }
+                    @foreach (var row in rows)
+                    {
+                        var orderDate = row.ORDER_DT.ToString("yyyy-MM-dd");
+                        <tr class="unit-row" data-date="@orderDate" data-part="@row.SHIPPING_PART_NO"
+                            data-supplier="@row.SUPPLIER_CD" data-plant="@row.SUPPLIER_PLANT">
+                            <td width="32" class="text-center align-middle grid-checkbox-col">
+                                @if (isTmmin)
+                                {
+                                    <input class="grid-checkbox unit-checkbox d-block mx-auto" type="checkbox" aria-label="Select @row.SHIPPING_PART_NO for hold action" />
+                                }
+                            </td>
+                            <td class="text-center align-middle">
+                                <button type="button" class="btn btn-link text-secondary p-0 px-2 xd-expand-unit" aria-expanded="false"
+                                        aria-label="Case details for @row.SHIPPING_PART_NO @orderDate" title="Expand">
+                                    <i class="fas fa-caret-right fa-lg" aria-hidden="true"></i>
+                                </button>
+                            </td>
+                            <td class="text-center csp-style-b49182c7c5d0">@orderDate</td>
+                            <td class="text-center csp-style-b49182c7c5d0">@row.SUPPLIER_CD-@row.SUPPLIER_PLANT</td>
+                            <td class="text-center csp-style-b49182c7c5d0">@(string.IsNullOrEmpty(row.SUB_SUPP_CD) ? "-" : row.SUB_SUPP_CD + "-" + row.SUB_SUPP_PLANT)</td>
+                            <td class="text-left csp-style-b49182c7c5d0">@row.SHIPPING_PART_NO</td>
+                            <td class="text-right csp-style-b49182c7c5d0">@row.CASE_QTY</td>
+                            <td class="text-right csp-style-b49182c7c5d0">@row.CASE_QTY_READINESS</td>
+                            <td class="text-left csp-style-b49182c7c5d0">@row.SUBMIT_ASN_STS - @row.SUBMIT_ASN_STATUS_TEXT</td>
+                            <td class="text-left csp-style-b49182c7c5d0">@(row.HOLD_STS == "1" ? "1 - Yes" : "2 - No")</td>
+                            <td class="text-left csp-style-b49182c7c5d0">@row.CREATED_BY</td>
+                            <td class="text-center csp-style-b49182c7c5d0">@(row.CREATED_DT.HasValue ? row.CREATED_DT.Value.ToString("yyyy-MM-dd") : "")</td>
+                            <td class="text-left csp-style-b49182c7c5d0">@row.CHANGED_BY</td>
+                            <td class="text-center csp-style-b49182c7c5d0">@(row.CHANGED_DT.HasValue ? row.CHANGED_DT.Value.ToString("yyyy-MM-dd") : "")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <table class="table table-striped table-bordered table-condensed table-fixed csp-style-20e5983dc72f">
+            <tfoot>
+                <tr>
+                    <td>@Html.Partial("~/Views/Shared/_UIPaging.cshtml", paging)</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

@@ -1,19 +1,29 @@
-﻿CREATE TABLE [dbo].[TB_R_DRIVER_DATA] (
+CREATE TABLE [dbo].[TB_R_DRIVER_DATA] (
     [DATAID]       VARCHAR (1)  NULL,
-    [RTEGRPCD]     VARCHAR (4)  NULL,
-    [RUNSEQ]       INT          NULL,
-    [RTEDATE]      DATETIME     NULL,
-    [LOGPTCD]      VARCHAR (10) NOT NULL,
-    [PLANTCD]      VARCHAR (15) NOT NULL,
-    [DOCKCD]       VARCHAR (10) NULL,
+    [RTEGRPCD]     VARCHAR (4)  NOT NULL,
+    [RUNSEQ]       INT          NOT NULL,
+    [RTEDATE]      DATETIME     NOT NULL,
+    [LOGPTCD]      VARCHAR (4)  NOT NULL,
+    [PLANTCD]      VARCHAR (4)  NOT NULL,
+    [DOCKCD]       VARCHAR (5)  NULL,
     [DOORCD]       VARCHAR (5)  NULL,
-    [ARRVDATETIME] DATETIME     NULL,
+    [ARRVDATETIME] DATETIME     NOT NULL,
     [DPTDATETIME]  DATETIME     NULL,
-    [LOGPARTNERCD] VARCHAR (3)  NULL,
+    [LOGPARTNERCD] VARCHAR (5)  NULL,
+    [TL_TYPE]      VARCHAR (2)  NOT NULL,
     [CREATED_BY]   VARCHAR (20) NULL,
-    [CREATED_DT]   DATETIME     CONSTRAINT [df_r_driver_data_createddt] DEFAULT (getdate()) NULL,
+    [CREATED_DT]   DATETIME     NULL,
     [CHANGED_BY]   VARCHAR (20) NULL,
     [CHANGED_DT]   DATETIME     NULL,
-    [TL_TYPE]      VARCHAR (2)  NULL
+    [DD_ID]        BIGINT       NULL,
+    CONSTRAINT [PK_TB_R_DRIVER_DATA] PRIMARY KEY CLUSTERED
+    (
+        [RTEGRPCD] ASC,
+        [RTEDATE] ASC,
+        [RUNSEQ] ASC,
+        [LOGPTCD] ASC,
+        [PLANTCD] ASC,
+        [ARRVDATETIME] ASC,
+        [TL_TYPE] ASC
+    )
 );
-

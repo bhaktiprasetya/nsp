@@ -404,6 +404,7 @@
     <Compile Include="Common\Validation\ValidateSpecialCharacter.cs" />
     <Compile Include="Common\Validation\ValidateExtraPayloadAttribute.cs" />
     <Compile Include="Controllers\ASN\CaseLabelPrintingController.cs" />
+    <Compile Include="Controllers\ASN\AsnCrossDockCreationController.cs" />
     <Compile Include="Controllers\ASN\DeliveryNoteASNInquiryController.cs" />
     <Compile Include="Controllers\ASN\DeliveryNoteCreationController.cs" />
     <Compile Include="Controllers\Common\AntiSessionFixationAttribute.cs" />
@@ -436,6 +437,8 @@
     <Compile Include="Controllers\TimelineParent\TimelineController.cs" />
     <Compile Include="Controllers\TransferPosting\StockInquiryController.cs" />
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrinting.cs" />
+    <Compile Include="Models\ASN\AsnCrossDockCreation\AsnCrossDockCreation.cs" />
+    <Compile Include="Models\ASN\AsnCrossDockCreation\AsnCrossDockCreationRepository.cs" />
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrintingRepository.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiryRepository.cs" />
@@ -525,6 +528,19 @@
     <Content Include="Scripts\flatpickr.min.css" />
     <Content Include="Scripts\flatpickr.min.js" />
     <Content Include="SQL\ASN\CaseLabelPrinting\InitialCaseLabel.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\GetRits.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\GetRouteRits.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\GetSubmitStatuses.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\PartOptions.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\Search.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\Expand.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\HoldPart.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\HoldCase.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\CreateAsnCheck.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\GenerateCaseLabel.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\SubmitAsn.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\CaseLabelData.sql" />
+    <Content Include="SQL\ASN\AsnCrossDockCreation\ReMap.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\ValidateGenerate.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNCount.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoActive.sql" />
@@ -755,6 +771,10 @@
     <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Header.xlsx" />
     <Content Include="Templates\Download\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry_Detail.xlsx" />
     <Content Include="Views\ASN\CaseLabelPrinting\CaseLabelPrinting.cshtml" />
+    <Content Include="Views\ASN\AsnCrossDockCreation\AsnCrossDockCreation.cshtml" />
+    <Content Include="Views\ASN\AsnCrossDockCreation\_PartListGrid.cshtml" />
+    <Content Include="Views\ASN\AsnCrossDockCreation\_PartListDetail.cshtml" />
+    <Content Include="Content\Bootstrap4\dist\js\AsnCrossDockCreation.js" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingGrid.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingSearch.cshtml" />
     <Content Include="Views\ASN\DeliveryNoteCreation\DeliveryNoteCreation.cshtml" />
