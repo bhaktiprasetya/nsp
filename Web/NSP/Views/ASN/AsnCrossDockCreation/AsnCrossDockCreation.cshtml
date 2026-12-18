@@ -21,6 +21,7 @@
      data-download-url="@Url.Action("DownloadCaseLabel")"
      data-part-options-url="@Url.Action("PartOptions")"
      data-route-rits-url="@Url.Action("RouteRits")">
+    <div id="logdetail-container" class="modal fade csp-style-9c418e599d4f" data-backdrop="static" data-keyboard="false"></div>
     @Html.AntiForgeryToken()
     <input type="hidden" id="form-mode" />
     <div id="xdLoading" class="text-center text-muted d-none" role="status">Processing...</div>
@@ -28,7 +29,7 @@
         <form role="form" id="xdSearchForm" class="form-horizontal _criteria" novalidate>
             <div class="card-body">
                 <div class="form-group row">
-                    <label for="partNo" class="col-sm-1 control-label csp-style-10e9368789bf">Part No*</label>
+                    <label for="partNo" class="col-sm-1 control-label csp-style-10e9368789bf">Part No</label>
                     <div class="input-group col-sm-2">
                         <select id="partNo" class="form-control chosen-select _search csp-style-37ab52c9d67a" data-name="PartNo" data-placeholder="Search Part No">
                             <option value=""></option>
@@ -169,5 +170,5 @@
 </div>
 
 @section BodyScript {
-    <script src="@Url.Content("~/Content/Bootstrap4/dist/js/AsnCrossDockCreation.js?v=1.0.5")"></script>
+    <script src="@Url.Content("~/Content/Bootstrap4/dist/js/AsnCrossDockCreation.js?v=1.0.8")"></script>
 }

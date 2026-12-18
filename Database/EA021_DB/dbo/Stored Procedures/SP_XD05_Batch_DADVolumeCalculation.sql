@@ -168,6 +168,7 @@ BEGIN
             MAX_CASE_DAY NUMERIC(8,0) NOT NULL,
             TOTAL_PCS_DAY NUMERIC(8,0) NOT NULL,
             OLD_STATUS VARCHAR(1) NULL,
+            IS_UPDATE BIT NOT NULL,
             NEW_STATUS VARCHAR(1) NOT NULL,
             TOTAL_MAD NUMERIC(30,15) NOT NULL,
             AVG_MAD NUMERIC(30,15) NOT NULL
@@ -175,9 +176,10 @@ BEGIN
 
         INSERT INTO #PartOutput
             (PART_NO, PART_NAME, MIN_MAD, PCS_CASE, MAX_CASE_DAY, TOTAL_PCS_DAY,
-             OLD_STATUS, NEW_STATUS, TOTAL_MAD, AVG_MAD)
+             OLD_STATUS, IS_UPDATE, NEW_STATUS, TOTAL_MAD, AVG_MAD)
         SELECT C.PART_NO, C.PART_NAME, C.MIN_MAD, C.PCS_CASE, C.MAX_CASE_DAY, C.TOTAL_PCS_DAY,
                COALESCE(T.PART_STATUS, C.PART_STATUS),
+               CASE WHEN T.PART_NO IS NULL THEN 0 ELSE 1 END,
                CASE WHEN A.AVG_MAD >= C.MIN_MAD
                     THEN @ACTIVE_STATUS ELSE @INACTIVE_STATUS END,
                A.TOTAL_MAD, A.AVG_MAD
@@ -376,23 +378,7 @@ BEGIN
                         ELSE CONVERT(DECIMAL(38,15), 0) END AS CASE_DAY_VALUE,
                    Q.PERCENTAGE_VALUE AS PERCENTAGE_VALUE
         ) X
-        WHERE D.DEST_MAD >= P.MIN_MAD
-          AND P.NEW_STATUS = '1';
-
-        INSERT INTO #DestinationOutput
-            (PART_NO, PERIOD, DEST_CODE, ORDER_TYPE, CASE_DAY, PCS_DAY, PERCENTAGE)
-        SELECT DISTINCT D.PART_NO, @TARGET_PERIOD, D.DEST_CODE, D.ORDER_TYPE, 0, 0, 0
-        FROM dbo.TB_M_PART_CANDIDATE_DEST D
-        INNER JOIN #PartOutput P ON P.PART_NO = D.PART_NO
-        WHERE D.PERIOD IN
-              (@TARGET_PERIOD,
-               CONVERT(CHAR(6), DATEADD(MONTH, -1, CONVERT(DATE, @TARGET_PERIOD + '01', 112)), 112))
-          AND NOT EXISTS
-          (
-              SELECT 1 FROM #DestinationOutput O
-              WHERE O.PART_NO = D.PART_NO AND O.PERIOD = @TARGET_PERIOD
-                AND O.DEST_CODE = D.DEST_CODE AND O.ORDER_TYPE = D.ORDER_TYPE
-          );
+        WHERE D.DEST_MAD >= P.MIN_MAD;
 
         CREATE TABLE #SyncedParts
         (
@@ -446,27 +432,86 @@ BEGIN
         INNER JOIN #SyncedParts S ON S.NSP_PART_NO = G.P_NO
         WHERE G.PERIOD = @TARGET_PERIOD;
 
-        CREATE TABLE #DestinationChangedParts
+        CREATE TABLE #KanbanOutput
         (
-            PART_NO VARCHAR(15) NOT NULL,
-            DEST_CODE VARCHAR(7) NOT NULL,
-            ORDER_TYPE VARCHAR(4) NOT NULL,
-            IS_UPDATE BIT NOT NULL,
-            PRIMARY KEY (PART_NO, DEST_CODE, ORDER_TYPE)
+            PART_NO VARCHAR(15) NOT NULL PRIMARY KEY,
+            PART_NAME VARCHAR(50) NOT NULL,
+            PART_STATUS VARCHAR(1) NOT NULL,
+            ACTION VARCHAR(10) NOT NULL,
+            PCS_CASE NUMERIC(8,0) NOT NULL,
+            MAX_CASE_DAY NUMERIC(8,0) NOT NULL,
+            TOTAL_PCS_DAY NUMERIC(8,0) NOT NULL,
+            OPERATION_TYPE VARCHAR(1) NOT NULL
         );
 
-        INSERT INTO #DestinationChangedParts (PART_NO, DEST_CODE, ORDER_TYPE, IS_UPDATE)
-        SELECT O.PART_NO, O.DEST_CODE, O.ORDER_TYPE,
-               CASE WHEN D.PART_NO IS NULL THEN 0 ELSE 1 END
-        FROM #DestinationOutput O
-        LEFT JOIN dbo.TB_M_PART_CANDIDATE_DEST D
-          ON D.PART_NO = O.PART_NO AND D.PERIOD = O.PERIOD
-         AND D.DEST_CODE = O.DEST_CODE AND D.ORDER_TYPE = O.ORDER_TYPE
-        WHERE (D.PART_NO IS NULL
-           OR D.CASE_DAY <> O.CASE_DAY
-           OR D.PCS_DAY <> O.PCS_DAY
-           OR D.PERCENTAGE <> O.PERCENTAGE)
-          AND NOT EXISTS (SELECT 1 FROM #SyncedParts S WHERE S.PART_NO = O.PART_NO);
+        INSERT INTO #KanbanOutput
+            (PART_NO, PART_NAME, PART_STATUS, ACTION, PCS_CASE, MAX_CASE_DAY,
+             TOTAL_PCS_DAY, OPERATION_TYPE)
+        SELECT P.PART_NO, P.PART_NAME, P.NEW_STATUS, A.ACTION,
+               P.PCS_CASE, P.MAX_CASE_DAY, P.TOTAL_PCS_DAY, O.OPERATION_TYPE
+        FROM #PartOutput P
+        CROSS APPLY
+        (
+            SELECT CASE WHEN P.IS_UPDATE = 1 THEN 'EDIT' ELSE 'ADD' END AS ACTION
+        ) A
+        CROSS APPLY
+        (
+            SELECT CASE WHEN P.IS_UPDATE = 1 THEN '4'
+                        ELSE dbo.Fn_XD_GetOperationType(
+                            P.PART_NO, @TARGET_PERIOD, 'P', 'DAD', A.ACTION,
+                            NULL, NULL, 1)
+                   END AS OPERATION_TYPE
+        ) O
+        WHERE P.NEW_STATUS = @ACTIVE_STATUS
+          AND O.OPERATION_TYPE IS NOT NULL
+          AND NOT EXISTS (SELECT 1 FROM #SyncedParts S WHERE S.PART_NO = P.PART_NO);
+
+        DELETE D
+        FROM dbo.TB_M_PART_CANDIDATE_DEST D
+        INNER JOIN #PartOutput P ON P.PART_NO = D.PART_NO
+        WHERE D.PERIOD = @TARGET_PERIOD
+          AND NOT EXISTS
+              (SELECT 1 FROM #DestinationOutput O
+               WHERE O.PART_NO = D.PART_NO AND O.DEST_CODE = D.DEST_CODE AND O.ORDER_TYPE = D.ORDER_TYPE)
+          AND NOT EXISTS (SELECT 1 FROM #SyncedParts S WHERE S.PART_NO = D.PART_NO);
+
+        DELETE K
+        FROM dbo.TB_H_STG_APPOLE_KANBAN K
+        INNER JOIN #KanbanOutput O ON O.PART_NO = K.PART_NO
+        WHERE K.PERIOD = @TARGET_PERIOD
+          AND K.ACTION <> O.ACTION;
+
+        UPDATE K WITH (UPDLOCK, HOLDLOCK)
+        SET PART_STATUS = O.PART_STATUS,
+            OPERATOR_ID = 'P6',
+            PART_NAME = O.PART_NAME,
+            SHIPPING_BOX_QTY = O.PCS_CASE,
+            MAX_SHIPPING_BOX_QTY = O.MAX_CASE_DAY,
+            MAX_ALLOWANCE_QTY = O.TOTAL_PCS_DAY,
+            OPERATION_TYPE = O.OPERATION_TYPE,
+            SOURCE = 'BATCH',
+            SYNC_STATUS = '0',
+            SYNC_DT = NULL,
+            CHANGED_BY = @USER_ID,
+            CHANGED_DT = @CALC_DT
+        FROM dbo.TB_H_STG_APPOLE_KANBAN K
+        INNER JOIN #KanbanOutput O
+          ON O.PART_NO = K.PART_NO AND O.ACTION = K.ACTION
+        WHERE K.PERIOD = @TARGET_PERIOD;
+
+        INSERT INTO dbo.TB_H_STG_APPOLE_KANBAN
+            (PERIOD, ACTION, PART_STATUS, OPERATOR_ID, PART_NO, PART_NAME,
+             SHIPPING_BOX_QTY, MAX_SHIPPING_BOX_QTY, MAX_ALLOWANCE_QTY, OPERATION_TYPE,
+             SOURCE, SYNC_STATUS, SYNC_DT, CREATED_BY, CREATED_DT)
+        SELECT @TARGET_PERIOD, O.ACTION, O.PART_STATUS, 'P6', O.PART_NO, O.PART_NAME,
+               O.PCS_CASE, O.MAX_CASE_DAY, O.TOTAL_PCS_DAY, O.OPERATION_TYPE,
+               'BATCH', '0', NULL, @USER_ID, @CALC_DT
+        FROM #KanbanOutput O
+        WHERE NOT EXISTS
+        (
+            SELECT 1 FROM dbo.TB_H_STG_APPOLE_KANBAN K WITH (UPDLOCK, HOLDLOCK)
+            WHERE K.PERIOD = @TARGET_PERIOD AND K.ACTION = O.ACTION AND K.PART_NO = O.PART_NO
+        );
 
         UPDATE D WITH (UPDLOCK, HOLDLOCK)
         SET CASE_DAY = O.CASE_DAY,
@@ -517,37 +562,26 @@ BEGIN
 
         INSERT INTO #ExportOutput
             (PART_NO, DEST_CODE, BUYER_PD, ORDER_TYPE, ACTION, NSP_PART_NO, MAX_SHIPPING_BOX_PCS)
-        SELECT O.PART_NO, LEFT(O.DEST_CODE, 5), RIGHT(O.DEST_CODE, 2), O.ORDER_TYPE,
-               CASE
-                   WHEN P.NEW_STATUS = '2' AND O.CASE_DAY = 0 THEN 'DELETE'
-                   WHEN EXISTS (SELECT 1 FROM dbo.TB_H_STG_APPOLE_EXPORT E
-                                WHERE E.PERIOD = @TARGET_PERIOD AND E.DEST_CODE = LEFT(O.DEST_CODE, 5)
-                                  AND E.ACTION = 'ADD' AND E.PART_NO = O.PART_NO
-                                  AND E.BUYER_PD = RIGHT(O.DEST_CODE, 2) AND E.ORDER_TYPE = O.ORDER_TYPE) THEN 'ADD'
-                   WHEN X.IS_UPDATE = 1 OR EXISTS (
-                       SELECT 1 FROM dbo.TB_M_PART_CANDIDATE_DEST PreviousDestination
-                       WHERE PreviousDestination.PART_NO = O.PART_NO
-                         AND PreviousDestination.PERIOD = CONVERT(CHAR(6), DATEADD(MONTH, -1, CONVERT(DATE, @TARGET_PERIOD + '01', 112)), 112)
-                         AND PreviousDestination.DEST_CODE = O.DEST_CODE
-                   ) THEN 'EDIT'
-                   ELSE 'ADD'
-               END,
+        SELECT O.PART_NO, LEFT(O.DEST_CODE, 5), RIGHT(O.DEST_CODE, 2), O.ORDER_TYPE, 'ADD',
                CASE WHEN LEN(O.PART_NO) > 10 THEN STUFF(STUFF(O.PART_NO, 6, 0, '-'), 12, 0, '-')
                     WHEN LEN(O.PART_NO) > 5 THEN STUFF(O.PART_NO, 6, 0, '-') ELSE O.PART_NO END,
                P.PCS_CASE
         FROM #DestinationOutput O
         INNER JOIN #PartOutput P ON P.PART_NO = O.PART_NO
-        INNER JOIN #DestinationChangedParts X
-          ON X.PART_NO = O.PART_NO AND X.DEST_CODE = O.DEST_CODE AND X.ORDER_TYPE = O.ORDER_TYPE
-        CROSS APPLY
-        (
-            SELECT dbo.Fn_XD_GetOperationType(
-                O.PART_NO, @TARGET_PERIOD, 'D', 'DAD',
-                CASE WHEN P.NEW_STATUS = '2' AND O.CASE_DAY = 0 THEN 'DELETE'
-                     WHEN X.IS_UPDATE = 1 THEN 'EDIT' ELSE 'ADD' END,
-                O.DEST_CODE, O.CASE_DAY, 1) AS OPERATION_TYPE
-        ) M
-        WHERE M.OPERATION_TYPE IS NOT NULL;
+        WHERE NOT EXISTS (SELECT 1 FROM #SyncedParts S WHERE S.PART_NO = O.PART_NO);
+
+        DELETE E
+        FROM dbo.TB_H_STG_APPOLE_EXPORT E
+        INNER JOIN #PartOutput P ON P.PART_NO = E.PART_NO
+        WHERE E.PERIOD = @TARGET_PERIOD
+          AND NOT EXISTS (SELECT 1 FROM #SyncedParts S WHERE S.PART_NO = E.PART_NO)
+          AND NOT EXISTS
+          (
+              SELECT 1 FROM #ExportOutput O
+              WHERE O.PART_NO = E.PART_NO AND O.DEST_CODE = E.DEST_CODE
+                AND O.BUYER_PD = E.BUYER_PD AND O.ORDER_TYPE = E.ORDER_TYPE
+                AND O.ACTION = E.ACTION
+          );
 
         UPDATE E WITH (UPDLOCK, HOLDLOCK)
         SET NSP_PART_NO = O.NSP_PART_NO,
@@ -587,17 +621,23 @@ BEGIN
         );
 
         INSERT INTO #GtopasOutput (P_NO, DESTINATION_CODE, ACTION)
-        SELECT O.NSP_PART_NO, O.DEST_CODE,
-               CASE
-                   WHEN MAX(CASE WHEN O.ACTION = 'DELETE' THEN 1 ELSE 0 END) = 1 THEN 'DELETE'
-                   WHEN EXISTS (SELECT 1 FROM dbo.TB_H_STG_GTOPAS G
-                                WHERE G.PERIOD = @TARGET_PERIOD AND G.ACTION = 'ADD'
-                                  AND G.P_NO = O.NSP_PART_NO AND G.DESTINATION_CODE = O.DEST_CODE) THEN 'ADD'
-                   WHEN MAX(CASE WHEN O.ACTION = 'EDIT' THEN 1 ELSE 0 END) = 1 THEN 'EDIT'
-                   ELSE 'ADD'
-               END
+        SELECT O.NSP_PART_NO, O.DEST_CODE, 'ADD'
         FROM #ExportOutput O
         GROUP BY O.NSP_PART_NO, O.DEST_CODE;
+
+        DELETE G
+        FROM dbo.TB_H_STG_GTOPAS G
+        INNER JOIN #PartOutput P
+          ON G.P_NO = CASE WHEN LEN(P.PART_NO) > 10 THEN STUFF(STUFF(P.PART_NO, 6, 0, '-'), 12, 0, '-')
+                           WHEN LEN(P.PART_NO) > 5 THEN STUFF(P.PART_NO, 6, 0, '-') ELSE P.PART_NO END
+        WHERE G.PERIOD = @TARGET_PERIOD
+          AND NOT EXISTS (SELECT 1 FROM #SyncedParts S WHERE S.PART_NO = P.PART_NO)
+          AND NOT EXISTS
+          (
+              SELECT 1 FROM #GtopasOutput O
+              WHERE O.P_NO = G.P_NO AND O.DESTINATION_CODE = G.DESTINATION_CODE
+                AND O.ACTION = G.ACTION
+          );
 
         UPDATE G WITH (UPDLOCK, HOLDLOCK)
         SET DEPOT_CODE = '01',

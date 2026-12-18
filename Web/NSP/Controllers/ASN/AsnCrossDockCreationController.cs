@@ -128,18 +128,20 @@ namespace NSP.Controllers.ASN
                 var logs = result != null && result.OK && !string.IsNullOrEmpty(result.LOG_JSON)
                     ? Newtonsoft.Json.JsonConvert.DeserializeObject<List<CrossDockLogMessage>>(result.LOG_JSON)
                     : new List<CrossDockLogMessage>();
-                var summary = result != null && result.OK ? new
+                var summary = result != null ? new
                 {
                     result.PROCESS_ID, result.ORDERS, result.CANCELLED_DELETED, result.DELETED,
                     result.INSERTED, result.WITH_PO, result.WITHOUT_PO, result.MAPPED, result.NEW_LABELS
                 } : null;
-                return Json(new { ok = result != null && result.OK, messageId = result != null && result.OK ? "MNSPXD00034I" : (result != null && !string.IsNullOrEmpty(result.MessageId) ? result.MessageId : "MNSPXD00035E"),
-                    message = result != null && result.OK ? MessageRepository.Instance.getTextMessage("MNSPXD00034I") : (result != null && !string.IsNullOrEmpty(result.ERROR_TEXT) ? result.ERROR_TEXT : MessageRepository.Instance.getTextMessage("MNSPXD00035E")), data = summary, logs });
+                var messageId = result != null && result.OK ? "MNSPSTD099I" :
+                    result != null && result.MessageId == "MNSPXD00017E" ? "MNSPSTD101E" :
+                    result != null && result.PROCESS_ID > 0 ? "MNSPSTD100E" : "MNSPSTD019E";
+                return Json(new { ok = result != null && result.OK, messageId, data = summary, logs });
             }
             catch (Exception ex)
             {
                 Logger.Error(ex, "XD09 re-map failed.");
-                return Json(new { ok = false, messageId = "MNSPXD00035E", message = MessageRepository.Instance.getTextMessage("MNSPXD00035E") });
+                return Json(new { ok = false, messageId = "MNSPSTD019E" });
             }
         }
 

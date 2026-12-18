@@ -14,3 +14,15 @@ The XD09 fixture uses `TB_R_CASE_LABEL_POOL`, the XD09/XD10 pool created for thi
 `TB_R_INSTRUCTION_D` does not store `CUSTOMER_CD` or `ORDER_TIME`. XD09 and ASN submit therefore match source rows using the fields available in D: order date, part, customer order, destination, detailed item and serial number. Those fields must uniquely identify the source order line.
 
 The cleanup removes fixture-owned ASN rows, PO rows, instructions and label-pool entries. A completed Submit ASN can advance shared ASN numbering; use a disposable database when testing the full submit flow repeatedly.
+
+## XD05 DAD Volume Calculation
+
+Use `XD05_DADVolumeCalculation_SimulationSeed.sql` in an isolated development/test database after the XD05 stored procedure and its prerequisites have been deployed. It inserts two synthetic source candidates, existing target-period candidate rows, and the 31 demand rows per candidate from the DR Simulation values. The pre-existing target rows exercise the repeat-run path. The demand rows use month offsets 0–6 from the configured six-month lookback, so they follow the SQL Server `SystemMonth` that the app reads from `GETDATE()`.
+
+The seed requires `PERIOD_ACT_DEMAND = 6`, `ORDER_TYPE = N;S;`, the Active status code `1` used by the XD05 operation-type function, and destination master rows `9715310`, `9722D10`, and `9811110`. It refuses to overwrite either synthetic part if that part already exists. It does not change shared system or destination master data.
+
+The DAD button runs the full batch for every candidate in the source period, not only the two fixture parts. Use a disposable database or confirm the other candidates in the current period are safe to process before submitting it. Search the app using the next period (`SystemMonth + 1`) to see the generated output. As of December 2026, the seed period is `202612`, actual demand spans `202606`–`202612`, and the result period is `202701`.
+
+Expected values for both parts are `TOTAL_MAD = 272.34`, `AVG_MAD = 45.39`, and part status Active. Because the target-period candidate already exists, Kanban should be written with `ACTION = EDIT` and `OPERATION_TYPE = 4`. `XD05SIM001` uses `MIN_MAD = 40`, so only destination `9811110` is registered at `100.00%`, `CASE_DAY = 25`, and `PCS_DAY = 250`; Export and GTOPAS should contain only that destination with `ACTION = ADD`. `XD05SIM002` uses `MIN_MAD = 10`, so `9715310` and `9811110` are active; their percentages are truncated to `4.96%` and `95.03%`, with case/day allocations `1` and `24`. Export and GTOPAS should contain only these two destinations with `ACTION = ADD`. Destination `9722D10` is below both thresholds and should not be registered or staged.
+
+Run `XD05_DADVolumeCalculation_SimulationCleanup.sql` after testing to remove the source fixture, batch outputs, and history rows for the two synthetic part numbers.

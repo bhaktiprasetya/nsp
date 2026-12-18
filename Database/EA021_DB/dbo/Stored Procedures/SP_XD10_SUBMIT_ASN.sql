@@ -35,6 +35,22 @@ BEGIN
 
         IF EXISTS
         (
+            SELECT 1
+            FROM dbo.TB_R_INSTRUCTION_D D
+            INNER JOIN @CASES C ON C.CASE_NO = D.CASE_NO
+            WHERE ISNULL(D.PO_NO, '') <> ''
+              AND D.HOLD_STS = '1'
+              AND D.ALREADY_SUBMIT_STS = '1'
+        )
+        BEGIN
+            ROLLBACK TRANSACTION;
+            SELECT CAST(0 AS BIT) AS OK, 'MNSPXD00048E' AS MessageId,
+                   dbo.FN_XD_MESSAGE('MNSPXD00048E', NULL, NULL, NULL) AS Message;
+            RETURN;
+        END;
+
+        IF EXISTS
+        (
             SELECT 1 FROM dbo.TB_R_CASE_LABEL_POOL P
             INNER JOIN @CASES C ON C.CASE_NO = P.SUPPLIER_CD + P.SUPPLIER_PLANT + P.INITIAL_PALETIZE_CD + P.CASE_LABEL_LAST_SEQ
             WHERE P.USED_FLAG = '1' AND P.ASN_LAST_SEQ IS NOT NULL

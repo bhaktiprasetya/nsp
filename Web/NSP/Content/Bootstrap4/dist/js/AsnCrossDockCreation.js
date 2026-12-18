@@ -42,6 +42,32 @@
         }]);
     }
 
+    function showReMapMessage(result) {
+        var ok = !!(result && result.ok);
+        var summary = result && result.data;
+        var messageId = result && result.messageId;
+        var processIdLink = '';
+        if (summary && summary.PROCESS_ID) {
+            var processId = escapeHtml(summary.PROCESS_ID);
+            processIdLink = '<a href="#" class="alert-link" data-csp-click="csp-run-message-action" data-csp-action="$.crud.doOpenLogDetail(\'' + processId + '\',\'#logdetail-container\')">' + processId + '</a>';
+        }
+        var message;
+        if (messageId === 'MNSPSTD099I') {
+            message = getMessage(messageId, 'XD09 Re-map');
+        } else if (messageId === 'MNSPSTD100E') {
+            message = getMessage(messageId, 'XD09 Re-map', '', '');
+        } else if (messageId === 'MNSPSTD101E') {
+            message = getMessage(messageId);
+        } else {
+            message = getMessage('MNSPSTD019E', 'XD09 Re-map');
+        }
+        message = escapeHtml(message);
+        if (summary && summary.PROCESS_ID) {
+            message = message.replace(/\s+$/, '') + '. Process ID: ' + processIdLink;
+        }
+        $.messagepanel.show([{ type: ok ? 'INF' : 'ERR', message: message }]);
+    }
+
     function showRequestError(xhr, fallback) {
         if (xhr.statusText === 'abort') return;
         if (xhr.status === 400 && xhr.responseText && xhr.responseText.indexOf('id="messageCollapse"') !== -1) {
@@ -437,20 +463,8 @@
     };
     window.xdReMap = function () {
         confirmPost('Re-map', getMessage("MNSPXD00043C"), urls.remap, {}, function (result) {
-            var lines = [result.message];
-            if (result.ok && result.data) {
-                var summary = result.data;
-                lines.push('Process ID: ' + summary.PROCESS_ID + ' | Orders: ' + summary.ORDERS +
-                    ' | Cancelled/deleted: ' + summary.CANCELLED_DELETED + ' | Deleted: ' + summary.DELETED +
-                    ' | Inserted: ' + summary.INSERTED + ' | With PO: ' + summary.WITH_PO +
-                    ' | Without PO: ' + summary.WITHOUT_PO + ' | Mapped: ' + summary.MAPPED +
-                    ' | New labels: ' + summary.NEW_LABELS);
-            }
-            $.each(result.logs || [], function (_, log) {
-                lines.push(log.MSG_NO + ' [' + log.MSG_TYPE + '] ' + log.MSG_TEXT);
-            });
-            showMessage(lines.join('\n'), result.ok);
-            if (result.ok && $('#partListGrid .unit-row').length) search(currentPage, true);
+            showReMapMessage(result);
+            if (result && result.ok && $('#partListGrid .unit-row').length) search(currentPage, true);
         });
     };
 
