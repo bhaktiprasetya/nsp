@@ -28,3 +28,4 @@ Web/NSP/Content/Bootstrap4/plugins/daterangepicker/node_modules/*
 /Web/NSP/bin/app.publish
 /Web/NSP/docs/specs
 /.dotnet-cli/.dotnet
+/Web/GitChangeConsole
