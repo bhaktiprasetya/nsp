@@ -10,6 +10,7 @@ using System.Runtime.Remoting.Contexts;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.SessionState;
+using Toyota.Common.Web.Platform;
 using BaseResult = NSP.Models.Common.BaseResult;
 
 namespace NSP.Controllers
@@ -18,7 +19,7 @@ namespace NSP.Controllers
     [RoutePrefix("Login")]
     [Route("{action=index}")]
 
-    public class LoginController : OtpController
+    public class LoginController : LoginPageController
     {
 
         protected override void Startup()
@@ -51,11 +52,11 @@ namespace NSP.Controllers
 
             Response.Cookies.Add(myCookie);
 
-            bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]);
+           /* bool IsValidReferer = FunctionIDRepository.Instance.CheckValidUrl(Request.Headers["Referer"]);
             if (!IsValidReferer)
             {
                 throw new RefererException();
-            }
+            }*/
         }
     }
 }

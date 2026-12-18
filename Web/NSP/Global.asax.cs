@@ -83,6 +83,15 @@ namespace NSP
             base.Application_Start();
 
         }
+
+        protected void Application_BeginRequest()
+        {
+            // Apply a baseline policy to every response, including static files and
+            // requests that do not pass through an MVC action filter.
+            HttpContext.Current.Response.Headers.Remove("Content-Security-Policy");
+            HttpContext.Current.Response.AddHeader("Content-Security-Policy",
+                "default-src 'self'; base-uri 'self'; frame-src 'self' https://access.toyota.co.id; form-action 'self'; frame-ancestors 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:");
+        }
         protected override void Startup()
         {
             ProviderRegistry.Instance.Register<IUserProvider>(typeof(DbUserProvider), DatabaseManager.Instance, ApplicationSettings.Instance.DefaultDbSc);
@@ -101,6 +110,7 @@ namespace NSP
             //}
             GlobalFilters.Filters.Add(new AntiSessionFixationAttribute());
             GlobalFilters.Filters.Add(new ExceptionHandlerAttribute());
+            GlobalFilters.Filters.Add(new CustomFilterAttribute());
             ViewEngines.Engines.Insert(0, new CustomViewEngine());
             MessageListWriter.write();
             RouteConfig.RegisterRoutes(RouteTable.Routes);
