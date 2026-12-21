@@ -43,6 +43,7 @@ namespace NSP.Controllers.ASN
         [HttpGet, Route("")]
         public ActionResult Index()
         {
+            ViewBag.Title = "ASN Cross Dock Creation";
             ViewData["Rits"] = AsnCrossDockCreationRepository.Instance.GetRits();
             ViewData["SubmitStatuses"] = AsnCrossDockCreationRepository.Instance.GetSubmitStatuses();
             ViewData["IsTmmin"] = GetCurrentCompany() == "1000";

@@ -336,18 +336,21 @@ BEGIN
                                         ELSE
                                         BEGIN
                                             SET @CASE_NO = NULL; SET @PALETTE = NULL; SET @SEQ_TEXT = NULL;
-                                            SELECT TOP (1) @SEQ_TEXT = L.CASE_LABEL_LAST_SEQ, @PALETTE = L.INITIAL_PALETIZE_CD
-                                            FROM dbo.TB_R_CASE_LABEL_POOL L WITH (UPDLOCK, HOLDLOCK)
-                                            WHERE L.SUPPLIER_CD = @OWNER_CD AND L.SUPPLIER_PLANT = @OWNER_PLANT
-                                              AND L.USED_FLAG IS NULL AND L.ASN_LAST_SEQ IS NULL
+                                            SELECT TOP (1) @SEQ_TEXT = L.CASE_LABEL_LAST_SEQ, @PALETTE = L.INITIAL_PALLETIZE
+                                            FROM dbo.TB_R_CASE_LABEL_LAST_SEQ L WITH (UPDLOCK, HOLDLOCK)
+                                            WHERE L.SUPPLIER_CD = @OWNER_CD AND L.SUPPLIER_PLANT_CD = @OWNER_PLANT
+                                              AND LEN(L.CASE_LABEL_LAST_SEQ) = 2
+                                              AND (L.USED_FLAG IS NULL OR L.USED_FLAG = '0') AND L.ASN_LAST_SEQ IS NULL
+                                              AND L.CHANGED_BY IS NULL AND L.CHANGED_DT IS NULL
                                               AND NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_D X
-                                                  WHERE X.CASE_NO = L.SUPPLIER_CD + L.SUPPLIER_PLANT + L.INITIAL_PALETIZE_CD + L.CASE_LABEL_LAST_SEQ)
+                                                  WHERE X.CASE_NO = L.SUPPLIER_CD + L.SUPPLIER_PLANT_CD + L.INITIAL_PALLETIZE + L.CASE_LABEL_LAST_SEQ)
                                             ORDER BY L.CASE_LABEL_LAST_SEQ;
 
                                             IF @SEQ_TEXT IS NULL
                                             BEGIN
-                                                SELECT @OWNER_ROWS = COUNT(*) FROM dbo.TB_R_CASE_LABEL_POOL
-                                                WHERE SUPPLIER_CD = @OWNER_CD AND SUPPLIER_PLANT = @OWNER_PLANT;
+                                                SELECT @OWNER_ROWS = COUNT(*) FROM dbo.TB_R_CASE_LABEL_LAST_SEQ
+                                                WHERE SUPPLIER_CD = @OWNER_CD AND SUPPLIER_PLANT_CD = @OWNER_PLANT
+                                                  AND LEN(CASE_LABEL_LAST_SEQ) = 2;
                                                 IF @OWNER_ROWS = 0
                                                 BEGIN
                                                     SET @OK = 0;
@@ -356,9 +359,10 @@ BEGIN
                                                 END
                                                 ELSE
                                                 BEGIN
-                                                    SELECT TOP (1) @SEQ_TEXT = CASE_LABEL_LAST_SEQ, @PALETTE = INITIAL_PALETIZE_CD
-                                                    FROM dbo.TB_R_CASE_LABEL_POOL WITH (UPDLOCK, HOLDLOCK)
-                                                    WHERE SUPPLIER_CD = @OWNER_CD AND SUPPLIER_PLANT = @OWNER_PLANT
+                                                    SELECT TOP (1) @SEQ_TEXT = CASE_LABEL_LAST_SEQ, @PALETTE = INITIAL_PALLETIZE
+                                                    FROM dbo.TB_R_CASE_LABEL_LAST_SEQ WITH (UPDLOCK, HOLDLOCK)
+                                                    WHERE SUPPLIER_CD = @OWNER_CD AND SUPPLIER_PLANT_CD = @OWNER_PLANT
+                                                      AND LEN(CASE_LABEL_LAST_SEQ) = 2
                                                     ORDER BY CASE_LABEL_LAST_SEQ DESC;
                                                     SET @SEQ_VALUE = (CHARINDEX(LEFT(@SEQ_TEXT, 1), '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ') - 1) * 36
                                                                    + CHARINDEX(RIGHT(@SEQ_TEXT, 1), '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ') - 1;
@@ -373,7 +377,7 @@ BEGIN
                                                         SET @SEQ_VALUE = @SEQ_VALUE + 1;
                                                         SET @SEQ_TEXT = SUBSTRING('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', (@SEQ_VALUE / 36) + 1, 1)
                                                                       + SUBSTRING('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', (@SEQ_VALUE % 36) + 1, 1);
-                                                        INSERT dbo.TB_R_CASE_LABEL_POOL (SUPPLIER_CD, SUPPLIER_PLANT, INITIAL_PALETIZE_CD,
+                                                        INSERT dbo.TB_R_CASE_LABEL_LAST_SEQ (SUPPLIER_CD, SUPPLIER_PLANT_CD, INITIAL_PALLETIZE,
                                                             CASE_LABEL_LAST_SEQ, USED_FLAG, ASN_LAST_SEQ, CREATED_BY, CREATED_DT)
                                                         VALUES (@OWNER_CD, @OWNER_PLANT, @PALETTE, @SEQ_TEXT, NULL, NULL, @USER_LOGIN, @NOW);
                                                         SET @NEW_LABELS = @NEW_LABELS + 1;

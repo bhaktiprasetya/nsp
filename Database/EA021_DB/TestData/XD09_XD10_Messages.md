@@ -22,6 +22,8 @@ Eleven proposed messages now use eight existing IDs and their parameterized temp
 
 Saved-success text follows the existing **Data saved successfully.** wording. The common start template omits the original final period. Optional details of MNSPSTD100E are empty when only the process ID is available. Other process messages use existing templates and their corresponding parameters.
 
+The XD09/XD10 seed also carries the two common messages referenced directly by the controller: `MNSPSTD019E` for system errors and `MNSPSTD101E` for an already-running process. Their existing IDs, text, and types are preserved by the insert-only conflict checks.
+
 ## Effective catalog
 
 | ID | Type | Message |
@@ -49,6 +51,8 @@ Saved-success text follows the existing **Data saved successfully.** wording. Th
 | MNSPXD00021E | E | Error found : No Data CaseLable Available for Supplier/Sub Code {0}, Supplier/Sub Plant {1}, Palletize Code - |
 | MNSPXD00022E | E | Error found : Case label sequence is full for {0} / {1} / {2} |
 | MNSPSTD100E | E | {0} is ended with error {1} {2} |
+| MNSPSTD019E | E | System error has occurred : {0} |
+| MNSPSTD101E | I | Use by another user |
 | MNSPXD00024E | E | Error found : {0} |
 | MNSPSTD099I | I | {0} is ended with success |
 | MNSPSTD021I | I | Succesfully Insert data into table {0} |

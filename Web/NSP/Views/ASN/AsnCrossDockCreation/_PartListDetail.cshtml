@@ -16,7 +16,12 @@
         <table class="table table-bordered w-auto mb-0 csp-style-55b82d3751d2" data-mobile-responsive="true">
             <thead class="col-3 col-sm-3 csp-style-a86e75879f5c">
                 <tr class="text-center csp-style-a86e75879f5c">
-                    <th width="32" class="text-center align-middle grid-checkbox-col control-label csp-style-a86e75879f5c" aria-label="Selection"></th>
+                    <th width="32" class="text-center align-middle grid-checkbox-col control-label csp-style-a86e75879f5c">
+                        @if (hasCases)
+                        {
+                            <input class="grid-checkbox case-select-all d-block mx-auto" type="checkbox" aria-label="Select all cases in this detail table" />
+                        }
+                    </th>
                     <th class="text-center control-label csp-style-5d630b3bab75">Case No</th>
                     <th class="text-center control-label csp-style-fc6f428b23da">QTY</th>
                     <th class="text-center control-label csp-style-fc6f428b23da">Remaining QTY</th>

@@ -50,6 +50,8 @@ BEGIN TRY
     ('MNSPXD00046C', 'C', 'Are you sure to submit ASN No from Case No {0} and PO No {1}?'),
     ('MNSPXD00047E', 'E', 'Manifest number exceeds the existing ASN table column size.'),
     ('MNSPXD00048E', 'E', 'Some case are in HOLD, Please request RE-MAP before create ASN'),
+    ('MNSPSTD019E', 'E', 'System error has occurred : {0}'),
+    ('MNSPSTD101E', 'I', 'Use by another user'),
     ('MNSPSTD006E', 'E', 'No Data Found');
 
     DECLARE @CONFLICT NVARCHAR(2048);

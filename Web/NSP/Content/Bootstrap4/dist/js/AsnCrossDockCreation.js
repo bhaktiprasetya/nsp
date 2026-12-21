@@ -295,6 +295,18 @@
         }
     }
 
+    function syncSelectAll(master, items) {
+        var selected = items.filter(':checked').length;
+        master.prop('checked', items.length > 0 && selected === items.length);
+        master.prop('indeterminate', selected > 0 && selected < items.length);
+    }
+
+    function selectAllInTable(master, selector) {
+        var items = master.closest('table').find(selector);
+        items.prop('checked', master.prop('checked'));
+        master.prop('indeterminate', false);
+    }
+
     function holdParts(hold) {
         var units = [];
         $('.unit-checkbox:checked').each(function () {
@@ -351,7 +363,7 @@
         var html = '';
         $.each(groups, function (key, row) {
             var caseNo = String(row.CASE_NO || '');
-            html += '<tr><td class="text-center align-middle px-1 csp-style-b49182c7c5d0"><button type="button" class="btn btn-link text-secondary p-0 xd-toggle-case" aria-expanded="false" aria-label="PO details" title="Expand"><i class="fas fa-caret-right fa-lg" aria-hidden="true"></i></button></td>' +
+            html += '<tr><td width="32" class="text-center align-middle grid-checkbox-col xd-asn-action-col csp-style-b49182c7c5d0"><button type="button" class="btn btn-link text-secondary p-0 xd-toggle-case" aria-expanded="false" aria-label="PO details" title="Expand"><i class="fas fa-caret-right fa-lg" aria-hidden="true"></i></button></td>' +
                 gridCell(caseNo, 'center') + gridCell(row.SHIPPING_PART_NO, 'left') + gridCell(row.QTY, 'right') + '</tr>';
             html += '<tr class="asn-case-detail d-none"><td class="border-0 align-middle"></td><td colspan="3" class="border-0 py-2">' +
                 '<table class="table table-bordered w-auto mb-0 csp-style-55b82d3751d2" data-mobile-responsive="true">' +
@@ -505,7 +517,17 @@
             setPartOptions($('#partNo').val(), []);
         });
         $('#partListGrid').on('click', '.xd-expand-unit', toggleUnit)
-            .on('click', '.xd-hold-cases', holdCases);
+            .on('click', '.xd-hold-cases', holdCases)
+            .on('change', '.unit-select-all', function () { selectAllInTable($(this), '.unit-checkbox'); })
+            .on('change', '.unit-checkbox', function () {
+                var master = $(this).closest('table').find('.unit-select-all');
+                syncSelectAll(master, $(this).closest('table').find('.unit-checkbox'));
+            })
+            .on('change', '.case-select-all', function () { selectAllInTable($(this), '.case-checkbox'); })
+            .on('change', '.case-checkbox', function () {
+                var table = $(this).closest('table');
+                syncSelectAll(table.find('.case-select-all'), table.find('.case-checkbox'));
+            });
         $('#asnCases').on('click', '.xd-toggle-case', function () {
             var button = $(this);
             var detail = button.closest('tr').next('.asn-case-detail').toggleClass('d-none');

@@ -121,6 +121,8 @@
     <Build Include="dbo\Stored Procedures\Sp_CO01_ProcessDbPurging.sql" />
     <Build Include="dbo\Stored Procedures\Sp_CO01_ProcessDbArchiving.sql" />
     <Build Include="dbo\Stored Procedures\Sp_ASN02_GenerateCaseLabel.sql" />
+    <Build Include="dbo\Stored Procedures\SP_ASN02_ValidateGenerateCaseLabel.sql" />
+    <Build Include="dbo\Stored Procedures\SP_ASN02_InitializeCaseLabelSequences.sql" />
     <Build Include="dbo\Tables\TB_T_FORECAST.sql" />
     <Build Include="dbo\Tables\TB_T_ASN.sql" />
     <Build Include="dbo\Stored Procedures\Sp_ASN07_GenerateDeliveryNote.sql" />
