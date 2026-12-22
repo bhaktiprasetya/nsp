@@ -1,0 +1,89 @@
+@using NSP.Models.ASN.ChangeOrderNumber
+@using NSP.Models.Common
+@model NSP.Models.ASN.ChangeOrderNumber.OrderSearch
+@{
+    var rows = ViewData["Header"] as IList<OriginalOrder> ?? new List<OriginalOrder>();
+    var paging = ViewData["Paging"] as PagingModel ?? new PagingModel(0, 1, 10, "Orders");
+    var orderColumns = new[] { "Order Date", "Customer Order", "Destination", "Detail Item No", "Serial Card No", "Order Qty" };
+}
+<div class="row csp-style-df928149c547" data-page-count="@paging.CountPage">
+    <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea">
+        <div id="tScrollHead" class="crossdock-destination-grid-scroll">
+            <table class="table table-bordered w-auto grid-table crossdock-grid-table" id="orderTable" data-mobile-responsive="true">
+                <thead class="sticky-top col-3 col-sm-3 text-center csp-style-a86e75879f5c">
+                    <tr>
+                        <th rowspan="2" width="32" class="align-middle grid-checkbox-col control-label">
+                            @if (rows.Count > 0)
+                            {
+                                <input class="grid-checkbox d-block mx-auto" type="checkbox" id="orderAll" aria-label="Select all orders on this page" />
+                            }
+                        </th>
+                        <th rowspan="2" class="align-middle control-label">Action</th>
+                        @foreach (var title in new[] { "ASN No", "PO No", "Part No", "Case No" })
+                        {
+                            <th rowspan="2" class="align-middle control-label">@title</th>
+                        }
+                        <th colspan="6" class="control-label">Original</th>
+                        <th colspan="6" class="control-label">Replacement</th>
+                        @foreach (var title in new[] { "Status Original", "Status Replacement", "Created By", "Created Date", "Changed By", "Changed Date" })
+                        {
+                            <th rowspan="2" class="align-middle control-label">@title</th>
+                        }
+                    </tr>
+                    <tr>
+                        @foreach (var title in orderColumns.Concat(orderColumns))
+                        {
+                            <th class="control-label">@title</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (rows.Count == 0)
+                    {
+                        <tr class="removed"><td colspan="24" class="text-left pl-3">@ChangeResult.EMPTY</td></tr>
+                    }
+                    @foreach (var row in rows)
+                    {
+                        <tr class="order-row">
+                            <td class="text-center align-middle grid-checkbox-col">
+                                <input class="grid-checkbox order-pick d-block mx-auto" type="checkbox" data-key="@row.Identity()"
+                                       value="@row.Token" aria-label="Select order @row.CUSTOMER_ORDER_NO" />
+                            </td>
+                            <td class="text-center align-middle">
+                                <button type="button" class="btn btn-link text-secondary p-0 px-2 order-expand" aria-expanded="false"
+                                        aria-label="Replacement orders for @row.CUSTOMER_ORDER_NO" title="Expand">
+                                    <i class="fas fa-caret-right fa-lg" aria-hidden="true"></i>
+                                </button>
+                            </td>
+                            <td>@row.ASN_NO</td>
+                            <td>@row.PO_NO</td>
+                            <td>@row.SHIPPING_PART_NO</td>
+                            <td>@row.Cases</td>
+                            <td class="text-center">@row.ORDER_DT.ToString("yyyy-MM-dd")</td>
+                            <td>@row.CUSTOMER_ORDER_NO</td>
+                            <td>@row.DESTINATION_CD</td>
+                            <td>@row.DETAILED_ITEM_NO</td>
+                            <td>@row.SERIAL_NO</td>
+                            <td class="text-right">@row.QTY</td>
+                            <td class="text-center">@foreach (var r in row.Replacements) { <div>@r.ORDER_DT.ToString("yyyy-MM-dd")</div> }</td>
+                            <td>@foreach (var r in row.Replacements) { <div>@r.CUSTOMER_ORDER_NO</div> }</td>
+                            <td>@foreach (var r in row.Replacements) { <div>@r.DESTINATION_CD</div> }</td>
+                            <td>@foreach (var r in row.Replacements) { <div>@r.DETAILED_ITEM_NO</div> }</td>
+                            <td>@foreach (var r in row.Replacements) { <div>@r.SERIAL_NO</div> }</td>
+                            <td class="text-right">@foreach (var r in row.Replacements) { <div>@r.QTY</div> }</td>
+                            <td>@row.OriginalStatus</td>
+                            <td>@row.ReplacementStatus</td>
+                            <td>@row.CREATED_BY</td>
+                            <td class="text-center">@(row.CREATED_DT.HasValue ? row.CREATED_DT.Value.ToString("yyyy-MM-dd") : "")</td>
+                            <td>@row.CHANGED_BY</td>
+                            <td class="text-center">@(row.CHANGED_DT.HasValue ? row.CHANGED_DT.Value.ToString("yyyy-MM-dd") : "")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <table class="table table-striped table-bordered table-condensed table-fixed csp-style-20e5983dc72f">
+            <tfoot><tr><td>@Html.Partial("~/Views/Shared/_UIPaging.cshtml", paging)</td></tr></tfoot>
+        </table>
+    </div>
+</div>

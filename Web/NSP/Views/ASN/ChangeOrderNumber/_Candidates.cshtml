@@ -1,0 +1,39 @@
+@using NSP.Models.ASN.ChangeOrderNumber
+@model IList<OrderLine>
+<tr class="expand-row">
+    <td width="32" class="border-0"></td>
+    <td colspan="23" class="border-0 py-2">
+        <table class="table table-bordered w-auto mb-0 text-nowrap" aria-label="Replacement candidates">
+            <thead class="text-center csp-style-a86e75879f5c">
+                <tr>
+                    <th width="32" class="grid-checkbox-col control-label"></th>
+                    @foreach (var title in new[] { "Order Date", "Customer Order", "Destination", "Detail Item No", "Serial Card No", "Order Qty" })
+                    {
+                        <th class="control-label">@title</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr class="removed text-center"><td colspan="7">@ChangeResult.EMPTY</td></tr>
+                }
+                @foreach (var row in Model)
+                {
+                    <tr>
+                        <td class="text-center align-middle grid-checkbox-col">
+                            <input type="checkbox" class="grid-checkbox replacement-pick d-block mx-auto" data-key="@row.Identity()"
+                                   value="@row.Token" aria-label="Select replacement @row.CUSTOMER_ORDER_NO" />
+                        </td>
+                        <td class="text-center">@row.ORDER_DT.ToString("yyyy-MM-dd")</td>
+                        <td>@row.CUSTOMER_ORDER_NO</td>
+                        <td>@row.DESTINATION_CD</td>
+                        <td>@row.DETAILED_ITEM_NO</td>
+                        <td>@row.SERIAL_NO</td>
+                        <td class="text-right">@row.QTY</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </td>
+</tr>

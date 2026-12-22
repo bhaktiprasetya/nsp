@@ -69,6 +69,8 @@
     <menu-item Id="CrossDockTransaction" Enabled="True" Visible="True" Url="#" Text="Transaction" Description="Cross Dock Transaction" Glyph="cubes">
       <menu-item Id="AsnCrossDockCreation" Enabled="True" Visible="True" Url="ASN/AsnCrossDockCreation" Text="ASN Cross Dock Creation" Description="ASN Cross Dock Creation" Glyph="file">
       </menu-item>
+      <menu-item Id="ChangeOrderNumber" Enabled="True" Visible="True" Url="ASN/ChangeOrderNumber" Text="Change Order Number" Description="Change Order Number" Glyph="file">
+      </menu-item>
     </menu-item>
   </menu-item>
 </menu>

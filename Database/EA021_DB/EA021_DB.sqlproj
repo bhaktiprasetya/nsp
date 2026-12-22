@@ -173,6 +173,13 @@
     <Build Include="dbo\Stored Procedures\SP_XD10_GENERATE_CASE_LABEL.sql" />
     <Build Include="dbo\Stored Procedures\SP_XD10_SUBMIT_ASN.sql" />
     <Build Include="dbo\Stored Procedures\SP_XD10_CASE_LABEL_DATA.sql" />
+    <Build Include="dbo\Views\VW_XD11_CONTROL.sql" />
+    <Build Include="dbo\Stored Procedures\SP_XD11_SEARCH.sql" />
+    <Build Include="dbo\Stored Procedures\SP_XD11_EXPAND.sql" />
+    <Build Include="dbo\Stored Procedures\SP_XD11_CHANGE.sql" />
+    <None Include="Migrations\Migrate_XD11_ChangeOrderNumber.sql" />
+    <None Include="Migrations\Deploy_XD11.ps1" />
+    <None Include="TestData\Test_XD11.ps1" />
     <Build Include="dbo\Stored Procedures\SP_XD03_Batch_PartDestinationMappingUpload.sql" />
     <Build Include="dbo\Stored Procedures\Sp_ASN08_GenerateSupplierManifest.sql" />
     <Build Include="dbo\Tables\TB_T_PART_MASTER.sql" />

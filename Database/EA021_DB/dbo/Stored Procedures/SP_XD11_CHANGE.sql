@@ -1,0 +1,187 @@
+CREATE PROCEDURE dbo.SP_XD11_CHANGE
+    @SELECTION NVARCHAR(MAX), @COMPANY_CD VARCHAR(4), @USER_LOGIN VARCHAR(20)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    DECLARE @Code VARCHAR(3), @OrderNo VARCHAR(8), @Dest VARCHAR(7), @LockResult INT,
+            @Now DATETIME, @Expected INT;
+
+    SELECT IDENTITY(INT, 1, 1) AS PickId, J.*
+    INTO #Picked
+    FROM OPENJSON(@SELECTION) WITH
+    (
+        Kind CHAR(1), ORDER_DT DATE, SHIPPING_PART_NO VARCHAR(15), CUSTOMER_ORDER_NO VARCHAR(8),
+        DESTINATION_CD VARCHAR(7), DETAILED_ITEM_NO VARCHAR(4), SERIAL_NO VARCHAR(7),
+        CUSTOMER_CD VARCHAR(7), ORDER_TIME VARCHAR(6), SUPPLIER_CD VARCHAR(4), SUPPLIER_PLANT VARCHAR(1),
+        ASN_NO VARCHAR(20), PO_NO VARCHAR(20), QTY INT, HeldVersion VARCHAR(64)
+    ) J;
+
+    IF NOT EXISTS (SELECT 1 FROM #Picked WHERE Kind = 'O')
+       OR NOT EXISTS (SELECT 1 FROM #Picked WHERE Kind = 'R')
+    BEGIN
+        SELECT 'M1' AS Code, @OrderNo AS OrderNo, @Dest AS Destination;
+        RETURN;
+    END;
+
+    BEGIN TRY
+        BEGIN TRANSACTION;
+        -- Serialize XD11 writers before reading either side. Range locks also
+        -- keep a concurrent hold, sync or remap from changing the validated set.
+        EXEC @LockResult = sys.sp_getapplock @Resource = 'XD11_CHANGE', @LockMode = 'Exclusive',
+             @LockOwner = 'Transaction', @LockTimeout = 15000;
+        IF @LockResult < 0 THROW 51011, 'Unable to lock XD11 selection.', 1;
+
+        SELECT P.*, B.UPD_STATUS, B.ORDER_STATUS, B.CANCEL_MAPPED_FLAG, B.REPLACEMENT_USED_FLAG,
+               CASE WHEN B.MATCHES = 1 AND B.CUSTOMER_CD = P.CUSTOMER_CD AND B.ORDER_TIME = P.ORDER_TIME
+                    THEN 1 ELSE 0 END AS UniqueControl
+        INTO #Orders
+        FROM #Picked P
+        LEFT JOIN dbo.VW_XD11_CONTROL B WITH (HOLDLOCK)
+          ON B.ORDER_DT = P.ORDER_DT AND B.SHIPPING_PART_NO = P.SHIPPING_PART_NO
+         AND B.CUSTOMER_ORDER_NO = P.CUSTOMER_ORDER_NO AND B.DESTINATION_CD = P.DESTINATION_CD
+         AND B.DETAILED_ITEM_NO = P.DETAILED_ITEM_NO AND B.SERIAL_NO = P.SERIAL_NO;
+
+        SELECT TOP (1) @Code = 'M10', @OrderNo = CUSTOMER_ORDER_NO, @Dest = DESTINATION_CD
+        FROM #Orders WHERE UniqueControl = 0
+        ORDER BY ORDER_DT, CUSTOMER_ORDER_NO, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT,
+                 DESTINATION_CD, DETAILED_ITEM_NO, SERIAL_NO;
+        IF @Code IS NOT NULL GOTO Finish;
+
+        SELECT P.PickId, P.Kind, D.ORDER_DT, D.SHIPPING_PART_NO, D.SUPPLIER_CD, D.SUPPLIER_PLANT,
+               D.CUSTOMER_ORDER_NO, D.DESTINATION_CD, D.DETAILED_ITEM_NO, D.SERIAL_NO, D.SEQ_NO,
+               D.CASE_NO, D.ORDER_STATUS_QTY, D.REPLACEMENT_STS, D.CUSTOMER_ORDER_NO_REPLACEMENT,
+               D.DESTINATION_CD_REPLACEMENT, D.ORDER_DT_REPLACEMENT, D.DETAILED_ITEM_NO_REPLACEMENT,
+               D.SERIAL_NO_REPLACEMENT, D.ORDER_STATUS_QTY_REPLACEMENT,
+               CASE WHEN @COMPANY_CD = '1000' OR D.SUPPLIER_CD = @COMPANY_CD OR D.SUB_SUPP_CD = @COMPANY_CD
+                    THEN 1 ELSE 0 END AS InScope,
+               SUM(D.ORDER_STATUS_QTY) OVER (PARTITION BY P.PickId) AS OrderQty,
+               ROW_NUMBER() OVER (PARTITION BY P.Kind ORDER BY D.ORDER_DT, D.CUSTOMER_ORDER_NO, D.SEQ_NO,
+                   D.SHIPPING_PART_NO, D.SUPPLIER_CD, D.SUPPLIER_PLANT,
+                   D.DESTINATION_CD, D.DETAILED_ITEM_NO, D.SERIAL_NO) AS UnitNo
+        INTO #Units
+        FROM #Orders P
+        JOIN dbo.TB_R_INSTRUCTION_D D WITH (UPDLOCK, HOLDLOCK)
+          ON D.ORDER_DT = P.ORDER_DT AND D.SHIPPING_PART_NO = P.SHIPPING_PART_NO
+         AND D.CUSTOMER_ORDER_NO = P.CUSTOMER_ORDER_NO AND D.DESTINATION_CD = P.DESTINATION_CD
+         AND D.DETAILED_ITEM_NO = P.DETAILED_ITEM_NO AND D.SERIAL_NO = P.SERIAL_NO
+        WHERE (P.Kind = 'O' AND D.ALREADY_SUBMIT_STS = '1' AND D.ASN_NO = P.ASN_NO
+               AND (D.PO_NO = P.PO_NO OR (D.PO_NO IS NULL AND P.PO_NO IS NULL))
+               AND D.SUPPLIER_CD = P.SUPPLIER_CD AND D.SUPPLIER_PLANT = P.SUPPLIER_PLANT)
+           OR (P.Kind = 'R' AND D.HOLD_STS = '1' AND NULLIF(D.CASE_NO, '') IS NOT NULL);
+
+        CREATE CLUSTERED INDEX IX_Units ON #Units(Kind, UnitNo);
+        CREATE INDEX IX_UnitsPick ON #Units(PickId);
+
+        IF EXISTS (SELECT 1 FROM #Units WHERE InScope = 0)
+        BEGIN
+            SET @Code = 'M4';
+            GOTO Finish;
+        END;
+
+        IF EXISTS (SELECT 1 FROM #Orders WHERE Kind = 'O' AND ISNULL(UPD_STATUS, '') <> '2')
+        BEGIN
+            SET @Code = 'M2';
+            GOTO Finish;
+        END;
+
+        SELECT TOP (1) @Code = 'M3', @OrderNo = CUSTOMER_ORDER_NO_REPLACEMENT, @Dest = DESTINATION_CD_REPLACEMENT
+        FROM #Units WHERE Kind = 'O' AND (REPLACEMENT_STS = '1' OR CUSTOMER_ORDER_NO_REPLACEMENT IS NOT NULL
+            OR ORDER_DT_REPLACEMENT IS NOT NULL OR DESTINATION_CD_REPLACEMENT IS NOT NULL
+            OR DETAILED_ITEM_NO_REPLACEMENT IS NOT NULL OR SERIAL_NO_REPLACEMENT IS NOT NULL
+            OR ORDER_STATUS_QTY_REPLACEMENT IS NOT NULL)
+        ORDER BY UnitNo;
+        IF @Code IS NOT NULL GOTO Finish;
+
+        SELECT TOP (1) @Code = 'M5', @OrderNo = O.CUSTOMER_ORDER_NO, @Dest = O.DESTINATION_CD
+        FROM #Orders O JOIN #Units U ON U.PickId = O.PickId
+        WHERE O.Kind = 'O' AND O.CANCEL_MAPPED_FLAG = '1' ORDER BY U.UnitNo;
+        IF @Code IS NOT NULL GOTO Finish;
+
+        IF (SELECT COUNT(*) FROM (SELECT DISTINCT SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT FROM #Units) S) > 1
+        BEGIN
+            SET @Code = 'M8';
+            GOTO Finish;
+        END;
+
+        SELECT TOP (1) @Code = 'M7', @OrderNo = O.CUSTOMER_ORDER_NO, @Dest = O.DESTINATION_CD
+        FROM #Orders O LEFT JOIN #Units U ON U.PickId = O.PickId
+        WHERE O.Kind = 'R' AND O.REPLACEMENT_USED_FLAG = '1'
+        ORDER BY O.ORDER_DT, O.CUSTOMER_ORDER_NO, U.SEQ_NO, O.SHIPPING_PART_NO, O.DESTINATION_CD, O.DETAILED_ITEM_NO, O.SERIAL_NO;
+        IF @Code IS NOT NULL GOTO Finish;
+
+        -- XD09 materializes one row per unit. Never silently split a detail or
+        -- accept duplicate picks for a control with different snapshots.
+        IF EXISTS (SELECT 1 FROM #Units WHERE ISNULL(ORDER_STATUS_QTY, 0) <> 1)
+           OR EXISTS (SELECT 1 FROM #Orders O WHERE NOT EXISTS
+                      (SELECT 1 FROM #Units U WHERE U.PickId = O.PickId AND U.OrderQty = O.QTY))
+           OR EXISTS (SELECT 1 FROM #Units GROUP BY ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT,
+                      CUSTOMER_ORDER_NO, DESTINATION_CD, DETAILED_ITEM_NO, SERIAL_NO, SEQ_NO HAVING COUNT(*) > 1)
+           OR EXISTS (
+               SELECT 1 FROM #Orders O WHERE O.Kind = 'R' AND (
+                   (ISNULL(O.UPD_STATUS, '') <> '6' AND ISNULL(O.ORDER_STATUS, '') <> '7')
+                   OR ISNULL(O.HeldVersion, '') <> CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', (
+                       SELECT U.SUPPLIER_CD, U.SUPPLIER_PLANT, U.SEQ_NO, U.CASE_NO, U.ORDER_STATUS_QTY
+                       FROM #Units U WHERE U.PickId = O.PickId
+                       ORDER BY U.SUPPLIER_CD, U.SUPPLIER_PLANT, U.SEQ_NO FOR JSON PATH
+                   )), 2)))
+        BEGIN
+            SET @Code = 'M4';
+            GOTO Finish;
+        END;
+
+        SELECT @Expected = COUNT(*) FROM #Units WHERE Kind = 'O';
+        IF @Expected <> (SELECT COUNT(*) FROM #Units WHERE Kind = 'R')
+        BEGIN
+            SET @Code = 'M6';
+            GOTO Finish;
+        END;
+
+        IF EXISTS (SELECT 1 FROM #Units O JOIN #Units R ON R.UnitNo = O.UnitNo
+                   WHERE O.Kind = 'O' AND R.Kind = 'R' AND R.ORDER_DT <= O.ORDER_DT)
+        BEGIN
+            SET @Code = 'M4';
+            GOTO Finish;
+        END;
+
+        SET @Now = GETDATE();
+        UPDATE D
+        SET ORDER_DT_REPLACEMENT = R.ORDER_DT, CUSTOMER_ORDER_NO_REPLACEMENT = R.CUSTOMER_ORDER_NO,
+            DESTINATION_CD_REPLACEMENT = R.DESTINATION_CD, DETAILED_ITEM_NO_REPLACEMENT = R.DETAILED_ITEM_NO,
+            SERIAL_NO_REPLACEMENT = R.SERIAL_NO, ORDER_STATUS_QTY_REPLACEMENT = R.OrderQty,
+            REPLACEMENT_STS = '1', CHANGED_BY = @USER_LOGIN, CHANGED_DT = @Now
+        FROM dbo.TB_R_INSTRUCTION_D D
+        JOIN #Units O ON O.Kind = 'O' AND O.ORDER_DT = D.ORDER_DT AND O.SHIPPING_PART_NO = D.SHIPPING_PART_NO
+          AND O.SUPPLIER_CD = D.SUPPLIER_CD AND O.SUPPLIER_PLANT = D.SUPPLIER_PLANT
+          AND O.CUSTOMER_ORDER_NO = D.CUSTOMER_ORDER_NO AND O.DESTINATION_CD = D.DESTINATION_CD
+          AND O.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND O.SERIAL_NO = D.SERIAL_NO AND O.SEQ_NO = D.SEQ_NO
+        JOIN #Units R ON R.Kind = 'R' AND R.UnitNo = O.UnitNo;
+        IF @@ROWCOUNT <> @Expected THROW 51011, 'Incomplete XD11 allocation.', 1;
+
+        SELECT DISTINCT Kind, CUSTOMER_CD, CUSTOMER_ORDER_NO, ORDER_DT, ORDER_TIME, DESTINATION_CD,
+               DETAILED_ITEM_NO, SERIAL_NO, SHIPPING_PART_NO INTO #Controls FROM #Orders;
+        SET @Expected = @@ROWCOUNT;
+        UPDATE B
+        SET CANCEL_MAPPED_FLAG = CASE WHEN P.Kind = 'O' THEN '1' ELSE B.CANCEL_MAPPED_FLAG END,
+            REPLACEMENT_USED_FLAG = CASE WHEN P.Kind = 'R' THEN '1' ELSE B.REPLACEMENT_USED_FLAG END,
+            CHANGED_BY = @USER_LOGIN, CHANGED_DT = @Now
+        FROM dbo.TB_R_H0253_ORDER_CONTROL_PRE B
+        JOIN #Controls P ON B.CUSTOMER_CD = P.CUSTOMER_CD AND B.ORDER_TIME = P.ORDER_TIME
+          AND B.ORDER_DT = P.ORDER_DT AND B.SHIPPING_PART_NO = P.SHIPPING_PART_NO
+          AND B.CUSTOMER_ORDER_NO = P.CUSTOMER_ORDER_NO AND B.DESTINATION_CD = P.DESTINATION_CD
+          AND B.DETAILED_ITEM_NO = P.DETAILED_ITEM_NO AND B.SERIAL_NO = P.SERIAL_NO
+        WHERE (P.Kind = 'R' AND ISNULL(B.REPLACEMENT_USED_FLAG, '0') <> '1')
+           OR (P.Kind = 'O' AND ISNULL(B.CANCEL_MAPPED_FLAG, '0') <> '1');
+        IF @@ROWCOUNT <> @Expected THROW 51011, 'Incomplete XD11 control update.', 1;
+        SET @Code = 'OK';
+
+        Finish:
+        COMMIT TRANSACTION;
+        SELECT @Code AS Code, @OrderNo AS OrderNo, @Dest AS Destination;
+    END TRY
+    BEGIN CATCH
+        IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH;
+END;

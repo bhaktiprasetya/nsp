@@ -1,0 +1,68 @@
+@using NSP.Models.ASN.ChangeOrderNumber
+@model OrderSearch
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div id="xd11" data-search-url="@Url.Action("Search")" data-expand-url="@Url.Action("Expand")"
+     data-change-url="@Url.Action("Change")" data-download-url="@Url.Action("Download")"
+     data-request-error="@ViewData["RequestError"]" data-date-error="@ChangeResult.DATES">
+    @Html.AntiForgeryToken()
+    <input type="hidden" id="form-mode" />
+    <div id="xd11Loading" class="text-center text-muted d-none" role="status">Processing...</div>
+    <form id="orderSearch" class="form-horizontal _criteria" novalidate>
+        <div class="card-body">
+            <div class="form-group row">
+                <label class="col-sm-2 control-label csp-style-10e9368789bf" for="asnNo">ASN No</label>
+                <div class="input-group col-sm-3">
+                    <input class="form-control _search" type="text" id="asnNo" data-name="AsnNo" maxlength="20" />
+                </div>
+                <label class="col-sm-2 control-label csp-style-10e9368789bf" for="createdFrom">Created Date<span class="text-danger">*</span></label>
+                <div class="input-group col-sm-5">
+                    <input type="text" id="createdFrom" data-name="CreatedFrom" class="form-control flatpickr-one _search"
+                           value="@(Model.CreatedFrom.HasValue ? Model.CreatedFrom.Value.ToString("yyyy-MM-dd") : "")"
+                           maxlength="10" placeholder="YYYY-MM-DD" aria-label="Created Date From" required />
+                    <div class="input-group-append input-group-prepend"><span class="input-group-text">to</span></div>
+                    <input type="text" id="createdTo" data-name="CreatedTo" class="form-control flatpickr-one _search"
+                           value="@(Model.CreatedTo.HasValue ? Model.CreatedTo.Value.ToString("yyyy-MM-dd") : "")"
+                           maxlength="10" placeholder="YYYY-MM-DD" aria-label="Created Date To" required />
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-2 control-label csp-style-10e9368789bf" for="statusOriginal">Status Original</label>
+                <div class="input-group col-sm-3">
+                    <select id="statusOriginal" class="form-control chosen-select _search csp-style-37ab52c9d67a" data-name="Original" data-placeholder="All">
+                        <option value=""></option>
+                        <option value="2">2 - Cancel</option>
+                        <option value="6">6 - Receive</option>
+                    </select>
+                </div>
+                <label class="col-sm-2 control-label csp-style-10e9368789bf" for="statusReplacement">Status Replacement</label>
+                <div class="input-group col-sm-3">
+                    <select id="statusReplacement" class="form-control chosen-select _search csp-style-37ab52c9d67a" data-name="Replacement" data-placeholder="All">
+                        <option value=""></option>
+                        <option>Need</option>
+                        <option>Already Replacement</option>
+                        <option>No Need</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="form-group row">
+                <div class="col-12 text-right">
+                    <div class="form-group-sm">
+                        <span id="orderSelection" class="text-muted mr-3" aria-live="polite"></span>
+                        <button type="submit" class="btn btn-primary btn-std">Search</button>
+                        <button type="button" id="orderClear" class="btn btn-default btn-std order-action" disabled>Clear</button>
+                        <button type="button" id="orderDownload" class="btn btn-default btn-std order-action" disabled>Download</button>
+                        <button type="button" id="orderChange" class="btn btn-primary btn-std order-action" disabled>Change Order No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div id="orderGrid">@Html.Partial("_OrderGrid")</div>
+</div>
+@section BodyScript {
+    <script src="@Url.Content("~/Content/Bootstrap4/dist/js/ChangeOrderNumber.js?v=1.0.0")"></script>
+}

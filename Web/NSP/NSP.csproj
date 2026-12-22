@@ -405,6 +405,7 @@
     <Compile Include="Common\Validation\ValidateExtraPayloadAttribute.cs" />
     <Compile Include="Controllers\ASN\CaseLabelPrintingController.cs" />
     <Compile Include="Controllers\ASN\AsnCrossDockCreationController.cs" />
+    <Compile Include="Controllers\ASN\ChangeOrderNumberController.cs" />
     <Compile Include="Controllers\ASN\DeliveryNoteASNInquiryController.cs" />
     <Compile Include="Controllers\ASN\DeliveryNoteCreationController.cs" />
     <Compile Include="Controllers\Common\AntiSessionFixationAttribute.cs" />
@@ -439,6 +440,9 @@
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrinting.cs" />
     <Compile Include="Models\ASN\AsnCrossDockCreation\AsnCrossDockCreation.cs" />
     <Compile Include="Models\ASN\AsnCrossDockCreation\AsnCrossDockCreationRepository.cs" />
+    <Compile Include="Models\ASN\ChangeOrderNumber\ChangeOrderNumber.cs" />
+    <Compile Include="Models\ASN\ChangeOrderNumber\ChangeOrderNumberRepository.cs" />
+    <Compile Include="Models\ASN\ChangeOrderNumber\ChangeOrderNumberExcel.cs" />
     <Compile Include="Models\ASN\CaseLabelPrinting\CaseLabelPrintingRepository.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiry.cs" />
     <Compile Include="Models\ASN\DeliveryNoteASNInquiry\DeliveryNoteASNInquiryRepository.cs" />
@@ -541,6 +545,10 @@
     <Content Include="SQL\ASN\AsnCrossDockCreation\SubmitAsn.sql" />
     <Content Include="SQL\ASN\AsnCrossDockCreation\CaseLabelData.sql" />
     <Content Include="SQL\ASN\AsnCrossDockCreation\ReMap.sql" />
+    <Content Include="SQL\ASN\ChangeOrderNumber\Defaults.sql" />
+    <Content Include="SQL\ASN\ChangeOrderNumber\Search.sql" />
+    <Content Include="SQL\ASN\ChangeOrderNumber\Expand.sql" />
+    <Content Include="SQL\ASN\ChangeOrderNumber\Change.sql" />
     <Content Include="SQL\ASN\CaseLabelPrinting\ValidateGenerate.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\ASNCount.sql" />
     <Content Include="SQL\ASN\DeliveryNoteASNCreation\IsCaseNoActive.sql" />
@@ -774,6 +782,10 @@
     <Content Include="Views\ASN\AsnCrossDockCreation\AsnCrossDockCreation.cshtml" />
     <Content Include="Views\ASN\AsnCrossDockCreation\_PartListGrid.cshtml" />
     <Content Include="Views\ASN\AsnCrossDockCreation\_PartListDetail.cshtml" />
+    <Content Include="Views\ASN\ChangeOrderNumber\ChangeOrderNumber.cshtml" />
+    <Content Include="Views\ASN\ChangeOrderNumber\_OrderGrid.cshtml" />
+    <Content Include="Views\ASN\ChangeOrderNumber\_Candidates.cshtml" />
+    <Content Include="Content\Bootstrap4\dist\js\ChangeOrderNumber.js" />
     <Content Include="Content\Bootstrap4\dist\js\AsnCrossDockCreation.js" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingGrid.cshtml" />
     <Content Include="Views\ASN\CaseLabelPrinting\_CaseLabelPrintingSearch.cshtml" />
