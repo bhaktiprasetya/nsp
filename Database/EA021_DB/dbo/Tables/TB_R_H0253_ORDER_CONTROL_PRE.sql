@@ -49,8 +49,8 @@ CREATE TABLE [dbo].[TB_R_H0253_ORDER_CONTROL_PRE]
     [UPD_STATUS]                  VARCHAR (1)   NULL,
     [CREATE_DT]                   DATETIME      NOT NULL,
     [CREATE_BY]                   VARCHAR (20)  NOT NULL,
-    [CHANGED_DT]                  DATETIME      NULL,
-    [CHANGED_BY]                  VARCHAR (20)  NULL,
+    [UPDATE_DT]                   DATETIME      NULL,
+    [UPDATE_BY]                   VARCHAR (20)  NULL,
     [CANCEL_MAPPED_FLAG]          VARCHAR (1)   NULL,
     [REPLACEMENT_USED_FLAG]       VARCHAR (1)   NULL,
     CONSTRAINT [TB_R_H0253_ORDER_CONTROL_PRE_PK] PRIMARY KEY CLUSTERED

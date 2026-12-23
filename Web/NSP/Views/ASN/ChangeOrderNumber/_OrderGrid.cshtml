@@ -5,6 +5,7 @@
     var rows = ViewData["Header"] as IList<OriginalOrder> ?? new List<OriginalOrder>();
     var paging = ViewData["Paging"] as PagingModel ?? new PagingModel(0, 1, 10, "Orders");
     var orderColumns = new[] { "Order Date", "Customer Order", "Destination", "Detail Item No", "Serial Card No", "Order Qty" };
+    var emptyMessage = ViewData["EmptyMessage"] as string ?? NSP.Models.Common.MessageRepository.Instance.getTextMessage(ChangeResult.EMPTY_ID);
 }
 <div class="row csp-style-df928149c547" data-page-count="@paging.CountPage">
     <div class="table-responsive col-12 col-sm-12 csp-style-fe45d93837ea">
@@ -40,7 +41,7 @@
                 <tbody>
                     @if (rows.Count == 0)
                     {
-                        <tr class="removed"><td colspan="24" class="text-left pl-3">@ChangeResult.EMPTY</td></tr>
+                        <tr class="removed"><td colspan="24" class="text-center align-middle">@emptyMessage</td></tr>
                     }
                     @foreach (var row in rows)
                     {

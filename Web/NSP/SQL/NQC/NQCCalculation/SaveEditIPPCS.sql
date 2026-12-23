@@ -20,6 +20,24 @@ BEGIN
 	END
 END
 
+DROP TABLE IF EXISTS #TMP_DAY_QTY
+CREATE TABLE #TMP_DAY_QTY (DAY_SEQ INT, DAY_QTY INT)
+DECLARE @@CNT INT = 1, @@CN_STR VARCHAR(2), @@DAY_ALOC INT
+WHILE @@CNT <= 31
+BEGIN
+	SET @@CN_STR = CASE WHEN @@CNT > 9 THEN CAST(@@CNT AS VARCHAR) ELSE CONCAT('0', CAST(@@CNT AS VARCHAR)) END
+	EXEC ('
+		INSERT INTO #TMP_DAY_QTY
+		SELECT ' + @@CNT + ' DAY_SEQ, N_D' + @@CN_STR + '
+		FROM TB_R_NCS NCS
+		WHERE NCS.COMP_CD = ''' + @COMP_CD + ''' AND CONCAT(NCS.SUPPLIER_CD, ''-'', NCS.S_PLANT_CD) = ''' + @SUPPLIER + ''' AND NCS.PACK_MONTH = ''' + @PACK_MONTH + ''' AND NCS.PART_NO = ''' + @PART_NO + '''
+	')
+
+	SET @@CNT = @@CNT + 1
+END
+
+SELECT TOP 1 @@DAY_ALOC = DAY_SEQ FROM #TMP_DAY_QTY WHERE DAY_QTY > 0 ORDER BY DAY_SEQ
+
 UPDATE NCS
 SET
 	DOCK_CD = @DOCK_CD,
@@ -105,7 +123,7 @@ CROSS APPLY (
 			CASE
 				WHEN DayNum > DaysInMonth THEN Qty
 				WHEN DayName IN ('Saturday', 'Sunday') THEN 0
-				WHEN Delta.QuantityDelta > 0 AND DayNum = FirstWorkingDay THEN ISNULL(Qty, 0) + Delta.QuantityDelta
+				WHEN Delta.QuantityDelta > 0 AND DayNum = @@DAY_ALOC THEN ISNULL(Qty, 0) + Delta.QuantityDelta
 				WHEN Delta.QuantityDelta > 0 THEN Qty
 				WHEN Delta.QuantityDelta = 0 THEN Qty
 				WHEN ISNULL(Qty, 0) <= 0 THEN 0

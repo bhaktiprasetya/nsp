@@ -27,6 +27,12 @@ namespace NSP.Models.ASN.ChangeOrderNumber
         public IList<string> Tokens { get; set; }
     }
 
+    public class StatusOption
+    {
+        public string SYSTEM_CD { get; set; }
+        public string SYSTEM_VALUE { get; set; }
+    }
+
     public class OrderLine : BaseModel
     {
         public DateTime ORDER_DT { get; set; }
@@ -103,25 +109,26 @@ namespace NSP.Models.ASN.ChangeOrderNumber
         public string OrderNo { get; set; }
         public string Destination { get; set; }
 
-        public const string EMPTY = "MNSPSTD006E : No Data Found";
-        public const string DATES = "Enter both Created Date values. From must be on or before To.";
-        public const string STALE = "No data found for change Order Number";
+        public string MessageId { get; set; }
+        public static string EMPTY_ID = "MNSPXD11009E";
+        public static string DATE_ID = "MNSPXD11011E";
 
         public string Message()
         {
             switch (Code)
             {
-                case "M1": return "Please select at least 1 record data!";
-                case "M2": return "data order not yet cancel";
-                case "M3": return string.Format("Data Already Replacement with Order No {0} and Destination {1}", OrderNo, Destination);
-                case "M4": return STALE;
-                case "M5": return string.Format("Data Already Use Replacement for Order No {0} and Destination {1}", OrderNo, Destination);
-                case "M6": return "Cancellation quantity does not match the replacement quantity";
-                case "M7": return string.Format("Replacement order {0} for destination {1} has already been used.", OrderNo, Destination);
-                case "M8": return "Select orders with the same part number, supplier and plant.";
-                case "M10": return string.Format("Cannot identify a unique order line for order {0} and destination {1}.", OrderNo, Destination);
+                case "M1": MessageId = "MNSPXD11001E"; break;
+                case "M2": MessageId = "MNSPXD11002E"; break;
+                case "M3": MessageId = "MNSPXD11003E"; break;
+                case "M4": MessageId = "MNSPXD11004E"; break;
+                case "M5": MessageId = "MNSPXD11005E"; break;
+                case "M6": MessageId = "MNSPXD11006E"; break;
+                case "M7": MessageId = "MNSPXD11007E"; break;
+                case "M8": MessageId = "MNSPXD11008E"; break;
+                case "M10": MessageId = "MNSPXD11010E"; break;
                 default: return null;
             }
+            return MessageId;
         }
     }
 }

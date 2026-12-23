@@ -34,7 +34,7 @@ namespace NSP.Controllers.ASN
             Response.StatusCode = 500;
             Response.TrySkipIisCustomErrors = true;
             context.Result = Request.IsAjaxRequest()
-                ? (ActionResult)Json(new { ok = false, message = MessageRepository.Instance.getTextMessage("MNSPXD00033E") })
+                ? (ActionResult)Json(new { ok = false, messageId = "MNSPXD11012E", message = MessageRepository.Instance.getTextMessage("MNSPXD11012E") })
                 : new HttpStatusCodeResult(500);
         }
 
@@ -42,7 +42,10 @@ namespace NSP.Controllers.ASN
         public new ActionResult Index()
         {
             ViewBag.Title = TITLE;
-            ViewData["RequestError"] = MessageRepository.Instance.getTextMessage("MNSPXD00033E");
+            ViewData["RequestError"] = MessageRepository.Instance.getTextMessage("MNSPXD11012E");
+            ViewData["EmptyMessage"] = MessageRepository.Instance.getTextMessage(ChangeResult.EMPTY_ID);
+            ViewData["OriginalStatuses"] = Repository.StatusOptions("XD11_ORIGINAL_STATUS");
+            ViewData["ReplacementStatuses"] = Repository.StatusOptions("XD11_REPLACEMENT_STATUS");
             return View("ChangeOrderNumber", Repository.Defaults());
         }
 
@@ -52,11 +55,19 @@ namespace NSP.Controllers.ASN
                 && filter.CreatedFrom.Value.Date <= filter.CreatedTo.Value.Date;
         }
 
+        private ActionResult InvalidModel()
+        {
+            if (ModelState.Values.SelectMany(v => v.Errors).Any(e => e.ErrorMessage.Contains("extra properties that are not allowed")))
+                return ShowErrorMessages();
+            const string id = "MNSPXD11013E";
+            return Json(new { ok = false, messageId = id, message = MessageRepository.Instance.getTextMessage(id) });
+        }
+
         [HttpPost, ValidateJsonAntiForgeryToken, ValidateExtraPayload, SanitizeInput]
         public ActionResult Search(OrderSearch param)
         {
-            if (!ValidRange(param)) return Json(new { ok = false, message = ChangeResult.DATES });
-            if (!ModelState.IsValid) return ShowErrorMessages();
+            if (!ValidRange(param)) return Json(new { ok = false, messageId = ChangeResult.DATE_ID, message = MessageRepository.Instance.getTextMessage(ChangeResult.DATE_ID) });
+            if (!ModelState.IsValid) return InvalidModel();
             param.CurrentPage = Math.Max(1, param.CurrentPage);
             if (!PagingModel.RECORD_PER_PAGES.Contains(param.RowsPerPage)) param.RowsPerPage = 10;
             var company = GetCurrentCompany();
@@ -72,7 +83,7 @@ namespace NSP.Controllers.ASN
         [HttpPost, ValidateJsonAntiForgeryToken, ValidateExtraPayload, SanitizeInput]
         public ActionResult Expand()
         {
-            if (!ModelState.IsValid) return ShowErrorMessages();
+            if (!ModelState.IsValid) return InvalidModel();
             var company = GetCurrentCompany();
             var user = GetCurrentUsername();
             var rows = Repository.Expand(company);
@@ -83,7 +94,7 @@ namespace NSP.Controllers.ASN
         [HttpPost, ValidateJsonAntiForgeryToken, ValidateExtraPayload, SanitizeInput]
         public ActionResult Change(ChangeRequest param)
         {
-            if (!ModelState.IsValid) return ShowErrorMessages();
+            if (!ModelState.IsValid) return InvalidModel();
             var company = GetCurrentCompany();
             var user = GetCurrentUsername();
             string[] picks;
@@ -94,24 +105,25 @@ namespace NSP.Controllers.ASN
             }
             catch (Exception ex) when (ex is CryptographicException || ex is FormatException || ex is ArgumentException)
             {
-                return Json(new { ok = false, code = "M4", message = ChangeResult.STALE });
+                return Json(new { ok = false, code = "M4", messageId = "MNSPXD11004E", message = MessageRepository.Instance.getTextMessage("MNSPXD11004E") });
             }
             var result = Repository.Change(picks, company, user);
-            return Json(new { ok = result.Code == "OK", code = result.Code, message = result.Message() });
+            var messageId = result.Message();
+            return Json(new { ok = result.Code == "OK", code = result.Code, messageId, message = messageId == null ? null : MessageRepository.Instance.getTextMessage(messageId, result.OrderNo, result.Destination) });
         }
 
         [HttpPost, ValidateJsonAntiForgeryToken, ValidateExtraPayload, SanitizeInput]
         public ActionResult Download(OrderSearch param)
         {
-            if (!ValidRange(param)) return Json(new { ok = false, message = ChangeResult.DATES });
-            if (!ModelState.IsValid) return ShowErrorMessages();
+            if (!ValidRange(param)) return Json(new { ok = false, messageId = ChangeResult.DATE_ID, message = MessageRepository.Instance.getTextMessage(ChangeResult.DATE_ID) });
+            if (!ModelState.IsValid) return InvalidModel();
             var rows = Repository.Search(param, GetCurrentCompany(), true);
             if (param.Selected != null && param.Selected.Count > 0)
             {
                 var selected = new HashSet<string>(param.Selected, StringComparer.Ordinal);
                 rows = rows.Where(r => selected.Contains(r.Identity())).ToList();
             }
-            if (rows.Count == 0) return Json(new { ok = false, message = ChangeResult.EMPTY });
+            if (rows.Count == 0) return Json(new { ok = false, messageId = ChangeResult.EMPTY_ID, message = MessageRepository.Instance.getTextMessage(ChangeResult.EMPTY_ID) });
             return File(ChangeOrderNumberExcel.Write(rows),
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "ChangeOrderNumber.xlsx");
         }

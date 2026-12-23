@@ -6,6 +6,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
+    SET @DEBUG = ISNULL(@DEBUG, 0);
 
     DECLARE @LOCK_RESULT INT,
             @OK BIT = 1,
@@ -24,7 +25,8 @@ BEGIN
     (
         MSG_NO VARCHAR(5) NOT NULL,
         MSG_TYPE VARCHAR(10) NOT NULL,
-        MSG_TEXT NVARCHAR(4000) NOT NULL
+        MSG_TEXT NVARCHAR(4000) NOT NULL,
+        PART_NO VARCHAR(15) NULL
     );
 
     EXEC @LOCK_RESULT = sys.sp_getapplock
@@ -52,7 +54,7 @@ BEGIN
             @READ_FLAG = 'N',
             @REMARK = 'Mapping Customer Order PO';
 
-        INSERT @LOG VALUES
+        INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT) VALUES
             ('1', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD001I', N'XD09_UISS_Batch_MappingCustomerOrderPO', NULL, NULL)),
             ('2', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD002I', N'Get Data Customer Order', NULL, NULL));
 
@@ -79,15 +81,63 @@ BEGIN
         ORDER BY ORDER_DT DESC, CUSTOMER_ORDER_NO, DETAILED_ITEM_NO, SERIAL_NO, DESTINATION_CD;
 
         SELECT @ORDERS = COUNT(*) FROM #ORDER;
+
+        -- Use the same packing quantity for allocation and header totals. Cancellations
+        -- can affect previously mapped orders outside the current pending order set.
+        CREATE TABLE #PART_CASE
+        (
+            PART_NO VARCHAR(15) NOT NULL,
+            PERIOD CHAR(6) NOT NULL,
+            PCS_CASE INT NULL,
+            PRIMARY KEY (PART_NO, PERIOD)
+        );
+
+        IF @ORDERS > 0 AND @DEBUG = 0
+        BEGIN
+            ;WITH PART_PERIOD AS
+            (
+                SELECT SHIPPING_PART_NO, CONVERT(CHAR(6), ORDER_DT, 112) AS PERIOD
+                FROM #ORDER
+                UNION
+                SELECT A.SHIPPING_PART_NO, CONVERT(CHAR(6), A.ORDER_DT, 112)
+                FROM dbo.TB_R_H0253_ORDER_CONTROL_PRE A
+                INNER JOIN dbo.TB_R_INSTRUCTION_D D
+                    ON A.ORDER_DT = D.ORDER_DT AND A.SHIPPING_PART_NO = D.SHIPPING_PART_NO
+                   AND A.CUSTOMER_ORDER_NO = D.CUSTOMER_ORDER_NO AND A.DESTINATION_CD = D.DESTINATION_CD
+                   AND A.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND A.SERIAL_NO = D.SERIAL_NO
+                WHERE A.UPD_STATUS = '2'
+                  AND ISNULL(D.ALREADY_SUBMIT_STS, '') <> '1' AND ISNULL(D.HOLD_STS, '') <> '1'
+            )
+            INSERT #PART_CASE (PART_NO, PERIOD, PCS_CASE)
+            SELECT K.SHIPPING_PART_NO, K.PERIOD, P.PCS_CASE
+            FROM PART_PERIOD K
+            LEFT JOIN dbo.TB_M_PART_CANDIDATE P ON P.PART_NO = K.SHIPPING_PART_NO AND P.PERIOD = K.PERIOD;
+
+            INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT)
+            SELECT '5.b', 'Error', dbo.FN_XD_MESSAGE('MNSPXD00020E', PART_NO, PERIOD, NULL)
+            FROM #PART_CASE WHERE ISNULL(PCS_CASE, 0) <= 0;
+
+            -- Leave skipped orders and their existing instruction rows intact for a later Re-map.
+            DELETE FROM #PART_CASE WHERE ISNULL(PCS_CASE, 0) <= 0;
+            DELETE O FROM #ORDER O
+            WHERE NOT EXISTS (SELECT 1 FROM #PART_CASE P
+                              WHERE P.PART_NO = O.SHIPPING_PART_NO AND P.PERIOD = CONVERT(CHAR(6), O.ORDER_DT, 112));
+        END;
+
         IF @ORDERS = 0
         BEGIN
             SET @OK = 0;
             SET @ERROR_TEXT = dbo.FN_XD_MESSAGE('MNSPXD00018E', NULL, NULL, NULL);
-            INSERT @LOG VALUES ('3.b', 'Error', @ERROR_TEXT);
+            INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT) VALUES ('3.b', 'Error', @ERROR_TEXT);
+        END
+        ELSE IF NOT EXISTS (SELECT 1 FROM #ORDER)
+        BEGIN
+            SET @OK = 0;
+            SELECT TOP (1) @ERROR_TEXT = MSG_TEXT FROM @LOG WHERE MSG_NO = '5.b' ORDER BY MSG_TEXT;
         END
         ELSE
         BEGIN
-            INSERT @LOG VALUES ('3.a', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD002I', N'Data order customer exist', NULL, NULL));
+            INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT) VALUES ('3.a', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD002I', N'Data order customer exist', NULL, NULL));
 
             CREATE TABLE #PO_LINE
             (
@@ -104,6 +154,7 @@ BEGIN
                 SUB_SUPP_PLANT VARCHAR(1) NULL,
                 LABEL_OWNER_CD VARCHAR(4) NOT NULL,
                 LABEL_OWNER_PLANT VARCHAR(1) NOT NULL,
+                INITIAL_PALLETIZE VARCHAR(1) NOT NULL,
                 DELIVERY_DT DATETIME NULL,
                 SUB_ROUTE_CD VARCHAR(10) NULL,
                 SUB_ROUTE_SEQ VARCHAR(10) NULL,
@@ -111,9 +162,15 @@ BEGIN
                 OPEN_QTY INT NOT NULL
             );
 
+            INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT)
+            VALUES ('4', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD002I', N'Get data PO Supplier', NULL, NULL));
+
+            -- Keep the PO balance stable while reading the corresponding submission statuses.
+            IF @DEBUG = 0 BEGIN TRANSACTION;
+
             INSERT #PO_LINE (PART_NO, PO_NO, PO_ITEM, MANIFEST_NO, MANIFEST_ITEM, PO_DT,
                              SUPPLIER_CD, SUPPLIER_PLANT, SUB_SUPP_CD, SUB_SUPP_PLANT,
-                             LABEL_OWNER_CD, LABEL_OWNER_PLANT, DELIVERY_DT, SUB_ROUTE_CD,
+                             LABEL_OWNER_CD, LABEL_OWNER_PLANT, INITIAL_PALLETIZE, DELIVERY_DT, SUB_ROUTE_CD,
                              SUB_ROUTE_SEQ, REMAIN_QTY, OPEN_QTY)
             SELECT C.PART_NO, C.PO_NO,
                    RIGHT('0000' + CONVERT(VARCHAR(20), C.PO_ITEM), 4),
@@ -122,29 +179,25 @@ BEGIN
                    B.PO_DT, B.SUPPLIER_CD, B.SUPPLIER_PLANT, B.SUB_SUPP_CD, B.SUB_SUPP_PLANT,
                    COALESCE(NULLIF(B.SUB_SUPP_CD, ''), B.SUPPLIER_CD),
                    CASE WHEN NULLIF(B.SUB_SUPP_CD, '') IS NOT NULL THEN B.SUB_SUPP_PLANT ELSE B.SUPPLIER_PLANT END,
+                   COALESCE(LEFT(NULLIF(LTRIM(B.DOCK_CD), ''), 1), 'X'),
                    B.DELIVERY_DT, B.SUB_ROUTE_CD, B.SUB_ROUTE_SEQ,
-                   CONVERT(INT, ISNULL(C.REMAIN_QTY, 0)), CONVERT(INT, ISNULL(C.REMAIN_QTY, 0))
-            FROM dbo.TB_R_PRA_DAILY_ORDER_PART C
+                   CONVERT(INT, C.REMAIN_QTY), CONVERT(INT, C.REMAIN_QTY)
+            FROM dbo.TB_R_PRA_DAILY_ORDER_PART C WITH (REPEATABLEREAD)
             INNER JOIN dbo.TB_R_PRA_DAILY_ORDER_MANIFEST B ON B.MANIFEST_NO = C.MANIFEST_NO
             WHERE B.CROSS_DOCK_FLAG = 'X'
+              AND C.REMAIN_QTY > 0
               AND C.PART_NO IN (SELECT DISTINCT SHIPPING_PART_NO FROM #ORDER)
-            ORDER BY B.PO_DT, C.PO_NO, C.MANIFEST_ITEM;
-
-            INSERT @LOG VALUES
-                ('4', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD002I', N'Get data PO Supplier', NULL, NULL)),
-                ('4.a', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD002I', N'Data PO Supplier exist', NULL, NULL));
+            ORDER BY B.PO_DT ASC, C.PO_NO, C.MANIFEST_ITEM, C.MANIFEST_NO;
 
             IF @DEBUG = 1
             BEGIN
                 SELECT CUSTOMER_CD, CUSTOMER_ORDER_NO, ORDER_DT, ORDER_TIME, DESTINATION_CD,
                        DETAILED_ITEM_NO, SHIPPING_PART_NO, SERIAL_NO, ORDER_STATUS_QTY, SORT_NO
                 FROM #ORDER ORDER BY SORT_NO;
-                SELECT * FROM #PO_LINE ORDER BY PO_DT, PO_NO, MANIFEST_ITEM;
+                SELECT * FROM #PO_LINE ORDER BY PO_DT ASC, PO_NO, MANIFEST_ITEM, MANIFEST_NO;
             END
             ELSE
             BEGIN
-                BEGIN TRANSACTION;
-
                 CREATE TABLE #TOUCHED
                 (
                     ORDER_DT DATE NOT NULL,
@@ -153,105 +206,110 @@ BEGIN
                     SUPPLIER_PLANT VARCHAR(1) NOT NULL,
                     CONSTRAINT PK_XD09_TOUCHED PRIMARY KEY (ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT)
                 );
-                CREATE TABLE #OLD_H
-                (
-                    ORDER_DT DATE NOT NULL,
-                    SHIPPING_PART_NO VARCHAR(15) NOT NULL,
-                    SUPPLIER_CD VARCHAR(4) NOT NULL,
-                    SUPPLIER_PLANT VARCHAR(1) NOT NULL,
-                    HOLD_STS VARCHAR(1) NULL,
-                    CONSTRAINT PK_XD09_OLD_H PRIMARY KEY (ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT)
-                );
                 CREATE TABLE #OPEN_CASE
                 (
                     ORDER_DT DATE NOT NULL,
                     SHIPPING_PART_NO VARCHAR(15) NOT NULL,
                     SUPPLIER_CD VARCHAR(4) NOT NULL,
                     SUPPLIER_PLANT VARCHAR(1) NOT NULL,
+                    LABEL_OWNER_CD VARCHAR(4) NOT NULL,
+                    LABEL_OWNER_PLANT VARCHAR(1) NOT NULL,
+                    INITIAL_PALLETIZE VARCHAR(1) NOT NULL,
                     CASE_NO VARCHAR(8) NOT NULL,
                     PIECES INT NOT NULL,
-                    CONSTRAINT PK_XD09_OPEN_CASE PRIMARY KEY (ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT)
+                    PRIMARY KEY (SHIPPING_PART_NO, ORDER_DT, SUPPLIER_CD, SUPPLIER_PLANT,
+                                 LABEL_OWNER_CD, LABEL_OWNER_PLANT, INITIAL_PALLETIZE)
                 );
 
-                INSERT #TOUCHED
-                SELECT DISTINCT D.ORDER_DT, D.SHIPPING_PART_NO, D.SUPPLIER_CD, D.SUPPLIER_PLANT
-                FROM dbo.TB_R_INSTRUCTION_D D
-                INNER JOIN dbo.TB_R_H0253_ORDER_CONTROL_PRE A
-                    ON A.ORDER_DT = D.ORDER_DT AND A.SHIPPING_PART_NO = D.SHIPPING_PART_NO
-                   AND A.CUSTOMER_ORDER_NO = D.CUSTOMER_ORDER_NO AND A.DESTINATION_CD = D.DESTINATION_CD
-                   AND A.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND A.SERIAL_NO = D.SERIAL_NO
-                WHERE A.UPD_STATUS = '2'
-                  AND ISNULL(D.ALREADY_SUBMIT_STS, '') <> '1' AND ISNULL(D.HOLD_STS, '') <> '1';
+                -- Stage the exact detail keys. Delay both kinds of delete until the part's
+                -- savepoint so an exhausted label pool leaves that part's previous draft intact.
+                ;WITH SOURCE_LINES AS
+                (
+                    SELECT ORDER_DT, SHIPPING_PART_NO, CUSTOMER_ORDER_NO, DESTINATION_CD,
+                           DETAILED_ITEM_NO, SERIAL_NO, 0 AS CANCELLED
+                    FROM #ORDER
+                    UNION ALL
+                    SELECT A.ORDER_DT, A.SHIPPING_PART_NO, A.CUSTOMER_ORDER_NO, A.DESTINATION_CD,
+                           A.DETAILED_ITEM_NO, A.SERIAL_NO, 1
+                    FROM dbo.TB_R_H0253_ORDER_CONTROL_PRE A
+                    INNER JOIN #PART_CASE P ON P.PART_NO = A.SHIPPING_PART_NO AND P.PERIOD = CONVERT(CHAR(6), A.ORDER_DT, 112)
+                    WHERE A.UPD_STATUS = '2'
+                ), TARGETS AS
+                (
+                    SELECT ORDER_DT, SHIPPING_PART_NO, CUSTOMER_ORDER_NO, DESTINATION_CD,
+                           DETAILED_ITEM_NO, SERIAL_NO, MAX(CANCELLED) AS CANCELLED
+                    FROM SOURCE_LINES
+                    GROUP BY ORDER_DT, SHIPPING_PART_NO, CUSTOMER_ORDER_NO, DESTINATION_CD, DETAILED_ITEM_NO, SERIAL_NO
+                )
+                SELECT D.ORDER_DT, D.SHIPPING_PART_NO, D.SUPPLIER_CD, D.SUPPLIER_PLANT,
+                       D.CUSTOMER_ORDER_NO, D.DESTINATION_CD, D.DETAILED_ITEM_NO, D.SERIAL_NO, D.SEQ_NO,
+                       D.MANIFEST_NO, D.MANIFEST_ITEM, D.PO_QTY, T.CANCELLED
+                INTO #REMOVALS
+                FROM dbo.TB_R_INSTRUCTION_D D WITH (UPDLOCK)
+                INNER JOIN TARGETS T ON T.ORDER_DT = D.ORDER_DT AND T.SHIPPING_PART_NO = D.SHIPPING_PART_NO
+                    AND T.CUSTOMER_ORDER_NO = D.CUSTOMER_ORDER_NO AND T.DESTINATION_CD = D.DESTINATION_CD
+                    AND T.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND T.SERIAL_NO = D.SERIAL_NO
+                WHERE ISNULL(D.ALREADY_SUBMIT_STS, '') <> '1' AND ISNULL(D.HOLD_STS, '') <> '1';
+                CREATE CLUSTERED INDEX IX_REMOVALS_PART ON #REMOVALS (SHIPPING_PART_NO, ORDER_DT);
 
-                DELETE D
-                FROM dbo.TB_R_INSTRUCTION_D D
-                INNER JOIN dbo.TB_R_H0253_ORDER_CONTROL_PRE A
-                    ON A.ORDER_DT = D.ORDER_DT AND A.SHIPPING_PART_NO = D.SHIPPING_PART_NO
-                   AND A.CUSTOMER_ORDER_NO = D.CUSTOMER_ORDER_NO AND A.DESTINATION_CD = D.DESTINATION_CD
-                   AND A.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND A.SERIAL_NO = D.SERIAL_NO
-                WHERE A.UPD_STATUS = '2'
-                  AND ISNULL(D.ALREADY_SUBMIT_STS, '') <> '1' AND ISNULL(D.HOLD_STS, '') <> '1';
-                SET @CANCELLED_DELETED = @@ROWCOUNT;
-
-                INSERT #OLD_H
-                SELECT H.ORDER_DT, H.SHIPPING_PART_NO, H.SUPPLIER_CD, H.SUPPLIER_PLANT, H.HOLD_STS
-                FROM dbo.TB_R_INSTRUCTION_H H
-                WHERE EXISTS (SELECT 1 FROM #TOUCHED T WHERE T.ORDER_DT = H.ORDER_DT
-                              AND T.SHIPPING_PART_NO = H.SHIPPING_PART_NO
-                              AND T.SUPPLIER_CD = H.SUPPLIER_CD AND T.SUPPLIER_PLANT = H.SUPPLIER_PLANT)
-                  AND NOT EXISTS (SELECT 1 FROM #OLD_H X WHERE X.ORDER_DT = H.ORDER_DT
-                              AND X.SHIPPING_PART_NO = H.SHIPPING_PART_NO
-                              AND X.SUPPLIER_CD = H.SUPPLIER_CD AND X.SUPPLIER_PLANT = H.SUPPLIER_PLANT);
-
+                -- Submitted pieces already reduced REMAIN_QTY. Keep unsubmitted reservations
+                -- (including holds), releasing cancellations and replaceable drafts exactly once.
                 UPDATE P
-                SET OPEN_QTY = P.REMAIN_QTY - ISNULL(U.USED_QTY, 0)
+                SET OPEN_QTY = P.REMAIN_QTY - ISNULL(U.USED_QTY, 0) + ISNULL(R.RELEASE_QTY, 0)
                 FROM #PO_LINE P
                 OUTER APPLY
                 (
                     SELECT SUM(D.PO_QTY) AS USED_QTY
                     FROM dbo.TB_R_INSTRUCTION_D D
                     WHERE D.MANIFEST_NO = P.MANIFEST_NO AND D.MANIFEST_ITEM = P.MANIFEST_ITEM
-                ) U;
+                      AND ISNULL(D.ALREADY_SUBMIT_STS, '') <> '1'
+                ) U
+                LEFT JOIN
+                (
+                    SELECT MANIFEST_NO, MANIFEST_ITEM, SUM(PO_QTY) AS RELEASE_QTY
+                    FROM #REMOVALS GROUP BY MANIFEST_NO, MANIFEST_ITEM
+                ) R ON R.MANIFEST_NO = P.MANIFEST_NO AND R.MANIFEST_ITEM = P.MANIFEST_ITEM;
 
-                IF NOT EXISTS (SELECT 1 FROM #PO_LINE WHERE OPEN_QTY > 0)
+                CREATE INDEX IX_PO_LINE_PART ON #PO_LINE (PART_NO, PO_DT, PO_NO, MANIFEST_ITEM, MANIFEST_NO);
+
+                -- Skip unavailable parts before deleting drafts or updating headers and mapping flags.
+                SELECT DISTINCT O.SHIPPING_PART_NO AS PART_NO
+                INTO #NO_PO
+                FROM #ORDER O
+                WHERE NOT EXISTS (SELECT 1 FROM #PO_LINE P
+                                  WHERE P.PART_NO = O.SHIPPING_PART_NO AND P.OPEN_QTY > 0);
+
+                INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT, PART_NO)
+                SELECT '4.b', 'Error', dbo.FN_XD_MESSAGE('MNSPXD00019E', NULL, NULL, NULL), PART_NO
+                FROM #NO_PO;
+
+                DELETE O FROM #ORDER O INNER JOIN #NO_PO N ON N.PART_NO = O.SHIPPING_PART_NO;
+                DELETE R FROM #REMOVALS R INNER JOIN #NO_PO N ON N.PART_NO = R.SHIPPING_PART_NO
+                WHERE R.CANCELLED = 0;
+
+                IF NOT EXISTS (SELECT 1 FROM #ORDER)
                 BEGIN
                     SET @OK = 0;
                     SET @ERROR_TEXT = dbo.FN_XD_MESSAGE('MNSPXD00019E', NULL, NULL, NULL);
-                    INSERT @LOG VALUES ('4.b', 'Error', @ERROR_TEXT);
                     ROLLBACK TRANSACTION;
                 END
                 ELSE
                 BEGIN
-                    INSERT @LOG VALUES ('5', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD020I', N'temporary process', NULL, NULL));
+                    INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT) VALUES ('4.a', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD002I', N'Data PO Supplier exist', NULL, NULL));
+                    INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT) VALUES ('5', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD020I', N'temporary process', NULL, NULL));
 
-                    INSERT #TOUCHED
-                    SELECT DISTINCT D.ORDER_DT, D.SHIPPING_PART_NO, D.SUPPLIER_CD, D.SUPPLIER_PLANT
-                    FROM dbo.TB_R_INSTRUCTION_D D
-                    INNER JOIN #ORDER O ON O.ORDER_DT = D.ORDER_DT AND O.SHIPPING_PART_NO = D.SHIPPING_PART_NO
-                        AND O.CUSTOMER_ORDER_NO = D.CUSTOMER_ORDER_NO AND O.DESTINATION_CD = D.DESTINATION_CD
-                        AND O.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND O.SERIAL_NO = D.SERIAL_NO
-                    WHERE ISNULL(D.ALREADY_SUBMIT_STS, '') <> '1' AND ISNULL(D.HOLD_STS, '') <> '1'
-                      AND NOT EXISTS (SELECT 1 FROM #TOUCHED T WHERE T.ORDER_DT = D.ORDER_DT
-                          AND T.SHIPPING_PART_NO = D.SHIPPING_PART_NO AND T.SUPPLIER_CD = D.SUPPLIER_CD
-                          AND T.SUPPLIER_PLANT = D.SUPPLIER_PLANT);
-
-                    DELETE D
-                    FROM dbo.TB_R_INSTRUCTION_D D
-                    INNER JOIN #ORDER O ON O.ORDER_DT = D.ORDER_DT AND O.SHIPPING_PART_NO = D.SHIPPING_PART_NO
-                        AND O.CUSTOMER_ORDER_NO = D.CUSTOMER_ORDER_NO AND O.DESTINATION_CD = D.DESTINATION_CD
-                        AND O.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND O.SERIAL_NO = D.SERIAL_NO
-                    WHERE ISNULL(D.ALREADY_SUBMIT_STS, '') <> '1' AND ISNULL(D.HOLD_STS, '') <> '1';
-                    SET @DELETED = @@ROWCOUNT;
-
-                    UPDATE P
-                    SET OPEN_QTY = P.REMAIN_QTY - ISNULL(U.USED_QTY, 0)
-                    FROM #PO_LINE P
-                    OUTER APPLY
-                    (
-                        SELECT SUM(D.PO_QTY) AS USED_QTY
-                        FROM dbo.TB_R_INSTRUCTION_D D
-                        WHERE D.MANIFEST_NO = P.MANIFEST_NO AND D.MANIFEST_ITEM = P.MANIFEST_ITEM
-                    ) U;
+                    -- Process cancellation-only parts first, then each part in the order
+                    -- of its first pending line. Preserve SORT_NO within the part.
+                    DECLARE @PART_COUNT INT, @PART_INDEX INT = 0;
+                    SELECT ROW_NUMBER() OVER (ORDER BY MIN(O.SORT_NO), P.PART_NO) AS PART_INDEX, P.PART_NO
+                    INTO #PART_QUEUE
+                    FROM (SELECT SHIPPING_PART_NO AS PART_NO FROM #ORDER
+                          UNION SELECT SHIPPING_PART_NO FROM #REMOVALS WHERE CANCELLED = 1) P
+                    LEFT JOIN #ORDER O ON O.SHIPPING_PART_NO = P.PART_NO
+                    GROUP BY P.PART_NO;
+                    SET @PART_COUNT = @@ROWCOUNT;
+                    CREATE UNIQUE CLUSTERED INDEX IX_PART_QUEUE ON #PART_QUEUE (PART_INDEX);
+                    CREATE INDEX IX_ORDER_PART ON #ORDER (SHIPPING_PART_NO, SORT_NO);
 
                     DECLARE @CUSTOMER_CD VARCHAR(7), @CUSTOMER_ORDER_NO VARCHAR(8), @ORDER_DT DATE,
                             @ORDER_TIME VARCHAR(6), @DESTINATION_CD VARCHAR(7), @DETAILED_ITEM_NO VARCHAR(4),
@@ -261,147 +319,148 @@ BEGIN
                             @MANIFEST_NO VARCHAR(20), @MANIFEST_ITEM VARCHAR(4),
                             @SUPPLIER_CD VARCHAR(4), @SUPPLIER_PLANT VARCHAR(1), @SUB_SUPP_CD VARCHAR(4),
                             @SUB_SUPP_PLANT VARCHAR(1), @OWNER_CD VARCHAR(4), @OWNER_PLANT VARCHAR(1),
-                            @PALETTE VARCHAR(1), @CASE_NO VARCHAR(8), @SEQ_NO VARCHAR(4), @I INT,
-                            @SEQ_VALUE INT, @SEQ_TEXT VARCHAR(2), @OWNER_ROWS INT, @LABEL_VALUE INT;
+                            @CASE_NO VARCHAR(8), @SEQ_NO VARCHAR(4), @I INT, @DOCK_INITIAL VARCHAR(1),
+                            @PART_ERROR NVARCHAR(1100), @PART_WITH_PO INT, @PART_WITHOUT_PO INT,
+                            @PART_NEW_LABELS INT, @BASE36 VARCHAR(36) = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-                    DECLARE ORDER_CURSOR CURSOR LOCAL FAST_FORWARD FOR
-                        SELECT CUSTOMER_CD, CUSTOMER_ORDER_NO, ORDER_DT, ORDER_TIME, DESTINATION_CD,
-                               DETAILED_ITEM_NO, SHIPPING_PART_NO, SERIAL_NO, ORDER_STATUS_QTY
-                        FROM #ORDER ORDER BY SORT_NO;
-                    OPEN ORDER_CURSOR;
-                    FETCH NEXT FROM ORDER_CURSOR INTO @CUSTOMER_CD, @CUSTOMER_ORDER_NO, @ORDER_DT, @ORDER_TIME,
-                        @DESTINATION_CD, @DETAILED_ITEM_NO, @PART_NO, @SERIAL_NO, @ORDER_QTY;
-                    WHILE @@FETCH_STATUS = 0 AND @OK = 1
+                    WHILE @PART_INDEX < @PART_COUNT
                     BEGIN
-                        SET @KEPT = 0;
-                        SELECT @KEPT = COUNT(*), @START_SEQ = ISNULL(MAX(TRY_CONVERT(INT, SEQ_NO)), 0)
-                        FROM dbo.TB_R_INSTRUCTION_D
-                        WHERE ORDER_DT = @ORDER_DT AND SHIPPING_PART_NO = @PART_NO
-                          AND CUSTOMER_ORDER_NO = @CUSTOMER_ORDER_NO AND DESTINATION_CD = @DESTINATION_CD
-                          AND DETAILED_ITEM_NO = @DETAILED_ITEM_NO AND SERIAL_NO = @SERIAL_NO
-                          AND HOLD_STS = '1';
-                        SET @NEED = @ORDER_QTY - @KEPT;
+                        SET @PART_INDEX += 1;
+                        SELECT @PART_NO = PART_NO FROM #PART_QUEUE WHERE PART_INDEX = @PART_INDEX;
+                        SELECT @PART_ERROR = NULL, @PART_WITH_PO = 0, @PART_WITHOUT_PO = 0, @PART_NEW_LABELS = 0;
+                        SAVE TRANSACTION XD09_PART;
 
-                        IF @NEED > 0 AND EXISTS (SELECT 1 FROM #PO_LINE WHERE PART_NO = @PART_NO)
+                        DELETE D
+                        FROM dbo.TB_R_INSTRUCTION_D D
+                        INNER JOIN #REMOVALS R ON R.ORDER_DT = D.ORDER_DT AND R.SHIPPING_PART_NO = D.SHIPPING_PART_NO
+                            AND R.SUPPLIER_CD = D.SUPPLIER_CD AND R.SUPPLIER_PLANT = D.SUPPLIER_PLANT
+                            AND R.CUSTOMER_ORDER_NO = D.CUSTOMER_ORDER_NO AND R.DESTINATION_CD = D.DESTINATION_CD
+                            AND R.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND R.SERIAL_NO = D.SERIAL_NO AND R.SEQ_NO = D.SEQ_NO
+                        WHERE R.SHIPPING_PART_NO = @PART_NO;
+
+                        DECLARE ORDER_CURSOR CURSOR LOCAL FAST_FORWARD FOR
+                            SELECT O.CUSTOMER_CD, O.CUSTOMER_ORDER_NO, O.ORDER_DT, O.ORDER_TIME, O.DESTINATION_CD,
+                                   O.DETAILED_ITEM_NO, O.SERIAL_NO, O.ORDER_STATUS_QTY, P.PCS_CASE
+                            FROM #ORDER O
+                            INNER JOIN #PART_CASE P ON P.PART_NO = O.SHIPPING_PART_NO AND P.PERIOD = CONVERT(CHAR(6), O.ORDER_DT, 112)
+                            WHERE O.SHIPPING_PART_NO = @PART_NO
+                            ORDER BY O.SORT_NO;
+                        OPEN ORDER_CURSOR;
+                        FETCH NEXT FROM ORDER_CURSOR INTO @CUSTOMER_CD, @CUSTOMER_ORDER_NO, @ORDER_DT, @ORDER_TIME,
+                            @DESTINATION_CD, @DETAILED_ITEM_NO, @SERIAL_NO, @ORDER_QTY, @PCS_CASE;
+                        WHILE @@FETCH_STATUS = 0
                         BEGIN
-                            SELECT TOP (1) @PO_LINE_ID = PO_LINE_ID
-                            FROM #PO_LINE WHERE PART_NO = @PART_NO AND OPEN_QTY >= @NEED
-                            ORDER BY PO_DT, PO_NO, MANIFEST_ITEM;
-                            IF @PO_LINE_ID IS NULL
-                                SELECT TOP (1) @PO_LINE_ID = PO_LINE_ID FROM #PO_LINE WHERE PART_NO = @PART_NO
-                                ORDER BY PO_DT, PO_NO, MANIFEST_ITEM;
+                            SET @KEPT = 0;
+                            SELECT @KEPT = COUNT(*), @START_SEQ = ISNULL(MAX(TRY_CONVERT(INT, SEQ_NO)), 0)
+                            FROM dbo.TB_R_INSTRUCTION_D
+                            WHERE ORDER_DT = @ORDER_DT AND SHIPPING_PART_NO = @PART_NO
+                              AND CUSTOMER_ORDER_NO = @CUSTOMER_ORDER_NO AND DESTINATION_CD = @DESTINATION_CD
+                              AND DETAILED_ITEM_NO = @DETAILED_ITEM_NO AND SERIAL_NO = @SERIAL_NO
+                              AND (HOLD_STS = '1' OR ALREADY_SUBMIT_STS = '1');
+                            SET @NEED = @ORDER_QTY - @KEPT;
 
-                            SELECT @PO_NO = PO_NO, @PO_ITEM = PO_ITEM, @MANIFEST_NO = MANIFEST_NO,
-                                   @MANIFEST_ITEM = MANIFEST_ITEM, @SUPPLIER_CD = SUPPLIER_CD,
-                                   @SUPPLIER_PLANT = SUPPLIER_PLANT, @SUB_SUPP_CD = SUB_SUPP_CD,
-                                   @SUB_SUPP_PLANT = SUB_SUPP_PLANT, @OWNER_CD = LABEL_OWNER_CD,
-                                   @OWNER_PLANT = LABEL_OWNER_PLANT
-                            FROM #PO_LINE WHERE PO_LINE_ID = @PO_LINE_ID;
-
-                            SELECT @PCS_CASE = CONVERT(INT, PCS_CASE)
-                            FROM dbo.TB_M_PART_CANDIDATE
-                            WHERE PART_NO = @PART_NO AND PERIOD = CONVERT(CHAR(6), @ORDER_DT, 112);
-                            IF ISNULL(@PCS_CASE, 0) <= 0
+                            IF @NEED > 0
                             BEGIN
-                                SET @OK = 0;
-                                SET @ERROR_TEXT = dbo.FN_XD_MESSAGE('MNSPXD00020E', @PART_NO, CONVERT(CHAR(6), @ORDER_DT, 112), NULL);
-                                INSERT @LOG VALUES ('5.b', 'Error', @ERROR_TEXT);
-                            END
-                            ELSE
-                            BEGIN
-                                IF EXISTS (SELECT 1 FROM #PO_LINE WHERE PO_LINE_ID = @PO_LINE_ID AND OPEN_QTY >= @NEED)
-                                    UPDATE #PO_LINE SET OPEN_QTY = OPEN_QTY - @NEED WHERE PO_LINE_ID = @PO_LINE_ID;
-                                ELSE
-                                BEGIN
-                                    SET @PO_NO = NULL; SET @PO_ITEM = NULL; SET @MANIFEST_NO = NULL; SET @MANIFEST_ITEM = NULL;
-                                END;
+                                -- Pick the oldest single line covering the entire need. If none fits,
+                                -- use the first manifest only for the existing draft without a PO.
+                                SET @PO_LINE_ID = NULL;
+                                SELECT TOP (1) @PO_LINE_ID = PO_LINE_ID
+                                FROM #PO_LINE WHERE PART_NO = @PART_NO AND OPEN_QTY >= @NEED
+                                ORDER BY PO_DT ASC, PO_NO, MANIFEST_ITEM, MANIFEST_NO;
+                                IF @PO_LINE_ID IS NULL
+                                    SELECT TOP (1) @PO_LINE_ID = PO_LINE_ID FROM #PO_LINE WHERE PART_NO = @PART_NO
+                                    ORDER BY PO_DT ASC, PO_NO, MANIFEST_ITEM, MANIFEST_NO;
 
-                                SET @I = 1;
-                                WHILE @I <= @NEED AND @OK = 1
+                                IF @PO_LINE_ID IS NOT NULL
                                 BEGIN
-                                    SET @CASE_NO = NULL;
-                                    IF @PO_NO IS NOT NULL
+                                    SELECT @PO_NO = PO_NO, @PO_ITEM = PO_ITEM, @MANIFEST_NO = MANIFEST_NO,
+                                           @MANIFEST_ITEM = MANIFEST_ITEM, @SUPPLIER_CD = SUPPLIER_CD,
+                                           @SUPPLIER_PLANT = SUPPLIER_PLANT, @SUB_SUPP_CD = SUB_SUPP_CD,
+                                           @SUB_SUPP_PLANT = SUB_SUPP_PLANT, @OWNER_CD = LABEL_OWNER_CD,
+                                           @OWNER_PLANT = LABEL_OWNER_PLANT, @DOCK_INITIAL = INITIAL_PALLETIZE
+                                    FROM #PO_LINE WHERE PO_LINE_ID = @PO_LINE_ID;
+
+                                    UPDATE #PO_LINE SET OPEN_QTY = OPEN_QTY - @NEED
+                                    WHERE PO_LINE_ID = @PO_LINE_ID AND OPEN_QTY >= @NEED;
+                                    IF @@ROWCOUNT = 1
                                     BEGIN
-                                        IF EXISTS (SELECT 1 FROM #OPEN_CASE WHERE ORDER_DT = @ORDER_DT
-                                                   AND SHIPPING_PART_NO = @PART_NO AND SUPPLIER_CD = @SUPPLIER_CD
-                                                   AND SUPPLIER_PLANT = @SUPPLIER_PLANT AND PIECES < @PCS_CASE)
+                                        -- Initialize 00..ZZ only if the entire supplier/plant/palletize pool is absent.
+                                        IF NOT EXISTS
+                                        (
+                                            SELECT 1 FROM dbo.TB_R_CASE_LABEL_LAST_SEQ WITH (UPDLOCK, HOLDLOCK)
+                                            WHERE SUPPLIER_CD = @OWNER_CD AND SUPPLIER_PLANT_CD = @OWNER_PLANT
+                                              AND INITIAL_PALLETIZE = @DOCK_INITIAL
+                                        )
                                         BEGIN
-                                            SELECT @CASE_NO = CASE_NO FROM #OPEN_CASE WHERE ORDER_DT = @ORDER_DT
-                                                AND SHIPPING_PART_NO = @PART_NO AND SUPPLIER_CD = @SUPPLIER_CD
-                                                AND SUPPLIER_PLANT = @SUPPLIER_PLANT;
-                                            UPDATE #OPEN_CASE SET PIECES = PIECES + 1 WHERE ORDER_DT = @ORDER_DT
-                                                AND SHIPPING_PART_NO = @PART_NO AND SUPPLIER_CD = @SUPPLIER_CD
-                                                AND SUPPLIER_PLANT = @SUPPLIER_PLANT;
-                                        END
-                                        ELSE
-                                        BEGIN
-                                            SET @CASE_NO = NULL; SET @PALETTE = NULL; SET @SEQ_TEXT = NULL;
-                                            SELECT TOP (1) @SEQ_TEXT = L.CASE_LABEL_LAST_SEQ, @PALETTE = L.INITIAL_PALLETIZE
-                                            FROM dbo.TB_R_CASE_LABEL_LAST_SEQ L WITH (UPDLOCK, HOLDLOCK)
-                                            WHERE L.SUPPLIER_CD = @OWNER_CD AND L.SUPPLIER_PLANT_CD = @OWNER_PLANT
-                                              AND LEN(L.CASE_LABEL_LAST_SEQ) = 2
-                                              AND (L.USED_FLAG IS NULL OR L.USED_FLAG = '0') AND L.ASN_LAST_SEQ IS NULL
-                                              AND L.CHANGED_BY IS NULL AND L.CHANGED_DT IS NULL
-                                              AND NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_D X
-                                                  WHERE X.CASE_NO = L.SUPPLIER_CD + L.SUPPLIER_PLANT_CD + L.INITIAL_PALLETIZE + L.CASE_LABEL_LAST_SEQ)
-                                            ORDER BY L.CASE_LABEL_LAST_SEQ;
-
-                                            IF @SEQ_TEXT IS NULL
-                                            BEGIN
-                                                SELECT @OWNER_ROWS = COUNT(*) FROM dbo.TB_R_CASE_LABEL_LAST_SEQ
-                                                WHERE SUPPLIER_CD = @OWNER_CD AND SUPPLIER_PLANT_CD = @OWNER_PLANT
-                                                  AND LEN(CASE_LABEL_LAST_SEQ) = 2;
-                                                IF @OWNER_ROWS = 0
-                                                BEGIN
-                                                    SET @OK = 0;
-                                                    SET @ERROR_TEXT = dbo.FN_XD_MESSAGE('MNSPXD00021E', @OWNER_CD, @OWNER_PLANT, NULL);
-                                                    INSERT @LOG VALUES ('5.b', 'Error', @ERROR_TEXT);
-                                                END
-                                                ELSE
-                                                BEGIN
-                                                    SELECT TOP (1) @SEQ_TEXT = CASE_LABEL_LAST_SEQ, @PALETTE = INITIAL_PALLETIZE
-                                                    FROM dbo.TB_R_CASE_LABEL_LAST_SEQ WITH (UPDLOCK, HOLDLOCK)
-                                                    WHERE SUPPLIER_CD = @OWNER_CD AND SUPPLIER_PLANT_CD = @OWNER_PLANT
-                                                      AND LEN(CASE_LABEL_LAST_SEQ) = 2
-                                                    ORDER BY CASE_LABEL_LAST_SEQ DESC;
-                                                    SET @SEQ_VALUE = (CHARINDEX(LEFT(@SEQ_TEXT, 1), '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ') - 1) * 36
-                                                                   + CHARINDEX(RIGHT(@SEQ_TEXT, 1), '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ') - 1;
-                                                    IF @SEQ_VALUE >= 1295
-                                                    BEGIN
-                                                        SET @OK = 0;
-                                                        SET @ERROR_TEXT = dbo.FN_XD_MESSAGE('MNSPXD00022E', @OWNER_CD, @OWNER_PLANT, @PALETTE);
-                                                        INSERT @LOG VALUES ('5.b', 'Error', @ERROR_TEXT);
-                                                    END
-                                                    ELSE
-                                                    BEGIN
-                                                        SET @SEQ_VALUE = @SEQ_VALUE + 1;
-                                                        SET @SEQ_TEXT = SUBSTRING('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', (@SEQ_VALUE / 36) + 1, 1)
-                                                                      + SUBSTRING('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', (@SEQ_VALUE % 36) + 1, 1);
-                                                        INSERT dbo.TB_R_CASE_LABEL_LAST_SEQ (SUPPLIER_CD, SUPPLIER_PLANT_CD, INITIAL_PALLETIZE,
-                                                            CASE_LABEL_LAST_SEQ, USED_FLAG, ASN_LAST_SEQ, CREATED_BY, CREATED_DT)
-                                                        VALUES (@OWNER_CD, @OWNER_PLANT, @PALETTE, @SEQ_TEXT, NULL, NULL, @USER_LOGIN, @NOW);
-                                                        SET @NEW_LABELS = @NEW_LABELS + 1;
-                                                    END;
-                                                END;
-                                            END;
-
-                                            IF @OK = 1
-                                            BEGIN
-                                                SET @CASE_NO = @OWNER_CD + @OWNER_PLANT + @PALETTE + @SEQ_TEXT;
-                                                IF EXISTS (SELECT 1 FROM #OPEN_CASE WHERE ORDER_DT = @ORDER_DT
-                                                           AND SHIPPING_PART_NO = @PART_NO AND SUPPLIER_CD = @SUPPLIER_CD
-                                                           AND SUPPLIER_PLANT = @SUPPLIER_PLANT)
-                                                    UPDATE #OPEN_CASE SET CASE_NO = @CASE_NO, PIECES = 1 WHERE ORDER_DT = @ORDER_DT
-                                                        AND SHIPPING_PART_NO = @PART_NO AND SUPPLIER_CD = @SUPPLIER_CD
-                                                        AND SUPPLIER_PLANT = @SUPPLIER_PLANT;
-                                                ELSE
-                                                    INSERT #OPEN_CASE VALUES (@ORDER_DT, @PART_NO, @SUPPLIER_CD, @SUPPLIER_PLANT, @CASE_NO, 1);
-                                            END;
+                                            ;WITH DIGITS AS
+                                            (
+                                                SELECT 1 AS N
+                                                UNION ALL
+                                                SELECT N + 1 FROM DIGITS WHERE N < LEN(@BASE36)
+                                            )
+                                            INSERT dbo.TB_R_CASE_LABEL_LAST_SEQ
+                                                (SUPPLIER_CD, SUPPLIER_PLANT_CD, INITIAL_PALLETIZE, CASE_LABEL_LAST_SEQ,
+                                                 ASN_LAST_SEQ, USED_FLAG, USED_STS, PROCESS_FLAG, CREATED_BY, CREATED_DT)
+                                            SELECT @OWNER_CD, @OWNER_PLANT, @DOCK_INITIAL,
+                                                   SUBSTRING(@BASE36, A.N, 1) + SUBSTRING(@BASE36, B.N, 1),
+                                                   NULL, NULL, NULL, NULL, @USER_LOGIN, @NOW
+                                            FROM DIGITS A CROSS JOIN DIGITS B;
+                                            SET @PART_NEW_LABELS += @@ROWCOUNT;
                                         END;
+                                    END
+                                    ELSE
+                                    BEGIN
+                                        SET @PO_NO = NULL; SET @PO_ITEM = NULL; SET @MANIFEST_NO = NULL; SET @MANIFEST_ITEM = NULL;
                                     END;
 
-                                    IF @OK = 1
+                                    SET @I = 1;
+                                    WHILE @I <= @NEED
                                     BEGIN
+                                        SET @CASE_NO = NULL;
+                                        IF @PO_NO IS NOT NULL
+                                        BEGIN
+                                            -- Only reuse an open case for the exact same label pool.
+                                            UPDATE #OPEN_CASE
+                                            SET @CASE_NO = CASE_NO, PIECES = PIECES + 1
+                                            WHERE SHIPPING_PART_NO = @PART_NO AND ORDER_DT = @ORDER_DT
+                                              AND SUPPLIER_CD = @SUPPLIER_CD AND SUPPLIER_PLANT = @SUPPLIER_PLANT
+                                              AND LABEL_OWNER_CD = @OWNER_CD AND LABEL_OWNER_PLANT = @OWNER_PLANT
+                                              AND INITIAL_PALLETIZE = @DOCK_INITIAL AND PIECES < @PCS_CASE;
+
+                                            IF @CASE_NO IS NULL
+                                            BEGIN
+                                                SELECT TOP (1) @CASE_NO = L.SUPPLIER_CD + L.SUPPLIER_PLANT_CD
+                                                                          + L.INITIAL_PALLETIZE + L.CASE_LABEL_LAST_SEQ
+                                                FROM dbo.TB_R_CASE_LABEL_LAST_SEQ L WITH (UPDLOCK, HOLDLOCK)
+                                                WHERE L.SUPPLIER_CD = @OWNER_CD AND L.SUPPLIER_PLANT_CD = @OWNER_PLANT
+                                                  AND L.INITIAL_PALLETIZE = @DOCK_INITIAL
+                                                  AND LEN(L.CASE_LABEL_LAST_SEQ) = 2
+                                                  AND L.ASN_LAST_SEQ IS NULL AND ISNULL(L.USED_FLAG, '') <> '1'
+                                                  AND L.CHANGED_BY IS NULL AND L.CHANGED_DT IS NULL
+                                                  AND NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_D X
+                                                      WHERE X.CASE_NO = L.SUPPLIER_CD + L.SUPPLIER_PLANT_CD + L.INITIAL_PALLETIZE + L.CASE_LABEL_LAST_SEQ)
+                                                ORDER BY L.CASE_LABEL_LAST_SEQ;
+
+                                                IF @CASE_NO IS NULL
+                                                BEGIN
+                                                    SET @PART_ERROR = dbo.FN_XD_MESSAGE('MNSPXD00022E', @OWNER_CD, @OWNER_PLANT, @DOCK_INITIAL);
+                                                    BREAK;
+                                                END;
+
+                                                UPDATE #OPEN_CASE SET CASE_NO = @CASE_NO, PIECES = 1
+                                                WHERE SHIPPING_PART_NO = @PART_NO AND ORDER_DT = @ORDER_DT
+                                                  AND SUPPLIER_CD = @SUPPLIER_CD AND SUPPLIER_PLANT = @SUPPLIER_PLANT
+                                                  AND LABEL_OWNER_CD = @OWNER_CD AND LABEL_OWNER_PLANT = @OWNER_PLANT
+                                                  AND INITIAL_PALLETIZE = @DOCK_INITIAL;
+                                                IF @@ROWCOUNT = 0
+                                                    INSERT #OPEN_CASE
+                                                        (ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT,
+                                                         LABEL_OWNER_CD, LABEL_OWNER_PLANT, INITIAL_PALLETIZE, CASE_NO, PIECES)
+                                                    VALUES (@ORDER_DT, @PART_NO, @SUPPLIER_CD, @SUPPLIER_PLANT,
+                                                            @OWNER_CD, @OWNER_PLANT, @DOCK_INITIAL, @CASE_NO, 1);
+                                            END;
+                                        END;
+
                                         IF NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_H WITH (UPDLOCK, HOLDLOCK)
                                             WHERE ORDER_DT = @ORDER_DT AND SHIPPING_PART_NO = @PART_NO
                                               AND SUPPLIER_CD = @SUPPLIER_CD AND SUPPLIER_PLANT = @SUPPLIER_PLANT)
@@ -442,62 +501,59 @@ BEGIN
                                             @CASE_NO, CASE WHEN @PO_NO IS NULL THEN '0' ELSE '1' END,
                                             NULL, NULL, NULL, NULL, @USER_LOGIN, @NOW
                                         );
-                                        SET @INSERTED = @INSERTED + 1;
-                                        IF @PO_NO IS NULL SET @WITHOUT_PO = @WITHOUT_PO + 1 ELSE SET @WITH_PO = @WITH_PO + 1;
+                                        IF @PO_NO IS NULL SET @PART_WITHOUT_PO += 1 ELSE SET @PART_WITH_PO += 1;
+                                        SET @I = @I + 1;
                                     END;
-                                    SET @I = @I + 1;
                                 END;
                             END;
+
+                            IF @PART_ERROR IS NOT NULL BREAK;
+                            FETCH NEXT FROM ORDER_CURSOR INTO @CUSTOMER_CD, @CUSTOMER_ORDER_NO, @ORDER_DT, @ORDER_TIME,
+                                @DESTINATION_CD, @DETAILED_ITEM_NO, @SERIAL_NO, @ORDER_QTY, @PCS_CASE;
+                        END;
+                        CLOSE ORDER_CURSOR;
+                        DEALLOCATE ORDER_CURSOR;
+
+                        IF @PART_ERROR IS NOT NULL
+                        BEGIN
+                            -- Roll back this part's pool inserts, instructions, open cases and PO allocations.
+                            ROLLBACK TRANSACTION XD09_PART;
+                            INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT, PART_NO)
+                            VALUES ('5.b', 'Error', @PART_ERROR, @PART_NO);
+                            DELETE FROM #ORDER WHERE SHIPPING_PART_NO = @PART_NO;
+                            DELETE FROM #REMOVALS WHERE SHIPPING_PART_NO = @PART_NO;
+                            CONTINUE;
                         END;
 
-                        SET @PO_LINE_ID = NULL; SET @PO_NO = NULL; SET @PO_ITEM = NULL;
-                        SET @MANIFEST_NO = NULL; SET @MANIFEST_ITEM = NULL; SET @PCS_CASE = NULL;
-                        FETCH NEXT FROM ORDER_CURSOR INTO @CUSTOMER_CD, @CUSTOMER_ORDER_NO, @ORDER_DT, @ORDER_TIME,
-                            @DESTINATION_CD, @DETAILED_ITEM_NO, @PART_NO, @SERIAL_NO, @ORDER_QTY;
+                        SET @WITH_PO += @PART_WITH_PO;
+                        SET @WITHOUT_PO += @PART_WITHOUT_PO;
+                        SET @NEW_LABELS += @PART_NEW_LABELS;
                     END;
-                    CLOSE ORDER_CURSOR;
-                    DEALLOCATE ORDER_CURSOR;
+
+                    SET @INSERTED = @WITH_PO + @WITHOUT_PO;
+                    SELECT @CANCELLED_DELETED = COUNT(CASE WHEN CANCELLED = 1 THEN 1 END),
+                           @DELETED = COUNT(CASE WHEN CANCELLED = 0 THEN 1 END)
+                    FROM #REMOVALS;
+
+                    IF NOT EXISTS (SELECT 1 FROM #ORDER) AND NOT EXISTS (SELECT 1 FROM #REMOVALS)
+                    BEGIN
+                        SET @OK = 0;
+                        SELECT TOP (1) @ERROR_TEXT = MSG_TEXT FROM @LOG
+                        WHERE MSG_NO = '5.b' AND PART_NO IS NOT NULL ORDER BY PART_NO;
+                    END;
 
                     IF @OK = 1
                     BEGIN
+                        -- Both sources now exclude parts rolled back at their savepoint.
                         INSERT #TOUCHED
-                        SELECT DISTINCT D.ORDER_DT, D.SHIPPING_PART_NO, D.SUPPLIER_CD, D.SUPPLIER_PLANT
+                        SELECT ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT FROM #REMOVALS
+                        UNION
+                        SELECT D.ORDER_DT, D.SHIPPING_PART_NO, D.SUPPLIER_CD, D.SUPPLIER_PLANT
                         FROM dbo.TB_R_INSTRUCTION_D D
                         INNER JOIN #ORDER O ON O.ORDER_DT = D.ORDER_DT AND O.SHIPPING_PART_NO = D.SHIPPING_PART_NO
                             AND O.CUSTOMER_ORDER_NO = D.CUSTOMER_ORDER_NO AND O.DESTINATION_CD = D.DESTINATION_CD
-                            AND O.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND O.SERIAL_NO = D.SERIAL_NO
-                        WHERE NOT EXISTS (SELECT 1 FROM #TOUCHED T WHERE T.ORDER_DT = D.ORDER_DT
-                            AND T.SHIPPING_PART_NO = D.SHIPPING_PART_NO AND T.SUPPLIER_CD = D.SUPPLIER_CD
-                            AND T.SUPPLIER_PLANT = D.SUPPLIER_PLANT);
+                            AND O.DETAILED_ITEM_NO = D.DETAILED_ITEM_NO AND O.SERIAL_NO = D.SERIAL_NO;
 
-                        INSERT #OLD_H
-                        SELECT H.ORDER_DT, H.SHIPPING_PART_NO, H.SUPPLIER_CD, H.SUPPLIER_PLANT, H.HOLD_STS
-                        FROM dbo.TB_R_INSTRUCTION_H H
-                        WHERE EXISTS (SELECT 1 FROM #TOUCHED T WHERE T.ORDER_DT = H.ORDER_DT
-                                      AND T.SHIPPING_PART_NO = H.SHIPPING_PART_NO
-                                      AND T.SUPPLIER_CD = H.SUPPLIER_CD AND T.SUPPLIER_PLANT = H.SUPPLIER_PLANT)
-                          AND NOT EXISTS (SELECT 1 FROM #OLD_H X WHERE X.ORDER_DT = H.ORDER_DT
-                                      AND X.SHIPPING_PART_NO = H.SHIPPING_PART_NO
-                                      AND X.SUPPLIER_CD = H.SUPPLIER_CD AND X.SUPPLIER_PLANT = H.SUPPLIER_PLANT);
-                        IF EXISTS
-                        (
-                            SELECT 1 FROM #TOUCHED T
-                            INNER JOIN dbo.TB_R_INSTRUCTION_D D ON D.ORDER_DT = T.ORDER_DT AND D.SHIPPING_PART_NO = T.SHIPPING_PART_NO
-                                AND D.SUPPLIER_CD = T.SUPPLIER_CD AND D.SUPPLIER_PLANT = T.SUPPLIER_PLANT
-                            LEFT JOIN dbo.TB_M_PART_CANDIDATE P ON P.PART_NO = T.SHIPPING_PART_NO
-                                AND P.PERIOD = CONVERT(CHAR(6), T.ORDER_DT, 112)
-                            WHERE ISNULL(P.PCS_CASE, 0) <= 0
-                        )
-                        BEGIN
-                            SET @OK = 0;
-                            SELECT TOP (1) @ERROR_TEXT = dbo.FN_XD_MESSAGE('MNSPXD00020E', T.SHIPPING_PART_NO, CONVERT(CHAR(6), T.ORDER_DT, 112), NULL)
-                            FROM #TOUCHED T LEFT JOIN dbo.TB_M_PART_CANDIDATE P ON P.PART_NO = T.SHIPPING_PART_NO
-                                AND P.PERIOD = CONVERT(CHAR(6), T.ORDER_DT, 112) WHERE ISNULL(P.PCS_CASE, 0) <= 0;
-                            INSERT @LOG VALUES ('5.b', 'Error', @ERROR_TEXT);
-                        END;
-
-                        IF @OK = 1
-                        BEGIN
                         CREATE TABLE #HEADER_SUM
                         (
                             ORDER_DT DATE NOT NULL,
@@ -517,101 +573,100 @@ BEGIN
                         );
 
                         INSERT #HEADER_SUM
-                            (
-                                ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT, ORDER_STATUS_QTY,
+                        (
+                            ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT, ORDER_STATUS_QTY,
                             SUB_SUPP_CD, SUB_SUPP_PLANT, [CASE], DELIVERY_DATE, SUB_ROUTE_CD, SUB_ROUTE_SEQ,
                             SUBMIT_ASN_STS, HOLD_STS
-                            )
-                            SELECT T.ORDER_DT, T.SHIPPING_PART_NO, T.SUPPLIER_CD, T.SUPPLIER_PLANT,
-                                   SUM(D.ORDER_STATUS_QTY), MAX(D.SUB_SUPP_CD), MAX(D.SUB_SUPP_PLANT),
-                                   CEILING(CONVERT(DECIMAL(18,4), SUM(D.ORDER_STATUS_QTY)) / NULLIF(MAX(P.PCS_CASE), 0)),
-                                   CONVERT(DATE, COALESCE(M.DELIVERY_DT, FALLBACK.DELIVERY_DT)),
-                                   LEFT(COALESCE(M.SUB_ROUTE_CD, FALLBACK.SUB_ROUTE_CD), 4),
-                                   LEFT(COALESCE(M.SUB_ROUTE_SEQ, FALLBACK.SUB_ROUTE_SEQ), 1),
-                            CASE WHEN SUM(CASE WHEN D.PO_NO IS NOT NULL THEN 1 ELSE 0 END) = 0 THEN '0'
-                                        WHEN SUM(CASE WHEN D.PO_NO IS NOT NULL THEN 1 ELSE 0 END) = COUNT(*) THEN '1' ELSE '2' END,
-                                   MAX(OLD.HOLD_STS)
-                            FROM #TOUCHED T
-                            INNER JOIN dbo.TB_R_INSTRUCTION_D D ON D.ORDER_DT = T.ORDER_DT AND D.SHIPPING_PART_NO = T.SHIPPING_PART_NO
-                                AND D.SUPPLIER_CD = T.SUPPLIER_CD AND D.SUPPLIER_PLANT = T.SUPPLIER_PLANT
-                            INNER JOIN dbo.TB_M_PART_CANDIDATE P ON P.PART_NO = T.SHIPPING_PART_NO
-                                AND P.PERIOD = CONVERT(CHAR(6), T.ORDER_DT, 112)
-                            OUTER APPLY
-                            (
-                                SELECT TOP (1) B.DELIVERY_DT, B.SUB_ROUTE_CD, B.SUB_ROUTE_SEQ
-                                FROM dbo.TB_R_INSTRUCTION_D DX
-                                INNER JOIN dbo.TB_R_PRA_DAILY_ORDER_PART CX ON CX.MANIFEST_NO = DX.MANIFEST_NO AND RIGHT('0000' + CONVERT(VARCHAR(20), CX.MANIFEST_ITEM), 4) = DX.MANIFEST_ITEM
-                                INNER JOIN dbo.TB_R_PRA_DAILY_ORDER_MANIFEST B ON B.MANIFEST_NO = CX.MANIFEST_NO
-                                WHERE DX.ORDER_DT = T.ORDER_DT AND DX.SHIPPING_PART_NO = T.SHIPPING_PART_NO
-                                  AND DX.SUPPLIER_CD = T.SUPPLIER_CD AND DX.SUPPLIER_PLANT = T.SUPPLIER_PLANT
-                                  AND DX.PO_NO IS NOT NULL
-                                ORDER BY B.PO_DT, CX.PO_NO, CX.MANIFEST_ITEM
-                            ) M
-                            OUTER APPLY
-                            (
-                                SELECT TOP (1) B.DELIVERY_DT, B.SUB_ROUTE_CD, B.SUB_ROUTE_SEQ
-                                FROM #PO_LINE P0 INNER JOIN dbo.TB_R_PRA_DAILY_ORDER_MANIFEST B ON B.MANIFEST_NO = P0.MANIFEST_NO
-                                WHERE P0.PART_NO = T.SHIPPING_PART_NO AND P0.SUPPLIER_CD = T.SUPPLIER_CD
-                                  AND P0.SUPPLIER_PLANT = T.SUPPLIER_PLANT
-                                ORDER BY P0.PO_DT, P0.PO_NO, P0.MANIFEST_ITEM
-                            ) FALLBACK
-                            LEFT JOIN #OLD_H OLD ON OLD.ORDER_DT = T.ORDER_DT AND OLD.SHIPPING_PART_NO = T.SHIPPING_PART_NO
-                                AND OLD.SUPPLIER_CD = T.SUPPLIER_CD AND OLD.SUPPLIER_PLANT = T.SUPPLIER_PLANT
-                            GROUP BY T.ORDER_DT, T.SHIPPING_PART_NO, T.SUPPLIER_CD, T.SUPPLIER_PLANT,
-                                M.DELIVERY_DT, M.SUB_ROUTE_CD, M.SUB_ROUTE_SEQ, FALLBACK.DELIVERY_DT,
-                                FALLBACK.SUB_ROUTE_CD, FALLBACK.SUB_ROUTE_SEQ;
+                        )
+                        SELECT T.ORDER_DT, T.SHIPPING_PART_NO, T.SUPPLIER_CD, T.SUPPLIER_PLANT,
+                               SUM(D.ORDER_STATUS_QTY), MAX(D.SUB_SUPP_CD), MAX(D.SUB_SUPP_PLANT),
+                               CEILING(CONVERT(DECIMAL(18,4), SUM(D.ORDER_STATUS_QTY)) / NULLIF(MAX(P.PCS_CASE), 0)),
+                               CONVERT(DATE, COALESCE(M.DELIVERY_DT, FALLBACK.DELIVERY_DT)),
+                               LEFT(COALESCE(M.SUB_ROUTE_CD, FALLBACK.SUB_ROUTE_CD), 4),
+                               LEFT(COALESCE(M.SUB_ROUTE_SEQ, FALLBACK.SUB_ROUTE_SEQ), 1),
+                               CASE WHEN SUM(CASE WHEN D.PO_NO IS NOT NULL THEN 1 ELSE 0 END) = 0 THEN '0'
+                                    WHEN SUM(CASE WHEN D.PO_NO IS NOT NULL THEN 1 ELSE 0 END) = COUNT(*) THEN '1' ELSE '2' END,
+                               MAX(OLD.HOLD_STS)
+                        FROM #TOUCHED T
+                        INNER JOIN dbo.TB_R_INSTRUCTION_D D ON D.ORDER_DT = T.ORDER_DT AND D.SHIPPING_PART_NO = T.SHIPPING_PART_NO
+                            AND D.SUPPLIER_CD = T.SUPPLIER_CD AND D.SUPPLIER_PLANT = T.SUPPLIER_PLANT
+                        INNER JOIN #PART_CASE P ON P.PART_NO = T.SHIPPING_PART_NO
+                            AND P.PERIOD = CONVERT(CHAR(6), T.ORDER_DT, 112)
+                        OUTER APPLY
+                        (
+                            SELECT TOP (1) B.DELIVERY_DT, B.SUB_ROUTE_CD, B.SUB_ROUTE_SEQ
+                            FROM dbo.TB_R_INSTRUCTION_D DX
+                            INNER JOIN dbo.TB_R_PRA_DAILY_ORDER_PART CX ON CX.MANIFEST_NO = DX.MANIFEST_NO AND RIGHT('0000' + CONVERT(VARCHAR(20), CX.MANIFEST_ITEM), 4) = DX.MANIFEST_ITEM
+                            INNER JOIN dbo.TB_R_PRA_DAILY_ORDER_MANIFEST B ON B.MANIFEST_NO = CX.MANIFEST_NO
+                            WHERE DX.ORDER_DT = T.ORDER_DT AND DX.SHIPPING_PART_NO = T.SHIPPING_PART_NO
+                              AND DX.SUPPLIER_CD = T.SUPPLIER_CD AND DX.SUPPLIER_PLANT = T.SUPPLIER_PLANT
+                              AND DX.PO_NO IS NOT NULL
+                            ORDER BY B.PO_DT ASC, CX.PO_NO, CX.MANIFEST_ITEM, CX.MANIFEST_NO
+                        ) M
+                        OUTER APPLY
+                        (
+                            SELECT TOP (1) B.DELIVERY_DT, B.SUB_ROUTE_CD, B.SUB_ROUTE_SEQ
+                            FROM #PO_LINE P0 INNER JOIN dbo.TB_R_PRA_DAILY_ORDER_MANIFEST B ON B.MANIFEST_NO = P0.MANIFEST_NO
+                            WHERE P0.PART_NO = T.SHIPPING_PART_NO AND P0.SUPPLIER_CD = T.SUPPLIER_CD
+                              AND P0.SUPPLIER_PLANT = T.SUPPLIER_PLANT
+                            ORDER BY P0.PO_DT ASC, P0.PO_NO, P0.MANIFEST_ITEM, P0.MANIFEST_NO
+                        ) FALLBACK
+                        LEFT JOIN dbo.TB_R_INSTRUCTION_H OLD ON OLD.ORDER_DT = T.ORDER_DT AND OLD.SHIPPING_PART_NO = T.SHIPPING_PART_NO
+                            AND OLD.SUPPLIER_CD = T.SUPPLIER_CD AND OLD.SUPPLIER_PLANT = T.SUPPLIER_PLANT
+                        GROUP BY T.ORDER_DT, T.SHIPPING_PART_NO, T.SUPPLIER_CD, T.SUPPLIER_PLANT,
+                            M.DELIVERY_DT, M.SUB_ROUTE_CD, M.SUB_ROUTE_SEQ, FALLBACK.DELIVERY_DT,
+                            FALLBACK.SUB_ROUTE_CD, FALLBACK.SUB_ROUTE_SEQ;
 
-                            DELETE H
-                            FROM dbo.TB_R_INSTRUCTION_H H
-                            INNER JOIN #TOUCHED T ON T.ORDER_DT = H.ORDER_DT AND T.SHIPPING_PART_NO = H.SHIPPING_PART_NO
-                                AND T.SUPPLIER_CD = H.SUPPLIER_CD AND T.SUPPLIER_PLANT = H.SUPPLIER_PLANT
-                            WHERE NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_D D WHERE D.ORDER_DT = H.ORDER_DT
-                                AND D.SHIPPING_PART_NO = H.SHIPPING_PART_NO AND D.SUPPLIER_CD = H.SUPPLIER_CD
-                                AND D.SUPPLIER_PLANT = H.SUPPLIER_PLANT);
+                        DELETE H
+                        FROM dbo.TB_R_INSTRUCTION_H H
+                        INNER JOIN #TOUCHED T ON T.ORDER_DT = H.ORDER_DT AND T.SHIPPING_PART_NO = H.SHIPPING_PART_NO
+                            AND T.SUPPLIER_CD = H.SUPPLIER_CD AND T.SUPPLIER_PLANT = H.SUPPLIER_PLANT
+                        WHERE NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_D D WHERE D.ORDER_DT = H.ORDER_DT
+                            AND D.SHIPPING_PART_NO = H.SHIPPING_PART_NO AND D.SUPPLIER_CD = H.SUPPLIER_CD
+                            AND D.SUPPLIER_PLANT = H.SUPPLIER_PLANT);
 
-                            UPDATE H
-                            SET ORDER_STATUS_QTY = S.ORDER_STATUS_QTY, SUB_SUPP_CD = S.SUB_SUPP_CD,
-                                SUB_SUPP_PLANT = S.SUB_SUPP_PLANT, [CASE] = S.[CASE],
-                                DELIVERY_DATE = S.DELIVERY_DATE, SUB_ROUTE_CD = S.SUB_ROUTE_CD,
-                                SUB_ROUTE_SEQ = S.SUB_ROUTE_SEQ, SUBMIT_ASN_STS = S.SUBMIT_ASN_STS,
-                                HOLD_STS = S.HOLD_STS, CREATED_BY = @USER_LOGIN, CREATED_DT = @NOW
-                            FROM dbo.TB_R_INSTRUCTION_H H
-                            INNER JOIN #HEADER_SUM S ON S.ORDER_DT = H.ORDER_DT AND S.SHIPPING_PART_NO = H.SHIPPING_PART_NO
-                                AND S.SUPPLIER_CD = H.SUPPLIER_CD AND S.SUPPLIER_PLANT = H.SUPPLIER_PLANT;
+                        UPDATE H
+                        SET ORDER_STATUS_QTY = S.ORDER_STATUS_QTY, SUB_SUPP_CD = S.SUB_SUPP_CD,
+                            SUB_SUPP_PLANT = S.SUB_SUPP_PLANT, [CASE] = S.[CASE],
+                            DELIVERY_DATE = S.DELIVERY_DATE, SUB_ROUTE_CD = S.SUB_ROUTE_CD,
+                            SUB_ROUTE_SEQ = S.SUB_ROUTE_SEQ, SUBMIT_ASN_STS = S.SUBMIT_ASN_STS,
+                            HOLD_STS = S.HOLD_STS, CREATED_BY = @USER_LOGIN, CREATED_DT = @NOW
+                        FROM dbo.TB_R_INSTRUCTION_H H
+                        INNER JOIN #HEADER_SUM S ON S.ORDER_DT = H.ORDER_DT AND S.SHIPPING_PART_NO = H.SHIPPING_PART_NO
+                            AND S.SUPPLIER_CD = H.SUPPLIER_CD AND S.SUPPLIER_PLANT = H.SUPPLIER_PLANT;
 
-                            INSERT dbo.TB_R_INSTRUCTION_H
-                            (
-                                ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT, ORDER_STATUS_QTY,
-                                SUB_SUPP_CD, SUB_SUPP_PLANT, [CASE], DELIVERY_DATE, SUB_ROUTE_CD, SUB_ROUTE_SEQ,
-                                SUBMIT_ASN_STS, HOLD_STS, ALREADY_SUBMIT_STS, CREATED_BY, CREATED_DT
-                            )
-                            SELECT S.ORDER_DT, S.SHIPPING_PART_NO, S.SUPPLIER_CD, S.SUPPLIER_PLANT,
-                                S.ORDER_STATUS_QTY, S.SUB_SUPP_CD, S.SUB_SUPP_PLANT, S.[CASE], S.DELIVERY_DATE,
-                                S.SUB_ROUTE_CD, S.SUB_ROUTE_SEQ, S.SUBMIT_ASN_STS, S.HOLD_STS, NULL, @USER_LOGIN, @NOW
-                            FROM #HEADER_SUM S
-                            WHERE NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_H H WHERE H.ORDER_DT = S.ORDER_DT
-                                AND H.SHIPPING_PART_NO = S.SHIPPING_PART_NO AND H.SUPPLIER_CD = S.SUPPLIER_CD
-                                AND H.SUPPLIER_PLANT = S.SUPPLIER_PLANT);
+                        INSERT dbo.TB_R_INSTRUCTION_H
+                        (
+                            ORDER_DT, SHIPPING_PART_NO, SUPPLIER_CD, SUPPLIER_PLANT, ORDER_STATUS_QTY,
+                            SUB_SUPP_CD, SUB_SUPP_PLANT, [CASE], DELIVERY_DATE, SUB_ROUTE_CD, SUB_ROUTE_SEQ,
+                            SUBMIT_ASN_STS, HOLD_STS, ALREADY_SUBMIT_STS, CREATED_BY, CREATED_DT
+                        )
+                        SELECT S.ORDER_DT, S.SHIPPING_PART_NO, S.SUPPLIER_CD, S.SUPPLIER_PLANT,
+                            S.ORDER_STATUS_QTY, S.SUB_SUPP_CD, S.SUB_SUPP_PLANT, S.[CASE], S.DELIVERY_DATE,
+                            S.SUB_ROUTE_CD, S.SUB_ROUTE_SEQ, S.SUBMIT_ASN_STS, S.HOLD_STS, NULL, @USER_LOGIN, @NOW
+                        FROM #HEADER_SUM S
+                        WHERE NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_H H WHERE H.ORDER_DT = S.ORDER_DT
+                            AND H.SHIPPING_PART_NO = S.SHIPPING_PART_NO AND H.SUPPLIER_CD = S.SUPPLIER_CD
+                            AND H.SUPPLIER_PLANT = S.SUPPLIER_PLANT);
 
-                            UPDATE A
-                            SET PO_MAPPED_FLAG = 'Y', CHANGED_BY = @USER_LOGIN, CHANGED_DT = @NOW
-                            FROM dbo.TB_R_H0253_ORDER_CONTROL_PRE A
-                            INNER JOIN #ORDER O ON O.CUSTOMER_CD = A.CUSTOMER_CD AND O.CUSTOMER_ORDER_NO = A.CUSTOMER_ORDER_NO
-                                AND O.ORDER_DT = A.ORDER_DT AND O.ORDER_TIME = A.ORDER_TIME
-                                AND O.DESTINATION_CD = A.DESTINATION_CD AND O.DETAILED_ITEM_NO = A.DETAILED_ITEM_NO
-                                AND O.SHIPPING_PART_NO = A.SHIPPING_PART_NO AND O.SERIAL_NO = A.SERIAL_NO
-                            WHERE EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_D D WHERE D.ORDER_DT = O.ORDER_DT
-                                AND D.SHIPPING_PART_NO = O.SHIPPING_PART_NO AND D.CUSTOMER_ORDER_NO = O.CUSTOMER_ORDER_NO
-                                AND D.DESTINATION_CD = O.DESTINATION_CD AND D.DETAILED_ITEM_NO = O.DETAILED_ITEM_NO
-                                AND D.SERIAL_NO = O.SERIAL_NO)
-                              AND NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_D D WHERE D.ORDER_DT = O.ORDER_DT
-                                AND D.SHIPPING_PART_NO = O.SHIPPING_PART_NO AND D.CUSTOMER_ORDER_NO = O.CUSTOMER_ORDER_NO
-                                AND D.DESTINATION_CD = O.DESTINATION_CD AND D.DETAILED_ITEM_NO = O.DETAILED_ITEM_NO
-                                AND D.SERIAL_NO = O.SERIAL_NO AND D.PO_NO IS NULL);
-                            SET @MAPPED = @@ROWCOUNT;
+                        UPDATE A
+                        SET PO_MAPPED_FLAG = 'Y', UPDATE_BY = @USER_LOGIN, UPDATE_DT = @NOW
+                        FROM dbo.TB_R_H0253_ORDER_CONTROL_PRE A
+                        INNER JOIN #ORDER O ON O.CUSTOMER_CD = A.CUSTOMER_CD AND O.CUSTOMER_ORDER_NO = A.CUSTOMER_ORDER_NO
+                            AND O.ORDER_DT = A.ORDER_DT AND O.ORDER_TIME = A.ORDER_TIME
+                            AND O.DESTINATION_CD = A.DESTINATION_CD AND O.DETAILED_ITEM_NO = A.DETAILED_ITEM_NO
+                            AND O.SHIPPING_PART_NO = A.SHIPPING_PART_NO AND O.SERIAL_NO = A.SERIAL_NO
+                        WHERE EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_D D WHERE D.ORDER_DT = O.ORDER_DT
+                            AND D.SHIPPING_PART_NO = O.SHIPPING_PART_NO AND D.CUSTOMER_ORDER_NO = O.CUSTOMER_ORDER_NO
+                            AND D.DESTINATION_CD = O.DESTINATION_CD AND D.DETAILED_ITEM_NO = O.DETAILED_ITEM_NO
+                            AND D.SERIAL_NO = O.SERIAL_NO)
+                          AND NOT EXISTS (SELECT 1 FROM dbo.TB_R_INSTRUCTION_D D WHERE D.ORDER_DT = O.ORDER_DT
+                            AND D.SHIPPING_PART_NO = O.SHIPPING_PART_NO AND D.CUSTOMER_ORDER_NO = O.CUSTOMER_ORDER_NO
+                            AND D.DESTINATION_CD = O.DESTINATION_CD AND D.DETAILED_ITEM_NO = O.DETAILED_ITEM_NO
+                            AND D.SERIAL_NO = O.SERIAL_NO AND D.PO_NO IS NULL);
+                        SET @MAPPED = @@ROWCOUNT;
 
-                            INSERT @LOG VALUES ('5.a', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD021I', N'temporary process', NULL, NULL));
-                        END;
+                        INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT) VALUES ('5.a', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD021I', N'temporary process', NULL, NULL));
                     END;
 
                     IF @OK = 1 COMMIT TRANSACTION
@@ -622,7 +677,7 @@ BEGIN
 
         IF @OK = 1 AND @DEBUG = 0
         BEGIN
-            INSERT @LOG VALUES ('6', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD099I', CONVERT(NVARCHAR(30), @PROCESS_ID), NULL, NULL));
+            INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT) VALUES ('6', 'Info', dbo.FN_XD_MESSAGE('MNSPSTD099I', CONVERT(NVARCHAR(30), @PROCESS_ID), NULL, NULL));
             UPDATE dbo.TB_R_LOG_H SET END_DT = GETDATE(), PROCESS_STS = '0' WHERE PROCESS_ID = @PROCESS_ID;
         END
         ELSE IF @OK = 1
@@ -631,7 +686,7 @@ BEGIN
         END
         ELSE
         BEGIN
-            INSERT @LOG VALUES ('7', 'Error', dbo.FN_XD_MESSAGE('MNSPSTD100E', CONVERT(NVARCHAR(30), @PROCESS_ID), NULL, NULL));
+            INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT) VALUES ('7', 'Error', dbo.FN_XD_MESSAGE('MNSPSTD100E', CONVERT(NVARCHAR(30), @PROCESS_ID), NULL, NULL));
             UPDATE dbo.TB_R_LOG_H SET END_DT = GETDATE(), PROCESS_STS = '1' WHERE PROCESS_ID = @PROCESS_ID;
         END;
 
@@ -639,7 +694,8 @@ BEGIN
         SELECT @PROCESS_ID,
                ISNULL((SELECT MAX(SEQ_NO) FROM dbo.TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), 0)
                    + ROW_NUMBER() OVER (ORDER BY (SELECT 1)),
-               GETDATE(), 'XD09', @USER_LOGIN, LEFT(MSG_TEXT, CHARINDEX(':', MSG_TEXT) - 1),
+               GETDATE(), CASE WHEN PART_NO IS NULL THEN 'XD09' ELSE 'XD09 / ' + PART_NO END,
+               @USER_LOGIN, LEFT(MSG_TEXT, CHARINDEX(':', MSG_TEXT) - 1),
                CASE WHEN MSG_TYPE = 'Info' THEN 'I' ELSE 'E' END, MSG_TEXT
         FROM @LOG;
 
@@ -662,14 +718,15 @@ BEGIN
 
         SET @OK = 0;
         SET @ERROR_TEXT = dbo.FN_XD_MESSAGE('MNSPXD00024E', ERROR_MESSAGE(), NULL, NULL);
-        INSERT @LOG VALUES ('5.b', 'Error', @ERROR_TEXT),
+        INSERT @LOG (MSG_NO, MSG_TYPE, MSG_TEXT) VALUES ('5.b', 'Error', @ERROR_TEXT),
                            ('7', 'Error', dbo.FN_XD_MESSAGE('MNSPSTD100E', CONVERT(NVARCHAR(30), @PROCESS_ID), NULL, NULL));
         UPDATE dbo.TB_R_LOG_H SET END_DT = GETDATE(), PROCESS_STS = '1' WHERE PROCESS_ID = @PROCESS_ID;
         INSERT dbo.TB_R_LOG_D (PROCESS_ID, SEQ_NO, ERR_DT, LOC, USER_ID, MSG_ID, MSG_TYPE, MSG_TEXT)
         SELECT @PROCESS_ID,
                ISNULL((SELECT MAX(SEQ_NO) FROM dbo.TB_R_LOG_D WHERE PROCESS_ID = @PROCESS_ID), 0)
                    + ROW_NUMBER() OVER (ORDER BY (SELECT 1)),
-               GETDATE(), 'XD09', @USER_LOGIN, LEFT(MSG_TEXT, CHARINDEX(':', MSG_TEXT) - 1), 'E', MSG_TEXT
+               GETDATE(), CASE WHEN PART_NO IS NULL THEN 'XD09' ELSE 'XD09 / ' + PART_NO END,
+               @USER_LOGIN, LEFT(MSG_TEXT, CHARINDEX(':', MSG_TEXT) - 1), 'E', MSG_TEXT
         FROM @LOG;
         EXEC sys.sp_releaseapplock @Resource = N'XD09', @LockOwner = 'Session';
 

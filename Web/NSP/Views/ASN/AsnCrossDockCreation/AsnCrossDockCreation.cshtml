@@ -19,7 +19,6 @@
      data-generate-url="@Url.Action("GenerateCaseLabel")"
      data-submit-url="@Url.Action("SubmitAsn")"
      data-download-url="@Url.Action("DownloadCaseLabel")"
-     data-part-options-url="@Url.Action("PartOptions")"
      data-route-rits-url="@Url.Action("RouteRits")">
     <div id="logdetail-container" class="modal fade csp-style-9c418e599d4f" data-backdrop="static" data-keyboard="false"></div>
     @Html.AntiForgeryToken()
@@ -31,9 +30,7 @@
                 <div class="form-group row">
                     <label for="partNo" class="col-sm-1 control-label csp-style-10e9368789bf">Part No</label>
                     <div class="input-group col-sm-2">
-                        <select id="partNo" class="form-control chosen-select _search csp-style-37ab52c9d67a" data-name="PartNo" data-placeholder="Search Part No">
-                            <option value=""></option>
-                        </select>
+                        <input id="partNo" type="text" class="form-control _search" data-name="PartNo" maxlength="15" placeholder="Search Part No" />
                     </div>
                     <label for="submitStatus" class="col-sm-2 control-label csp-style-10e9368789bf">Submit ASN Status</label>
                     <div class="input-group col-sm-3">
@@ -169,5 +166,5 @@
 </div>
 
 @section BodyScript {
-    <script src="@Url.Content("~/Content/Bootstrap4/dist/js/AsnCrossDockCreation.js?v=1.0.9")"></script>
+    <script src="@Url.Content("~/Content/Bootstrap4/dist/js/AsnCrossDockCreation.js?v=1.0.10")"></script>
 }

@@ -2,10 +2,12 @@
 @model OrderSearch
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+    var originalStatuses = ViewData["OriginalStatuses"] as IList<StatusOption> ?? new List<StatusOption>();
+    var replacementStatuses = ViewData["ReplacementStatuses"] as IList<StatusOption> ?? new List<StatusOption>();
 }
 <div id="xd11" data-search-url="@Url.Action("Search")" data-expand-url="@Url.Action("Expand")"
      data-change-url="@Url.Action("Change")" data-download-url="@Url.Action("Download")"
-     data-request-error="@ViewData["RequestError"]" data-date-error="@ChangeResult.DATES">
+     data-request-error="@ViewData["RequestError"]" data-date-error="@NSP.Models.Common.MessageRepository.Instance.getTextMessage(ChangeResult.DATE_ID)">
     @Html.AntiForgeryToken()
     <input type="hidden" id="form-mode" />
     <div id="xd11Loading" class="text-center text-muted d-none" role="status">Processing...</div>
@@ -21,7 +23,7 @@
                     <input type="text" id="createdFrom" data-name="CreatedFrom" class="form-control flatpickr-one _search"
                            value="@(Model.CreatedFrom.HasValue ? Model.CreatedFrom.Value.ToString("yyyy-MM-dd") : "")"
                            maxlength="10" placeholder="YYYY-MM-DD" aria-label="Created Date From" required />
-                    <div class="input-group-append input-group-prepend"><span class="input-group-text">to</span></div>
+                    <text style="padding: 0 12px;">to</text>
                     <input type="text" id="createdTo" data-name="CreatedTo" class="form-control flatpickr-one _search"
                            value="@(Model.CreatedTo.HasValue ? Model.CreatedTo.Value.ToString("yyyy-MM-dd") : "")"
                            maxlength="10" placeholder="YYYY-MM-DD" aria-label="Created Date To" required />
@@ -32,17 +34,14 @@
                 <div class="input-group col-sm-3">
                     <select id="statusOriginal" class="form-control chosen-select _search csp-style-37ab52c9d67a" data-name="Original" data-placeholder="All">
                         <option value=""></option>
-                        <option value="2">2 - Cancel</option>
-                        <option value="6">6 - Receive</option>
+                        @foreach (var status in originalStatuses) { <option value="@status.SYSTEM_CD">@status.SYSTEM_CD - @status.SYSTEM_VALUE</option> }
                     </select>
                 </div>
                 <label class="col-sm-2 control-label csp-style-10e9368789bf" for="statusReplacement">Status Replacement</label>
                 <div class="input-group col-sm-3">
                     <select id="statusReplacement" class="form-control chosen-select _search csp-style-37ab52c9d67a" data-name="Replacement" data-placeholder="All">
                         <option value=""></option>
-                        <option>Need</option>
-                        <option>Already Replacement</option>
-                        <option>No Need</option>
+                        @foreach (var status in replacementStatuses) { <option value="@status.SYSTEM_CD">@status.SYSTEM_VALUE</option> }
                     </select>
                 </div>
             </div>

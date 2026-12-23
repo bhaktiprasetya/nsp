@@ -7,8 +7,6 @@
     var emptyGrid;
     var listTitle;
     var searchRequest;
-    var partRequest;
-    var partTimer;
     var currentPage = 1;
     var pageSize = 10;
     var selectedCases = [];
@@ -151,7 +149,7 @@
             DeliveryDate: deliveryDate,
             Route: $('#route').val(),
             Rits: selectedValues('#rit'),
-            PartNo: $('#partNo').val() || '',
+            PartNo: $('#partNo').val().trim(),
             SubmitStatuses: selectedValues('#submitStatus'),
             CurrentPage: currentPage,
             RowsPerPage: pageSize
@@ -163,42 +161,6 @@
             $('#partListGrid').html(html);
             syncGrid();
         });
-    }
-
-    function cancelPartLookup() {
-        window.clearTimeout(partTimer);
-        if (partRequest) partRequest.abort();
-    }
-
-    function setPartOptions(value, parts) {
-        var select = $('#partNo').empty().append(new Option('', ''));
-        // Keep a partial code selectable even when it is not a complete part number.
-        if (value) select.append(new Option(value, value));
-        $.each(parts || [], function (_, part) {
-            if (part.id !== value) select.append(new Option(part.text, part.id));
-        });
-        select.val(value).trigger('chosen:updated');
-    }
-
-    function refreshPartOptions() {
-        cancelPartLookup();
-        var date = $('#deliveryDate').val();
-        var input = $('#partNo_chosen .chosen-search input');
-        var term = input.val() || '';
-        if (!date) return;
-        partTimer = window.setTimeout(function () {
-            partRequest = request(urls.partOptions, { DeliveryDate: date, Term: term.trim(), Page: 1 })
-                .done(function (response) {
-                    if (!response || !response.results) {
-                        showMessage(response && response.message, false);
-                        return;
-                    }
-                    setPartOptions($('#partNo').val(), response.results);
-                    input.val(term);
-                }).fail(function (xhr) {
-                    showRequestError(xhr, getMessage("MNSPXD00038E"));
-                });
-        }, 250);
     }
 
     function updateRitOptions(route, selectedRit, options) {
@@ -411,9 +373,7 @@
         selectedCases = [];
         createRows = [];
         setDate('#deliveryDate', today);
-        cancelPartLookup();
-        setPartOptions('', []);
-        $('#route').val('');
+        $('#partNo,#route').val('');
         $('#rit,#submitStatus').val([]).trigger('chosen:updated');
         $('#xdAdvancedSearch').collapse('hide');
         $.messagepanel.close();
@@ -490,31 +450,15 @@
             holdPart: root.attr('data-hold-part-url'), holdCase: root.attr('data-hold-case-url'),
             remap: root.attr('data-remap-url'), createAsn: root.attr('data-create-asn-url'),
             generate: root.attr('data-generate-url'), submit: root.attr('data-submit-url'),
-            download: root.attr('data-download-url'), partOptions: root.attr('data-part-options-url'),
+            download: root.attr('data-download-url'),
             routeRits: root.attr('data-route-rits-url')
         };
-        $('#partNo').chosen({ allow_single_deselect: true, search_contains: true, width: '100%' });
         $.crud.doInitElement();
         $.crud.doInit();
         syncGrid();
         $('#xdSearchForm').on('submit', function (event) {
             event.preventDefault();
             search(1);
-        });
-        $('#partNo').on('chosen:showing_dropdown', refreshPartOptions)
-            .on('chosen:hiding_dropdown', cancelPartLookup);
-        $('#partNo_chosen .chosen-search input').attr('maxlength', 15).on('input', function () {
-            // Chosen clears its search field on chosen:updated. Preserve the typed filter and caret.
-            var term = this.value;
-            var caret = this.selectionStart;
-            setPartOptions(term.trim(), []);
-            this.value = term;
-            this.setSelectionRange(caret, caret);
-            refreshPartOptions();
-        });
-        $('#deliveryDate').on('change', function () {
-            cancelPartLookup();
-            setPartOptions($('#partNo').val(), []);
         });
         $('#partListGrid').on('click', '.xd-expand-unit', toggleUnit)
             .on('click', '.xd-hold-cases', holdCases)

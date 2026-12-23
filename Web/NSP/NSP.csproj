@@ -546,6 +546,7 @@
     <Content Include="SQL\ASN\AsnCrossDockCreation\CaseLabelData.sql" />
     <Content Include="SQL\ASN\AsnCrossDockCreation\ReMap.sql" />
     <Content Include="SQL\ASN\ChangeOrderNumber\Defaults.sql" />
+    <Content Include="SQL\ASN\ChangeOrderNumber\StatusOptions.sql" />
     <Content Include="SQL\ASN\ChangeOrderNumber\Search.sql" />
     <Content Include="SQL\ASN\ChangeOrderNumber\Expand.sql" />
     <Content Include="SQL\ASN\ChangeOrderNumber\Change.sql" />

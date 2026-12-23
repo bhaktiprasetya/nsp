@@ -16,7 +16,7 @@
             <tbody>
                 @if (Model.Count == 0)
                 {
-                    <tr class="removed text-center"><td colspan="7">@ChangeResult.EMPTY</td></tr>
+                    <tr class="removed text-center"><td colspan="7">@NSP.Models.Common.MessageRepository.Instance.getTextMessage(ChangeResult.EMPTY_ID)</td></tr>
                 }
                 @foreach (var row in Model)
                 {

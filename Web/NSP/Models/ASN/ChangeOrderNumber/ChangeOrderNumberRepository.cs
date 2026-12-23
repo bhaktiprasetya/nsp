@@ -19,6 +19,13 @@ namespace NSP.Models.ASN.ChangeOrderNumber
             finally { db.Close(); }
         }
 
+        public IList<StatusOption> StatusOptions(string type)
+        {
+            IDBContext db = DatabaseManager.Instance.GetContext();
+            try { return db.Fetch<StatusOption>(PATH + "StatusOptions", new { SYSTEM_TYPE = type }); }
+            finally { db.Close(); }
+        }
+
         public IList<OriginalOrder> Search(OrderSearch filter, string company, bool download = false)
         {
             IDBContext db = DatabaseManager.Instance.GetContext();
