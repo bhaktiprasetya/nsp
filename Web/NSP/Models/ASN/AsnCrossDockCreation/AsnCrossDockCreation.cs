@@ -6,16 +6,12 @@ namespace NSP.Models.ASN.AsnCrossDockCreation
 {
     public class AsnCrossDockSearch : BaseModel
     {
-        public DateTime? DeliveryDate { get; set; }
-        public string Route { get; set; }
-        public IList<string> Rits { get; set; }
         public string PartNo { get; set; }
         public IList<string> SubmitStatuses { get; set; }
     }
 
     public class PartOptionSearchRequest : BaseModel
     {
-        public DateTime? DeliveryDate { get; set; }
         public string Term { get; set; }
         public int Page { get; set; }
     }

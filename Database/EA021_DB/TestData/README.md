@@ -3,11 +3,15 @@
 Run these scripts manually in an isolated development/test database; they are not part of SSDT deployment or PostDeploy.
 
 1. Run `XD10_InitialScreenSimulationSeed.sql` to add three current-day XD10 cases and missing destination names for both examples. Initial load and **Clear** show an empty grid. Enter `XD10SIM001`, click **Search**, then expand **Action**. TMMIN should see cases `52383XZ1`, `52383XZ2`, and `52383XZ3`, each with QTY 2, destination `9790110 - TOYOTA MOTOR CORPORATION`, and Hold Status `2 - No`. Use a case checkbox and **Hold** to verify the selected detail changes to `1 - Yes` while the part stays at `2 - No`. Use **Un-Hold** to restore the case. Supplier `5238` sees the cases and PO without destination, customer order, or case hold columns. Select the three cases together to exercise Create ASN.
-2. Run `XD09_SimulationSeed.sql` to prepare the ten XD09 source orders, three cross-dock PO lines, part master, route/rit assignments with unload timestamps, and twelve free XD10 label-pool rows. It refuses to seed if unrelated un-mapped XD09 orders are present. Click **Re-map**, then use **Advanced Search** to search delivery date `2026-11-10` or `2026-11-16` for part `52119BZV60`.
+2. Run `XD09_SimulationSeed.sql` to prepare the ten XD09 source orders, three cross-dock PO lines, part master, route/rit assignments with unload timestamps, and twelve free XD10 label-pool rows. It refuses to seed if unrelated un-mapped XD09 orders are present. Click **Re-map**, enter `52119BZV60` in **Part No**, and click **Search**. Leave **Submit ASN Status** empty to include every status across all delivery dates.
 3. Run `XD09_NewPoSimulationSeed.sql` only for the later new-PO scenario from the XD09 brief.
 4. Run `XD10_XD09_SimulationCleanup.sql` to remove the fixture rows.
 
 Use a TMMIN company-code `1000` account for the Re-Map and hold actions; supplier code `5238` can view the supplier rows and test Create ASN checks. The fixtures use two-character dock codes (`X1` for XD10 and `X9` for XD09) to match `TB_R_DAILY_ORDER_MANIFEST.DOCK_CD VARCHAR(2)` during ASN submission.
+
+XD09 processes each part in ascending `ORDER_DT` order, then by customer order number, detailed item, serial number and destination. Each order line takes the oldest `PO_DT` with enough available quantity for that entire line. To check the order of allocation in `TB_R_INSTRUCTION_D`, sort by `ORDER_DT, CUSTOMER_ORDER_NO, DETAILED_ITEM_NO, SERIAL_NO, DESTINATION_CD, SEQ_NO`.
+
+XD09 reads `PO_MAPPED_FLAG` without changing it. Orders with flag `Y` or `1` are excluded. Other eligible orders can be reallocated even when instruction details already exist. To check reallocation, run Re-map again after changing PO availability in the test database. Compare `CHANGED_BY` and `CHANGED_DT` on the affected instruction details and headers. Existing rows retain `CREATED_BY` and `CREATED_DT`. Repeating the same allocation preserves the previous audit values.
 
 XD09 checks `TB_M_PART_CANDIDATE` by part number and order month. A missing row or a null or nonpositive `PCS_CASE` produces one `MNSPXD00020E` entry per affected part and month in the Process ID log. Re-map preserves their instructions and mapping flags so they can be retried after the master data is corrected. Other parts continue. If no eligible orders remain, the process reports failure.
 

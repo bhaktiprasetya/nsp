@@ -23,11 +23,11 @@ Kajian ini membandingkan `DR_XD10_UISS_Screen_ASNCrossDockCreation.xls` dengan i
 
 ## Keputusan saat acuan berbeda
 
-- Figure 1 menandai Part No dengan bintang. Item Desc dan Operation Desc baris 14–18 menetapkan pencarian teks sebagian dan nilai awal kosong. Pencarian tetap bisa dilakukan tanpa Part No. Delivery Date, Route dan Rit dapat dibuka melalui Advanced Search.
+- Pencarian hanya memakai Part No (teks sebagian) dan Submit ASN Status (pilihan jamak). Keduanya opsional. Advanced Search dinonaktifkan. Search mencakup semua tanggal pengiriman, sedangkan Delivery Date, Route dan Rit tetap digunakan saat Create ASN.
 - Status header berasal dari TB_R_INSTRUCTION_H. Status detail berasal dari TB_R_INSTRUCTION_D. Sesuai brief D1 dan XD09, nilai 1 tampil sebagai **1 - Yes** dan NULL sebagai **2 - No**. Untuk Submit ASN Status, sheet TB_M_SYSTEM memakai **0 - Not Yet Ready**, meskipun gambar menunjukkan **3 - Not Ready**.
 - Baris tanpa case tetap terlihat bagi TMMIN. Pemilihan hanya tersedia jika CASE_NO ada. QTY mengikuti SUM(PO_QTY) sesuai Item Desc dan brief A2. Tanpa PO, QTY bernilai 0 dan sisa ada di Remaining QTY.
 - XD10 memakai TB_R_CASE_LABEL_POOL untuk label. SP ASN02 tetap terpisah.
 
 ## Cara mengecek di database uji
 
-Gunakan [panduan simulasi XD10 dan XD09](../../../../Database/EA021_DB/TestData/README.md). Cari part **XD10SIM001** pada tanggal seed, lalu buka Action. Cek akun 1000 dan 5238 secara terpisah. Jika hanya kode Destination yang terlihat, cek ketersediaan nama di TB_M_H0125_DESTINATION untuk kode yang sama.
+Gunakan [panduan simulasi XD10 dan XD09](../../../../Database/EA021_DB/TestData/README.md). Cari part **XD10SIM001** tanpa mengisi tanggal, lalu buka Action. Cek akun 1000 dan 5238 secara terpisah. Jika hanya kode Destination yang terlihat, cek ketersediaan nama di TB_M_H0125_DESTINATION untuk kode yang sama.

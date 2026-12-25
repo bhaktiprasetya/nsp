@@ -1,15 +1,12 @@
 @using NSP.Models.ASN.AsnCrossDockCreation
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    var rits = ViewData["Rits"] as IList<CrossDockFilterOption> ?? new List<CrossDockFilterOption>();
     var statuses = ViewData["SubmitStatuses"] as IList<CrossDockFilterOption> ?? new List<CrossDockFilterOption>();
     var isTmmin = ViewData["IsTmmin"] is bool && (bool)ViewData["IsTmmin"];
-    var today = ViewData["Today"] as string ?? DateTime.Today.ToString("yyyy-MM-dd");
 }
 
 <div id="xd10"
      data-messages="@Newtonsoft.Json.JsonConvert.SerializeObject(ViewData["CrossDockMessages"])"
-     data-today="@today"
      data-search-url="@Url.Action("Search")"
      data-expand-url="@Url.Action("Expand")"
      data-hold-part-url="@Url.Action("HoldPart")"
@@ -39,11 +36,12 @@
                         </select>
                     </div>
                 </div>
+                @* Advanced Search is disabled for the XD10 list.
                 <div class="collapse" id="xdAdvancedSearch">
                     <div class="form-group row">
                         <label for="deliveryDate" class="col-sm-1 control-label csp-style-10e9368789bf">Delivery Date</label>
                         <div class="input-group col-sm-2">
-                            <input id="deliveryDate" type="text" class="form-control flatpickr-one _search" data-name="DeliveryDate" value="@today" maxlength="10" placeholder="YYYY-MM-DD" required />
+                            <input id="deliveryDate" type="text" class="form-control flatpickr-one _search" data-name="DeliveryDate" maxlength="10" placeholder="YYYY-MM-DD" />
                         </div>
                         <label for="route" class="col-sm-2 control-label csp-style-10e9368789bf">Route</label>
                         <div class="input-group col-sm-3">
@@ -57,13 +55,11 @@
                         </div>
                     </div>
                 </div>
+                *@
             </div>
             <div class="card-footer">
                 <div class="form-group row">
-                    <div class="col-sm-4 csp-style-10e9368789bf">
-                        <button class="btn btn-link p-0" type="button" data-toggle="collapse" data-target="#xdAdvancedSearch" aria-expanded="false" aria-controls="xdAdvancedSearch">Advanced Search</button>
-                    </div>
-                    <div class="col-sm-8 text-right">
+                    <div class="col-12 text-right">
                         <div class="form-group-sm">
                             @if (isTmmin)
                             {
@@ -166,5 +162,5 @@
 </div>
 
 @section BodyScript {
-    <script src="@Url.Content("~/Content/Bootstrap4/dist/js/AsnCrossDockCreation.js?v=1.0.10")"></script>
+    <script src="@Url.Content("~/Content/Bootstrap4/dist/js/AsnCrossDockCreation.js?v=1.0.11")"></script>
 }

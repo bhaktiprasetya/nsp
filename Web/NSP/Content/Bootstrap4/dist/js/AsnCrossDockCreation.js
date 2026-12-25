@@ -3,7 +3,6 @@
 
     var root;
     var urls = {};
-    var today = '';
     var emptyGrid;
     var listTitle;
     var searchRequest;
@@ -135,20 +134,11 @@
     }
 
     function search(page, keepMessage) {
-        var deliveryDate = $('#deliveryDate').val();
-        if (!deliveryDate) {
-            $('#xdAdvancedSearch').collapse('show');
-            showMessage(getMessage("MNSPSTD010E", "Delivery Date"), false);
-            return;
-        }
         if (searchRequest) searchRequest.abort();
         currentPage = Math.max(1, parseInt(page, 10) || 1);
         pageSize = parseInt($('#cbodisplayUnits').val(), 10) || 10;
         if (!keepMessage) $.messagepanel.close();
         searchRequest = post(urls.search, {
-            DeliveryDate: deliveryDate,
-            Route: $('#route').val(),
-            Rits: selectedValues('#rit'),
             PartNo: $('#partNo').val().trim(),
             SubmitStatuses: selectedValues('#submitStatus'),
             CurrentPage: currentPage,
@@ -372,10 +362,8 @@
         pageSize = 10;
         selectedCases = [];
         createRows = [];
-        setDate('#deliveryDate', today);
-        $('#partNo,#route').val('');
-        $('#rit,#submitStatus').val([]).trigger('chosen:updated');
-        $('#xdAdvancedSearch').collapse('hide');
+        $('#partNo').val('');
+        $('#submitStatus').val([]).trigger('chosen:updated');
         $.messagepanel.close();
         $('#partListGrid').html(emptyGrid);
         syncGrid();
@@ -394,7 +382,7 @@
             $('#asnNo').val('');
             $('#asnSupplier').val([first.SUPPLIER_CD, first.SUPPLIER_PLANT].filter(Boolean).join('-'));
             $('#asnSubSupplier').val(first.SUB_SUPP_CD ? [first.SUB_SUPP_CD, first.SUB_SUPP_PLANT].filter(Boolean).join('-') : '-');
-            setDate('#asnDeliveryDate', result.deliveryDateText || $('#deliveryDate').val());
+            setDate('#asnDeliveryDate', result.deliveryDateText || '');
             loadRouteRits($('#asnDeliveryDate').val(), first.ROUTE, first.RIT);
             renderCreateCases();
             showCreateScreen(true);
@@ -442,7 +430,6 @@
 
     $(function () {
         root = $('#xd10');
-        today = root.attr('data-today') || '';
         listTitle = $('#headerForMainTitle').text();
         emptyGrid = $('#partListGrid').html();
         urls = {

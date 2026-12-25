@@ -1,11 +1,10 @@
 /*
     XD09 simulation input from crosdock-asn-XD09.md.
-    Run only in an isolated development/test database. XD09 processes every
-    un-mapped ORDER_STATUS = '7' row, so this script refuses unrelated pending
-    customer orders before inserting the sample.
+    Run only in an isolated development/test database. Re-map can reallocate
+    drafts until PO_MAPPED_FLAG is 'Y' or '1'.
 
     After seeding, click TMMIN Re-Map on XD10. To see the generated XD10 rows,
-    search Delivery Date 2026-11-10 or 2026-11-16 (the two dates from the DR).
+    search Part No 52119BZV60.
 */
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
@@ -38,8 +37,9 @@ BEGIN TRY
     IF EXISTS
     (
         SELECT 1
-        FROM dbo.TB_R_H0253_ORDER_CONTROL_PRE
-        WHERE ORDER_STATUS = '7' AND PO_MAPPED_FLAG IS NULL
+        FROM dbo.TB_R_H0253_ORDER_CONTROL_PRE A
+        WHERE A.ORDER_STATUS = '7' AND ISNULL(A.UPD_STATUS, '') <> '2'
+          AND ISNULL(A.PO_MAPPED_FLAG, '') NOT IN ('Y', '1')
           AND NOT
           (
               SHIPPING_PART_NO = '52119BZV60'
@@ -47,7 +47,7 @@ BEGIN TRY
                                         'OS633359','OS633334','S1036021')
           )
     )
-        THROW 51002, 'Unrelated un-mapped customer orders exist. Use an isolated test database for the XD09 simulation.', 1;
+        THROW 51002, 'Unrelated pending orders or mapped drafts exist. Use an isolated test database for the XD09 simulation.', 1;
 
     DELETE FROM dbo.TB_R_INSTRUCTION_D WHERE SHIPPING_PART_NO = '52119BZV60';
     DELETE FROM dbo.TB_R_INSTRUCTION_H WHERE SHIPPING_PART_NO = '52119BZV60';

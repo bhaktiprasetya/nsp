@@ -33,7 +33,6 @@ namespace NSP.Models.ASN.AsnCrossDockCreation
             {
                 return db.Fetch<CrossDockSelectOption>("ASN/AsnCrossDockCreation/PartOptions", new
                 {
-                    DELIVERY_DATE = request.DeliveryDate ?? DateTime.Today,
                     TERM = request.Term ?? string.Empty,
                     PAGE_NO = request.Page < 1 ? 1 : request.Page,
                     COMPANY_CD = companyCode
@@ -64,9 +63,6 @@ namespace NSP.Models.ASN.AsnCrossDockCreation
             {
                 return db.Fetch<CrossDockUnit>("ASN/AsnCrossDockCreation/Search", new
                 {
-                    DELIVERY_DATE = param.DeliveryDate ?? DateTime.Today,
-                    ROUTE = param.Route,
-                    RIT_JSON = JsonConvert.SerializeObject(param.Rits ?? new List<string>()),
                     PART_NO = param.PartNo,
                     STATUS_JSON = JsonConvert.SerializeObject(param.SubmitStatuses ?? new List<string>()),
                     COMPANY_CD = companyCode,

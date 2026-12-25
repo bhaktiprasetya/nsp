@@ -44,10 +44,8 @@ namespace NSP.Controllers.ASN
         public ActionResult Index()
         {
             ViewBag.Title = "ASN Cross Dock Creation";
-            ViewData["Rits"] = AsnCrossDockCreationRepository.Instance.GetRits();
             ViewData["SubmitStatuses"] = AsnCrossDockCreationRepository.Instance.GetSubmitStatuses();
             ViewData["IsTmmin"] = GetCurrentCompany() == "1000";
-            ViewData["Today"] = DateTime.Today.ToString("yyyy-MM-dd");
             ViewData["CrossDockMessages"] = MessageRepository.Instance.GetAllMessage()
                 .Where(m => m.MSG_ID.StartsWith("MNSPXD") || m.MSG_ID.StartsWith("MNSPSTD"))
                 .ToDictionary(m => m.MSG_ID, m => m.MSG_ID + ": " + m.MSG_TEXT);
@@ -59,7 +57,6 @@ namespace NSP.Controllers.ASN
         {
             if (param == null) param = new AsnCrossDockSearch();
             if (!ModelState.IsValid) return ShowErrorMessages();
-            if (!param.DeliveryDate.HasValue) param.DeliveryDate = DateTime.Today;
             var data = AsnCrossDockCreationRepository.Instance.Search(param, GetCurrentCompany()).ToList();
             int count = data.Count == 0 ? 0 : data[0].TotalCount;
             ViewData["Header"] = data;
