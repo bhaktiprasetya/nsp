@@ -1,3 +1,7 @@
+> **Repository note:** the root `/AGENTS.md` is the primary entry point for AI agents; read it first.
+> This file is the detailed guide for `Web/NSP` only.
+> If they conflict, the source code and the root `/AGENTS.md` take precedence.
+
 # AGENTS.md — Toyota Common Web Platform
 
 > **Read this file completely before writing a single line of code.**
